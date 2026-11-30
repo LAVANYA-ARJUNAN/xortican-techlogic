@@ -44,7 +44,7 @@ const Navbar = () => {
   };
 
   // Styles
-  const navLinkStyle = "group relative text-white text-sm font-medium transition-colors inline-block";
+  const navLinkStyle = "group relative text-white text-xs xl:text-sm font-medium transition-colors inline-block whitespace-nowrap";
   const navUnderline = "absolute left-0 -bottom-1 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full";
   const megaUnderline = "absolute left-0 bottom-[-4px] w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full";
 
@@ -53,14 +53,14 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between py-5 relative">
 
         {/* 1. Logo */}
-        <div className="flex items-center gap-2 z-60">
-          <Link to="/" className="text-2xl font-bold text-white flex items-center gap-1">
-            <span className="text-green-500 text-3xl font-black">X</span> xortican Tech Logic
+        <div className="flex items-center gap-2 z-60 shrink-0">
+          <Link to="/" className="text-xl xl:text-2xl font-bold text-white flex items-center gap-1 whitespace-nowrap">
+            <span className="text-green-500 text-2xl xl:text-3xl font-black">X</span> xortican Tech Logic
           </Link>
         </div>
 
         {/* 2. Desktop Navigation */}
-        <ul className="hidden lg:flex items-center gap-10">
+        <ul className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-7">
           <li>
             <Link to="/" className={navLinkStyle}>
               Home
@@ -74,7 +74,7 @@ const Navbar = () => {
             onMouseEnter={() => setIsMegaMenuOpen(true)}
             onMouseLeave={() => setIsMegaMenuOpen(false)}
           >
-            <button className={`group relative pb-7 -mb-7 transition-colors text-sm font-medium flex items-center gap-1 ${isMegaMenuOpen ? 'text-green-400' : 'text-white'}`}>
+            <button className={`group relative pb-7 -mb-7 transition-colors text-xs xl:text-sm font-medium flex items-center gap-1 whitespace-nowrap ${isMegaMenuOpen ? 'text-green-400' : 'text-white'}`}>
               Services
               <span className={`transition-transform duration-300 ${isMegaMenuOpen ? 'rotate-180' : ''}`}>▾</span>
               <span className={`absolute left-0 bottom-2 h-0.5 bg-green-400 transition-all duration-300 ${isMegaMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
@@ -159,11 +159,41 @@ const Navbar = () => {
               <span className={navUnderline}></span>
             </Link>
           </li>
+          <li>
+            <Link to="/portfolio" className={navLinkStyle}>
+              Portfolio
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/technologies" className={navLinkStyle}>
+              Technologies
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/blog" className={navLinkStyle}>
+              Blog
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/career" className={navLinkStyle}>
+              Career
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/contact" className={navLinkStyle}>
+              Contact Us
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
         </ul>
 
         {/* 3. CTA & Mobile Toggle */}
-        <div className="flex items-center gap-4">
-          <Link to="/contact" className="hidden lg:block bg-green-500 text-black px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-green-400 transition-all active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+        <div className="flex items-center gap-4 shrink-0">
+          <Link to="/contact" className="hidden lg:block bg-green-500 text-black px-4 xl:px-6 py-2 xl:py-2.5 rounded-sm text-xs xl:text-sm font-bold hover:bg-green-400 transition-all active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.3)] whitespace-nowrap">
             Get in touch →
           </Link>
 
@@ -187,6 +217,11 @@ const Navbar = () => {
               <li><Link to="/" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Home</Link></li>
               <li><Link to="/about" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">About Us</Link></li>
               <li><Link to="/solutions" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Solutions</Link></li>
+              <li><Link to="/portfolio" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Portfolio</Link></li>
+              <li><Link to="/technologies" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Technologies</Link></li>
+              <li><Link to="/blog" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Blog</Link></li>
+              <li><Link to="/career" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Career</Link></li>
+              <li><Link to="/contact" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Contact Us</Link></li>
 
               <li className="pt-8 text-gray-500 text-xs font-bold uppercase tracking-widest border-t border-gray-800">Our Services</li>
 
