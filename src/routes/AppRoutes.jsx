@@ -1,0 +1,34 @@
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import HomeIndex from '../components/home/HomeIndex';
+import AboutIndex from '../components/about/AboutIndex';
+import ContactPage from '../components/contact/ContactPage';
+import StrategyIndex from "../components/strategy/StrategyIndex"
+import EngineeringIndex from '../components/engineering/EngineeringIndex';
+import DesignIndex from '../components/design/DesignIndex';
+import AiIndex from '../components/ai-data/AiIndex';
+import ServiceDetail from '../components/services/ServiceDetail';
+import SolutionsIndex from '../components/solutions/SolutionsIndex';
+import MethodDetail from '../components/methods/MethodDetail'
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<HomeIndex />} />
+      <Route path="/about" element={<AboutIndex />} />
+      <Route path='/contact' element={<ContactPage/>} />
+      <Route path='/solutions' element={<SolutionsIndex/>} />
+      <Route path='/strategy' element={<StrategyIndex/>} />
+      <Route path='/engineering' element={<EngineeringIndex/>} />
+      <Route path='/design' element={<DesignIndex/>} />
+      <Route path='/ai-and-data' element={<AiIndex/>} />
+
+      <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
+      <Route path="/methods/:methodSlug" element={<MethodDetail />} />
+
+
+    </Routes>
+  );
+};  
+
+export default AppRoutes;

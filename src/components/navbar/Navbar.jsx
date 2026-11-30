@@ -1,0 +1,247 @@
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
+const Navbar = () => {
+  const navigate = useNavigate();
+  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('Strategy');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [expandedCategory, setExpandedCategory] = useState(null);
+
+  // Data for the Menu - Consistent with your route structure
+  const servicesDatas = {
+    'Strategy': ['Digital Product Strategy', 'Product Discovery', 'Rapid Prototyping', 'Technology Strategy'],
+    'Engineering': ['Frontend Development', 'Web Development', 'Mobile Apps', 'Cloud Architecture', 'Quality Assurance'],
+    'Design': ['UI/UX Design', 'Brand Identity', 'Product Design', 'User Research'],
+    'AI & Data': ['Machine Learning', 'Data Analytics', 'Generative AI', 'Big Data'],
+  };
+
+  // Improved Slugify: Handles "&" and spaces for clean URLs
+  const slugify = (text) => {
+    return text
+      .toLowerCase()
+      .replace(/&/g, 'and')
+      .replace(/\s+/g, '-')
+      .replace(/[^\w-]+/g, '')
+      .replace(/--+/g, '-');
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setExpandedCategory(null);
+  };
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [isMobileMenuOpen]);
+
+  const toggleCategory = (category) => {
+    setExpandedCategory(expandedCategory === category ? null : category);
+  };
+
+  // Styles
+  const navLinkStyle = "group relative text-white text-sm font-medium transition-colors inline-block";
+  const navUnderline = "absolute left-0 -bottom-1 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full";
+  const megaUnderline = "absolute left-0 bottom-[-4px] w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full";
+
+  return (
+    <nav className="bg-[#0a0a0a] border-b border-gray-800 sticky top-0 z-50 px-6 md:px-8">
+      <div className="max-w-7xl mx-auto flex items-center justify-between py-5 relative">
+
+        {/* 1. Logo */}
+        <div className="flex items-center gap-2 z-60">
+          <Link to="/" className="text-2xl font-bold text-white flex items-center gap-1">
+            <span className="text-green-500 text-3xl font-black">X</span> xortican Tech Logic
+          </Link>
+        </div>
+
+        {/* 2. Desktop Navigation */}
+        <ul className="hidden lg:flex items-center gap-10">
+          <li>
+            <Link to="/" className={navLinkStyle}>
+              Home
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+
+          {/* Mega Menu Trigger */}
+          <li
+            className="static"
+            onMouseEnter={() => setIsMegaMenuOpen(true)}
+            onMouseLeave={() => setIsMegaMenuOpen(false)}
+          >
+            <button className={`group relative pb-7 -mb-7 transition-colors text-sm font-medium flex items-center gap-1 ${isMegaMenuOpen ? 'text-green-400' : 'text-white'}`}>
+              Services
+              <span className={`transition-transform duration-300 ${isMegaMenuOpen ? 'rotate-180' : ''}`}>▾</span>
+              <span className={`absolute left-0 bottom-2 h-0.5 bg-green-400 transition-all duration-300 ${isMegaMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+            </button>
+
+            {/* Mega Menu Content */}
+            {isMegaMenuOpen && (
+              <div className="absolute top-full left-0 w-full bg-[#111111] border-b border-gray-800 shadow-2xl flex min-h-100 animate-in fade-in slide-in-from-top-2 duration-300">
+                {/* Left Side: Categories */}
+                <div className="w-1/3 border-r border-gray-800 py-10 px-12 bg-[#0d0d0d]">
+                  <ul className="space-y-6">
+                    {Object.keys(servicesDatas).map((category) => (
+                      <li
+                        key={category}
+                        onMouseEnter={() => setActiveTab(category)}
+                        className={`text-xl font-semibold flex justify-between items-center transition-all duration-300 cursor-pointer ${activeTab === category ? 'text-white translate-x-3' : 'text-gray-500 hover:text-gray-300'
+                          }`}
+                      >
+                        <Link
+                          to={`/${slugify(category)}`}
+                          onClick={() => setIsMegaMenuOpen(false)}
+                          className="grow"
+                        >
+                          {category}
+                        </Link>
+                        {activeTab === category && <span className="text-green-500 text-2xl">→</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Right Side: Items */}
+                <div className="w-2/3 py-14 px-20 grid grid-cols-2 gap-16">
+                  <div>
+                    <h4 className="text-gray-600 text-xs font-black uppercase tracking-[0.25em] mb-10">Capabilities</h4>
+                    <ul className="space-y-6">
+                      {servicesDatas[activeTab].map((item) => (
+                        <li key={item}>
+                          <Link
+                            to={`/services/${slugify(item)}`}
+                            onClick={() => setIsMegaMenuOpen(false)}
+                            className="group relative text-white text-lg font-medium inline-block"
+                          >
+                            {item}
+                            <span className={megaUnderline}></span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="text-gray-600 text-xs font-black uppercase tracking-[0.25em] mb-10">Methods</h4>
+                    <ul className="space-y-6">
+                      {['Design Thinking', 'Lean Product Development', 'Agile Delivery'].map((method) => (
+                        <li key={method}>
+                          <Link
+                            to={`/methods/${slugify(method)}`}
+                            onClick={() => setIsMegaMenuOpen(false)}
+                            className="group relative text-gray-400 text-lg font-medium inline-block hover:text-white transition-colors"
+                          >
+                            {method}
+                            <span className="absolute left-0 -bottom-1 w-0 h-px bg-gray-400 transition-all duration-300 group-hover:w-full"></span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+
+          <li>
+            <Link to="/about" className={navLinkStyle}>
+              About Us
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/solutions" className={navLinkStyle}>
+              Solutions
+              <span className={navUnderline}></span>
+            </Link>
+          </li>
+        </ul>
+
+        {/* 3. CTA & Mobile Toggle */}
+        <div className="flex items-center gap-4">
+          <Link to="/contact" className="hidden lg:block bg-green-500 text-black px-6 py-2.5 rounded-sm text-sm font-bold hover:bg-green-400 transition-all active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+            Get in touch →
+          </Link>
+
+          <button
+            className="lg:hidden text-white z-60 p-2"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <div className="w-6 h-5 relative flex flex-col justify-between">
+              <span className={`w-full h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+              <span className={`w-full h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
+              <span className={`w-full h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+            </div>
+          </button>
+        </div>
+
+        {/* 4. Mobile Menu Overlay */}
+        <div className={`fixed inset-0 bg-[#0a0a0a] z-50 transform transition-transform duration-500 lg:hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          <div className="flex flex-col h-full pt-28 px-8 overflow-y-auto pb-10">
+            <ul className="space-y-6 mb-10">
+              <li className="text-gray-500 text-xs font-bold uppercase tracking-widest text-center lg:text-left">Main Menu</li>
+              <li><Link to="/" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Home</Link></li>
+              <li><Link to="/about" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">About Us</Link></li>
+              <li><Link to="/solutions" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Solutions</Link></li>
+
+              <li className="pt-8 text-gray-500 text-xs font-bold uppercase tracking-widest border-t border-gray-800">Our Services</li>
+
+              {Object.keys(servicesDatas).map((category) => (
+                <li key={category} className="border-b border-gray-900 pb-4">
+                  <div className="w-full flex justify-between items-center py-2">
+                    <Link
+                      to={`/${slugify(category)}`}
+                      onClick={closeMobileMenu}
+                      className={`text-xl font-bold uppercase tracking-tight transition-colors ${expandedCategory === category ? 'text-green-400' : 'text-white'
+                        }`}
+                    >
+                      {category}
+                    </Link>
+                    <button
+                      onClick={() => toggleCategory(category)}
+                      className="p-3 -mr-3 text-green-500"
+                    >
+                      <span className={`inline-block transition-transform duration-300 ${expandedCategory === category ? 'rotate-180' : ''}`}>
+                        ▾
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className={`overflow-hidden transition-all duration-300 ${expandedCategory === category ? 'max-h-125 mt-4 opacity-100' : 'max-h-0 opacity-0'}`}>
+                    <ul className="pl-4 space-y-4 border-l border-green-500/30">
+                      {servicesDatas[category].map(item => (
+                        <li key={item}>
+                          <Link
+                            to={`/services/${slugify(item)}`}
+                            onClick={closeMobileMenu}
+                            className="text-gray-400 text-lg hover:text-white transition-colors block py-1"
+                          >
+                            {item}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              to="/contact"
+              onClick={closeMobileMenu}
+              className="w-full bg-green-500 text-black py-4 rounded-sm font-bold text-lg text-center shadow-[0_0_20px_rgba(34,197,94,0.2)] block"
+            >
+              Get in touch
+            </Link>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;

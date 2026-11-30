@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0a; /* Match your nav bg */
+}
+
+@layer base {
+
+  h1 {
+    @apply xl:text-6xl lg:text-5xl md:text-4xl text-3xl font-bold;
+    font-family: var(--font-inter);
+  }
+
+  h2 {
+    @apply xl:text-5xl lg:text-4xl md:text-3xl text-2xl font-bold;
+    font-family: var(--font-inter);
+  }
+
+  h3 {
+    @apply xl:text-4xl lg:text-3xl md:text-2xl text-xl font-semibold;
+    font-family: var(--font-inter);
+  }
+
+  h4 {
+    @apply xl:text-3xl lg:text-2xl md:text-xl text-lg font-semibold;
+    font-family: var(--font-inter);
+  }
+
+  h5 {
+    @apply xl:text-2xl lg:text-xl md:text-lg text-base font-medium;
+    font-family: var(--font-inter);
+  }
+
+  h6 {
+    @apply xl:text-xl lg:text-lg md:text-base text-sm font-medium;
+    font-family: var(--font-inter);
+  }
+
+  p {
+    @apply text-base md:text-lg font-normal;
+    font-family: var(--font-inter);
+  }
+
+  
+
+}
+
+@theme {
+  /* Your existing colors */
+  --color-black-100: oklch(11.29% 0.003 196.76);
+
+  /* Add your new stroke variable here */
+  --color-stroke-white: rgba(255, 255, 255, 0.3);
+}
+
+@layer utilities {
+  .stroke-text {
+    /* Use the variable you just defined above */
+    -webkit-text-stroke: 1px var(--color-stroke-white);
+    color: transparent;
+  }
+}
