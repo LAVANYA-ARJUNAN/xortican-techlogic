@@ -97,25 +97,17 @@ const BlogDetail = () => {
   };
 
   return (
-    <article className="bg-[#0a0a0a] min-h-screen text-white selection:bg-green-500 selection:text-black">
+    <article className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
       
       {/* 1. Header Banner & Breadcrumbs */}
-      <header className="relative pt-12 pb-12 md:pt-16 md:pb-16 bg-[#070707] border-b border-white/5 overflow-hidden">
-        {/* Tech Grid Background Accent */}
-        <div 
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-green-500/10 blur-[130px] rounded-full pointer-events-none" />
+      <header className="relative pt-12 pb-12 md:pt-16 md:pb-16 bg-[#050505] border-b border-white/5 overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-green-500/10 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-6 md:px-8 relative z-10">
           
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-gray-500">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500">
               <li>
                 <Link to="/" className="text-gray-400 hover:text-green-400 transition-colors">
                   Home
@@ -132,7 +124,7 @@ const BlogDetail = () => {
               <li>
                 <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
               </li>
-              <li className="text-green-400 font-medium truncate max-w-xs sm:max-w-md" aria-current="page">
+              <li className="text-green-400 font-bold truncate max-w-xs sm:max-w-md" aria-current="page">
                 {article.title}
               </li>
             </ol>
@@ -142,23 +134,20 @@ const BlogDetail = () => {
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <Link
               to={`/blog?category=${encodeURIComponent(article.category)}`}
-              className="px-3 py-1 bg-green-500/10 border border-green-500/40 text-green-400 font-mono text-xs uppercase tracking-wider rounded-sm font-semibold hover:bg-green-500 hover:text-black transition-colors"
+              className="px-3.5 py-1 bg-green-500/10 border border-green-500/30 text-green-400 text-[11px] font-bold uppercase tracking-widest rounded-full hover:bg-green-500 hover:text-black transition-colors"
             >
               {article.category}
             </Link>
             {article.featured && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500 text-black text-xs font-bold uppercase tracking-wider rounded-sm">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-green-500 text-black text-[11px] font-bold uppercase tracking-widest rounded-full">
                 <Sparkles className="w-3 h-3" />
                 Featured Article
               </span>
             )}
-            <span className="text-xs font-mono text-gray-500 ml-auto hidden sm:inline-block">
-              TECHNICAL MEMO // XRT-LOG
-            </span>
           </div>
 
           {/* Article Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-tight mb-8">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight lg:leading-[1.1] mb-8">
             {article.title}
           </h1>
 
@@ -417,29 +406,29 @@ const BlogDetail = () => {
       </main>
 
       {/* 3. Related Articles Section */}
-      <section className="py-16 md:py-20 bg-[#070707] border-t border-white/5">
+      <section className="py-16 md:py-24 bg-[#050505] border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-white/10">
             <div>
-              <p className="text-green-500 font-mono text-xs uppercase tracking-[0.3em] mb-1">
+              <p className="text-green-500 text-xs font-bold uppercase tracking-[0.4em] mb-3">
                 Keep Exploring
               </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-                Related Articles
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
+                Related <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">Articles</span>
               </h2>
             </div>
             <Link
               to="/blog"
-              className="text-xs font-mono text-gray-400 hover:text-green-400 transition-colors uppercase tracking-wider flex items-center gap-1"
+              className="text-xs font-bold text-gray-300 hover:text-green-400 transition-colors uppercase tracking-wider flex items-center gap-1.5"
             >
               View Full Archive →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {relatedArticles.map((relArt) => (
-              <BlogCard key={relArt.id} article={relArt} />
+            {relatedArticles.map((relArt, idx) => (
+              <BlogCard key={relArt.id} article={relArt} index={idx} />
             ))}
           </div>
 

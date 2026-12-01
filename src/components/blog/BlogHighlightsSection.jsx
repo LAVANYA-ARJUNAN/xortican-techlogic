@@ -3,12 +3,10 @@ import {
   ShieldCheck,
   Zap,
   Cpu,
-  ArrowRight,
   Activity,
   Database,
   X,
   CheckCircle2,
-  Terminal,
   BookOpen,
 } from 'lucide-react';
 
@@ -20,8 +18,6 @@ const highlights = [
     description:
       'Moving beyond autocomplete into collaborative agent swarms that draft schemas, test edge cases, and auto-remediate production bottlenecks.',
     stat: '60% Faster Delivery',
-    link: '/blog/artificial-intelligence-and-the-future-of-engineering',
-    relatedArticleTitle: 'Artificial Intelligence and the Future of Engineering',
     icon: Cpu,
     memo: {
       subtitle: 'Technical Architecture Memo // Multi-Agent SDLC Orchestration',
@@ -48,8 +44,6 @@ const highlights = [
     description:
       'Eliminating bulky virtual DOM overhead with ahead-of-time compiled fine-grained reactivity and zero-bundle-size server components.',
     stat: '<100ms FCP Metric',
-    link: '/blog/the-future-of-web-development-in-2026',
-    relatedArticleTitle: 'The Future of Web Development in 2026',
     icon: Zap,
     memo: {
       subtitle: 'Technical Architecture Memo // Compiler-Driven Web Performance',
@@ -76,8 +70,6 @@ const highlights = [
     description:
       'Decoupling services through Apache Kafka and Redis cluster meshes, guaranteeing fault-tolerant scalability under peak global traffic.',
     stat: 'Zero-Lock Async',
-    link: '/blog/understanding-modern-backend-technologies',
-    relatedArticleTitle: 'Understanding Modern Backend Technologies',
     icon: Database,
     memo: {
       subtitle: 'Technical Architecture Memo // High-Throughput Backend Core',
@@ -104,8 +96,6 @@ const highlights = [
     description:
       'Replacing rigid monoliths with API-first micro-capabilities via the Strangler Fig pattern, eliminating costly technical debt.',
     stat: '40% Lower OpEx',
-    link: '/blog/why-businesses-need-modern-digital-solutions',
-    relatedArticleTitle: 'Why Businesses Need Modern Digital Solutions',
     icon: ShieldCheck,
     memo: {
       subtitle: 'Technical Architecture Memo // Zero-Downtime Modernization',
@@ -127,10 +117,16 @@ const highlights = [
   },
 ];
 
+const telemetryStats = [
+  { label: 'Target Uptime', value: '99.99%' },
+  { label: 'Architecture', value: 'Zero-Trust' },
+  { label: 'Delivery', value: 'CI/CD' },
+  { label: 'Accessibility', value: 'WCAG AAA' },
+];
+
 const BlogHighlightsSection = () => {
   const [activeMemo, setActiveMemo] = useState(null);
 
-  // Close modal on Escape key & prevent background scroll when open
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setActiveMemo(null);
@@ -151,41 +147,33 @@ const BlogHighlightsSection = () => {
 
   return (
     <section className="py-16 md:py-24 bg-[#050505] border-b border-white/5 relative overflow-hidden">
-      {/* Background Decorative Tech Elements */}
-      <div
-        className="absolute inset-0 opacity-[0.025] pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-      <div className="absolute bottom-0 right-10 w-96 h-96 bg-green-500/5 blur-[120px] rounded-full pointer-events-none" />
+      {/* Ambient Background Glow (matching Home ImpactSection) */}
+      <div className="absolute bottom-0 right-10 w-96 h-96 bg-green-500/5 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        {/* Section Header (matching Home DynamicServiceHero) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-2 text-green-500 font-mono text-xs uppercase tracking-[0.3em] mb-3">
-              <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-              <span>Section 05 // Technical Benchmarks</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
-              Engineering Highlights &amp; Research Focus
+            <p className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-4">
+              Technical Benchmarks
+            </p>
+            <h2 className="font-black text-white uppercase tracking-tight text-3xl sm:text-4xl md:text-5xl">
+              Engineering <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">Highlights</span>
             </h2>
-            <p className="text-gray-400 text-sm md:text-base mt-2">
+            <p className="text-gray-400 text-sm md:text-base mt-3 leading-relaxed">
               A synthesis of systemic architectural paradigms, performance metrics, and technological principles driving our digital products.
             </p>
           </div>
 
           <div className="shrink-0">
-            <span className="inline-flex items-center gap-2 px-4 py-2 border border-white/10 bg-white/5 rounded-full text-xs font-mono text-gray-300">
-              <Activity className="w-3.5 h-3.5 text-green-400" />
-              <span>LIVE BENCHMARKS</span>
+            <span className="inline-flex items-center gap-2 px-4 py-2 border border-green-500/30 bg-green-500/10 rounded-full text-xs font-bold uppercase tracking-widest text-green-400">
+              <Activity className="w-3.5 h-3.5" />
+              <span>Live Benchmarks</span>
             </span>
           </div>
         </div>
 
-        {/* Highlights Grid */}
+        {/* Highlights Grid (matching Home container hover style) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {highlights.map((item, index) => {
             const IconComp = item.icon;
@@ -202,40 +190,38 @@ const BlogHighlightsSection = () => {
                   }
                 }}
                 aria-label={`Read full memo: ${item.title}`}
-                className="group relative overflow-hidden bg-[#0b0b0b] border border-white/10 hover:border-green-500/50 p-6 rounded-sm flex flex-col transition-all duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:border-green-500"
+                className="group relative overflow-hidden bg-gradient-to-t from-[#0a0a0a] to-[#0C0C0C] border border-white/10 hover:border-green-500/50 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)] p-6 rounded-sm flex flex-col transition-all duration-500 cursor-pointer focus:outline-none focus:border-green-500"
               >
-                <div className="flex-1 flex flex-col">
+                <div className="flex-1 flex flex-col relative z-10">
                   {/* Top Meta */}
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono text-gray-500 mb-6">
-                    <span className="text-green-500 font-bold tracking-widest shrink-0">{item.tag}</span>
-                    <span className="text-[11px] text-gray-400 uppercase tracking-wider text-right truncate">
-                      {item.category}
-                    </span>
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-widest mb-6">
+                    <span className="text-green-400 shrink-0">{item.tag}</span>
+                    <span className="text-gray-500 text-right truncate">{item.category}</span>
                   </div>
 
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-green-400 mb-5 group-hover:bg-green-500 group-hover:text-black transition-colors duration-300 shrink-0">
+                  <div className="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-green-400 mb-5 group-hover:bg-green-500 group-hover:text-black transition-colors duration-300 shrink-0">
                     <IconComp className="w-5 h-5" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-white uppercase tracking-tight leading-snug mb-3 lg:min-h-[4.5rem] xl:min-h-[3.25rem] group-hover:text-green-400 transition-colors">
+                  <h3 className="text-xl font-black text-white leading-snug mb-3 lg:min-h-[5rem] xl:min-h-[3.5rem] group-hover:text-green-400 transition-colors duration-300">
                     {item.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
+                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Bottom Row */}
-                <div className="mt-auto pt-5 border-t border-white/5">
+                <div className="mt-auto pt-5 border-t border-white/10 relative z-10">
                   <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-1 xl:gap-2 mb-4">
-                    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-wider shrink-0">
+                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest shrink-0">
                       Target Metric
                     </span>
-                    <span className="text-xs font-mono font-bold text-green-400 whitespace-nowrap">
+                    <span className="text-xs font-bold text-green-400 whitespace-nowrap">
                       {item.stat}
                     </span>
                   </div>
@@ -246,38 +232,37 @@ const BlogHighlightsSection = () => {
                       e.stopPropagation();
                       setActiveMemo(item);
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-200 hover:text-white uppercase tracking-wider group-hover:text-green-400 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-wider group-hover:text-green-400 transition-colors cursor-pointer"
                   >
                     <span>Read Full Memo</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
                   </button>
                 </div>
 
-                {/* Bottom Accent */}
-                <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-green-500 group-hover:w-full transition-all duration-500 ease-out" />
+                {/* Decorative Number (matching Home DynamicServiceHero) */}
+                <div className="absolute bottom-2 right-3 text-6xl font-black text-white/5 pointer-events-none group-hover:text-green-500/10 transition-colors duration-500">
+                  0{index + 1}
+                </div>
               </div>
             );
           })}
         </div>
 
-        {/* Enterprise Reliability Telemetry Bar */}
-        <div className="mt-12 p-6 bg-[#0a0a0a] border border-white/5 rounded-sm grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-1">Target Uptime</p>
-            <p className="text-lg sm:text-xl font-bold font-mono text-white">99.99% Reliability</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-1">Architecture</p>
-            <p className="text-lg sm:text-xl font-bold font-mono text-green-400">Zero-Trust Mesh</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-1">Delivery Standard</p>
-            <p className="text-lg sm:text-xl font-bold font-mono text-white">Automated CI/CD</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-1">Accessibility</p>
-            <p className="text-lg sm:text-xl font-bold font-mono text-green-400">WCAG AAA Certified</p>
-          </div>
+        {/* Telemetry Stats Bar (matching Home ImpactSection stats style) */}
+        <div className="mt-12 p-8 bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-2xl grid grid-cols-2 md:grid-cols-4 gap-8">
+          {telemetryStats.map((stat) => (
+            <div key={stat.label} className="flex flex-col group">
+              <p className="text-white text-2xl sm:text-3xl font-black mb-2 tabular-nums tracking-tighter group-hover:text-green-500 transition-all duration-500">
+                {stat.value}
+              </p>
+              <div className="flex items-center gap-2.5">
+                <div className="w-1 h-1 bg-green-500 rounded-full group-hover:w-4 transition-all duration-500" />
+                <span className="text-gray-500 text-[10px] font-black uppercase tracking-widest group-hover:text-gray-300 transition-colors">
+                  {stat.label}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -291,16 +276,16 @@ const BlogHighlightsSection = () => {
           aria-labelledby="memo-modal-title"
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#0c0c0c] border border-green-500/40 rounded-sm shadow-[0_0_50px_rgba(34,197,94,0.2)] text-left"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#0C0C0C] border border-green-500/40 rounded-sm shadow-[0_20px_50px_-10px_rgba(34,197,94,0.3)] text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sticky Modal Header */}
-            <div className="sticky top-0 z-10 bg-[#0c0c0c]/95 backdrop-blur-md border-b border-white/10 px-6 sm:px-8 py-4 flex items-center justify-between gap-4">
+            <div className="sticky top-0 z-10 bg-[#0C0C0C]/95 backdrop-blur-md border-b border-white/10 px-6 sm:px-8 py-4 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="px-2.5 py-1 bg-green-500/15 border border-green-500/40 text-green-400 font-mono text-xs font-bold tracking-widest rounded-sm shrink-0">
+                <span className="px-3 py-1 bg-green-500/15 border border-green-500/40 text-green-400 text-xs font-bold tracking-widest rounded-full shrink-0">
                   {activeMemo.tag}
                 </span>
-                <span className="text-xs font-mono text-gray-400 uppercase truncate">
+                <span className="text-xs font-bold text-gray-400 uppercase tracking-widest truncate">
                   {activeMemo.category}
                 </span>
               </div>
@@ -309,7 +294,7 @@ const BlogHighlightsSection = () => {
                 type="button"
                 onClick={() => setActiveMemo(null)}
                 aria-label="Close technical memo"
-                className="p-2 rounded-sm bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                className="p-2 rounded-sm bg-white/5 hover:bg-green-500 hover:text-black border border-white/10 text-gray-400 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -317,11 +302,9 @@ const BlogHighlightsSection = () => {
 
             {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-8">
-              {/* Memo Header Info */}
               <div>
-                <p className="text-[11px] font-mono text-green-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5" />
-                  <span>{activeMemo.memo.subtitle}</span>
+                <p className="text-xs font-bold text-green-400 uppercase tracking-widest mb-2">
+                  {activeMemo.memo.subtitle}
                 </p>
                 <h3
                   id="memo-modal-title"
@@ -329,7 +312,7 @@ const BlogHighlightsSection = () => {
                 >
                   {activeMemo.title}
                 </h3>
-                <p className="text-xs font-mono text-gray-500">{activeMemo.memo.published}</p>
+                <p className="text-xs text-gray-500 font-medium">{activeMemo.memo.published}</p>
               </div>
 
               {/* Telemetry Benchmarks Grid */}
@@ -337,29 +320,29 @@ const BlogHighlightsSection = () => {
                 {activeMemo.memo.metrics.map((metric, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#121212] border border-white/10 p-4 rounded-sm"
+                    className="bg-[#0a0a0a] border border-white/10 p-4 rounded-sm"
                   >
-                    <p className="text-[10px] font-mono text-gray-400 uppercase tracking-wider mb-1">
+                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
                       {metric.label}
                     </p>
-                    <p className="text-xl font-black font-mono text-green-400">{metric.value}</p>
+                    <p className="text-xl font-black text-green-400">{metric.value}</p>
                   </div>
                 ))}
               </div>
 
               {/* Executive Abstract */}
               <div className="border-l-2 border-green-500 pl-5">
-                <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-2">
+                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
                   Executive Brief
                 </h4>
-                <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
                   {activeMemo.memo.summary}
                 </p>
               </div>
 
               {/* Architectural Implementation Points */}
-              <div className="bg-[#090909] border border-white/5 p-5 sm:p-6 rounded-sm space-y-4">
-                <h4 className="text-xs font-mono text-green-400 uppercase tracking-widest flex items-center gap-2">
+              <div className="bg-[#090909] border border-white/10 p-5 sm:p-6 rounded-sm space-y-4">
+                <h4 className="text-xs font-bold text-green-400 uppercase tracking-widest flex items-center gap-2">
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>Core Architectural Specifications</span>
                 </h4>
@@ -375,14 +358,14 @@ const BlogHighlightsSection = () => {
 
               {/* Recommended Stack */}
               <div>
-                <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-3">
+                <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">
                   Reference Technology Stack
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {activeMemo.memo.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-white/5 border border-white/10 text-gray-300 text-xs font-mono rounded-sm"
+                      className="px-3 py-1 bg-white/5 border border-white/10 text-gray-300 text-xs font-medium rounded-full"
                     >
                       {tech}
                     </span>
