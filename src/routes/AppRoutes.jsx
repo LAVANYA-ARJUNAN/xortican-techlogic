@@ -10,7 +10,7 @@ import AiIndex from '../components/ai-data/AiIndex';
 import ServiceDetail from '../components/services/ServiceDetail';
 import SolutionsIndex from '../components/solutions/SolutionsIndex';
 import MethodDetail from '../components/methods/MethodDetail';
-import CareerIndex from '../components/career/CareerIndex';
+import TechnologiesPage from '../components/technologies/TechnologiesPage';
 
 const AppRoutes = () => {
   return (
@@ -19,6 +19,7 @@ const AppRoutes = () => {
       <Route path="/about" element={<AboutIndex />} />
       <Route path='/contact' element={<ContactPage/>} />
       <Route path='/solutions' element={<SolutionsIndex/>} />
+      <Route path='/technologies' element={<TechnologiesPage/>} />
       <Route path='/strategy' element={<StrategyIndex/>} />
       <Route path='/engineering' element={<EngineeringIndex/>} />
       <Route path='/design' element={<DesignIndex/>} />
