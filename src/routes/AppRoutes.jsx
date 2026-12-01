@@ -24,11 +24,11 @@ const AppRoutes = () => {
       <Route path='/engineering' element={<EngineeringIndex/>} />
       <Route path='/design' element={<DesignIndex/>} />
       <Route path='/ai-and-data' element={<AiIndex/>} />
+      <Route path='/career' element={<CareerIndex />} />
+      <Route path='/careers' element={<CareerIndex />} />
 
       <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
       <Route path="/methods/:methodSlug" element={<MethodDetail />} />
-
-
     </Routes>
   );
 };  
