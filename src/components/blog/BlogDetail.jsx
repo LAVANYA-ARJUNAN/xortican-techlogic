@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { blogArticles } from '../../data/blogData';
 import BlogCard from './BlogCard';
 import NewsletterSection from './NewsletterSection';
@@ -19,8 +19,11 @@ import {
 
 const BlogDetail = () => {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [slug]);
 
   // Find the current article by slug
   const article = blogArticles.find((art) => art.slug === slug);
