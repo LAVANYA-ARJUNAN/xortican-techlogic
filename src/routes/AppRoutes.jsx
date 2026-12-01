@@ -28,8 +28,6 @@ const AppRoutes = () => {
 
       <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
       <Route path="/methods/:methodSlug" element={<MethodDetail />} />
-
-
     </Routes>
   );
 };  

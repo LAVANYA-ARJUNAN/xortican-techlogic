@@ -1,12 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Strategy');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState(null);
+
+  // Helper to check active navigation state
+  const isLinkActive = (path) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
+  };
+
+  // Helper styles for active states
+  const getNavLinkStyle = (path) => {
+    const active = isLinkActive(path);
+    return `group relative ${active ? 'text-green-400 font-bold' : 'text-white font-medium hover:text-green-300'} text-xs xl:text-sm transition-colors inline-block whitespace-nowrap`;
+  };
+
+  const getNavUnderline = (path) => {
+    const active = isLinkActive(path);
+    return `absolute left-0 -bottom-1 h-0.5 bg-green-400 transition-all duration-300 ${active ? 'w-full shadow-[0_0_8px_#22c55e]' : 'w-0 group-hover:w-full'}`;
+  };
 
   // Data for the Menu - Consistent with your route structure
   const servicesDatas = {
@@ -62,9 +80,9 @@ const Navbar = () => {
         {/* 2. Desktop Navigation */}
         <ul className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-7">
           <li>
-            <Link to="/" className={navLinkStyle}>
+            <Link to="/" className={getNavLinkStyle('/')}>
               Home
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/')}></span>
             </Link>
           </li>
 
@@ -74,10 +92,18 @@ const Navbar = () => {
             onMouseEnter={() => setIsMegaMenuOpen(true)}
             onMouseLeave={() => setIsMegaMenuOpen(false)}
           >
-            <button className={`group relative pb-7 -mb-7 transition-colors text-xs xl:text-sm font-medium flex items-center gap-1 whitespace-nowrap ${isMegaMenuOpen ? 'text-green-400' : 'text-white'}`}>
+            <button className={`group relative pb-7 -mb-7 transition-colors text-xs xl:text-sm font-medium flex items-center gap-1 whitespace-nowrap ${
+              isMegaMenuOpen || location.pathname.startsWith('/services') || ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname)
+                ? 'text-green-400 font-bold'
+                : 'text-white'
+            }`}>
               Services
               <span className={`transition-transform duration-300 ${isMegaMenuOpen ? 'rotate-180' : ''}`}>▾</span>
-              <span className={`absolute left-0 bottom-2 h-0.5 bg-green-400 transition-all duration-300 ${isMegaMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+              <span className={`absolute left-0 bottom-2 h-0.5 bg-green-400 transition-all duration-300 ${
+                isMegaMenuOpen || location.pathname.startsWith('/services') || ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname)
+                  ? 'w-full shadow-[0_0_8px_#22c55e]'
+                  : 'w-0 group-hover:w-full'
+              }`}></span>
             </button>
 
             {/* Mega Menu Content */}
@@ -148,45 +174,45 @@ const Navbar = () => {
           </li>
 
           <li>
-            <Link to="/about" className={navLinkStyle}>
+            <Link to="/about" className={getNavLinkStyle('/about')}>
               About Us
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/about')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/solutions" className={navLinkStyle}>
+            <Link to="/solutions" className={getNavLinkStyle('/solutions')}>
               Solutions
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/solutions')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/portfolio" className={navLinkStyle}>
+            <Link to="/portfolio" className={getNavLinkStyle('/portfolio')}>
               Portfolio
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/portfolio')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/technologies" className={navLinkStyle}>
+            <Link to="/technologies" className={getNavLinkStyle('/technologies')}>
               Technologies
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/technologies')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/blog" className={navLinkStyle}>
+            <Link to="/blog" className={getNavLinkStyle('/blog')}>
               Blog
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/blog')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/career" className={navLinkStyle}>
+            <Link to="/career" className={getNavLinkStyle('/career')}>
               Career
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/career')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/contact" className={navLinkStyle}>
+            <Link to="/contact" className={getNavLinkStyle('/contact')}>
               Contact Us
-              <span className={navUnderline}></span>
+              <span className={getNavUnderline('/contact')}></span>
             </Link>
           </li>
         </ul>
@@ -214,14 +240,54 @@ const Navbar = () => {
           <div className="flex flex-col h-full pt-28 px-8 overflow-y-auto pb-10">
             <ul className="space-y-6 mb-10">
               <li className="text-gray-500 text-xs font-bold uppercase tracking-widest text-center lg:text-left">Main Menu</li>
-              <li><Link to="/" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Home</Link></li>
-              <li><Link to="/about" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">About Us</Link></li>
-              <li><Link to="/solutions" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Solutions</Link></li>
-              <li><Link to="/portfolio" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Portfolio</Link></li>
-              <li><Link to="/technologies" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Technologies</Link></li>
-              <li><Link to="/blog" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Blog</Link></li>
-              <li><Link to="/career" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Career</Link></li>
-              <li><Link to="/contact" onClick={closeMobileMenu} className="text-2xl font-bold text-white block">Contact Us</Link></li>
+              <li>
+                <Link to="/" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Home</span>
+                  {isLinkActive('/') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/about') ? 'text-green-400' : 'text-white'}`}>
+                  <span>About Us</span>
+                  {isLinkActive('/about') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/solutions') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Solutions</span>
+                  {isLinkActive('/solutions') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/portfolio" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/portfolio') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Portfolio</span>
+                  {isLinkActive('/portfolio') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/technologies" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/technologies') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Technologies</span>
+                  {isLinkActive('/technologies') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/blog') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Blog</span>
+                  {isLinkActive('/blog') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/career" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/career') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Career</span>
+                  {isLinkActive('/career') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/contact') ? 'text-green-400' : 'text-white'}`}>
+                  <span>Contact Us</span>
+                  {isLinkActive('/contact') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
+                </Link>
+              </li>
 
               <li className="pt-8 text-gray-500 text-xs font-bold uppercase tracking-widest border-t border-gray-800">Our Services</li>
 

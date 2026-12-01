@@ -19,7 +19,7 @@ const Footer = () => {
     ],
     Resources: [
       { name: 'Case Studies', href: '/#' },
-      { name: 'Insights', href: '/#' },
+      { name: 'Insights', href: '/blog' },
       { name: 'Documentation', href: '/#' },
       { name: 'Open Source', href: '/#' },
     ],
