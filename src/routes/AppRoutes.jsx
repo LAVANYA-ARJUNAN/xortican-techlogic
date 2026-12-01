@@ -9,7 +9,9 @@ import DesignIndex from '../components/design/DesignIndex';
 import AiIndex from '../components/ai-data/AiIndex';
 import ServiceDetail from '../components/services/ServiceDetail';
 import SolutionsIndex from '../components/solutions/SolutionsIndex';
-import MethodDetail from '../components/methods/MethodDetail'
+import MethodDetail from '../components/methods/MethodDetail';
+import BlogIndex from '../components/blog/BlogIndex';
+import BlogDetail from '../components/blog/BlogDetail';
 
 const AppRoutes = () => {
   return (
@@ -22,6 +24,8 @@ const AppRoutes = () => {
       <Route path='/engineering' element={<EngineeringIndex/>} />
       <Route path='/design' element={<DesignIndex/>} />
       <Route path='/ai-and-data' element={<AiIndex/>} />
+      <Route path='/blog' element={<BlogIndex />} />
+      <Route path='/blog/:slug' element={<BlogDetail />} />
 
       <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
       <Route path="/methods/:methodSlug" element={<MethodDetail />} />
