@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Search, X, Sparkles, ChevronRight, Terminal } from 'lucide-react';
+import { Search, X, ChevronRight, Terminal } from 'lucide-react';
+import Hero from '../../assets/strategy/main-hero.jpg';
 
 const BlogHero = ({
   searchQuery,
@@ -13,20 +14,26 @@ const BlogHero = ({
   const quickTags = ['Web Development', 'AI & Innovation', 'Engineering', 'UI/UX Design'];
 
   return (
-    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0a0a0a] overflow-hidden border-b border-white/5">
-      {/* Background Decorative Tech Elements */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
-        }}
-      />
-      
-      {/* Ambient Green Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 md:w-150 h-96 md:h-150 bg-green-500/10 blur-[130px] rounded-full pointer-events-none" />
+    <section className="relative min-h-[78vh] lg:min-h-[85vh] w-full flex items-center py-14 md:py-20 bg-[#0a0a0a] overflow-hidden border-b border-white/5">
+      {/* Background Image (matching AboutHero) */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={Hero}
+          alt="Blog Engineering Background"
+          className="w-full h-full object-cover object-center"
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/70" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
+      {/* Professional Overlays */}
+      <div className="absolute z-10 inset-0 bg-radial-at-t from-transparent via-[#0a0a0a]/65 to-[#0a0a0a]" />
+      <div className="absolute z-10 inset-0 bg-linear-to-b from-[#0a0a0a]/30 via-transparent to-[#0a0a0a]" />
+
+      {/* Subtle Ambient Green Glow */}
+      <div className="absolute z-10 top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 md:w-150 h-96 md:h-150 bg-green-500/10 blur-[130px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-8 w-full relative z-20">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex items-center gap-2 text-xs md:text-sm font-mono uppercase tracking-wider text-gray-500">
@@ -64,7 +71,7 @@ const BlogHero = ({
             </span>
           </h1>
 
-          <p className="text-gray-400 text-base md:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-10">
+          <p className="text-gray-200 text-base md:text-lg lg:text-xl font-light leading-relaxed max-w-2xl mb-10">
             Discover insights, ideas and the latest innovations in engineering, technology and digital solutions.
           </p>
         </div>
@@ -88,7 +95,7 @@ const BlogHero = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search articles by title, topic, or keyword..."
               aria-label="Search articles"
-              className="w-full bg-[#111111] border border-white/10 rounded-sm py-3.5 sm:py-4 pl-10 sm:pl-12 pr-24 sm:pr-28 text-xs sm:text-sm md:text-base text-white placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all shadow-xl"
+              className="w-full bg-[#111111]/90 backdrop-blur-md border border-white/15 rounded-sm py-3.5 sm:py-4 pl-10 sm:pl-12 pr-24 sm:pr-28 text-xs sm:text-sm md:text-base text-white placeholder-gray-400 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all shadow-xl"
             />
 
             {searchQuery && (
@@ -113,7 +120,7 @@ const BlogHero = ({
 
           {/* Quick Search Tag Suggestions */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-4 text-xs">
-            <span className="text-gray-500 font-mono uppercase tracking-wider text-[10px] sm:text-[11px] flex items-center gap-1">
+            <span className="text-gray-300 font-mono uppercase tracking-wider text-[10px] sm:text-[11px] flex items-center gap-1">
               <Terminal className="w-3 h-3 text-green-500" /> Topics:
             </span>
             {quickTags.map((tag) => (
@@ -121,10 +128,10 @@ const BlogHero = ({
                 key={tag}
                 type="button"
                 onClick={() => onSelectCategory && onSelectCategory(tag)}
-                className={`px-2.5 py-1 rounded-sm text-[10px] sm:text-[11px] font-mono transition-all duration-200 border cursor-pointer ${
+                className={`px-2.5 py-1 rounded-sm text-[10px] sm:text-[11px] font-mono transition-all duration-200 border cursor-pointer backdrop-blur-sm ${
                   selectedCategory === tag
                     ? 'bg-green-500 text-black font-bold border-green-400 shadow-[0_0_12px_rgba(34,197,94,0.35)]'
-                    : 'bg-white/5 text-gray-400 border-white/10 hover:text-white hover:border-gray-600'
+                    : 'bg-black/50 text-gray-300 border-white/15 hover:text-white hover:border-gray-400'
                 }`}
               >
                 #{tag}
@@ -134,9 +141,9 @@ const BlogHero = ({
         </div>
 
         {/* Technology System Metric Bar */}
-        <div className="mt-12 pt-8 border-t border-white/5 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl">
+        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl">
           <div>
-            <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest mb-1">
+            <p className="text-[10px] text-gray-400 font-mono uppercase tracking-widest mb-1">
               Knowledge Repository
             </p>
             <p className="text-sm md:text-base font-bold text-white font-mono flex items-center gap-2">
@@ -145,7 +152,7 @@ const BlogHero = ({
             </p>
           </div>
           <div>
-            <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest mb-1">
+            <p className="text-[10px] text-gray-400 font-mono uppercase tracking-widest mb-1">
               Core Disciplines
             </p>
             <p className="text-sm md:text-base font-bold text-white font-mono">
@@ -153,7 +160,7 @@ const BlogHero = ({
             </p>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest mb-1">
+            <p className="text-[10px] text-gray-400 font-mono uppercase tracking-widest mb-1">
               Frequency
             </p>
             <p className="text-sm md:text-base font-bold text-green-400 font-mono">
