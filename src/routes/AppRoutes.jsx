@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import HomeIndex from '../components/home/HomeIndex';
+import CareerIndex from '../components/career/CareerIndex';
 import AboutIndex from '../components/about/AboutIndex';
 import ContactPage from '../components/contact/ContactPage';
 import StrategyIndex from "../components/strategy/StrategyIndex"
@@ -11,19 +12,21 @@ import ServiceDetail from '../components/services/ServiceDetail';
 import SolutionsIndex from '../components/solutions/SolutionsIndex';
 import MethodDetail from '../components/methods/MethodDetail';
 import TechnologiesPage from '../components/technologies/TechnologiesPage';
+import BlogIndex from '../components/blog/BlogIndex';
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<HomeIndex />} />
       <Route path="/about" element={<AboutIndex />} />
-      <Route path='/contact' element={<ContactPage/>} />
-      <Route path='/solutions' element={<SolutionsIndex/>} />
-      <Route path='/technologies' element={<TechnologiesPage/>} />
-      <Route path='/strategy' element={<StrategyIndex/>} />
-      <Route path='/engineering' element={<EngineeringIndex/>} />
-      <Route path='/design' element={<DesignIndex/>} />
-      <Route path='/ai-and-data' element={<AiIndex/>} />
+      <Route path='/contact' element={<ContactPage />} />
+      <Route path='/blog' element={<BlogIndex />} />
+      <Route path='/solutions' element={<SolutionsIndex />} />
+      <Route path='/technologies' element={<TechnologiesPage />} />
+      <Route path='/strategy' element={<StrategyIndex />} />
+      <Route path='/engineering' element={<EngineeringIndex />} />
+      <Route path='/design' element={<DesignIndex />} />
+      <Route path='/ai-and-data' element={<AiIndex />} />
       <Route path='/career' element={<CareerIndex />} />
       <Route path='/careers' element={<CareerIndex />} />
 
@@ -31,6 +34,6 @@ const AppRoutes = () => {
       <Route path="/methods/:methodSlug" element={<MethodDetail />} />
     </Routes>
   );
-};  
+};
 
 export default AppRoutes;
