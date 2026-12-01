@@ -8,7 +8,7 @@ import CareerApplicationForm from './CareerApplicationForm';
 import CareerCTA from './CareerCTA';
 
 const CareerIndex = () => {
-  const [selectedJob, setSelectedJob] = useState(null);
+  const [selectedPosition, setSelectedPosition] = useState('');
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -18,17 +18,17 @@ const CareerIndex = () => {
   };
 
   const handleSelectJobToApply = (job) => {
-    setSelectedJob(job);
+    setSelectedPosition(job.title || '');
     scrollToSection('apply-form');
   };
 
   const handleGeneralApply = () => {
-    setSelectedJob({ title: 'General Speculative Application' });
+    setSelectedPosition('General Speculative Application');
     scrollToSection('apply-form');
   };
 
   return (
-    <main className="bg-[#0a0a0a] min-h-screen text-white selection:bg-green-500 selection:text-black">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
       {/* 1. Hero Section */}
       <CareerHero 
         onExploreRoles={() => scrollToSection('open-roles')} 
@@ -44,11 +44,14 @@ const CareerIndex = () => {
       {/* 4. Active Requisitions & Role Specs Modal */}
       <CareerJobListings onSelectJobToApply={handleSelectJobToApply} />
 
-      {/* 5. Recruitment Journey & Candidate FAQs */}
+      {/* 5. Recruitment Journey */}
       <CareerProcess />
 
       {/* 6. Direct Application Portal */}
-      <CareerApplicationForm preselectedJob={selectedJob} />
+      <CareerApplicationForm
+        selectedPosition={selectedPosition}
+        onPositionChange={setSelectedPosition}
+      />
 
       {/* 7. Speculative Pitch CTA */}
       <CareerCTA onGeneralApply={handleGeneralApply} />
