@@ -20,9 +20,14 @@ import {
 const BlogDetail = () => {
   const { slug } = useParams();
   const [copied, setCopied] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    setAvatarFailed(false);
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [slug]);
 
   // Find the current article by slug
@@ -161,11 +166,18 @@ const BlogDetail = () => {
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             
             <div className="flex items-center gap-3.5">
-              <img
-                src={article.author.avatar}
-                alt={article.author.name}
-                className="w-12 h-12 rounded-full object-cover border border-green-500/40 shadow-sm"
-              />
+              {article.author?.avatar && !avatarFailed ? (
+                <img
+                  src={article.author.avatar}
+                  alt={article.author.name}
+                  onError={() => setAvatarFailed(true)}
+                  className="w-12 h-12 rounded-full object-cover border border-green-500/40 shadow-sm shrink-0"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-full bg-green-500/15 border border-green-500/40 flex items-center justify-center text-green-400 font-mono text-sm font-bold shrink-0">
+                  {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
+                </div>
+              )}
               <div>
                 <p className="text-sm font-bold text-white leading-none mb-1">
                   {article.author.name}
@@ -314,7 +326,7 @@ const BlogDetail = () => {
 
               {/* Optional Callout Quote */}
               {section.quote && (
-                <div className="relative my-8 p-6 sm:p-8 bg-[#0a0a0a] border-l-4 border-green-500 bg-white/2 rounded-r-sm">
+                <div className="relative my-8 p-6 sm:p-8 bg-white/[0.02] border-l-4 border-green-500 rounded-r-sm">
                   <Quote className="w-8 h-8 text-green-500/40 mb-3" />
                   <blockquote className="text-lg sm:text-xl italic font-serif text-gray-100 mb-4 leading-relaxed">
                     "{section.quote.text}"
@@ -328,7 +340,7 @@ const BlogDetail = () => {
               {/* Subheadings and Lists */}
               {section.subheadings?.map((sub, subIdx) => (
                 <div key={subIdx} className="bg-[#0c0c0c] border border-white/5 p-6 rounded-sm space-y-4 my-6">
-                  <h3 className="text-lg sm:text-xl font-bold text-white uppercase tracking-tight text-green-400">
+                  <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-green-400">
                     {sub.title}
                   </h3>
                   <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
@@ -351,12 +363,19 @@ const BlogDetail = () => {
           ))}
 
           {/* Author Bio Box */}
-          <div className="mt-14 pt-8 border-t border-white/10 bg-[#0d0d0d] border border-white/5 p-6 sm:p-8 rounded-sm flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            <img
-              src={article.author.avatar}
-              alt={article.author.name}
-              className="w-16 h-16 rounded-full object-cover border-2 border-green-500/50 shrink-0"
-            />
+          <div className="mt-14 bg-[#0d0d0d] border border-white/10 p-6 sm:p-8 rounded-sm flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            {article.author?.avatar && !avatarFailed ? (
+              <img
+                src={article.author.avatar}
+                alt={article.author.name}
+                onError={() => setAvatarFailed(true)}
+                className="w-16 h-16 rounded-full object-cover border-2 border-green-500/50 shrink-0"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-green-500/15 border-2 border-green-500/50 flex items-center justify-center text-green-400 font-mono text-lg font-bold shrink-0">
+                {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
+              </div>
+            )}
             <div className="text-center sm:text-left">
               <span className="text-[10px] font-mono text-green-400 uppercase tracking-widest block mb-1">
                 Written By

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
   Zap,
@@ -76,7 +75,7 @@ const highlights = [
     title: 'Distributed Event-Driven Fabrics',
     description:
       'Decoupling services through Apache Kafka and Redis cluster meshes, guaranteeing fault-tolerant scalability under peak global traffic.',
-    stat: 'Zero-Lock Concurrency',
+    stat: 'Zero-Lock Async',
     link: '/blog/understanding-modern-backend-technologies',
     relatedArticleTitle: 'Understanding Modern Backend Technologies',
     icon: Database,
@@ -203,7 +202,7 @@ const BlogHighlightsSection = () => {
                   }
                 }}
                 aria-label={`Read full memo: ${item.title}`}
-                className="group relative overflow-hidden bg-[#0b0b0b] border border-white/10 hover:border-green-500/50 p-7 rounded-sm flex flex-col transition-all duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:border-green-500"
+                className="group relative overflow-hidden bg-[#0b0b0b] border border-white/10 hover:border-green-500/50 p-6 rounded-sm flex flex-col transition-all duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:border-green-500"
               >
                 <div className="flex-1 flex flex-col">
                   {/* Top Meta */}
@@ -220,7 +219,7 @@ const BlogHighlightsSection = () => {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-white uppercase tracking-tight leading-snug mb-3 lg:min-h-[3.25rem] group-hover:text-green-400 transition-colors">
+                  <h3 className="text-lg font-bold text-white uppercase tracking-tight leading-snug mb-3 lg:min-h-[4.5rem] xl:min-h-[3.25rem] group-hover:text-green-400 transition-colors">
                     {item.title}
                   </h3>
 
@@ -232,11 +231,13 @@ const BlogHighlightsSection = () => {
 
                 {/* Bottom Row */}
                 <div className="mt-auto pt-5 border-t border-white/5">
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest shrink-0">
+                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-1 xl:gap-2 mb-4">
+                    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-wider shrink-0">
                       Target Metric
                     </span>
-                    <span className="text-xs font-mono font-bold text-green-400 text-right">{item.stat}</span>
+                    <span className="text-xs font-mono font-bold text-green-400 whitespace-nowrap">
+                      {item.stat}
+                    </span>
                   </div>
 
                   <button
@@ -388,26 +389,6 @@ const BlogHighlightsSection = () => {
                   ))}
                 </div>
               </div>
-            </div>
-
-            {/* Modal Footer Actions */}
-            <div className="border-t border-white/10 bg-[#090909] px-6 sm:px-8 py-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveMemo(null)}
-                className="px-5 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer"
-              >
-                Close Memo
-              </button>
-
-              <Link
-                to={activeMemo.link}
-                onClick={() => setActiveMemo(null)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-400 text-black text-xs font-bold uppercase tracking-wider rounded-sm transition-all active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.3)]"
-              >
-                <span>Read Deep-Dive Article</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
           </div>
         </div>

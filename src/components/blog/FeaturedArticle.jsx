@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, Calendar, Clock, ArrowRight, User } from 'lucide-react';
 
 const FeaturedArticle = ({ article }) => {
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
   if (!article) return null;
 
   return (
@@ -92,14 +94,15 @@ const FeaturedArticle = ({ article }) => {
                 
                 {/* Author Info */}
                 <div className="flex items-center gap-3 min-w-0">
-                  {article.author.avatar ? (
+                  {article.author.avatar && !avatarFailed ? (
                     <img
                       src={article.author.avatar}
                       alt={article.author.name}
+                      onError={() => setAvatarFailed(true)}
                       className="w-10 h-10 rounded-full object-cover border border-green-500/40 shrink-0"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-green-400 shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-green-500/15 border border-green-500/40 flex items-center justify-center text-green-400 shrink-0">
                       <User className="w-5 h-5" />
                     </div>
                   )}
