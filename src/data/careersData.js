@@ -226,26 +226,26 @@ export const perksAndBenefits = [
 export const hiringProcessSteps = [
   {
     step: '01',
-    title: 'Application & Dossier Review',
-    duration: '24 - 48 Hours',
-    description: 'Our technical talent leads review your GitHub, portfolio, and experience. No automated filters—every application is reviewed by an engineer.'
+    title: 'Application Review',
+    duration: '24 - 48 Hrs',
+    description: 'Our engineering leads personally review your GitHub, portfolio, and experience—zero automated filters.'
   },
   {
     step: '02',
-    title: 'Technical & Vision Alignment',
-    duration: '30 - 45 Minutes',
-    description: 'A relaxed video conversation to discuss your background, passion projects, our engineering philosophy, and mutual expectations.'
+    title: 'Technical Alignment',
+    duration: '30 - 45 Mins',
+    description: 'A focused conversation to explore your past work, engineering mindset, and mutual expectations.'
   },
   {
     step: '03',
-    title: 'Practical Engineering Challenge',
-    duration: 'Live / Take-Home',
-    description: 'A real-world engineering or design problem relevant to actual client work. No puzzle tricks or inverted binary trees—just pragmatic craft.'
+    title: 'Practical Challenge',
+    duration: 'Take-Home',
+    description: 'A real-world build or design task reflecting actual client work—no puzzle tricks or trivia.'
   },
   {
     step: '04',
-    title: 'Executive Sync & Fast Offer',
+    title: 'Executive Offer',
     duration: 'Final Stage',
-    description: 'Meet with Xortican leadership, review team fit, align on salary and benefits, and receive a transparent, competitive offer letter.'
+    description: 'Meet Xortican leadership, align on team fit and compensation, and receive a fast offer.'
   }
 ];
