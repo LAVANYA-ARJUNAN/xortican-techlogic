@@ -60,8 +60,13 @@ const CareerPerks = () => {
                 className="group relative bg-[#0C0C0C] border border-white/10 rounded-sm overflow-hidden hover:border-green-500/50 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)] transition-all duration-500 p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-sm bg-[#050505] border border-white/10 flex items-center justify-center text-green-400 mb-6 group-hover:border-green-500/50 transition-colors duration-300">
-                    <Icon size={22} />
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-sm bg-[#050505] border border-white/10 flex items-center justify-center text-green-400 group-hover:border-green-500/50 transition-colors duration-300">
+                      <Icon size={22} />
+                    </div>
+                    <span className="text-5xl font-black text-white/5 group-hover:text-green-500/15 transition-colors duration-500 select-none leading-none">
+                      0{index + 1}
+                    </span>
                   </div>
 
                   <h3 className="text-2xl font-black text-white mb-3 group-hover:text-green-400 transition-colors duration-300">
@@ -71,11 +76,6 @@ const CareerPerks = () => {
                   <p className="text-gray-400 text-sm leading-relaxed">
                     {perk.description}
                   </p>
-                </div>
-
-                {/* Decorative Number */}
-                <div className="absolute bottom-4 right-5 text-6xl font-black text-white/5 pointer-events-none group-hover:text-green-500/10 transition-colors duration-500 select-none">
-                  0{index + 1}
                 </div>
               </motion.div>
             );

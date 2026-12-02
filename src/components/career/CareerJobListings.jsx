@@ -17,6 +17,11 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeJobModal, setActiveJobModal] = useState(null);
+  const [expandedStacks, setExpandedStacks] = useState({});
+
+  const toggleStack = (jobId) => {
+    setExpandedStacks((prev) => ({ ...prev, [jobId]: !prev[jobId] }));
+  };
 
   const filteredPositions = useMemo(() => {
     return openPositions.filter((job) => {
@@ -123,7 +128,10 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
         {filteredPositions.length > 0 ? (
           <div className="grid grid-cols-1 gap-6">
             <AnimatePresence mode="popLayout">
-              {filteredPositions.map((job, index) => (
+              {filteredPositions.map((job, index) => {
+                const isStackExpanded = !!expandedStacks[job.id];
+                const visibleStack = isStackExpanded ? job.stack : job.stack.slice(0, 5);
+                return (
                 <motion.div
                   key={job.id}
                   layout
@@ -170,7 +178,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
 
                     {/* Tech stack pills matching ProcessSection */}
                     <ul className="flex flex-wrap gap-2 pt-2">
-                      {job.stack.slice(0, 5).map((tech) => (
+                      {visibleStack.map((tech) => (
                         <li
                           key={tech}
                           className="text-[10px] uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full text-gray-400"
@@ -179,8 +187,14 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                         </li>
                       ))}
                       {job.stack.length > 5 && (
-                        <li className="text-[10px] uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full text-gray-500">
-                          +{job.stack.length - 5} more
+                        <li>
+                          <button
+                            type="button"
+                            onClick={() => toggleStack(job.id)}
+                            className="cursor-pointer text-[10px] font-bold uppercase tracking-widest border border-green-500/30 bg-green-500/5 px-3 py-1 rounded-full text-green-400 hover:bg-green-500/15 hover:border-green-400 transition-colors"
+                          >
+                            {isStackExpanded ? 'Show less' : `+${job.stack.length - 5} more`}
+                          </button>
                         </li>
                       )}
                     </ul>
@@ -204,7 +218,8 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                     </button>
                   </div>
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </div>
         ) : (

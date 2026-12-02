@@ -48,9 +48,12 @@ const CareerValues = () => {
               className="group relative bg-[#0C0C0C] border border-white/10 rounded-sm overflow-hidden hover:border-green-500/50 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)] transition-all duration-500 p-8 md:p-10 flex flex-col justify-between"
             >
               <div>
-                <div className="mb-6">
+                <div className="flex items-center justify-between gap-4 mb-6">
                   <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/50 backdrop-blur-md text-green-400 text-[10px] font-bold uppercase tracking-widest">
                     {pillar.subtitle}
+                  </span>
+                  <span className="text-5xl font-black text-white/5 group-hover:text-green-500/15 transition-colors duration-500 select-none leading-none">
+                    {pillar.number}
                   </span>
                 </div>
 
@@ -61,11 +64,6 @@ const CareerValues = () => {
                 <p className="text-gray-400 text-sm leading-relaxed">
                   {pillar.description}
                 </p>
-              </div>
-
-              {/* Decorative Number - Exact match with DynamicServiceHero */}
-              <div className="absolute bottom-4 right-6 text-6xl font-black text-white/5 pointer-events-none group-hover:text-green-500/10 transition-colors duration-500 select-none">
-                {pillar.number}
               </div>
             </motion.div>
           ))}
