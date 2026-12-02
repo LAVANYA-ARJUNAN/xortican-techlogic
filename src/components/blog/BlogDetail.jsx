@@ -20,9 +20,14 @@ import {
 const BlogDetail = () => {
   const { slug } = useParams();
   const [copied, setCopied] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    setAvatarFailed(false);
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [slug]);
 
   // Find the current article by slug
@@ -92,25 +97,17 @@ const BlogDetail = () => {
   };
 
   return (
-    <article className="bg-[#0a0a0a] min-h-screen text-white selection:bg-green-500 selection:text-black">
+    <article className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
       
       {/* 1. Header Banner & Breadcrumbs */}
-      <header className="relative pt-12 pb-12 md:pt-16 md:pb-16 bg-[#070707] border-b border-white/5 overflow-hidden">
-        {/* Tech Grid Background Accent */}
-        <div 
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-green-500/10 blur-[130px] rounded-full pointer-events-none" />
+      <header className="relative pt-12 pb-12 md:pt-16 md:pb-16 bg-[#050505] border-b border-white/5 overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-green-500/10 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-6 md:px-8 relative z-10">
           
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-gray-500">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500">
               <li>
                 <Link to="/" className="text-gray-400 hover:text-green-400 transition-colors">
                   Home
@@ -127,7 +124,7 @@ const BlogDetail = () => {
               <li>
                 <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
               </li>
-              <li className="text-green-400 font-medium truncate max-w-xs sm:max-w-md" aria-current="page">
+              <li className="text-green-400 font-bold truncate max-w-xs sm:max-w-md" aria-current="page">
                 {article.title}
               </li>
             </ol>
@@ -137,23 +134,20 @@ const BlogDetail = () => {
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <Link
               to={`/blog?category=${encodeURIComponent(article.category)}`}
-              className="px-3 py-1 bg-green-500/10 border border-green-500/40 text-green-400 font-mono text-xs uppercase tracking-wider rounded-sm font-semibold hover:bg-green-500 hover:text-black transition-colors"
+              className="px-3.5 py-1 bg-green-500/10 border border-green-500/30 text-green-400 text-[11px] font-bold uppercase tracking-widest rounded-full hover:bg-green-500 hover:text-black transition-colors"
             >
               {article.category}
             </Link>
             {article.featured && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500 text-black text-xs font-bold uppercase tracking-wider rounded-sm">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-green-500 text-black text-[11px] font-bold uppercase tracking-widest rounded-full">
                 <Sparkles className="w-3 h-3" />
                 Featured Article
               </span>
             )}
-            <span className="text-xs font-mono text-gray-500 ml-auto hidden sm:inline-block">
-              TECHNICAL MEMO // XRT-LOG
-            </span>
           </div>
 
           {/* Article Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-tight mb-8">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight lg:leading-[1.1] mb-8">
             {article.title}
           </h1>
 
@@ -161,11 +155,18 @@ const BlogDetail = () => {
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             
             <div className="flex items-center gap-3.5">
-              <img
-                src={article.author.avatar}
-                alt={article.author.name}
-                className="w-12 h-12 rounded-full object-cover border border-green-500/40 shadow-sm"
-              />
+              {article.author?.avatar && !avatarFailed ? (
+                <img
+                  src={article.author.avatar}
+                  alt={article.author.name}
+                  onError={() => setAvatarFailed(true)}
+                  className="w-12 h-12 rounded-full object-cover border border-green-500/40 shadow-sm shrink-0"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-full bg-green-500/15 border border-green-500/40 flex items-center justify-center text-green-400 font-mono text-sm font-bold shrink-0">
+                  {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
+                </div>
+              )}
               <div>
                 <p className="text-sm font-bold text-white leading-none mb-1">
                   {article.author.name}
@@ -314,7 +315,7 @@ const BlogDetail = () => {
 
               {/* Optional Callout Quote */}
               {section.quote && (
-                <div className="relative my-8 p-6 sm:p-8 bg-[#0a0a0a] border-l-4 border-green-500 bg-white/2 rounded-r-sm">
+                <div className="relative my-8 p-6 sm:p-8 bg-white/[0.02] border-l-4 border-green-500 rounded-r-sm">
                   <Quote className="w-8 h-8 text-green-500/40 mb-3" />
                   <blockquote className="text-lg sm:text-xl italic font-serif text-gray-100 mb-4 leading-relaxed">
                     "{section.quote.text}"
@@ -328,7 +329,7 @@ const BlogDetail = () => {
               {/* Subheadings and Lists */}
               {section.subheadings?.map((sub, subIdx) => (
                 <div key={subIdx} className="bg-[#0c0c0c] border border-white/5 p-6 rounded-sm space-y-4 my-6">
-                  <h3 className="text-lg sm:text-xl font-bold text-white uppercase tracking-tight text-green-400">
+                  <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-green-400">
                     {sub.title}
                   </h3>
                   <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
@@ -351,12 +352,19 @@ const BlogDetail = () => {
           ))}
 
           {/* Author Bio Box */}
-          <div className="mt-14 pt-8 border-t border-white/10 bg-[#0d0d0d] border border-white/5 p-6 sm:p-8 rounded-sm flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            <img
-              src={article.author.avatar}
-              alt={article.author.name}
-              className="w-16 h-16 rounded-full object-cover border-2 border-green-500/50 shrink-0"
-            />
+          <div className="mt-14 bg-[#0d0d0d] border border-white/10 p-6 sm:p-8 rounded-sm flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            {article.author?.avatar && !avatarFailed ? (
+              <img
+                src={article.author.avatar}
+                alt={article.author.name}
+                onError={() => setAvatarFailed(true)}
+                className="w-16 h-16 rounded-full object-cover border-2 border-green-500/50 shrink-0"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-green-500/15 border-2 border-green-500/50 flex items-center justify-center text-green-400 font-mono text-lg font-bold shrink-0">
+                {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
+              </div>
+            )}
             <div className="text-center sm:text-left">
               <span className="text-[10px] font-mono text-green-400 uppercase tracking-widest block mb-1">
                 Written By
@@ -398,29 +406,29 @@ const BlogDetail = () => {
       </main>
 
       {/* 3. Related Articles Section */}
-      <section className="py-16 md:py-20 bg-[#070707] border-t border-white/5">
+      <section className="py-16 md:py-24 bg-[#050505] border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-white/10">
             <div>
-              <p className="text-green-500 font-mono text-xs uppercase tracking-[0.3em] mb-1">
+              <p className="text-green-500 text-xs font-bold uppercase tracking-[0.4em] mb-3">
                 Keep Exploring
               </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-                Related Articles
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
+                Related <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">Articles</span>
               </h2>
             </div>
             <Link
               to="/blog"
-              className="text-xs font-mono text-gray-400 hover:text-green-400 transition-colors uppercase tracking-wider flex items-center gap-1"
+              className="text-xs font-bold text-gray-300 hover:text-green-400 transition-colors uppercase tracking-wider flex items-center gap-1.5"
             >
               View Full Archive →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {relatedArticles.map((relArt) => (
-              <BlogCard key={relArt.id} article={relArt} />
+            {relatedArticles.map((relArt, idx) => (
+              <BlogCard key={relArt.id} article={relArt} index={idx} />
             ))}
           </div>
 
