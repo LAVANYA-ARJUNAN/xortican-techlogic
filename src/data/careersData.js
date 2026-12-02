@@ -249,22 +249,3 @@ export const hiringProcessSteps = [
     description: 'Meet with Xortican leadership, review team fit, align on salary and benefits, and receive a transparent, competitive offer letter.'
   }
 ];
-
-export const candidateFaqs = [
-  {
-    question: 'Where is the Xortican team located, and can I work remotely?',
-    answer: 'Our headquarters and innovation hub is in Coimbatore, Tamil Nadu. We support a high-trust hybrid model as well as fully remote positions for senior engineering and design roles across India.'
-  },
-  {
-    question: 'What is the interview turnaround time?',
-    answer: 'We respect your time. Our hiring process typically completes within 7 to 10 business days from your first submission to an official decision.'
-  },
-  {
-    question: 'Do you consider self-taught developers and career switchers?',
-    answer: 'Absolutely. We evaluate candidates strictly based on real technical competence, curiosity, code quality, and problem-solving abilities—not pedigree or degree labels.'
-  },
-  {
-    question: 'How does performance and salary growth work at Xortican?',
-    answer: 'We conduct bi-annual performance evaluations. We reward demonstrable technical impact, architectural leadership, and client delight with rapid salary promotions and responsibility upgrades.'
-  }
-];
