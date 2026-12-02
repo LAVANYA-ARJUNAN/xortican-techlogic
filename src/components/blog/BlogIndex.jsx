@@ -105,13 +105,8 @@ const BlogIndex = () => {
     <div className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
       {/* SECTION 1: HERO SECTION */}
       <BlogHero
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        onSearchSubmit={scrollToArticles}
-        selectedCategory={selectedCategory}
-        onSelectCategory={handleSelectCategory}
-        totalArticlesCount={blogArticles.length}
-        matchingArticles={filteredArticles}
+        onExploreArticles={scrollToArticles}
+        featuredSlug={featuredArticle?.slug}
       />
 
       {/* SECTION 2: FEATURED ARTICLE SPOTLIGHT */}
@@ -125,7 +120,7 @@ const BlogIndex = () => {
 
       {/* SECTION 4: LATEST ARTICLES & RESEARCH ARCHIVE */}
       <section ref={articlesSectionRef} className="py-16 md:py-24 bg-[#050505] relative border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
           {/* Section Header (matching Home DynamicServiceHero) */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/10">
             <div>

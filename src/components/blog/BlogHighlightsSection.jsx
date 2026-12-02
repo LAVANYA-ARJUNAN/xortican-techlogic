@@ -150,7 +150,7 @@ const BlogHighlightsSection = () => {
       {/* Ambient Background Glow (matching Home ImpactSection) */}
       <div className="absolute bottom-0 right-10 w-96 h-96 bg-green-500/5 blur-[140px] rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 relative z-10">
         {/* Section Header (matching Home DynamicServiceHero) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <div className="max-w-3xl">

@@ -37,7 +37,7 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
 
   return (
     <section className="py-16 md:py-24 bg-[#050505] border-b border-white/5 relative">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
         {/* Section Header (matching Home DynamicServiceHero) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <div>

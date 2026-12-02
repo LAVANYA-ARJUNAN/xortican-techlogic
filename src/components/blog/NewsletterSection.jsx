@@ -42,7 +42,7 @@ const NewsletterSection = () => {
         <div className="absolute inset-0 bg-green-500/5 blur-[160px] rounded-full" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 relative z-10">
         {/* Stealth Glass Container (matching Home ImpactSection) */}
         <div className="relative bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-4xl p-8 md:p-16 overflow-hidden shadow-2xl text-center">
           {/* Top Edge Light Accent */}
