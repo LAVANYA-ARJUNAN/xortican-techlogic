@@ -393,7 +393,7 @@ ${formData.notes || 'None provided'}`
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 cursor-pointer bg-green-500 text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-green-400 transition-colors shadow-[0_0_20px_rgba(34,197,94,0.25)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-8 py-3 cursor-pointer bg-green-500 text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-green-400 transition-colors shadow-[0_0_20px_rgba(34,197,94,0.25)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span>Submitting Application...</span>
