@@ -15,8 +15,8 @@ const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
       </div>
 
-      {/* 3. Content Container - Exact alignment & spacing of HomeHero */}
-      <div className="relative z-20 sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center lg:items-start text-center lg:text-left">
+      {/* 3. Content Container */}
+      <div className="relative z-20 sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
         
         {/* Innovation Badge */}
         <motion.div
@@ -50,7 +50,7 @@ const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 text-gray-300 max-w-2xl leading-relaxed"
+          className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed"
         >
           Xortican delivers high-performance software and strategic innovation. Join our team of architects, engineers, and designers shaping the digital landscape.
         </motion.h6>
@@ -60,7 +60,7 @@ const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12 flex flex-col sm:flex-row gap-5 w-full sm:w-auto"
+          className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto"
         >
           <button
             onClick={onExploreRoles}

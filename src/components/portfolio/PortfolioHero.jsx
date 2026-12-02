@@ -31,10 +31,10 @@ const PortfolioHero = () => {
 
       {/* Content */}
       <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 py-12 lg:px-0 w-full">
-        <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div className="flex flex-col items-center text-center">
 
           {/* Label */}
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex items-center justify-center gap-4 mb-8">
             <div className="h-0.5 bg-green-500 w-12"></div>
             <span className="text-green-400 text-sm font-bold uppercase tracking-[0.4em]">
               Our Work
@@ -61,13 +61,13 @@ const PortfolioHero = () => {
           </h1>
 
           {/* Subtext */}
-          <p className="mt-8 text-gray-300 max-w-2xl leading-relaxed">
+          <p className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed">
             Every project in our portfolio is a testament to engineering discipline and creative vision.
             From high-performance web apps to AI-powered platforms — we build digital products that dominate.
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-12 flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
             <button
               onClick={() => document.getElementById('portfolio-work')?.scrollIntoView({ behavior: 'smooth' })}
               className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105"
@@ -84,7 +84,7 @@ const PortfolioHero = () => {
           </div>
 
           {/* Stats Bar */}
-          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-16 border-t border-white/10 pt-12 w-full max-w-4xl">
+          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-16 border-t border-white/10 pt-12 w-full max-w-4xl mx-auto">
             {[
               { val: '150+', label: 'Projects Delivered' },
               { val: '40+', label: 'Industry Verticals' },
@@ -93,7 +93,7 @@ const PortfolioHero = () => {
             ].map((stat, i) => (
               <div
                 key={i}
-                className="flex flex-col group cursor-default hover:-translate-y-1 transition-transform duration-500"
+                className="flex flex-col items-center group cursor-default hover:-translate-y-1 transition-transform duration-500"
               >
                 <span className="text-3xl md:text-4xl font-bold text-white tracking-tighter italic group-hover:text-green-400 transition-colors duration-500">
                   {stat.val}

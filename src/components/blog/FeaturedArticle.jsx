@@ -11,8 +11,8 @@ const FeaturedArticle = ({ article }) => {
   const articlePath = `/blog/${article.slug}`;
 
   return (
-    <section className="py-16 md:py-24 bg-[#050505] border-b border-white/5 relative">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
+    <section className="py-16 md:py-24 bg-[#050505] border-b border-white/5 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
         {/* Section Header (matching Home DynamicServiceHero) */}
         <div className="mb-12 md:mb-16 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -23,7 +23,7 @@ const FeaturedArticle = ({ article }) => {
               Featured <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">Article</span>
             </h2>
           </div>
-          <span className="text-gray-500 text-xs font-bold uppercase tracking-widest hidden sm:inline-block">
+          <span className="text-gray-500 text-xs font-bold uppercase tracking-widest hidden sm:inline-block shrink-0 whitespace-nowrap">
             Edition // 2026
           </span>
         </div>

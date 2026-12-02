@@ -150,7 +150,7 @@ const BlogHighlightsSection = () => {
       {/* Ambient Background Glow (matching Home ImpactSection) */}
       <div className="absolute bottom-0 right-10 w-96 h-96 bg-green-500/5 blur-[140px] rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 relative z-10">
         {/* Section Header (matching Home DynamicServiceHero) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <div className="max-w-3xl">
@@ -200,12 +200,12 @@ const BlogHighlightsSection = () => {
                   </div>
 
                   {/* Icon */}
-                  <div className="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-green-400 mb-5 group-hover:bg-green-500 group-hover:text-black transition-colors duration-300 shrink-0">
+                  <div className="w-11 h-11 rounded-sm border border-white/10 flex items-center justify-center text-green-400 mb-5 group-hover:border-green-500/50 transition-colors duration-300 shrink-0">
                     <IconComp className="w-5 h-5" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-black text-white leading-snug mb-3 lg:min-h-[5rem] xl:min-h-[3.5rem] group-hover:text-green-400 transition-colors duration-300">
+                  <h3 className="text-xl font-black text-white leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[5rem] xl:min-h-[3.5rem] group-hover:text-green-400 transition-colors duration-300">
                     {item.title}
                   </h3>
 
@@ -217,7 +217,7 @@ const BlogHighlightsSection = () => {
 
                 {/* Bottom Row */}
                 <div className="mt-auto pt-5 border-t border-white/10 relative z-10">
-                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-1 xl:gap-2 mb-4">
+                  <div className="flex flex-row lg:flex-col xl:flex-row items-center lg:items-start xl:items-center justify-between gap-2 lg:gap-1 xl:gap-2 mb-4">
                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest shrink-0">
                       Target Metric
                     </span>
@@ -249,15 +249,15 @@ const BlogHighlightsSection = () => {
         </div>
 
         {/* Telemetry Stats Bar (matching Home ImpactSection stats style) */}
-        <div className="mt-12 p-8 bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-2xl grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="mt-12 p-5 sm:p-8 bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-2xl grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
           {telemetryStats.map((stat) => (
-            <div key={stat.label} className="flex flex-col group">
-              <p className="text-white text-2xl sm:text-3xl font-black mb-2 tabular-nums tracking-tighter group-hover:text-green-500 transition-all duration-500">
+            <div key={stat.label} className="flex flex-col justify-between group">
+              <p className="text-white text-xl sm:text-3xl lg:text-2xl xl:text-3xl font-black mb-2 tabular-nums tracking-tighter whitespace-nowrap group-hover:text-green-500 transition-all duration-500">
                 {stat.value}
               </p>
-              <div className="flex items-center gap-2.5">
-                <div className="w-1 h-1 bg-green-500 rounded-full group-hover:w-4 transition-all duration-500" />
-                <span className="text-gray-500 text-[10px] font-black uppercase tracking-widest group-hover:text-gray-300 transition-colors">
+              <div className="flex items-center gap-2 sm:gap-2.5 mt-auto">
+                <div className="w-1 h-1 bg-green-500 rounded-full group-hover:w-3 sm:group-hover:w-4 transition-all duration-500 shrink-0" />
+                <span className="text-gray-500 text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest whitespace-nowrap group-hover:text-gray-300 transition-colors">
                   {stat.label}
                 </span>
               </div>
@@ -294,7 +294,7 @@ const BlogHighlightsSection = () => {
                 type="button"
                 onClick={() => setActiveMemo(null)}
                 aria-label="Close technical memo"
-                className="p-2 rounded-sm bg-white/5 hover:bg-green-500 hover:text-black border border-white/10 text-gray-400 transition-colors cursor-pointer shrink-0"
+                className="p-2 rounded-sm border border-white/10 text-gray-400 hover:border-green-500/50 hover:text-green-400 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
