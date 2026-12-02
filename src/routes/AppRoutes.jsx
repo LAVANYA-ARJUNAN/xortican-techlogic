@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import HomeIndex from '../components/home/HomeIndex';
 import CareerIndex from '../components/career/CareerIndex';
 import AboutIndex from '../components/about/AboutIndex';
@@ -36,6 +36,7 @@ const AppRoutes = () => {
 
       <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
       <Route path="/methods/:methodSlug" element={<MethodDetail />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };
