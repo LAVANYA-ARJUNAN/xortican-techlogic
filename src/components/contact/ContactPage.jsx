@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 const ContactPage = () => {
@@ -123,10 +123,9 @@ const ContactPage = () => {
               <div>
                 <h4 className="text-white font-bold text-xs uppercase tracking-[0.2em]">Operational Base</h4>
                 <p className="text-gray-400 mt-1 leading-relaxed max-w-70 text-sm uppercase tracking-wider">
-                  162, Raj Apartments, II nd floor,<br />
-                  DPF Street, P.N.Palayam,<br />
-                  Behind Nellai lala Sweets,<br />
-                  Coimbatore - 641037.
+                  243, Vivekananda Rd, Ram Nagar,<br />
+                  Gandhipuram, Coimbatore,<br />
+                  Tamil Nadu 641009
                 </p>
               </div>
             </div>
@@ -228,6 +227,46 @@ const ContactPage = () => {
                 {isSending ? 'Deploying...' : 'Deploy Message →'}
               </button>
             </form>
+          </div>
+        </div>
+      </div>
+
+      {/* Real Google Map Section */}
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 mt-20 md:mt-28 relative z-10">
+        <div className="border-t border-white/10 pt-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+              <span className="text-xs font-bold tracking-[0.35em] text-green-500 uppercase block mb-3">
+                Location // Google Maps
+              </span>
+              <h2 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tight">
+                Xortican Technologies Pvt Ltd
+              </h2>
+              <p className="text-gray-400 text-sm mt-2">
+                243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+              </p>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-black font-black text-xs uppercase tracking-wider rounded-sm hover:bg-white transition-all w-fit shrink-0"
+            >
+              <span>Get Directions</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+
+          <div className="relative border border-white/10 bg-[#0C0C0C] rounded-sm overflow-hidden shadow-[0_20px_50px_-20px_rgba(34,197,94,0.15)]">
+            <iframe
+              title="Xortican Technologies Pvt Ltd — Gandhipuram, Coimbatore"
+              src="https://www.google.com/maps?q=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009&output=embed"
+              className="w-full h-[360px] md:h-[440px] border-0"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </div>
