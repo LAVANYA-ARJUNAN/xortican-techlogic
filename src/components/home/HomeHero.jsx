@@ -37,10 +37,10 @@ const HomeHero = () => {
       </div>
 
       {/* 3. Content Container */}
-      <div className="relative z-20  sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0  w-full flex flex-col items-center lg:items-start text-center lg:text-left">
+      <div className="relative z-20 sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
 
         {/* Innovation Badge */}
-        <div className="inline-flex items-center gap-2 px-3  rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
@@ -50,7 +50,7 @@ const HomeHero = () => {
 
         {/* Main Heading */}
         {/* Added text-4xl for mobile and adjusted leading */}
-        <h1 className="lg:text-6xl font-black text-white  lg:leading-[1.1]">
+        <h1 className="lg:text-6xl font-black text-white lg:leading-[1.1]">
           ENGINEERING <br />
           <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
             DIGITAL
@@ -58,12 +58,12 @@ const HomeHero = () => {
         </h1>
 
         {/* Subtext */}
-        <h6 className="mt-8  text-gray-300 max-w-2xl leading-relaxed">
+        <h6 className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed">
           Xortican delivers high-performance software and strategic innovation to help your business dominate the digital landscape.
         </h6>
 
         {/* Action Buttons */}
-        <div className="mt-12 flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
           <button className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105 ">
             Explore Services
           </button>

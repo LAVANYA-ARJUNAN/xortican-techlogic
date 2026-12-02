@@ -97,7 +97,7 @@ const BlogDetail = () => {
   };
 
   return (
-    <article className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
+    <article className="bg-[#050505] min-h-screen w-full overflow-x-hidden text-white selection:bg-green-500 selection:text-black">
       
       {/* 1. Header Banner & Breadcrumbs */}
       <header className="relative pt-12 pb-12 md:pt-16 md:pb-16 bg-[#050505] border-b border-white/5 overflow-hidden">

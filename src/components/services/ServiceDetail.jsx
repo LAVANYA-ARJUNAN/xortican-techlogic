@@ -39,13 +39,14 @@ const ServiceDetail = () => {
         <div className="absolute inset-0 z-10 bg-linear-to-b from-transparent via-[#0a0a0a]/40 to-[#0a0a0a]"></div>
         <div className="absolute inset-0 z-10 bg-linear-to-r from-[#0a0a0a] via-transparent to-transparent opacity-80"></div>
 
-        <div className="relative z-20 px-6 md:px-8 lg:px-0 mx-auto w-full max-w-7xl">
+        <div className="relative z-20 px-6 md:px-8 lg:px-0 mx-auto w-full max-w-7xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="flex flex-col items-center"
           >
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center justify-center gap-4 mb-6">
               <span className="h-px w-12 bg-green-500"></span>
               <span className="text-green-500 font-bold uppercase tracking-[0.4em] text-xs">
                 {content.subtitle}
@@ -57,7 +58,7 @@ const ServiceDetail = () => {
               <span className="text-transparent stroke-text">{content.title.split(' ')[1]}</span>
             </h1>
 
-            <p className="text-gray-400 max-w-xl leading-relaxed font-light text-lg">
+            <p className="text-gray-400 max-w-xl mx-auto leading-relaxed font-light text-lg">
               {content.description}
             </p>
           </motion.div>

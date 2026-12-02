@@ -44,7 +44,7 @@ const NewsletterSection = () => {
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 relative z-10">
         {/* Stealth Glass Container (matching Home ImpactSection) */}
-        <div className="relative bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-4xl p-8 md:p-16 overflow-hidden shadow-2xl text-center">
+        <div className="relative bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-2xl sm:rounded-4xl p-6 sm:p-8 md:p-16 overflow-hidden shadow-2xl text-center">
           {/* Top Edge Light Accent */}
           <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
 

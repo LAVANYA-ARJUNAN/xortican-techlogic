@@ -19,11 +19,11 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
       </div>
 
-      {/* 3. Content Container - Exact alignment & spacing of HomeHero & CareerHero */}
-      <div className="relative z-20 sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center lg:items-start text-center lg:text-left">
+      {/* 3. Content Container (centered across all screens) */}
+      <div className="relative z-20 sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center justify-center lg:justify-start gap-2 text-xs font-bold uppercase tracking-widest text-gray-400">
+          <ol className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400">
             <li>
               <Link to="/" className="text-gray-300 hover:text-green-400 transition-colors">
                 Home
@@ -38,7 +38,7 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
           </ol>
         </nav>
 
-        {/* Innovation Badge - Exact match with HomeHero & CareerHero */}
+        {/* Innovation Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -47,7 +47,7 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
           Engineering Insights &amp; Tech
         </div>
 
-        {/* Main Heading - Exact font size, color, gradient, and leading of HomeHero & CareerHero */}
+        {/* Main Heading */}
         <h1 className="lg:text-6xl font-black text-white uppercase lg:leading-[1.1]">
           Insights, Ideas &amp; <br />
           <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
@@ -55,13 +55,13 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
           </span>
         </h1>
 
-        {/* Subtext - Exact h6 style of HomeHero & CareerHero */}
-        <h6 className="mt-8 text-gray-300 max-w-2xl leading-relaxed">
+        {/* Subtext */}
+        <h6 className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed">
           Discover insights, ideas and the latest innovations in engineering, technology and digital solutions.
         </h6>
 
-        {/* Action Buttons - Exact match with HomeHero & CareerHero */}
-        <div className="mt-12 flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+        {/* Action Buttons */}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
           <button
             type="button"
             onClick={onExploreArticles}

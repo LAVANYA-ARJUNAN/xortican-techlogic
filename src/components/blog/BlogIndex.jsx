@@ -102,7 +102,7 @@ const BlogIndex = () => {
   }, [isDefaultView, filteredArticles]);
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
+    <div className="bg-[#050505] min-h-screen w-full overflow-x-hidden text-white selection:bg-green-500 selection:text-black">
       {/* SECTION 1: HERO SECTION */}
       <BlogHero
         onExploreArticles={scrollToArticles}
@@ -136,8 +136,8 @@ const BlogIndex = () => {
             </div>
 
             {/* Filter Count & Reset Indicator */}
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="text-xs font-bold uppercase tracking-widest text-gray-400 whitespace-nowrap">
                 Showing <span className="text-green-400">{displayArticles.length}</span>{' '}
                 {displayArticles.length === 1 ? 'article' : 'articles'}
               </span>
@@ -157,9 +157,9 @@ const BlogIndex = () => {
           {/* Unified Filter & Search Toolbar */}
           <div className="mb-12 space-y-4">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-              {/* Category Filter Pills */}
-              <div className="flex items-center gap-2.5 overflow-x-auto py-1 scrollbar-none sm:flex-wrap">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5 mr-1 shrink-0">
+              {/* Category Filter Pills (wraps cleanly on 360px+ with zero scrollbar) */}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 py-1">
+                <span className="text-[11px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5 mr-1 shrink-0">
                   <Filter className="w-3.5 h-3.5 text-green-500" /> Filter:
                 </span>
 
@@ -170,7 +170,7 @@ const BlogIndex = () => {
                       key={category}
                       type="button"
                       onClick={() => handleSelectCategory(category)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all duration-300 shrink-0 uppercase cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all duration-300 shrink-0 uppercase cursor-pointer ${
                         isActive
                           ? 'bg-green-500 text-black border border-green-400 shadow-[0_0_20px_rgba(34,197,94,0.35)]'
                           : 'bg-[#0C0C0C] text-gray-400 border border-white/10 hover:border-green-500/50 hover:text-green-400'
