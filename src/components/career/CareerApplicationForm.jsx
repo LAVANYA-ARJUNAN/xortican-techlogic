@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { openPositions } from '../../data/careersData';
 import { Send, CheckCircle2, UploadCloud, AlertCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
@@ -105,13 +104,7 @@ ${formData.notes || 'None provided'}`
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           {/* Left Column: Context & Guidelines */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 space-y-6"
-          >
+          <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-green-500/50" />
               <span className="text-green-500 text-xs font-bold uppercase tracking-[0.4em]">
@@ -163,16 +156,10 @@ ${formData.notes || 'None provided'}`
                 contact@xorticantechnologies.com
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Interactive Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <div className="p-8 md:p-12 bg-[#0C0C0C] border border-white/10 rounded-sm shadow-2xl">
               {submitSuccess ? (
                 <div className="py-12 text-center space-y-6">
@@ -406,7 +393,7 @@ ${formData.notes || 'None provided'}`
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 cursor-pointer bg-green-500 text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-green-400 transition-all hover:scale-[1.01] active:scale-95 shadow-[0_0_20px_rgba(34,197,94,0.25)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-8 py-3 cursor-pointer bg-green-500 text-black font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-green-400 transition-colors shadow-[0_0_20px_rgba(34,197,94,0.25)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span>Submitting Application...</span>
@@ -420,7 +407,7 @@ ${formData.notes || 'None provided'}`
                 </form>
               )}
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

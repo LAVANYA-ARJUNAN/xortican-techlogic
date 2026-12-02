@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { openPositions } from '../../data/careersData';
-import { Search, MapPin, Briefcase, Clock, Filter } from 'lucide-react';
+import { Search, MapPin, Clock, Filter } from 'lucide-react';
 import JobDetailModal from './JobDetailModal';
 
 const departments = [
@@ -39,34 +38,22 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
     <section id="open-roles" className="md:py-24 py-16 bg-[#050505] w-full overflow-hidden border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
         
-        {/* Header - Matching Home Page */}
+        {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
           <div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3 mb-4"
-            >
+            <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-8 bg-green-500/50" />
               <span className="text-green-500 text-xs font-bold uppercase tracking-[0.4em]">
                 Open Positions
               </span>
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="font-black text-white uppercase tracking-tight text-4xl md:text-5xl"
-            >
+            </div>
+            <h1 className="font-black text-white uppercase tracking-tight text-4xl md:text-5xl">
               Join Our <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">Squad</span>
-            </motion.h1>
+            </h1>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
             </span>
             <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
@@ -86,9 +73,9 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                 <button
                   key={dept.id}
                   onClick={() => setSelectedCategory(dept.id)}
-                  className={`px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-green-500 text-black shadow-[0_0_15px_rgba(34,197,94,0.3)]'
+                      ? 'bg-green-500 text-black'
                       : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
                   }`}
                 >
@@ -119,93 +106,62 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
           </div>
         </div>
 
-        {/* Jobs Grid */}
+        {/* Jobs Grid - 3 Card Containers Per Row */}
         {filteredPositions.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filteredPositions.map((job, index) => (
-                <motion.div
-                  key={job.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="group relative p-6 sm:p-8 bg-[#0C0C0C] border border-white/10 rounded-sm hover:border-green-500/50 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.25)] transition-all duration-500 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-                >
-                  {/* Left: Role Info */}
-                  <div className="space-y-3 max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/50 backdrop-blur-md text-green-400 text-[10px] font-bold uppercase tracking-widest">
-                        {job.department}
-                      </span>
-                      <span className="inline-block px-3 py-1 rounded-full border border-white/10 text-gray-400 text-[10px] font-bold uppercase tracking-widest">
-                        {job.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-2xl font-black text-white group-hover:text-green-400 transition-colors duration-300">
-                      {job.title}
-                    </h3>
-
-                    <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">
-                      {job.summary}
-                    </p>
-
-                    {/* Meta Chips */}
-                    <div className="flex flex-wrap items-center gap-y-2 gap-x-5 pt-1 text-xs text-gray-400">
-                      <span className="flex items-center gap-1.5">
-                        <MapPin size={14} className="text-green-400" />
-                        {job.location}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Briefcase size={14} className="text-green-400" />
-                        {job.type}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Clock size={14} className="text-green-400" />
-                        {job.experience}
-                      </span>
-                    </div>
-
-                    {/* Tech stack pills matching ProcessSection */}
-                    <ul className="flex flex-wrap gap-2 pt-2">
-                      {job.stack.slice(0, 5).map((tech) => (
-                        <li
-                          key={tech}
-                          className="text-[10px] uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full text-gray-400"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                      {job.stack.length > 5 && (
-                        <li className="text-[10px] uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full text-gray-500">
-                          +{job.stack.length - 5} more
-                        </li>
-                      )}
-                    </ul>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+            {filteredPositions.map((job) => (
+              <div
+                key={job.id}
+                className="group relative p-6 sm:p-8 bg-[#0C0C0C] border border-white/10 rounded-sm hover:border-green-500/50 transition-colors duration-300 flex flex-col justify-between h-full"
+              >
+                {/* Top: Concise Role Info */}
+                <div className="flex flex-col flex-1">
+                  <div className="mb-4">
+                    <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/50 text-green-400 text-[10px] font-bold uppercase tracking-widest">
+                      {job.department}
+                    </span>
                   </div>
 
-                  {/* Right: Actions matching Home buttons */}
-                  <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-center gap-3 shrink-0 pt-4 lg:pt-0 border-t border-white/5 lg:border-t-0">
-                    <button
-                      onClick={() => setActiveJobModal(job)}
-                      className="cursor-pointer px-6 py-3 bg-transparent text-white font-bold text-xs uppercase tracking-wider border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-all duration-300 text-center"
-                    >
-                      View Details
-                    </button>
+                  <h3 className="text-xl font-black text-white group-hover:text-green-400 transition-colors duration-300 mb-3 lg:min-h-[3.5rem]">
+                    {job.title}
+                  </h3>
 
-                    <button
-                      onClick={() => handleApplyClick(job)}
-                      className="cursor-pointer px-6 py-3 bg-green-500 text-black font-bold text-xs uppercase tracking-wider rounded-sm hover:bg-green-400 transition-all hover:scale-105 flex items-center justify-center gap-2"
-                    >
-                      <span>Apply Now</span>
-                      <span>→</span>
-                    </button>
+                  <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 mb-5">
+                    {job.summary}
+                  </p>
+
+                  {/* Compact Meta */}
+                  <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-gray-400 mt-auto">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin size={14} className="text-green-400 shrink-0" />
+                      {job.location}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Clock size={14} className="text-green-400 shrink-0" />
+                      {job.experience}
+                    </span>
                   </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+                </div>
+
+                {/* Bottom: Actions */}
+                <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 gap-3 shrink-0">
+                  <button
+                    onClick={() => setActiveJobModal(job)}
+                    className="cursor-pointer px-4 py-2.5 bg-transparent text-white font-bold text-xs uppercase tracking-wider border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-colors duration-300 text-center"
+                  >
+                    View Details
+                  </button>
+
+                  <button
+                    onClick={() => handleApplyClick(job)}
+                    className="cursor-pointer px-4 py-2.5 bg-green-500 text-black font-bold text-xs uppercase tracking-wider rounded-sm hover:bg-green-400 transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>Apply Now</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div className="p-16 border border-white/10 bg-[#0C0C0C] rounded-sm text-center">
@@ -221,7 +177,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
-              className="px-8 py-3 bg-transparent text-white font-bold text-xs uppercase tracking-wider border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-all duration-300 cursor-pointer"
+              className="px-8 py-3 bg-transparent text-white font-bold text-xs uppercase tracking-wider border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-colors duration-300 cursor-pointer"
             >
               Reset Filters
             </button>
