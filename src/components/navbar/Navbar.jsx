@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { technologyColumns } from '../../data/technologiesData';
 
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const activeTechSlug = new URLSearchParams(location.search).get('tech');
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-  const [isTechMenuOpen, setIsTechMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Strategy');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState(null);
@@ -194,69 +191,11 @@ const Navbar = () => {
               <span className={getNavUnderline('/portfolio')}></span>
             </Link>
           </li>
-          {/* Technologies Mega Menu Trigger */}
-          <li
-            className="static"
-            onMouseEnter={() => setIsTechMenuOpen(true)}
-            onMouseLeave={() => setIsTechMenuOpen(false)}
-          >
-            <Link
-              to="/technologies"
-              onClick={() => setIsTechMenuOpen(false)}
-              className={`group relative pb-7 -mb-7 transition-colors text-xs xl:text-sm font-medium flex items-center gap-1 whitespace-nowrap ${isTechMenuOpen ? 'text-green-400' : 'text-white'}`}
-            >
+          <li>
+            <Link to="/technologies" className={getNavLinkStyle('/technologies')}>
               Technologies
-              <span className={`transition-transform duration-300 ${isTechMenuOpen ? 'rotate-180' : ''}`}>▾</span>
-              <span className={`absolute left-0 bottom-2 h-0.5 bg-green-400 transition-all duration-300 ${isTechMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+              <span className={getNavUnderline('/technologies')}></span>
             </Link>
-
-            {/* Technologies Mega Menu Content */}
-            {isTechMenuOpen && (
-              <div className="absolute top-full left-0 w-full bg-[#111111] border-b border-gray-800 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-300 overflow-x-hidden">
-                <div className="w-full py-10 px-10 xl:px-16 flex flex-col justify-between">
-                  <div className="grid grid-cols-3 gap-10 xl:gap-16">
-                    {technologyColumns.map((column) => (
-                      <div key={column.id}>
-                        <h4 className="text-gray-500 text-[10px] font-black uppercase tracking-[0.25em] mb-5">
-                          {column.title}
-                        </h4>
-                        <ul className="space-y-3">
-                          {column.items.map((tech) => {
-                            const isSelected = activeTechSlug === tech.slug;
-                            return (
-                              <li key={tech.name}>
-                                <Link
-                                  to={`/technologies?tech=${tech.slug}`}
-                                  onClick={() => setIsTechMenuOpen(false)}
-                                  className={`text-sm font-medium transition-colors inline-block ${
-                                    isSelected
-                                      ? 'text-green-400 font-semibold'
-                                      : 'text-gray-300 hover:text-green-400'
-                                  }`}
-                                >
-                                  {tech.name}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 pt-6 border-t border-gray-800/80">
-                    <Link
-                      to="/technologies"
-                      onClick={() => setIsTechMenuOpen(false)}
-                      className="text-white text-sm font-semibold hover:text-green-400 transition-colors inline-flex items-center gap-2"
-                    >
-                      <span>All Technologies</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            )}
           </li>
           <li>
             <Link to="/blog" className={getNavLinkStyle('/blog')}>

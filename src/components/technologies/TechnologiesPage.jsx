@@ -1,163 +1,53 @@
-import { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import { technologyColumns, technologiesBySlug } from '../../data/technologiesData';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  technologiesBySlug,
+  techCategoriesById,
+  slugByTechName,
+} from '../../data/technologiesData';
 import TechnologyListing from './TechnologyListing';
 import TechnologyDetail from './TechnologyDetail';
 
 const TechnologiesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryTech = searchParams.get('tech');
+  const queryCategory = searchParams.get('category');
 
   const [selectedSlug, setSelectedSlug] = useState(
     queryTech && technologiesBySlug[queryTech] ? queryTech : null
   );
-  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-
-  const mainContentRef = useRef(null);
 
   const activeSlug = queryTech && technologiesBySlug[queryTech] ? queryTech : selectedSlug;
   const selectedTechnology = activeSlug ? technologiesBySlug[activeSlug] : null;
+  const selectedCategory =
+    !selectedTechnology && queryCategory && techCategoriesById[queryCategory]
+      ? techCategoriesById[queryCategory]
+      : null;
 
-  // Reset right-side content scroll to top whenever the selected technology changes
   useEffect(() => {
-    if (selectedTechnology && mainContentRef.current) {
-      mainContentRef.current.scrollTo({ top: 0, behavior: 'auto' });
+    if (selectedTechnology || selectedCategory) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }, [selectedTechnology]);
-
-  // Prevent outer page scrolling while independent detail view is active
-  useEffect(() => {
-    if (selectedTechnology) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [selectedTechnology]);
+  }, [selectedTechnology, selectedCategory]);
 
   const handleSelectTechnology = (slug) => {
     if (!technologiesBySlug[slug]) return;
     setSelectedSlug(slug);
     setSearchParams({ tech: slug }, { replace: false });
-    setIsMobileDrawerOpen(false);
-    if (mainContentRef.current) {
-      mainContentRef.current.scrollTo({ top: 0, behavior: 'auto' });
-    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleBackToAll = () => {
     setSelectedSlug(null);
     setSearchParams({}, { replace: false });
-    setIsMobileDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const renderSidebarNav = () => (
-    <div className="space-y-6">
-      {technologyColumns.map((column) => (
-        <div key={column.id}>
-          <h3 className="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500 mb-3">
-            {column.title}
-          </h3>
-          <ul className="space-y-1.5">
-            {column.items.map((tech) => {
-              const isActive = tech.slug === selectedTechnology?.slug;
-              return (
-                <li key={tech.slug}>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTechnology(tech.slug)}
-                    className={`w-full text-left px-3 py-1.5 rounded-sm text-sm transition-colors duration-200 cursor-pointer flex items-center justify-between ${
-                      isActive
-                        ? 'bg-green-500/15 text-green-400 font-semibold border-l-2 border-green-500'
-                        : 'text-gray-400 hover:text-green-400 hover:bg-white/[0.02]'
-                    }`}
-                  >
-                    <span>{tech.name}</span>
-                    {isActive && <span className="text-green-500 text-xs">●</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-
-  if (!selectedTechnology) {
+  if (selectedTechnology) {
     return (
-      <AnimatePresence mode="wait">
-        <TechnologyListing onSelectTechnology={handleSelectTechnology} />
-      </AnimatePresence>
-    );
-  }
-
-  return (
-    <div className="fixed inset-x-0 top-[73px] lg:top-[77px] bottom-0 z-40 bg-[#050505] text-white flex flex-col md:flex-row overflow-hidden selection:bg-green-500 selection:text-black">
-      {/* Mobile Top Bar & Drawer Trigger */}
-      <div className="md:hidden flex items-center justify-between px-5 py-3.5 bg-[#0a0a0a] border-b border-white/10 shrink-0">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-green-500 shrink-0"></span>
-          <span className="text-sm font-bold text-white truncate">
-            {selectedTechnology.name}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => setIsMobileDrawerOpen((prev) => !prev)}
-          className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider border border-white/15 rounded-sm text-green-400 hover:border-green-500 transition-colors cursor-pointer shrink-0"
-        >
-          {isMobileDrawerOpen ? 'Close Menu' : 'All Tech ▾'}
-        </button>
-      </div>
-
-      {/* Mobile Slide-Over Drawer */}
-      {isMobileDrawerOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[125px] bottom-0 z-50 bg-[#0a0a0a] border-t border-white/10 overflow-y-auto p-6">
-          <div className="mb-5 pb-4 border-b border-white/10 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-green-500">
-              Technologies
-            </span>
-            <button
-              type="button"
-              onClick={handleBackToAll}
-              className="text-xs font-semibold text-gray-300 hover:text-green-400 cursor-pointer"
-            >
-              ← Overview
-            </button>
-          </div>
-          {renderSidebarNav()}
-        </div>
-      )}
-
-      {/* Fixed Desktop/Tablet Left Sidebar */}
-      <aside className="hidden md:flex md:flex-col md:w-[30%] lg:w-[26%] lg:min-w-[260px] h-full bg-[#0a0a0a] border-r border-white/10 overflow-y-auto p-8 lg:p-10 shrink-0">
-        <div className="mb-6 pb-5 border-b border-white/10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-green-500 mb-2">
-            Our Stack
-          </p>
-          <h2 className="text-2xl font-black tracking-tight text-white mb-2">
-            Technologies<span className="text-green-500">.</span>
-          </h2>
-          <p className="text-xs text-gray-400 leading-relaxed">
-            Select any technology to view its dedicated architecture, features, and solutions.
-          </p>
-        </div>
-
-        {renderSidebarNav()}
-      </aside>
-
-      {/* Independently Scrollable Right Content Area */}
-      <div
-        ref={mainContentRef}
-        className="w-full md:w-[70%] lg:w-[74%] h-full overflow-y-auto overflow-x-hidden bg-[#050505] px-6 py-10 md:px-12 md:py-14 lg:px-16 lg:py-16"
-      >
-        <div className="max-w-4xl mx-auto">
+      <section className="w-full min-h-screen bg-[#050505] text-white py-14 md:py-20 px-6 md:px-10 overflow-x-hidden selection:bg-green-500 selection:text-black">
+        <div className="max-w-5xl mx-auto">
           <AnimatePresence mode="wait">
             <TechnologyDetail
               key={selectedTechnology.slug}
@@ -167,8 +57,102 @@ const TechnologiesPage = () => {
             />
           </AnimatePresence>
         </div>
-      </div>
-    </div>
+      </section>
+    );
+  }
+
+  if (selectedCategory) {
+    return (
+      <section className="w-full min-h-screen bg-[#050505] text-white py-14 md:py-20 px-6 md:px-10 overflow-x-hidden selection:bg-green-500 selection:text-black">
+        <motion.div
+          key={selectedCategory.id}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-6xl mx-auto"
+        >
+          {/* Top Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-white/10">
+            <Link
+              to="/technologies"
+              onClick={handleBackToAll}
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-300 hover:text-green-400 transition-colors duration-200"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Back to Technologies</span>
+            </Link>
+
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-[10px] font-bold uppercase tracking-widest">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              {selectedCategory.number} — {selectedCategory.label}
+            </span>
+          </div>
+
+          {/* Category Heading & Description */}
+          <div className="mb-12">
+            <p className="text-green-500 font-mono text-[10px] tracking-[0.4em] uppercase mb-3">
+              Category Stack
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+              {selectedCategory.title}
+              <span className="text-green-500">.</span>
+            </h1>
+            <p className="text-gray-300 text-base lg:text-lg leading-relaxed max-w-3xl">
+              {selectedCategory.description}
+            </p>
+          </div>
+
+          {/* Filtered Technologies in Selected Category */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {selectedCategory.techs.map((techName) => {
+              const slug = slugByTechName[techName];
+              const tech = slug ? technologiesBySlug[slug] : null;
+              if (!tech) return null;
+
+              return (
+                <div
+                  key={tech.slug}
+                  className="p-7 bg-[#0a0a0a] border border-white/10 rounded-sm hover:border-green-500/40 transition-colors duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <h2 className="text-xl font-bold text-white">{tech.name}</h2>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-green-400">
+                        {selectedCategory.label}
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-400 leading-relaxed mb-4">
+                      {tech.overview}
+                    </p>
+                    <p className="text-xs text-gray-500 leading-relaxed mb-6">
+                      <span className="text-gray-300 font-semibold">Applications: </span>
+                      {tech.applications}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTechnology(tech.slug)}
+                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-green-400 hover:text-green-300 transition-colors cursor-pointer"
+                    >
+                      <span>Explore {tech.name}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
+      </section>
+    );
+  }
+
+  return (
+    <AnimatePresence mode="wait">
+      <TechnologyListing onSelectTechnology={handleSelectTechnology} />
+    </AnimatePresence>
   );
 };
 
