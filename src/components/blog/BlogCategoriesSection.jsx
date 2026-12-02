@@ -36,8 +36,8 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-[#050505] border-b border-white/5 relative">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
+    <section className="py-16 md:py-24 bg-[#050505] border-b border-white/5 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
         {/* Section Header (matching Home DynamicServiceHero) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <div>
@@ -52,7 +52,7 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
             </p>
           </div>
 
-          <div className="text-xs font-bold uppercase tracking-widest text-gray-500 hidden md:block">
+          <div className="text-xs font-bold uppercase tracking-widest text-gray-500 hidden md:block shrink-0 whitespace-nowrap">
             Active Filter: <span className="text-green-400">{selectedCategory}</span>
           </div>
         </div>
@@ -70,7 +70,7 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                 key={category}
                 type="button"
                 onClick={() => onSelectCategory(category)}
-                className={`group relative text-left p-8 rounded-sm border overflow-hidden transition-all duration-500 flex flex-col cursor-pointer bg-gradient-to-t from-[#0a0a0a] to-[#0C0C0C] ${
+                className={`group relative text-left p-6 sm:p-8 rounded-sm border overflow-hidden transition-all duration-500 flex flex-col cursor-pointer bg-gradient-to-t from-[#0a0a0a] to-[#0C0C0C] ${
                   isActive
                     ? 'border-green-500/70 -translate-y-2 shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)]'
                     : 'border-white/10 hover:border-green-500/50 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)]'
@@ -79,10 +79,10 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                 {/* Top Row: Icon & Article Count */}
                 <div className="flex items-center justify-between w-full mb-6 relative z-10">
                   <div
-                    className={`w-12 h-12 rounded-sm flex items-center justify-center transition-all duration-300 ${
+                    className={`w-12 h-12 rounded-sm border flex items-center justify-center transition-colors duration-300 ${
                       isActive
-                        ? 'bg-green-500 text-black'
-                        : 'bg-white/5 text-green-400 group-hover:bg-green-500 group-hover:text-black'
+                        ? 'border-green-500/60 text-green-400'
+                        : 'border-white/10 text-green-400 group-hover:border-green-500/50'
                     }`}
                   >
                     <IconComponent className="w-6 h-6" />

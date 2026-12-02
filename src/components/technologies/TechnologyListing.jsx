@@ -259,7 +259,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
 
         <div className="absolute z-10 w-full h-full bg-black/65 backdrop-blur-[2px]"></div>
 
-        <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -276,11 +276,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             TECHNOLOGIES
           </h1>
 
-          <h6 className="mt-8 text-gray-300 max-w-2xl leading-relaxed">
+          <h6 className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed">
             Get experts in modern technologies. Explore the tools, languages, and frameworks we use to build powerful, scalable digital solutions.
           </h6>
 
-          <div className="mt-12 flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
             <a
               href="#tech-stack"
               className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105 text-center"
