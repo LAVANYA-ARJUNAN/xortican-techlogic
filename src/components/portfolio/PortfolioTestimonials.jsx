@@ -1,27 +1,28 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
 const TESTIMONIALS = [
   {
     quote:
-      'Xortican didn\'t just build our platform — they engineered a competitive weapon. The speed and quality were unprecedented.',
+      "Xortican didn't just build our platform — they engineered a competitive weapon. The speed and quality were unprecedented.",
     name: 'Arjun Mehta',
     role: 'CTO, NexaTrade',
-    avatar: 'AM',
+    image: '../src/assets/portfolio/client-1.png',
   },
   {
     quote:
-      'The design system Xortican built for us unified 12 product teams overnight. It\'s the foundation our entire product org now runs on.',
+      "The design system Xortican built for us unified 12 product teams overnight. It's the foundation our entire product org now runs on.",
     name: 'Priya Nair',
     role: 'Head of Product, Luminary',
-    avatar: 'PN',
+    image: '../src/assets/portfolio/client-2.png',
   },
   {
     quote:
       'Going from 3 nines to 99.99% uptime felt impossible — until Xortican rebuilt our cloud architecture. Flawless execution.',
     name: 'David Chen',
     role: 'VP Engineering, CloudShield',
-    avatar: 'DC',
+    image: '../src/assets/portfolio/client-3.png',
   },
 ];
 
@@ -44,6 +45,7 @@ const PortfolioTestimonials = () => {
           >
             Client Voices
           </motion.h2>
+
           <motion.h3
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -81,17 +83,26 @@ const PortfolioTestimonials = () => {
 
               {/* Author */}
               <div className="flex items-center gap-4 border-t border-white/5 pt-6">
-                <div className="w-10 h-10 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-green-400 text-xs font-black">
-                  {item.avatar}
-                </div>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-12 h-12 rounded-full object-cover border border-green-500/30"
+                  loading="lazy"
+                />
+
                 <div>
-                  <p className="text-white text-sm font-bold">{item.name}</p>
-                  <p className="text-gray-600 text-[10px] uppercase tracking-widest">{item.role}</p>
+                  <p className="text-white text-sm font-bold">
+                    {item.name}
+                  </p>
+                  <p className="text-gray-600 text-[10px] uppercase tracking-widest">
+                    {item.role}
+                  </p>
                 </div>
               </div>
 
-              {/* Decorative corner accent */}
+              {/* Decorative Corner Accent */}
               <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-green-500/0 group-hover:border-green-500/60 transition-all duration-500" />
+
               <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-green-500/0 group-hover:border-green-500/60 transition-all duration-500" />
             </motion.div>
           ))}

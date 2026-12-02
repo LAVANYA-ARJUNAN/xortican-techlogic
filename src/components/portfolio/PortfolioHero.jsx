@@ -55,9 +55,9 @@ const PortfolioHero = () => {
             CRAFTED WITH
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
-              PRECISION.
+              PRECISION
             </span>{' '}
-            <span className="text-gray-500 italic font-light">BUILT TO LAST.</span>
+            <span>BUILT TO LAST.</span>
           </h1>
 
           {/* Subtext */}

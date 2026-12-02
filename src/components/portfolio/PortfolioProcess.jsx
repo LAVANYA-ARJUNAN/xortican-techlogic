@@ -54,7 +54,7 @@ const PortfolioProcess = () => {
             transition={{ delay: 0.1 }}
             className="font-black uppercase tracking-tighter"
           >
-            The <span className="text-gray-500">Blueprint</span> Behind Every Project
+            The <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Blueprint</span> Behind Every Project
           </motion.h3>
         </div>
 
@@ -66,9 +66,8 @@ const PortfolioProcess = () => {
           {PROCESS_STEPS.map((step, index) => (
             <div
               key={step.number}
-              className={`flex flex-col md:flex-row items-center mb-20 md:mb-36 ${
-                index % 2 !== 0 ? 'md:flex-row-reverse' : ''
-              }`}
+              className={`flex flex-col md:flex-row items-center mb-20 md:mb-36 ${index % 2 !== 0 ? 'md:flex-row-reverse' : ''
+                }`}
             >
               {/* Text Side */}
               <motion.div

@@ -1,112 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
-
-const FILTERS = ['All', 'Web App', 'Mobile', 'AI & Data', 'UI/UX', 'Cloud'];
-
-const PROJECTS = [
-  {
-    id: 1,
-    title: 'NexaTrade Platform',
-    category: 'Web App',
-    tech: ['React', 'Node.js', 'PostgreSQL'],
-    description:
-      'A high-frequency trading dashboard with real-time data visualization, automated alerts, and AI-powered market insights.',
-    image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop',
-    result: '3× faster order execution',
-    year: '2026',
-  },
-  {
-    id: 2,
-    title: 'HealthSync Mobile',
-    category: 'Mobile',
-    tech: ['React Native', 'Firebase', 'ML Kit'],
-    description:
-      'A cross-platform health & wellness app integrating wearable data, AI diagnostics, and personalized care plans.',
-    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
-    result: '500K+ active users',
-    year: '2026',
-  },
-  {
-    id: 3,
-    title: 'Luminary Brand OS',
-    category: 'UI/UX',
-    tech: ['Figma', 'Design System', 'Storybook'],
-    description:
-      'A complete brand operating system for a Series-B SaaS startup — from design language to full component library.',
-    image: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?q=80&w=1200&auto=format&fit=crop',
-    result: '40% faster product delivery',
-    year: '2025',
-  },
-  {
-    id: 4,
-    title: 'VaultAI Document Intelligence',
-    category: 'AI & Data',
-    tech: ['Python', 'LangChain', 'GPT-4', 'FastAPI'],
-    description:
-      'An enterprise-grade AI platform that extracts, classifies, and summarizes legal and financial documents at scale.',
-    image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?q=80&w=1200&auto=format&fit=crop',
-    result: '90% reduction in manual review',
-    year: '2026',
-  },
-  {
-    id: 5,
-    title: 'CloudShield Infrastructure',
-    category: 'Cloud',
-    tech: ['AWS', 'Terraform', 'Kubernetes', 'Datadog'],
-    description:
-      'Zero-downtime cloud migration and auto-scaling architecture for a fintech processing 50M+ transactions monthly.',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop',
-    result: '99.99% uptime achieved',
-    year: '2025',
-  },
-  {
-    id: 6,
-    title: 'EduVerse Learning Platform',
-    category: 'Web App',
-    tech: ['Next.js', 'GraphQL', 'Stripe', 'AWS'],
-    description:
-      'A scalable e-learning ecosystem with live classes, AI-powered progress tracking, and gamified learning paths.',
-    image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1200&auto=format&fit=crop',
-    result: '10× student engagement',
-    year: '2025',
-  },
-  {
-    id: 7,
-    title: 'RetailPulse Analytics',
-    category: 'AI & Data',
-    tech: ['Python', 'Tableau', 'BigQuery', 'dbt'],
-    description:
-      'A predictive analytics engine for retail chains that forecasts demand, optimizes inventory, and surfaces hidden revenue.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-    result: '28% inventory cost reduction',
-    year: '2026',
-  },
-  {
-    id: 8,
-    title: 'Stria Design System',
-    category: 'UI/UX',
-    tech: ['Figma', 'React', 'CSS Variables', 'Zeroheight'],
-    description:
-      'An atomic design system built for a Fortune-500 enterprise, unifying 12 product teams under one visual language.',
-    image: 'https://images.unsplash.com/photo-1617791160505-6f00504e3519?q=80&w=1200&auto=format&fit=crop',
-    result: '60% UI consistency improvement',
-    year: '2025',
-  },
-  {
-    id: 9,
-    title: 'FleetTrack Mobile',
-    category: 'Mobile',
-    tech: ['Flutter', 'Google Maps SDK', 'Firebase'],
-    description:
-      'Real-time fleet management app for logistics operators with driver analytics, route optimization, and live alerts.',
-    image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1200&auto=format&fit=crop',
-    result: '22% fuel cost savings',
-    year: '2026',
-  },
-];
+import { Link, useNavigate } from 'react-router-dom';
+import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
 const PortfolioGrid = () => {
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('All');
   const [showAll, setShowAll] = useState(false);
 
@@ -180,6 +78,7 @@ const PortfolioGrid = () => {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+                onClick={() => navigate(`/portfolio/${project.slug}`)}
                 className="group relative bg-[#0C0C0C] border border-white/10 rounded-sm overflow-hidden hover:border-green-500/50 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)] transition-all duration-500 flex flex-col h-[480px] cursor-pointer"
               >
                 {/* Image */}
@@ -239,10 +138,14 @@ const PortfolioGrid = () => {
                         </span>
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-wider hover:text-green-400 transition-colors">
+                    <Link
+                      to={`/portfolio/${project.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-wider hover:text-green-400 transition-colors"
+                    >
                       View Case Study
                       <span className="group-hover:translate-x-1 transition-transform">→</span>
-                    </span>
+                    </Link>
                   </div>
 
                   {/* Decorative Number */}

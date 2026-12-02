@@ -24,7 +24,7 @@ const PortfolioCTA = () => {
             <h1 className="font-bold text-white tracking-tight leading-[1.1] max-w-4xl uppercase italic">
               HAVE A PROJECT IN MIND?{' '}
               <br />
-              <span className="italic font-light text-gray-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
                 LET'S BUILD IT TOGETHER.
               </span>
             </h1>
@@ -34,22 +34,22 @@ const PortfolioCTA = () => {
               legacy systems — we have the precision, process, and passion to deliver.
             </p>
 
-            <div className="mt-16 flex flex-col sm:flex-row gap-6 items-center">
+            <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-6 w-full sm:w-auto">
+              {/* Primary Call to Action */}
               <button
                 onClick={() => navigate('/contact')}
-                className="relative cursor-pointer group px-10 py-5 bg-white text-black font-bold uppercase tracking-widest text-xs overflow-hidden transition-all hover:scale-105 active:scale-95"
+                className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105"
               >
-                <span className="relative z-10 group-hover:text-white transition-colors duration-500">
-                  Start a Project
-                </span>
-                <div className="absolute inset-0 bg-green-500 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                Start a Project
               </button>
 
+              {/* Secondary Action */}
               <button
                 onClick={() => document.getElementById('portfolio-work')?.scrollIntoView({ behavior: 'smooth' })}
-                className="text-white cursor-pointer font-bold uppercase tracking-widest text-xs border-b border-white/20 pb-2 hover:border-green-500 transition-all duration-300"
+                className="group relative cursor-pointer px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-sm hover:border-white transition-all overflow-hidden inline-flex items-center gap-2"
               >
-                Browse All Projects ↑
+                <span>Browse All Projects</span>
+                <span className="text-green-500 group-hover:-translate-y-0.5 transition-transform">↑</span>
               </button>
             </div>
           </div>

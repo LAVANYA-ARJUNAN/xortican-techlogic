@@ -50,7 +50,7 @@ const PortfolioImpact = () => {
               <h3 className="text-white font-black leading-tight uppercase tracking-tighter mb-8">
                 RESULTS THAT
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
                   SPEAK LOUDEST.
                 </span>
               </h3>
