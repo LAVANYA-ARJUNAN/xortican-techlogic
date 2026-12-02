@@ -79,10 +79,10 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                 {/* Top Row: Icon & Article Count */}
                 <div className="flex items-center justify-between w-full mb-6 relative z-10">
                   <div
-                    className={`w-12 h-12 rounded-sm flex items-center justify-center transition-all duration-300 ${
+                    className={`w-12 h-12 rounded-sm border flex items-center justify-center transition-colors duration-300 ${
                       isActive
-                        ? 'bg-green-500 text-black'
-                        : 'bg-white/5 text-green-400 group-hover:bg-green-500 group-hover:text-black'
+                        ? 'border-green-500/60 text-green-400'
+                        : 'border-white/10 text-green-400 group-hover:border-green-500/50'
                     }`}
                   >
                     <IconComponent className="w-6 h-6" />

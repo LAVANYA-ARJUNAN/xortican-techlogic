@@ -200,7 +200,7 @@ const BlogHighlightsSection = () => {
                   </div>
 
                   {/* Icon */}
-                  <div className="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-green-400 mb-5 group-hover:bg-green-500 group-hover:text-black transition-colors duration-300 shrink-0">
+                  <div className="w-11 h-11 rounded-sm border border-white/10 flex items-center justify-center text-green-400 mb-5 group-hover:border-green-500/50 transition-colors duration-300 shrink-0">
                     <IconComp className="w-5 h-5" />
                   </div>
 
@@ -294,7 +294,7 @@ const BlogHighlightsSection = () => {
                 type="button"
                 onClick={() => setActiveMemo(null)}
                 aria-label="Close technical memo"
-                className="p-2 rounded-sm bg-white/5 hover:bg-green-500 hover:text-black border border-white/10 text-gray-400 transition-colors cursor-pointer shrink-0"
+                className="p-2 rounded-sm border border-white/10 text-gray-400 hover:border-green-500/50 hover:text-green-400 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
