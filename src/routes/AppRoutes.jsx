@@ -14,6 +14,7 @@ import MethodDetail from '../components/methods/MethodDetail';
 import TechnologiesPage from '../components/technologies/TechnologiesPage';
 import BlogIndex from '../components/blog/BlogIndex';
 import BlogDetail from '../components/blog/BlogDetail';
+import Portfolio from '../components/portfolio/PortfolioIndex';
 
 const AppRoutes = () => {
   return (
@@ -22,6 +23,7 @@ const AppRoutes = () => {
       <Route path="/about" element={<AboutIndex />} />
       <Route path='/contact' element={<ContactPage />} />
       <Route path='/blog' element={<BlogIndex />} />
+      <Route path='/portfolio' element={<Portfolio />} />
       <Route path='/blog/:slug' element={<BlogDetail />} />
       <Route path='/solutions' element={<SolutionsIndex />} />
       <Route path='/technologies' element={<TechnologiesPage />} />
