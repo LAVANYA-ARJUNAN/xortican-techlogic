@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import BrandLogo from '../BrandLogo';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -32,10 +34,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
           {/* Brand Block */}
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="text-green-500 text-3xl font-black">X</span>
-              <span className="text-white text-xl font-bold tracking-tight uppercase">xortican</span>
-            </div>
+            <Link to="/" aria-label="Xortican Technologies Home" className="inline-block mb-6">
+              <BrandLogo size="md" />
+            </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-8">
               Architecting high-performance digital products for visionary brands. 
               We blend engineering precision with creative intuition.
