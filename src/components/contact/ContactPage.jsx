@@ -258,11 +258,11 @@ const ContactPage = () => {
             </a>
           </div>
 
-          <div className="relative border border-white/10 bg-[#0C0C0C] rounded-sm overflow-hidden shadow-[0_20px_50px_-20px_rgba(34,197,94,0.15)]">
+          <div className="relative max-w-4xl mx-auto border border-white/10 bg-[#0C0C0C] rounded-sm overflow-hidden shadow-[0_20px_50px_-20px_rgba(34,197,94,0.15)]">
             <iframe
               title="Xortican Technologies Pvt Ltd — Gandhipuram, Coimbatore"
               src="https://www.google.com/maps?q=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009&output=embed"
-              className="w-full h-[360px] md:h-[440px] border-0"
+              className="w-full h-[260px] md:h-[320px] border-0"
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
