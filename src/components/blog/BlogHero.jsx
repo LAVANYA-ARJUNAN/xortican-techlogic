@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import HeroIllustration from '../../assets/home/hero-illustration.jpg';
+import BlogHeroImg from '../../assets/strategy/blog-hero.jpg';
 
 const BlogHero = ({ onExploreArticles, featuredSlug }) => {
   const navigate = useNavigate();
@@ -48,9 +48,9 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
         <div className="lg:col-span-6 flex justify-center lg:justify-end">
           <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(82,121,217,0.16)] p-3 sm:p-4 overflow-hidden">
             <img
-              src={HeroIllustration}
+              src={BlogHeroImg}
               alt="Xortican Engineering Blog Insights"
-              className="w-full h-auto rounded-2xl object-cover"
+              className="w-full aspect-[16/10] rounded-2xl object-cover"
             />
           </div>
         </div>

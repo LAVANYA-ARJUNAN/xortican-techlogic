@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import Hero from '../../assets/strategy/services-hero.jpg';
+import EngineeringHeroImg from '../../assets/strategy/engineering-hero.jpg';
 
 const EngineeringHero = () => {
   const navigate = useNavigate();
@@ -65,7 +65,7 @@ const EngineeringHero = () => {
         <div className="lg:col-span-5">
           <div className="relative rounded-3xl overflow-hidden border border-[#E8ECF3] shadow-lg bg-[#F7F9FC] aspect-[4/3]">
             <img
-              src={Hero}
+              src={EngineeringHeroImg}
               className="w-full h-full object-cover object-center"
               alt="Xortican Engineering Architecture"
             />

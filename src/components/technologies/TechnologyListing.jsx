@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Zap, TrendingUp, ShieldCheck, Blocks, Code2, Sparkles } from 'lucide-react';
-import HeroIllustration from '../../assets/home/hero-illustration.jpg';
+import TechnologyHeroImg from '../../assets/strategy/technology-hero.jpg';
 import HomeHeroPoster from '../../assets/home/HomeHeroPoster.png';
 import FrontendImg from '../../assets/course/Frontend.jpg';
 import AppDevImg from '../../assets/course/App Development.jpg';
@@ -268,9 +268,9 @@ const TechnologyListing = ({ onSelectTechnology }) => {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(82,121,217,0.16)] p-3 sm:p-4 overflow-hidden">
               <img
-                src={HeroIllustration}
+                src={TechnologyHeroImg}
                 alt="Xortican Modern Tech Stack"
-                className="w-full h-auto rounded-2xl object-cover"
+                className="w-full aspect-[16/10] rounded-2xl object-cover"
               />
             </div>
           </div>

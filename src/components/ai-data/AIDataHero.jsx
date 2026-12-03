@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import Hero from '../../assets/strategy/services-hero.jpg';
+import AIDataHeroImg from '../../assets/strategy/ai-data-hero.jpg';
 
 const AIDataHero = () => {
   const navigate = useNavigate();
@@ -62,7 +62,7 @@ const AIDataHero = () => {
         <div className="lg:col-span-5">
           <div className="relative rounded-3xl overflow-hidden border border-[#E8ECF3] shadow-lg bg-[#F7F9FC] aspect-[4/3]">
             <img
-              src={Hero}
+              src={AIDataHeroImg}
               className="w-full h-full object-cover object-center"
               alt="Xortican AI and Data Intelligence"
             />
