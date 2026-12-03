@@ -1,5 +1,5 @@
 import React from 'react';
-import Hero from "../../assets/strategy/solution-hero.png"
+import Hero from "../../assets/strategy/solutions-hero.jpg"
 
 const SolutionHero = () => {
   return (

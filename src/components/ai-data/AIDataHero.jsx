@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Hero from "../../assets/strategy/main-hero.jpg"
+import Hero from "../../assets/strategy/services-hero.jpg"
 
 const AIDataHero = () => {
   const navigate = useNavigate();
