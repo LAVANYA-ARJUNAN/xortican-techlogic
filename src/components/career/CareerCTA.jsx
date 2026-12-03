@@ -1,46 +1,42 @@
 const CareerCTA = ({ onGeneralApply }) => {
   return (
-    <section className="py-16 md:py-24 bg-[#050505] relative overflow-hidden border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 relative z-10">
-        <div className="relative group">
-          {/* Glowing Border Effect matching SolutionCTA */}
-          <div className="absolute -inset-1 bg-linear-to-r from-green-600 to-emerald-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+    <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <div className="container relative z-10">
+        <div className="relative bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#EAF0FF] opacity-80 pointer-events-none"
+          />
 
-          <div className="relative bg-black border border-white/10 rounded-2xl p-8 md:p-16 text-center">
-            <p className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-6">
+          <div className="relative z-10">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
               Speculative Inquiries
-            </p>
+            </span>
 
-            <h3 className="font-black text-white mb-6 leading-tight uppercase text-3xl md:text-5xl tracking-tight">
-              DON’T SEE YOUR ROLE? <br />
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600 italic">
-                PITCH US YOUR VISION.
-              </span>
+            <h3 className="font-bold text-[#202B45] mb-5 leading-tight text-3xl md:text-5xl tracking-tight">
+              Don’t See Your Role?{' '}
+              <span className="text-[#5279D9]">Pitch Us Your Vision.</span>
             </h3>
 
-            <p className="text-gray-400 text-sm md:text-base mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[#667085] text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
               We are always looking for sharp problem-solvers, systems architects, and product builders.
               If you believe you belong at Xortican, introduce yourself.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              {/* Primary Call to Action matching SolutionCTA */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
+                type="button"
                 onClick={onGeneralApply}
-                className="w-full sm:w-auto sm:px-6 md:px-10 cursor-pointer py-3.5 bg-green-500 text-black font-black uppercase tracking-tighter rounded-sm hover:bg-white transition-colors duration-300"
+                className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
               >
-                Pitch Your Profile
+                Pitch Your Profile →
               </button>
 
-              {/* Secondary Contact matching SolutionCTA */}
               <a
                 href="mailto:contact@xorticantechnologies.com?subject=Speculative%20Career%20Inquiry%20-%20Xortican"
-                className="w-full sm:w-auto cursor-pointer text-white font-bold flex items-center justify-center gap-2 group/link"
+                className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors text-center"
               >
-                <span className="border-b border-white/20 group-hover/link:border-green-500 transition-colors">
-                  Email Talent Leads
-                </span>
-                <span className="text-green-500 group-hover/link:translate-x-1 transition-transform">→</span>
+                Email Talent Leads
               </a>
             </div>
           </div>

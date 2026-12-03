@@ -1,76 +1,70 @@
-import React from 'react';
-import { Cpu, Globe, ShieldCheck, Zap } from 'lucide-react'; // Using lucide-react for consistent icons
+import { Cpu, Globe, ShieldCheck, Zap } from 'lucide-react';
 
 const services = [
   {
-    title: "Cloud Infrastructure",
-    description: "High-availability server architectures designed for zero-latency global scaling.",
-    icon: <Globe className="w-8 h-8 text-green-400" />,
+    title: 'Cloud Infrastructure',
+    description: 'High-availability server architectures designed for zero-latency global scaling.',
+    icon: Globe,
   },
   {
-    title: "Performance Optimization",
-    description: "Deep-level code audits and database tuning to ensure lightning-fast load times.",
-    icon: <Zap className="w-8 h-8 text-green-400" />,
+    title: 'Performance Optimization',
+    description: 'Deep-level code audits and database tuning to ensure lightning-fast load times.',
+    icon: Zap,
   },
   {
-    title: "Enterprise Security",
-    description: "End-to-end encryption and compliance-ready security protocols for sensitive data.",
-    icon: <ShieldCheck className="w-8 h-8 text-green-400" />,
+    title: 'Enterprise Security',
+    description: 'End-to-end encryption and compliance-ready security protocols for sensitive data.',
+    icon: ShieldCheck,
   },
   {
-    title: "Custom AI Integration",
-    description: "Deploying proprietary LLMs and machine learning models into your existing workflow.",
-    icon: <Cpu className="w-8 h-8 text-green-400" />,
+    title: 'Custom AI Integration',
+    description: 'Deploying proprietary LLMs and machine learning models into your existing workflow.',
+    icon: Cpu,
   },
 ];
 
 const SolutionServices = () => {
   return (
-    <section className="py-12 md:py-22 bg-black overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-        
-        {/* Header Area */}
-        <div className="grid lg:grid-cols-2 gap-12 items-end mb-20">
+    <section id="solution-services" className="py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+      <div className="container">
+        <div className="grid lg:grid-cols-2 gap-10 items-end mb-16">
           <div>
-            <p className="text-sm font-bold tracking-[0.3em] text-green-500 uppercase mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
               Core Capabilities
-            </p>
-            <h3 className=" font-black text-white leading-tight">
-              SOLVING COMPLEX <br /> 
-              <span className="text-gray-500">ENGINEERING CHALLENGES</span>
-            </h3>
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] leading-tight">
+              Solving Complex{' '}
+              <span className="text-[#5279D9]">Engineering Challenges</span>
+            </h2>
           </div>
-          <p className="text-gray-400 md:text-lg lg:border-l lg:border-white/10 lg:pl-12">
-            We don't just build apps; we architect ecosystems. Our approach combines 
-            battle-tested engineering with the latest innovations in digital scalability.
+          <p className="text-[#667085] text-base md:text-lg lg:border-l lg:border-[#E8ECF3] lg:pl-10">
+            We don&apos;t just build apps; we architect ecosystems. Our approach combines battle-tested engineering with the latest innovations in digital scalability.
           </p>
         </div>
 
-        {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <div 
-              key={index} 
-              className="group relative p-8 bg-white/5 border border-white/10 rounded-sm hover:border-green-500/50 transition-all duration-500"
-            >
-              {/* Icon & Glow Effect */}
-              <div className="relative z-10 mb-6 inline-block p-3 bg-black rounded-sm border border-white/5 group-hover:border-green-500/30 transition-colors">
-                {service.icon}
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={index}
+                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300"
+              >
+                <div className="mb-6 inline-flex w-12 h-12 rounded-xl bg-[#EAF0FF] text-[#5279D9] items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
+                  <Icon className="w-6 h-6" />
+                </div>
+
+                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                  {service.title}
+                </h3>
+
+                <p className="text-[#667085] text-sm leading-relaxed">
+                  {service.description}
+                </p>
               </div>
-              
-              <h5 className="relative z-10  font-bold text-white mb-3 group-hover:text-green-400 transition-colors">
-                {service.title}
-              </h5>
-              <p className="relative z-10 text-gray-400 leading-relaxed">
-                {service.description}
-              </p>
-
-              {/* Subtle background hover flare */}
-              <div className="absolute inset-0 bg-linear-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-            </div>
-          ))}
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

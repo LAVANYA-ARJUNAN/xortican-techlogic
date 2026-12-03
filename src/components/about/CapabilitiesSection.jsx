@@ -1,76 +1,55 @@
-import React from 'react';
-
 const CapabilitiesSection = () => {
   const expertises = [
-    { id: "01", title: "Enterprise Software", tag: "Scalability" },
-    { id: "02", title: "Visual Storytelling", tag: "Creative" },
-    { id: "03", title: "AI Integration", tag: "Intelligence" },
-    { id: "04", title: "System Architecture", tag: "Foundation" },
+    { id: '01', title: 'Enterprise Software', tag: 'Scalability' },
+    { id: '02', title: 'Visual Storytelling', tag: 'Creative' },
+    { id: '03', title: 'AI Integration', tag: 'Intelligence' },
+    { id: '04', title: 'System Architecture', tag: 'Foundation' },
   ];
 
   return (
-    <section className="relative py-12 md:py-24 lg:py-20 bg-[#0a0a0a] text-white overflow-hidden">
-      
-      {/* Background Ambient Glow */}
-      <div className="absolute top-0 right-0 w-125 h-125 bg-green-500/3 blur-[150px] rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-        
+    <section className="relative py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
+      <div className="container">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-20 gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-8">
           <div className="max-w-2xl">
-            <h4 className="text-green-500 font-mono text-sm tracking-[0.5em] uppercase mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
               Expertise
-            </h4>
-           <h1 className="text-4xl md:text-6xl lg:text-4xl font-black uppercase tracking-tighter italic leading-[1]">
-  WE TURN COMPLEXITY
-  <span className="block mt-4">
-    <span className="text-gray-700">INTO COMPETITIVE</span> ADVANTAGE.
-  </span>
-</h1>
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+              We Turn Complexity{' '}
+              <span className="text-[#5279D9]">Into Competitive Advantage.</span>
+            </h2>
           </div>
-          <div className="pb-2">
-            <p className="text-gray-500 max-w-xs text-sm leading-relaxed uppercase tracking-widest font-bold">
+          <div className="pb-1">
+            <p className="text-[#667085] max-w-xs text-sm leading-relaxed">
               Engineering the standard for high-performance digital ecosystems.
             </p>
           </div>
         </div>
 
         {/* The List */}
-        <div className="border-t border-white/10">
+        <div className="divide-y divide-[#E8ECF3] border-y border-[#E8ECF3]">
           {expertises.map((item) => (
-            <div 
-              key={item.id} 
-              className="group relative border-b border-white/10 py-10 flex flex-col md:flex-row md:items-center justify-between cursor-pointer transition-all duration-700 hover:bg-white/2"
+            <div
+              key={item.id}
+              className="group relative py-8 px-4 md:px-6 flex flex-col md:flex-row md:items-center justify-between transition-colors duration-300 hover:bg-[#F7F9FC] rounded-xl"
             >
-              {/* Hover Side-Bar Accent */}
-              <div className="absolute left-0 top-0 w-0 h-full bg-green-500 transition-all duration-500 group-hover:w-1 z-10"></div>
-
-              <div className="flex items-center gap-8 z-20">
-                <span className="text-gray-700 font-mono text-xl group-hover:text-green-500 transition-colors duration-500">
+              <div className="flex items-center gap-6">
+                <span className="w-10 h-10 rounded-xl bg-[#EAF0FF] text-[#5279D9] font-bold text-sm flex items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
                   {item.id}
                 </span>
-                <h3 className="text-2xl md:text-2xl font-bold tracking-tight group-hover:translate-x-4 transition-transform duration-700 uppercase italic">
+                <h3 className="text-xl md:text-2xl font-bold text-[#202B45] group-hover:text-[#5279D9] transition-colors">
                   {item.title}
                 </h3>
               </div>
 
-              <div className="mt-4 md:mt-0 flex items-center gap-4 z-20 opacity-40 group-hover:opacity-100 transition-all duration-700">
-                <span className="px-4 py-1 rounded-full border border-white/20 text-[15px] uppercase font-bold tracking-widest">
+              <div className="mt-4 md:mt-0 flex items-center gap-4">
+                <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-semibold text-[#5279D9] uppercase tracking-wider group-hover:bg-[#EAF0FF]">
                   {item.tag}
                 </span>
-            
-                <div className="w-12 h-px bg-white/20 group-hover:w-24 group-hover:bg-green-500 transition-all duration-700"></div>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Footer Quote */}
-        <div className="mt-12 md:mt-20 text-center">
-          <h5 className="text-gray-500 text-lg md:text-xl font-light italic">
-            "Software is a tool, but <span className="text-white font-bold not-italic underline decoration-green-500/30 underline-offset-8">engineering is an art form.</span> We master both."
-          </h5>
         </div>
       </div>
     </section>

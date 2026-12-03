@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
@@ -16,167 +15,117 @@ const PortfolioGrid = () => {
   const visible = showAll ? filtered : filtered.slice(0, 6);
 
   return (
-    <section id="portfolio-work" className="py-16 md:py-24 bg-[#050505] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-
-        {/* Section Header */}
-        <div className="mb-16 md:mb-20 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-4"
-          >
+    <section id="portfolio-work" className="py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+      <div className="container">
+        <div className="mb-12 text-center">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
             Selected Works
-          </motion.h2>
-          <motion.h1
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="font-black text-white uppercase tracking-tight"
-          >
-            Projects That{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
-              Define
-            </span>{' '}
-            Us
-          </motion.h1>
+          </span>
+          <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
+            Projects That <span className="text-[#5279D9]">Define</span> Us
+          </h2>
         </div>
 
         {/* Filter Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 }}
-          className="flex flex-wrap justify-center gap-3 mb-14"
-        >
+        <div className="flex flex-wrap justify-center gap-2.5 mb-12">
           {FILTERS.map((filter) => (
             <button
               key={filter}
-              onClick={() => { setActiveFilter(filter); setShowAll(false); }}
-              className={`px-5 py-2 text-xs font-bold uppercase tracking-widest rounded-sm border transition-all duration-300 ${
+              type="button"
+              onClick={() => {
+                setActiveFilter(filter);
+                setShowAll(false);
+              }}
+              className={`px-5 py-2 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
                 activeFilter === filter
-                  ? 'bg-green-500 text-black border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.3)]'
-                  : 'bg-transparent text-gray-400 border-white/10 hover:border-green-500/50 hover:text-white'
+                  ? 'bg-[#5279D9] text-white border-[#5279D9]'
+                  : 'bg-white text-[#667085] border-[#E8ECF3] hover:border-[#5279D9]/40 hover:text-[#5279D9]'
               }`}
             >
               {filter}
             </button>
           ))}
-        </motion.div>
+        </div>
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {visible.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9, y: 40 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
-                onClick={() => navigate(`/portfolio/${project.slug}`)}
-                className="group relative bg-[#0C0C0C] border border-white/10 rounded-sm overflow-hidden hover:border-green-500/50 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)] transition-all duration-500 flex flex-col h-[480px] cursor-pointer"
-              >
-                {/* Image */}
-                <div className="relative w-full h-1/2 overflow-hidden">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                  />
+          {visible.map((project) => (
+            <div
+              key={project.id}
+              onClick={() => navigate(`/portfolio/${project.slug}`)}
+              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
+            >
+              <div className="relative w-full h-52 overflow-hidden shrink-0">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute top-4 left-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#5279D9] text-[10px] font-bold uppercase tracking-wider">
+                    {project.category}
+                  </span>
+                </div>
+                <div className="absolute top-4 right-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#667085] text-[10px] font-bold">
+                    {project.year}
+                  </span>
+                </div>
+              </div>
 
-                  {/* Category Badge */}
-                  <div className="absolute top-4 left-4 z-20">
-                    <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/50 backdrop-blur-md text-green-400 text-[10px] font-bold uppercase tracking-widest">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  {/* Year Badge */}
-                  <div className="absolute top-4 right-4 z-20">
-                    <span className="inline-block px-3 py-1 rounded-full border border-white/10 bg-black/50 backdrop-blur-md text-gray-400 text-[10px] font-bold uppercase tracking-widest">
-                      {project.year}
-                    </span>
-                  </div>
-
-                  {/* Result Overlay on Hover */}
-                  <div className="absolute bottom-0 left-0 right-0 z-20 p-4 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <div className="flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
-                      <span className="text-green-400 text-xs font-bold uppercase tracking-widest">
-                        {project.result}
-                      </span>
-                    </div>
-                  </div>
+              <div className="flex-1 p-7 flex flex-col justify-between bg-white">
+                <div>
+                  <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#5279D9] transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-3 mb-4">
+                    {project.description}
+                  </p>
                 </div>
 
-                {/* Content */}
-                <div className="relative h-1/2 p-8 flex flex-col justify-between bg-gradient-to-t from-[#0a0a0a] to-[#0C0C0C]">
-                  <div>
-                    <h3 className="text-xl font-black text-white mb-3 group-hover:text-green-400 transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
+                <div>
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-[11px] font-medium bg-[#F7F9FC] border border-[#E8ECF3] px-2.5 py-0.5 rounded-full text-[#667085]"
+                      >
+                        {t}
+                      </span>
+                    ))}
                   </div>
-
-                  {/* Tech Tags */}
-                  <div className="mt-4">
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-[10px] uppercase tracking-widest border border-white/10 px-2 py-0.5 rounded-full text-gray-500"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#5279D9]">{project.result}</span>
                     <Link
                       to={`/portfolio/${project.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-wider hover:text-green-400 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#5279D9] transition-colors"
                     >
-                      View Case Study
-                      <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      <span>Case Study</span>
+                      <span>→</span>
                     </Link>
                   </div>
-
-                  {/* Decorative Number */}
-                  <div className="absolute bottom-4 right-4 text-6xl font-black text-white/5 pointer-events-none group-hover:text-green-500/10 transition-colors duration-500">
-                    {String(index + 1).padStart(2, '0')}
-                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* Load More */}
         {!showAll && filtered.length > 6 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="mt-16 flex justify-center"
-          >
+          <div className="mt-14 flex justify-center">
             <button
+              type="button"
               onClick={() => setShowAll(true)}
-              className="px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-all duration-300 flex items-center gap-3"
+              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors flex items-center gap-2 cursor-pointer"
             >
-              Load More Projects
-              <span className="text-xl">↓</span>
+              <span>Load More Projects</span>
+              <span>↓</span>
             </button>
-          </motion.div>
+          </div>
         )}
 
         {filtered.length === 0 && (
-          <div className="text-center py-24 text-gray-600 text-sm uppercase tracking-widest">
+          <div className="text-center py-16 text-[#667085] text-sm">
             No projects in this category yet.
           </div>
         )}

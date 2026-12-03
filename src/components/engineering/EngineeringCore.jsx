@@ -1,81 +1,79 @@
-import React from 'react';
-
 const EngineeringCore = () => {
   const systems = [
     {
-      code: "XRT_01",
-      title: "Frontend Architecture",
-      tech: "React // Next.js // GSAP",
-      desc: "ENGINEERING SMOOTH, HIGH-FIDELITY INTERFACES WITH HARDWARE-ACCELERATED ANIMATIONS AND CLEAN COMPONENT LOGIC."
+      code: 'XRT_01',
+      title: 'Frontend Architecture',
+      tech: 'React · Next.js · GSAP',
+      desc: 'Engineering smooth, high-fidelity interfaces with hardware-accelerated animations and clean component logic.',
     },
     {
-      code: "XRT_02",
-      title: "Backend Core",
-      tech: "Node.js // Express // MongoDB",
-      desc: "ROBUST API DEVELOPMENT FEATURING SCALABLE DATABASE SCHEMAS AND SECURE DATA PIPELINES FOR GLOBAL TRAFFIC."
+      code: 'XRT_02',
+      title: 'Backend Core',
+      tech: 'Node.js · Express · MongoDB',
+      desc: 'Robust API development featuring scalable database schemas and secure data pipelines for global traffic.',
     },
     {
-      code: "XRT_03",
-      title: "Logic & Automation",
-      tech: "FastAPI // Python // LangGraph",
-      desc: "INTEGRATING INTELLIGENT WORKFLOWS AND AI MODULES TO AUTOMATE COMPLEX BUSINESS PROCESSES WITH PRECISION."
-    }
+      code: 'XRT_03',
+      title: 'Logic & Automation',
+      tech: 'FastAPI · Python · LangGraph',
+      desc: 'Integrating intelligent workflows and AI modules to automate complex business processes with precision.',
+    },
   ];
 
   return (
-    <section className="bg-[#030303] py-12 px-6 md:px-10 relative overflow-hidden">
-      {/* Background Grid Accent */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none" 
-           style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '40px 40px' }}>
-      </div>
-      <div className="container mx-auto relative z-10">
+    <section className="bg-[#F7F9FC] py-16 md:py-24 border-y border-[#E8ECF3] relative overflow-hidden">
+      <div className="container relative z-10">
         {/* Section Header */}
-        <div className="max-w-6xl mb-24">
-          <p className="text-green-500 font-mono text-xs tracking-[0.5em] uppercase mb-4">Architecture.v2</p>
-          <h2 className=" text-4xl font-black text-white uppercase tracking-tighter leading-none mb-2">
-            Building The <br /> <span className="text-gray-600">Infrastructure.</span>
+        <div className="max-w-3xl mb-14">
+          <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            Core Architecture
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-4">
+            Building The <span className="text-[#5279D9]">Infrastructure</span>
           </h2>
-          <div className="h-1 w-20 bg-green-600"></div>
+          <div className="h-1 w-16 bg-[#5279D9] rounded-full" />
         </div>
 
         {/* System Rows */}
-        <div className="space-y-0">
+        <div className="space-y-4">
           {systems.map((sys, index) => (
-            <div key={index} className="group border-t border-white/5 py-12 flex flex-col md:flex-row gap-8 items-start transition-all hover:bg-white/2">
+            <div
+              key={index}
+              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center shadow-xs hover:border-[#5279D9]/50 hover:shadow-md transition-all"
+            >
               {/* Technical Code */}
-              <div className="w-32">
-                <span className="text-green-600 font-mono text-xs font-bold tracking-widest">{sys.code}</span>
+              <div className="shrink-0">
+                <span className="px-3.5 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold tracking-wider">
+                  {sys.code}
+                </span>
               </div>
 
               {/* Title & Tech Stack */}
               <div className="md:w-1/3">
-                <h3 className="text-2xl font-bold text-white uppercase tracking-widest mb-2 group-hover:text-green-400 transition-colors">
+                <h3 className="text-xl font-bold text-[#202B45] mb-1 group-hover:text-[#5279D9] transition-colors">
                   {sys.title}
                 </h3>
-                <p className="text-green-500/60 font-mono text-[10px] uppercase tracking-widest">
+                <p className="text-[#5279D9] text-xs font-semibold tracking-wider">
                   {sys.tech}
                 </p>
               </div>
 
               {/* Description */}
               <div className="md:w-1/2">
-                <p className="text-gray-500 text-xs md:text-sm uppercase tracking-[0.2em] leading-loose">
+                <p className="text-[#667085] text-sm leading-relaxed">
                   {sys.desc}
                 </p>
               </div>
 
               {/* Status Indicator */}
               <div className="ml-auto hidden lg:block">
-                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-green-600 transition-all">
-                   <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
+                <div className="w-10 h-10 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] flex items-center justify-center group-hover:border-[#5279D9] group-hover:bg-[#EAF0FF] transition-all">
+                  <div className="w-2 h-2 bg-[#5279D9] rounded-full" />
                 </div>
               </div>
             </div>
           ))}
         </div>
-
-        {/* Closing Border */}
-        <div className="border-t border-white/5"></div>
       </div>
     </section>
   );

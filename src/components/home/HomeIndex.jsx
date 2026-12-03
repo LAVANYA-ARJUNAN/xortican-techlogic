@@ -1,4 +1,3 @@
-import React from 'react'
 import HomeHero from './HomeHero'
 import DynamicServiceHero from './DynamicServiceHero'
 import ProcessSection from './ProcessSection'

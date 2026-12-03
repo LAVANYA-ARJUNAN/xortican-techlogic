@@ -1,58 +1,60 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Hero from "../../assets/strategy/main-hero.jpg"
-
+import Hero from '../../assets/strategy/main-hero.jpg';
 
 const StrategyHero = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
-    <section className="relative h-[95vh] w-full flex items-center justify-center overflow-hidden bg-black">
-      {/* Background Video Container */}
-      <div className="absolute inset-0 z-0">
-        <img src={Hero} className='w-full h-full object-cover object-center ' alt="" />
-        {/* Dark Overlay - Matches your professional dark mode theme */}
-        <div className="absolute inset-0 bg-black/65"></div>
-      </div>
+    <section className="relative py-20 md:py-28 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
+      {/* Soft Light-Blue Background Shapes */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#EAF0FF]/60 rounded-full opacity-60 pointer-events-none" />
 
-      {/* Hero Content */}
-      <div className="relative z-10 container mx-auto px-6 md:px-8 lg:px-0 text-center">
-        {/* Small Tagline - Matching your clean UI architecture */}
-        <p className="text-green-500 font-medium tracking-[0.3em] uppercase text-sm mb-4">
-          Strategic Framework
-        </p>
+      <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left Content */}
+        <div className="lg:col-span-7 text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-5">
+            Strategic Framework
+          </div>
 
-        {/* Main Heading - Uppercase and Bold to match Home/About */}
-        <h1 className=" lg:text-8xl font-black text-white uppercase tracking-tighter leading-none mb-8">
-          Defining The <br /> 
-          <span className="text-transparent bg-clip-text bg-linear-to-b from-white to-gray-500">
-            Digital Edge
-          </span>
-        </h1>
-        
-        {/* Subtext - Clean and professional */}
-        <p className="max-w-2xl mx-auto text-gray-400 text-base md:text-lg uppercase tracking-widest leading-relaxed mb-12">
-          Architecting scalable solutions with <br className="hidden md:block" /> 
-          precision engineering and market logic.
-        </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
+            Defining The <span className="text-[#5279D9]">Digital Edge</span>
+          </h1>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 px-4 md:px-0">
-          <button className="w-full cursor-pointer sm:w-auto px-10 py-4 bg-white text-black text-xs font-bold uppercase tracking-[0.2em] hover:bg-green-600 hover:text-white transition-all duration-500">
-            View Methodology
-          </button>
-          
-          <button 
-            onClick={() => navigate("/contact")} 
-            className="w-full sm:w-auto cursor-pointer px-10 py-4 border border-white/30 text-white text-xs font-bold uppercase tracking-[0.2em] hover:border-white transition-all duration-500 backdrop-blur-sm"
-          >
-            Contact Expert
-          </button>
+          <p className="max-w-xl mx-auto lg:mx-0 text-[#667085] text-base md:text-lg leading-relaxed mb-9">
+            Architecting scalable solutions with precision engineering and market logic.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/solutions')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-sm font-semibold rounded-full shadow-sm transition-all cursor-pointer"
+            >
+              View Methodology →
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EAF0FF] border border-[#E8ECF3] text-[#202B45] text-sm font-semibold rounded-full transition-all cursor-pointer"
+            >
+              Contact Expert
+            </button>
+          </div>
+        </div>
+
+        {/* Right Visual */}
+        <div className="lg:col-span-5">
+          <div className="relative rounded-3xl overflow-hidden border border-[#E8ECF3] shadow-lg bg-[#F7F9FC] aspect-[4/3]">
+            <img
+              src={Hero}
+              className="w-full h-full object-cover object-center"
+              alt="Xortican Strategic Framework"
+            />
+          </div>
         </div>
       </div>
-
-      {/* Bottom Mask - Blends video into the next section */}
-      <div className="absolute bottom-0 left-0 w-full h-40 bg-linear-to-t from-black to-transparent z-10"></div>
     </section>
   );
 };

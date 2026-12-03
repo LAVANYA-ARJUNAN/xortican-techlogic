@@ -1,4 +1,3 @@
-import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import HomeIndex from '../components/home/HomeIndex';
 import CareerIndex from '../components/career/CareerIndex';

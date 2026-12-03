@@ -2,67 +2,96 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #0a0a0a; /* Match your nav bg */
+  background-color: #FFFFFF;
+  color: #667085;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: clip;
 }
 
 @layer base {
-
   h1 {
-    @apply xl:text-6xl lg:text-5xl md:text-4xl text-3xl font-bold;
-    font-family: var(--font-inter);
+    @apply xl:text-6xl lg:text-5xl md:text-4xl text-3xl font-bold text-[#202B45];
   }
 
   h2 {
-    @apply xl:text-5xl lg:text-4xl md:text-3xl text-2xl font-bold;
-    font-family: var(--font-inter);
+    @apply xl:text-5xl lg:text-4xl md:text-3xl text-2xl font-bold text-[#202B45];
   }
 
   h3 {
-    @apply xl:text-4xl lg:text-3xl md:text-2xl text-xl font-semibold;
-    font-family: var(--font-inter);
+    @apply xl:text-4xl lg:text-3xl md:text-2xl text-xl font-semibold text-[#202B45];
   }
 
   h4 {
-    @apply xl:text-3xl lg:text-2xl md:text-xl text-lg font-semibold;
-    font-family: var(--font-inter);
+    @apply xl:text-3xl lg:text-2xl md:text-xl text-lg font-semibold text-[#202B45];
   }
 
   h5 {
-    @apply xl:text-2xl lg:text-xl md:text-lg text-base font-medium;
-    font-family: var(--font-inter);
+    @apply xl:text-2xl lg:text-xl md:text-lg text-base font-medium text-[#202B45];
   }
 
   h6 {
-    @apply xl:text-xl lg:text-lg md:text-base text-sm font-medium;
-    font-family: var(--font-inter);
+    @apply xl:text-xl lg:text-lg md:text-base text-sm font-medium text-[#667085];
   }
 
   p {
     @apply text-base md:text-lg font-normal;
-    font-family: var(--font-inter);
   }
-
-  
-
 }
 
 @theme {
-  /* Your existing colors */
-  --color-black-100: oklch(11.29% 0.003 196.76);
-
-  /* Add your new stroke variable here */
-  --color-stroke-white: rgba(255, 255, 255, 0.3);
+  --color-primary-blue: #5279D9;
+  --color-light-blue: #EAF0FF;
+  --color-deep-navy: #202B45;
+  --color-body-grey: #667085;
+  --color-border-soft: #E8ECF3;
+  --color-surface-alt: #F7F9FC;
 }
 
 @layer utilities {
   .stroke-text {
-    /* Use the variable you just defined above */
-    -webkit-text-stroke: 1px var(--color-stroke-white);
-    color: transparent;
+    color: #5279D9;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 481px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    padding-left: 64px;
+    padding-right: 64px;
   }
 }

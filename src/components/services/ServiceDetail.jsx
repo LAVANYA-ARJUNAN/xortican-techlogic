@@ -1,189 +1,181 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { subServicesContent } from '../../data/servicesData';
-import { motion } from 'framer-motion';
+import HeroIllustration from '../../assets/home/hero-illustration.jpg';
 
 const ServiceDetail = () => {
   const { serviceSlug } = useParams();
+  const navigate = useNavigate();
   const content = subServicesContent[serviceSlug];
 
   if (!content) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#0a0a0a] text-white font-mono uppercase tracking-tighter">
-        <h1 className="border-l-2 border-green-500 pl-4 animate-pulse">Service Not Found</h1>
+      <div className="min-h-[70vh] flex items-center justify-center bg-white text-[#202B45] px-6">
+        <div className="text-center space-y-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest">
+            404
+          </span>
+          <h1 className="text-3xl font-bold text-[#202B45]">Service Not Found</h1>
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="px-7 py-3 bg-[#5279D9] text-white rounded-full text-sm font-semibold hover:bg-[#3F66C5] transition-colors cursor-pointer"
+          >
+            Back to Home
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen text-white selection:bg-green-500 selection:text-black">
+    <div className="bg-white min-h-screen text-[#667085]">
+      {/* 1. HERO SECTION */}
+      <section className="relative bg-white py-16 md:py-24 border-b border-[#E8ECF3] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#EAF0FF] opacity-75 pointer-events-none"
+        />
 
-      {/* 1. ULTRA HERO SECTION */}
-<section className="-mt-20 py-12 md:py-40 px-6 md:px-8 lg:px-0 max-w-7xl mx-auto">
-          <motion.div
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.5 }}
-          className="absolute inset-0 z-0"
-        >
-          <video
-            autoPlay loop muted playsInline
-            key={content.videoSrc}
-            poster={content.poster}
-            className="w-full h-full object-cover opacity-60"
-          >
-            <source src={content.videoSrc} type="video/mp4" />
-          </video>
-        </motion.div>
+        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] font-bold uppercase tracking-widest text-xs mb-6">
+              {content.subtitle}
+            </span>
 
-        <div className="absolute inset-0 z-10 bg-linear-to-b from-transparent via-[#0a0a0a]/40 to-[#0a0a0a]"></div>
-        <div className="absolute inset-0 z-10 bg-linear-to-r from-[#0a0a0a] via-transparent to-transparent opacity-80"></div>
-
-        <div className="relative z-20 px-6 md:px-8 lg:px-0 mx-auto w-full max-w-7xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col items-center"
-          >
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <span className="h-px w-12 bg-green-500"></span>
-              <span className="text-green-500 font-bold uppercase tracking-[0.4em] text-xs">
-                {content.subtitle}
-              </span>
-            </div>
-
-            <h1 className="lg:text-8xl font-black mb-8 tracking-tight leading-[0.9] uppercase italic">
-              {content.title.split(' ')[0]} <br />
-              <span className="text-transparent stroke-text">{content.title.split(' ')[1]}</span>
+            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight mb-6">
+              {content.title.split(' ')[0]}{' '}
+              <span className="text-[#5279D9]">{content.title.split(' ').slice(1).join(' ')}</span>
             </h1>
 
-            <p className="text-gray-400 max-w-xl mx-auto leading-relaxed font-light text-lg">
+            <p className="text-[#667085] max-w-xl leading-relaxed text-base md:text-lg mb-8">
               {content.description}
             </p>
-          </motion.div>
-        </div>
 
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-30 left-1/2 -translate-x-1/2 z-20 text-gray-500 text-xs tracking-widest uppercase rotate-90 origin-left"
-        >
-          Scroll →
-        </motion.div>
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="px-8 py-3.5 bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] cursor-pointer"
+            >
+              Start a Project →
+            </button>
+          </div>
+
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(82,121,217,0.16)] p-3 sm:p-4 overflow-hidden">
+              <img
+                src={HeroIllustration}
+                alt={content.title}
+                className="w-full h-auto rounded-2xl object-cover"
+              />
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 2. BENTO-STYLE CONTENT SECTION */}
-      <section className="py-12 md:py-10 px-6 md:px-8 lg:px-0 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container grid lg:grid-cols-12 gap-12 items-start">
           {/* Left Side: Overview */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5"
-          >
-<h2 className="text-3xl md:text-4xl lg:text-3xl xl:text-4xl font-bold mb-8 leading-tight">
-  Crafting digital <br /> excellence.
-</h2>            <p className="text-gray-400 leading-relaxed mb-8">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] mb-6 leading-tight">
+              Crafting Digital <span className="text-[#5279D9]">Excellence.</span>
+            </h2>
+            <p className="text-[#667085] leading-relaxed mb-8 text-base">
               {content.details}
             </p>
-            <div className="p-6 border border-gray-800 bg-white/5 backdrop-blur-sm rounded-sm">
-              <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">Primary Stack</p>
-              <p className="text-xl font-mono text-green-500">{content.primaryStack}</p>
+            <div className="p-6 border border-[#E8ECF3] bg-white rounded-2xl shadow-xs">
+              <p className="text-xs text-[#667085] font-bold uppercase tracking-widest mb-2">
+                Primary Stack
+              </p>
+              <p className="text-lg font-bold text-[#5279D9]">{content.primaryStack}</p>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Side: Capabilities Grid - Dynamically Passed Data */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          {/* Right Side: Capabilities Grid */}
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
             {content.features?.map((feature, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5, borderColor: '#22c55e' }}
-                className="group p-8 border border-gray-800 bg-[#0d0d0d] transition-all duration-300 flex flex-col justify-between min-h-62.5"
+                className="group p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-green-500 text-xs font-mono mb-6 block">0{index + 1} //</span>
-                  <h5 className=" font-bold mb-4 uppercase tracking-tighter">{feature.name}</h5>
-                  <p className="text-gray-500 text-sm leading-relaxed group-hover:text-gray-300 transition-colors">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold mb-5">
+                    0{index + 1}
+                  </span>
+                  <h5 className="text-lg font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                    {feature.name}
+                  </h5>
+                  <p className="text-[#667085] text-sm leading-relaxed">
                     {feature.desc}
                   </p>
                 </div>
-                <div className="h-1 w-0 bg-green-500 group-hover:w-full transition-all duration-500 mt-6"></div>
-              </motion.div>
+              </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* NEW PREMIUM PILLARS SECTION */}
-      <section className=" px-6 md:px-8 lg:px-0 bg-linear-to-b from-[#0a0a0a] to-[#0d0d0d]">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between md:items-end mb-20 gap-6">
+      {/* 3. CORE PHILOSOPHY & PILLARS */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="flex flex-col md:flex-row justify-between md:items-end mb-14 gap-6">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono text-green-500 uppercase tracking-[0.5em] mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
                 {content.philosophy?.tag || 'Core Philosophy'}
-              </p>
-              <h2 className="text-4xl md:text-6xl font-bold uppercase tracking-tighter leading-tight">
-                {content.philosophy?.title} <br />
-                <span className="stroke-text">{content.philosophy?.titleStroke}</span>
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+                {content.philosophy?.title}{' '}
+                <span className="text-[#5279D9]">{content.philosophy?.titleStroke}</span>
               </h2>
             </div>
-            <p className="text-gray-500 max-w-xs text-sm border-l border-gray-800 pl-6 leading-relaxed">
+            <p className="text-[#667085] max-w-xs text-sm border-l-2 border-[#E8ECF3] pl-6 leading-relaxed">
               {content.philosophy?.sidebar}
             </p>
           </div>
 
-          {/* Interactive Vertical Pillar Layout */}
-          <div className="grid md:grid-cols-3 border-y border-gray-900">
+          <div className="grid md:grid-cols-3 gap-6">
             {content.pillars?.map((pillar, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="group relative p-12 border-x border-transparent hover:border-gray-800 transition-all duration-500 cursor-default"
+                className="group p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300"
               >
-
-                <div className="relative z-10">
-                  <span className="inline-block px-3 py-1 border border-green-500/30 text-[10px] text-green-500 font-mono uppercase mb-6 rounded-full">
-                    {pillar.tag}
-                  </span>
-                  <h4 className=" font-bold uppercase mb-6 group-hover:text-green-500 transition-colors">
-                    {pillar.title}
-                  </h4>
-                  <p className="text-gray-500 leading-relaxed group-hover:text-gray-300 transition-colors">
-                    {pillar.desc}
-                  </p>
-                </div>
-
-                {/* Bottom Hover Line */}
-                <div className="absolute bottom-0 left-0 h-1 w-0 bg-green-500 group-hover:w-full transition-all duration-700"></div>
-              </motion.div>
+                <span className="inline-block px-3.5 py-1 bg-[#EAF0FF] text-xs text-[#5279D9] font-semibold uppercase mb-5 rounded-full">
+                  {pillar.tag}
+                </span>
+                <h4 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                  {pillar.title}
+                </h4>
+                <p className="text-[#667085] text-sm leading-relaxed">
+                  {pillar.desc}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. CTA SECTION */}
-      <section className="py-12 border-t border-gray-900 mx-6 md:mx-20">
-        <div className="max-w-2l mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
-<h2 className="text-3xl md:text-4xl lg:text-4xl font-bold italic uppercase tracking-tighter">
-  Ready to <br className="hidden lg:block" /> build?
-</h2>         <button className="group relative cursor-pointer px-8 py-4 bg-green-500 text-black text-sm font-bold uppercase tracking-wide overflow-hidden transition-transform active:scale-95 rounded-md">
-  <span className="relative z-10">Start Project →</span>
-  <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-</button>
+      {/* 4. CTA SECTION */}
+      <section className="py-16 bg-[#F7F9FC]">
+        <div className="container">
+          <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left shadow-sm">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] tracking-tight">
+                Ready to <span className="text-[#5279D9]">Build?</span>
+              </h2>
+              <p className="text-[#667085] text-sm md:text-base mt-2">
+                Let&apos;s discuss how our {content.title.toLowerCase()} team can accelerate your roadmap.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="cursor-pointer px-8 py-3.5 bg-[#5279D9] text-white text-sm font-semibold rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] shrink-0"
+            >
+              Start Project →
+            </button>
+          </div>
         </div>
       </section>
-
     </div>
   );
 };

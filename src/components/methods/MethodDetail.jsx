@@ -1,94 +1,79 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { methodsContent } from '../../data/methodsData';
-import { motion } from 'framer-motion';
 
 const MethodDetail = () => {
   const { methodSlug } = useParams();
+  const navigate = useNavigate();
   const content = methodsContent[methodSlug];
 
-  // Fix for the "Black Screen" - check if content exists
   if (!content) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#0a0a0a] text-white">
-        <h1 className="font-mono text-xs uppercase tracking-widest animate-pulse">
-          Method ID: "{methodSlug}" Not Found
+      <div className="min-h-[70vh] flex flex-col items-center justify-center bg-white text-[#202B45] px-6 text-center">
+        <h1 className="text-2xl font-bold mb-4">
+          Method &ldquo;{methodSlug}&rdquo; Not Found
         </h1>
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="px-6 py-2.5 bg-[#5279D9] text-white rounded-full text-sm font-semibold hover:bg-[#3F66C5] cursor-pointer"
+        >
+          Back to Home
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen text-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 lg:flex gap-20">
-        
+    <div className="bg-white min-h-screen text-[#667085] py-16 md:py-24">
+      <div className="container lg:flex gap-16">
         {/* LEFT SIDE: Sticky Title Area */}
-        <div className="lg:w-1/2 lg:h-screen lg:sticky lg:top-0 flex flex-col justify-center py-20">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-green-500 font-mono text-xs tracking-[0.6em] uppercase mb-4 block">
-              {content.subtitle}
+        <div className="lg:w-1/2 lg:sticky lg:top-28 lg:self-start pb-12 lg:pb-0">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+            {content.subtitle}
+          </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#202B45] tracking-tight leading-[1.1] mb-6">
+            {content.title.split(' ')[0]}{' '}
+            <span className="text-[#5279D9]">
+              {content.title.split(' ').slice(1).join(' ')}
             </span>
-            <h1 className="lg:text-8xl font-black uppercase tracking-tighter leading-[0.85] mb-8">
-              {content.title.split(' ')[0]} <br/>
-              <span className="text-transparent stroke-text" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.3)' }}>
-                {content.title.split(' ')[1] || ""}
-              </span>
-            </h1>
-            <p className="text-gray-500 text-lg max-w-md leading-relaxed font-light">
-              {content.description}
-            </p>
-            
-            {/* Minimalist Decoration */}
-            <div className="mt-12 flex items-center gap-4">
-               <div className="h-px w-20 bg-green-500"></div>
-               <span className="text-[10px] font-mono text-gray-600 uppercase tracking-widest">Core Methodology</span>
-            </div>
-          </motion.div>
+          </h1>
+          <p className="text-[#667085] text-base md:text-lg max-w-md leading-relaxed">
+            {content.description}
+          </p>
+
+          <div className="mt-10 flex items-center gap-4">
+            <div className="h-0.5 w-16 bg-[#5279D9] rounded-full"></div>
+            <span className="text-xs font-bold text-[#667085] uppercase tracking-widest">
+              Core Methodology
+            </span>
+          </div>
         </div>
 
-        {/* RIGHT SIDE: Scrolling Process Stages */}
-        <div className="lg:w-1/2 py-20 space-y-24">
+        {/* RIGHT SIDE: Process Stages */}
+        <div className="lg:w-1/2 space-y-6">
           {content.steps.map((step, index) => (
-            <motion.div 
+            <div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              className="relative pl-12 border-l border-gray-900 group"
+              className="group p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300"
             >
-              {/* Animated Line Indicator */}
-              <div className="absolute -left-px top-0 h-0 group-hover:h-full w-0.5 bg-green-500 transition-all duration-700 ease-in-out"></div>
-              
-              <span className="text-6xl font-black text-white/5 absolute -left-6 -top-6 select-none group-hover:text-green-500/10 transition-colors">
-                {step.num}
-              </span>
+              <div className="flex items-center justify-between mb-4">
+                <span className="px-3.5 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold">
+                  {step.num}
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#5279D9]" />
+              </div>
 
-              <h3 className=" font-bold uppercase tracking-tight mb-4 flex items-center gap-3">
+              <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
                 {step.label}
-                <span className="h-px w-0 group-hover:w-8 bg-green-500 transition-all duration-500"></span>
               </h3>
-              
-              <p className="text-gray-400 leading-relaxed text-md max-w-sm group-hover:text-gray-300 transition-colors">
+
+              <p className="text-[#667085] leading-relaxed text-sm md:text-base">
                 {step.text}
               </p>
-
-              {/* Status "Tag" */}
-              <div className="mt-6 flex gap-2">
-                 <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-                 <span className="text-[9px] font-mono text-gray-600 uppercase tracking-tighter">System Ready</span>
-              </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-
       </div>
-      
-      {/* Background Subtle Gradient */}
-      <div className="fixed top-0 right-0 w-125 h-125 bg-green-500/5 blur-[120px] pointer-events-none z-0"></div>
     </div>
   );
 };

@@ -28,32 +28,19 @@ const CareerIndex = () => {
   };
 
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-green-500 selection:text-black">
-      {/* 1. Hero Section */}
-      <CareerHero 
-        onExploreRoles={() => scrollToSection('open-roles')} 
+    <main className="bg-white min-h-screen text-[#667085]">
+      <CareerHero
+        onExploreRoles={() => scrollToSection('open-roles')}
         onPitchProfile={() => scrollToSection('apply-form')}
       />
-
-      {/* 2. Culture & Engineering Ethos */}
       <CareerValues />
-
-      {/* 3. Perks & Benefits Bento Grid */}
       <CareerPerks />
-
-      {/* 4. Active Requisitions & Role Specs Modal */}
       <CareerJobListings onSelectJobToApply={handleSelectJobToApply} />
-
-      {/* 5. Recruitment Journey */}
       <CareerProcess />
-
-      {/* 6. Direct Application Portal */}
       <CareerApplicationForm
         selectedPosition={selectedPosition}
         onPositionChange={setSelectedPosition}
       />
-
-      {/* 7. Speculative Pitch CTA */}
       <CareerCTA onGeneralApply={handleGeneralApply} />
     </main>
   );

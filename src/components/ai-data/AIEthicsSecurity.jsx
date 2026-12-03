@@ -1,94 +1,90 @@
-import React from 'react';
 import { ShieldCheck, Lock, EyeOff, Scale } from 'lucide-react';
 
 const AIEthicsSecurity = () => {
   const protocols = [
     {
       icon: <ShieldCheck size={20} />,
-      title: "Data Sovereignty",
-      desc: "YOUR DATA REMAINS YOURS. WE IMPLEMENT LOCALIZED TRAINING ENVIRONMENTS ENSURING ZERO LEAKAGE TO PUBLIC LLMS.",
-      status: "Active_Protection"
+      title: 'Data Sovereignty',
+      desc: 'Your data remains yours. We implement localized training environments ensuring zero leakage to public LLMs.',
+      status: 'Active Protection',
     },
     {
       icon: <Scale size={20} />,
-      title: "Algorithmic Bias Audit",
-      desc: "CONTINUOUS MONITORING OF NEURAL OUTPUTS TO IDENTIFY AND NEUTRALIZE COGNITIVE BIAS IN DECISION-MAKING.",
-      status: "Neutral_Bias"
+      title: 'Algorithmic Bias Audit',
+      desc: 'Continuous monitoring of neural outputs to identify and neutralize bias in decision-making.',
+      status: 'Neutral Bias',
     },
     {
       icon: <Lock size={20} />,
-      title: "End-to-End Encryption",
-      desc: "MILITARY-GRADE AES-256 ENCRYPTION FOR DATA AT REST AND IN TRANSIT ACROSS ALL INTELLIGENCE NODES.",
-      status: "AES_256_Standard"
+      title: 'End-to-End Encryption',
+      desc: 'Enterprise-grade AES-256 encryption for data at rest and in transit across all intelligence nodes.',
+      status: 'AES 256 Standard',
     },
     {
       icon: <EyeOff size={20} />,
-      title: "Anonymization Engines",
-      desc: "AUTOMATED PII SCRUBBING BEFORE DATA ENTERS THE TRAINING PIPELINE TO ENSURE ABSOLUTE PRIVACY.",
-      status: "PII_Cleared"
-    }
+      title: 'Anonymization Engines',
+      desc: 'Automated PII scrubbing before data enters the training pipeline to ensure complete privacy.',
+      status: 'PII Cleared',
+    },
   ];
 
   return (
-    <section className="bg-black  px-6 md:px-8 lg:px-0 relative overflow-hidden">
-      {/* Background Grid - Very faint */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-           style={{ backgroundImage: 'radial-gradient(#6366f1 1px, transparent 1px)', backgroundSize: '40px 40px' }}>
-      </div>
-
-      <div className="container mx-auto relative z-10">
-        
-        {/* Header - Centered and Borderless */}
-        <div className="max-w-4xl mx-auto text-center mb-32">
-          <p className="text-green-500 font-mono text-[10px] tracking-[0.6em] uppercase mb-6">Security_Verification</p>
-          <h2 className=" font-black text-white uppercase tracking-tighter leading-none mb-10">
-            Ethics <span className="text-green-600">&</span> Integrity.
+    <section className="bg-white py-16 md:py-24 relative overflow-hidden border-b border-[#E8ECF3]">
+      <div className="container relative z-10">
+        {/* Header */}
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            Security Verification
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-5">
+            Ethics <span className="text-[#5279D9]">&amp; Integrity.</span>
           </h2>
-          <div className="h-px w-24 bg-green-600/50 mx-auto mb-10"></div>
-          <p className="text-gray-500 text-xs md:text-sm leading-relaxed tracking-[0.3em] uppercase max-w-2xl mx-auto">
+          <div className="h-1 w-16 bg-[#5279D9] rounded-full mx-auto mb-6" />
+          <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
             Artificial Intelligence is only as powerful as the trust behind it. We architect systems that are transparent and secure.
           </p>
         </div>
 
-        {/* Protocol List - No Boxes, Just Lines and Space */}
-        <div className="max-w-5xl mx-auto">
+        {/* Protocol List */}
+        <div className="max-w-5xl mx-auto space-y-4">
           {protocols.map((item, i) => (
-            <div key={i} className="group flex flex-col md:flex-row gap-8 py-16 border-t border-white/5 items-start transition-all duration-500 hover:bg-white/1">
-              
+            <div
+              key={i}
+              className="group bg-[#F7F9FC] hover:bg-white border border-[#E8ECF3] hover:border-[#5279D9]/50 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center transition-all duration-300 shadow-xs hover:shadow-md"
+            >
               {/* Left Side: Meta Info */}
-              <div className="w-full md:w-1/4 flex flex-col gap-4">
-                <div className="flex items-center gap-3 text-green-500">
+              <div className="w-full md:w-1/4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EAF0FF] text-[#5279D9] flex items-center justify-center shrink-0 group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
                   {item.icon}
-                  <span className="font-mono text-[10px] tracking-widest uppercase">{item.status}</span>
                 </div>
-                <span className="text-white/10 font-black text-4xl">0{i + 1}</span>
+                <div>
+                  <span className="text-xs font-semibold text-[#5279D9] block">{item.status}</span>
+                  <span className="text-xs font-bold text-[#667085]">0{i + 1}</span>
+                </div>
               </div>
 
               {/* Center Side: Title */}
               <div className="w-full md:w-1/4">
-                <h5 className=" font-bold text-white uppercase tracking-tight group-hover:text-green-400 transition-colors">
+                <h5 className="text-lg font-bold text-[#202B45] group-hover:text-[#5279D9] transition-colors">
                   {item.title}
                 </h5>
               </div>
 
               {/* Right Side: Description */}
               <div className="w-full md:w-2/4">
-                <p className="text-gray-500 text-xs md:text-sm leading-loose tracking-widest uppercase group-hover:text-gray-300 transition-colors">
+                <p className="text-[#667085] text-sm leading-relaxed">
                   {item.desc}
                 </p>
               </div>
-
             </div>
           ))}
-          {/* Final closing line */}
-          <div className="border-t border-white/5 w-full"></div>
         </div>
 
         {/* Bottom Compliance Metadata */}
-        <div className="mt-24 flex justify-center gap-12 opacity-20">
-          <span className="text-[9px] text-white font-mono uppercase tracking-[0.4em]">GDPR_READY</span>
-          <span className="text-[9px] text-white font-mono uppercase tracking-[0.4em]">SOC2_AUDITED</span>
-          <span className="text-[9px] text-white font-mono uppercase tracking-[0.4em]">ISO_27001</span>
+        <div className="mt-12 flex flex-wrap justify-center gap-6 text-xs font-semibold text-[#667085]">
+          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">GDPR Ready</span>
+          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">SOC2 Audited</span>
+          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">ISO 27001</span>
         </div>
       </div>
     </section>

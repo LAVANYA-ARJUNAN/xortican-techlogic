@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   technologiesBySlug,
   techCategoriesById,
@@ -46,16 +45,14 @@ const TechnologiesPage = () => {
 
   if (selectedTechnology) {
     return (
-      <section className="w-full min-h-screen bg-[#050505] text-white py-14 md:py-20 px-6 md:px-10 overflow-x-hidden selection:bg-green-500 selection:text-black">
-        <div className="max-w-5xl mx-auto">
-          <AnimatePresence mode="wait">
-            <TechnologyDetail
-              key={selectedTechnology.slug}
-              technology={selectedTechnology}
-              onSelectTechnology={handleSelectTechnology}
-              onBackToAll={handleBackToAll}
-            />
-          </AnimatePresence>
+      <section className="w-full min-h-screen bg-white text-[#667085] py-14 md:py-20 overflow-x-hidden">
+        <div className="container">
+          <TechnologyDetail
+            key={selectedTechnology.slug}
+            technology={selectedTechnology}
+            onSelectTechnology={handleSelectTechnology}
+            onBackToAll={handleBackToAll}
+          />
         </div>
       </section>
     );
@@ -63,46 +60,36 @@ const TechnologiesPage = () => {
 
   if (selectedCategory) {
     return (
-      <section className="w-full min-h-screen bg-[#050505] text-white py-14 md:py-20 px-6 md:px-10 overflow-x-hidden selection:bg-green-500 selection:text-black">
-        <motion.div
-          key={selectedCategory.id}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-6xl mx-auto"
-        >
-          {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-white/10">
+      <section className="w-full min-h-screen bg-white text-[#667085] py-14 md:py-20 overflow-x-hidden">
+        <div className="container">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-[#E8ECF3]">
             <Link
               to="/technologies"
               onClick={handleBackToAll}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-300 hover:text-green-400 transition-colors duration-200"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#202B45] hover:text-[#5279D9] transition-colors"
             >
               <span aria-hidden="true">←</span>
               <span>Back to Technologies</span>
             </Link>
 
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-[10px] font-bold uppercase tracking-widest">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-semibold">
               {selectedCategory.number} — {selectedCategory.label}
             </span>
           </div>
 
-          {/* Category Heading & Description */}
           <div className="mb-12">
-            <p className="text-green-500 font-mono text-[10px] tracking-[0.4em] uppercase mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
               Category Stack
-            </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
               {selectedCategory.title}
-              <span className="text-green-500">.</span>
+              <span className="text-[#5279D9]">.</span>
             </h1>
-            <p className="text-gray-300 text-base lg:text-lg leading-relaxed max-w-3xl">
+            <p className="text-[#667085] text-base lg:text-lg leading-relaxed max-w-3xl">
               {selectedCategory.description}
             </p>
           </div>
 
-          {/* Filtered Technologies in Selected Category */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {selectedCategory.techs.map((techName) => {
               const slug = slugByTechName[techName];
@@ -112,29 +99,29 @@ const TechnologiesPage = () => {
               return (
                 <div
                   key={tech.slug}
-                  className="p-7 bg-[#0a0a0a] border border-white/10 rounded-sm hover:border-green-500/40 transition-colors duration-300 flex flex-col justify-between"
+                  className="p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <h2 className="text-xl font-bold text-white">{tech.name}</h2>
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-green-400">
+                      <h2 className="text-xl font-bold text-[#202B45]">{tech.name}</h2>
+                      <span className="px-3 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-[11px] font-semibold">
                         {selectedCategory.label}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-400 leading-relaxed mb-4">
+                    <p className="text-sm text-[#667085] leading-relaxed mb-4">
                       {tech.overview}
                     </p>
-                    <p className="text-xs text-gray-500 leading-relaxed mb-6">
-                      <span className="text-gray-300 font-semibold">Applications: </span>
+                    <p className="text-xs text-[#667085] leading-relaxed mb-6">
+                      <span className="text-[#202B45] font-semibold">Applications: </span>
                       {tech.applications}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/10">
+                  <div className="pt-4 border-t border-[#E8ECF3]">
                     <button
                       type="button"
                       onClick={() => handleSelectTechnology(tech.slug)}
-                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-green-400 hover:text-green-300 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#5279D9] hover:text-[#3F66C5] transition-colors cursor-pointer"
                     >
                       <span>Explore {tech.name}</span>
                       <span aria-hidden="true">→</span>
@@ -144,16 +131,12 @@ const TechnologiesPage = () => {
               );
             })}
           </div>
-        </motion.div>
+        </div>
       </section>
     );
   }
 
-  return (
-    <AnimatePresence mode="wait">
-      <TechnologyListing onSelectTechnology={handleSelectTechnology} />
-    </AnimatePresence>
-  );
+  return <TechnologyListing onSelectTechnology={handleSelectTechnology} />;
 };
 
 export default TechnologiesPage;

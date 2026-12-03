@@ -1,109 +1,73 @@
-import React from 'react';
-import Hero from '../../assets/strategy/portfolio-hero.jpg';
+import { useNavigate } from 'react-router-dom';
+import HeroIllustration from '../../assets/home/hero-illustration.jpg';
 
 const PortfolioHero = () => {
+  const navigate = useNavigate();
+
   return (
-    <section className="relative min-h-[90vh] lg:min-h-screen w-full overflow-hidden flex items-center justify-center bg-[#0a0a0a]">
-
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={Hero}
-          alt="Portfolio Background"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/75"></div>
-      </div>
-
-      {/* Professional Gradient Overlays */}
-      <div className="absolute z-10 inset-0 bg-gradient-to-b from-[#0a0a0a]/20 via-transparent to-[#0a0a0a]"></div>
-      <div className="absolute z-10 inset-0 bg-gradient-to-r from-[#0a0a0a]/60 via-transparent to-transparent"></div>
-
-      {/* Animated Grid Pattern */}
+    <section className="relative w-full overflow-hidden bg-white py-16 md:py-24 lg:py-28 border-b border-[#E8ECF3]">
       <div
-        className="absolute inset-0 z-10 opacity-10"
-        style={{
-          backgroundImage: `linear-gradient(rgba(34,197,94,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.15) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }}
+        aria-hidden="true"
+        className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#EAF0FF] opacity-75 pointer-events-none"
       />
 
-      {/* Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 py-12 lg:px-0 w-full">
-        <div className="flex flex-col items-center text-center">
-
-
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-8">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
+      <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
             Live Projects &amp; Case Studies
           </div>
 
-          {/* Main Heading */}
-          <h1 className="font-black text-white uppercase tracking-tight leading-[1.05]">
-            CRAFTED WITH
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
-              PRECISION
-            </span>{' '}
-            <span>BUILT TO LAST.</span>
+          <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight">
+            Crafted With{' '}
+            <span className="text-[#5279D9]">Precision,</span>{' '}
+            Built To Last.
           </h1>
 
-          {/* Subtext */}
-          <p className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Every project in our portfolio is a testament to engineering discipline and creative vision.
-            From high-performance web apps to AI-powered platforms — we build digital products that dominate.
+          <p className="mt-6 text-[#667085] text-base md:text-lg max-w-xl leading-relaxed">
+            Every project in our portfolio is a testament to engineering discipline and creative vision. From high-performance web apps to AI-powered platforms — we build digital products that dominate.
           </p>
 
-          {/* Action Buttons */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
             <button
+              type="button"
               onClick={() => document.getElementById('portfolio-work')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105"
+              className="px-8 py-3.5 cursor-pointer bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
             >
-              View All Projects
+              View All Projects →
             </button>
-            <button className="group relative px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-sm hover:border-white transition-all overflow-hidden">
-              <span className="relative z-10">Start a Project</span>
-              <div className="absolute inset-0 bg-white translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300 z-0"></div>
-              <span className="absolute cursor-pointer inset-0 z-10 flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                Start a Project
-              </span>
+
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+            >
+              Start a Project
             </button>
           </div>
 
-          {/* Stats Bar */}
-          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-16 border-t border-white/10 pt-12 w-full max-w-4xl mx-auto">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-[#E8ECF3] pt-8 w-full">
             {[
               { val: '150+', label: 'Projects Delivered' },
               { val: '40+', label: 'Industry Verticals' },
-              { val: '98%', label: 'Client Satisfaction' },
+              { val: '98%', label: 'Satisfaction' },
               { val: '24', label: 'Global Clients' },
             ].map((stat, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center group cursor-default hover:-translate-y-1 transition-transform duration-500"
-              >
-                <span className="text-3xl md:text-4xl font-bold text-white tracking-tighter italic group-hover:text-green-400 transition-colors duration-500">
-                  {stat.val}
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-green-500 font-bold mt-1">
-                  {stat.label}
-                </span>
+              <div key={i}>
+                <span className="text-2xl font-extrabold text-[#202B45] block">{stat.val}</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5279D9]">{stat.label}</span>
               </div>
             ))}
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
-        <div className="relative w-px h-24 bg-gradient-to-b from-green-500 to-transparent">
-          <div className="absolute top-0 -left-0.5 w-1.5 h-1.5 bg-green-400 rounded-full blur-sm shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
+        <div className="lg:col-span-6 flex justify-center lg:justify-end">
+          <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(82,121,217,0.16)] p-3 sm:p-4 overflow-hidden">
+            <img
+              src={HeroIllustration}
+              alt="Xortican Portfolio Showcase"
+              className="w-full h-auto rounded-2xl object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

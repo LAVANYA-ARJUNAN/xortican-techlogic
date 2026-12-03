@@ -1,49 +1,54 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 
 const Navbar = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Strategy');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState(null);
 
-  // Helper to check active navigation state
   const isLinkActive = (path) => {
     if (path === '/') return location.pathname === '/';
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
-  // Helper styles for active states
+  const isServicesActive =
+    isMegaMenuOpen ||
+    location.pathname.startsWith('/services') ||
+    location.pathname.startsWith('/methods') ||
+    ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname);
+
   const getNavLinkStyle = (path) => {
     const active = isLinkActive(path);
-    return `group relative ${active ? 'text-green-400 font-bold' : 'text-white font-medium hover:text-green-300'} text-xs xl:text-sm transition-colors inline-block whitespace-nowrap`;
+    return `group relative ${
+      active ? 'text-[#5279D9] font-semibold' : 'text-[#202B45] font-medium hover:text-[#5279D9]'
+    } text-xs xl:text-sm transition-colors inline-block whitespace-nowrap py-1`;
   };
 
   const getNavUnderline = (path) => {
     const active = isLinkActive(path);
-    return `absolute left-0 -bottom-1 h-0.5 bg-green-400 transition-all duration-300 ${active ? 'w-full shadow-[0_0_8px_#22c55e]' : 'w-0 group-hover:w-full'}`;
+    return `absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#5279D9] transition-all duration-300 ${
+      active ? 'w-full' : 'w-0 group-hover:w-full'
+    }`;
   };
 
-  // Data for the Menu - Consistent with your route structure
   const servicesDatas = {
-    'Strategy': ['Digital Product Strategy', 'Product Discovery', 'Rapid Prototyping', 'Technology Strategy'],
-    'Engineering': ['Frontend Development', 'Web Development', 'Mobile Apps', 'Cloud Architecture', 'Quality Assurance'],
-    'Design': ['UI/UX Design', 'Brand Identity', 'Product Design', 'User Research'],
+    Strategy: ['Digital Product Strategy', 'Product Discovery', 'Rapid Prototyping', 'Technology Strategy'],
+    Engineering: ['Frontend Development', 'Web Development', 'Mobile Apps', 'Cloud Architecture', 'Quality Assurance'],
+    Design: ['UI/UX Design', 'Brand Identity', 'Product Design', 'User Research'],
     'AI & Data': ['Machine Learning', 'Data Analytics', 'Generative AI', 'Big Data'],
   };
 
-  // Improved Slugify: Handles "&" and spaces for clean URLs
-  const slugify = (text) => {
-    return text
+  const slugify = (text) =>
+    text
       .toLowerCase()
       .replace(/&/g, 'and')
       .replace(/\s+/g, '-')
       .replace(/[^\w-]+/g, '')
       .replace(/--+/g, '-');
-  };
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
@@ -51,35 +56,29 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : 'unset';
+    return () => {
       document.body.style.overflow = 'unset';
-    }
+    };
   }, [isMobileMenuOpen]);
 
   const toggleCategory = (category) => {
     setExpandedCategory(expandedCategory === category ? null : category);
   };
 
-  // Styles
-  const navLinkStyle = "group relative text-white text-xs xl:text-sm font-medium transition-colors inline-block whitespace-nowrap";
-  const navUnderline = "absolute left-0 -bottom-1 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full";
-  const megaUnderline = "absolute left-0 bottom-[-4px] w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full";
-
   return (
-    <nav className="bg-[#0a0a0a] border-b border-gray-800 sticky top-0 z-50 px-6 md:px-8">
-      <div className="max-w-7xl mx-auto flex items-center justify-between py-5 relative">
-
-        {/* 1. Logo */}
-        <div className="flex items-center gap-2 z-60 shrink-0">
+    <>
+      <nav className="fixed top-0 left-0 right-0 z-50 w-full h-[72px] xl:h-[76px] bg-white/95 backdrop-blur-md border-b border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]">
+        <div className="container h-full flex items-center justify-between relative">
+        {/* 1. Logo (Left) */}
+        <div className="flex items-center z-60 shrink-0">
           <Link to="/" aria-label="Xortican Technologies Home" className="flex items-center">
             <BrandLogo size="sm" />
           </Link>
         </div>
 
-        {/* 2. Desktop Navigation */}
-        <ul className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-7">
+        {/* 2. Desktop Navigation (Center) */}
+        <ul className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6">
           <li>
             <Link to="/" className={getNavLinkStyle('/')}>
               Home
@@ -93,32 +92,45 @@ const Navbar = () => {
             onMouseEnter={() => setIsMegaMenuOpen(true)}
             onMouseLeave={() => setIsMegaMenuOpen(false)}
           >
-            <button className={`group relative pb-7 -mb-7 transition-colors text-xs xl:text-sm font-medium flex items-center gap-1 whitespace-nowrap ${
-              isMegaMenuOpen || location.pathname.startsWith('/services') || ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname)
-                ? 'text-green-400 font-bold'
-                : 'text-white'
-            }`}>
-              Services
-              <span className={`transition-transform duration-300 ${isMegaMenuOpen ? 'rotate-180' : ''}`}>▾</span>
-              <span className={`absolute left-0 bottom-2 h-0.5 bg-green-400 transition-all duration-300 ${
-                isMegaMenuOpen || location.pathname.startsWith('/services') || ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname)
-                  ? 'w-full shadow-[0_0_8px_#22c55e]'
-                  : 'w-0 group-hover:w-full'
-              }`}></span>
+            <button
+              type="button"
+              className={`group relative pb-6 -mb-6 transition-colors text-xs xl:text-sm flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
+                isServicesActive
+                  ? 'text-[#5279D9] font-semibold'
+                  : 'text-[#202B45] font-medium hover:text-[#5279D9]'
+              }`}
+            >
+              <span>Services</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                  isMegaMenuOpen ? 'rotate-180 text-[#5279D9]' : ''
+                }`}
+              />
+              <span
+                className={`absolute left-0 bottom-4 h-0.5 rounded-full bg-[#5279D9] transition-all duration-300 ${
+                  isServicesActive ? 'w-full' : 'w-0 group-hover:w-full'
+                }`}
+              ></span>
             </button>
 
             {/* Mega Menu Content */}
             {isMegaMenuOpen && (
-              <div className="absolute top-full left-0 w-full bg-[#111111] border-b border-gray-800 shadow-2xl flex min-h-100 animate-in fade-in slide-in-from-top-2 duration-300">
+              <div className="absolute top-full left-0 w-full bg-white border border-[#E8ECF3] rounded-b-2xl shadow-[0_20px_50px_rgba(32,43,69,0.10)] flex min-h-96 overflow-hidden">
                 {/* Left Side: Categories */}
-                <div className="w-1/3 border-r border-gray-800 py-10 px-12 bg-[#0d0d0d]">
-                  <ul className="space-y-6">
+                <div className="w-1/3 border-r border-[#E8ECF3] py-8 px-10 bg-[#F7F9FC]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#667085] mb-6">
+                    Service Domains
+                  </p>
+                  <ul className="space-y-4">
                     {Object.keys(servicesDatas).map((category) => (
                       <li
                         key={category}
                         onMouseEnter={() => setActiveTab(category)}
-                        className={`text-xl font-semibold flex justify-between items-center transition-all duration-300 cursor-pointer ${activeTab === category ? 'text-white translate-x-3' : 'text-gray-500 hover:text-gray-300'
-                          }`}
+                        className={`text-lg font-semibold flex justify-between items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
+                          activeTab === category
+                            ? 'bg-[#EAF0FF] text-[#5279D9]'
+                            : 'text-[#202B45] hover:bg-white hover:text-[#5279D9]'
+                        }`}
                       >
                         <Link
                           to={`/${slugify(category)}`}
@@ -127,43 +139,48 @@ const Navbar = () => {
                         >
                           {category}
                         </Link>
-                        {activeTab === category && <span className="text-green-500 text-2xl">→</span>}
+                        {activeTab === category && <ArrowRight className="w-4 h-4 text-[#5279D9]" />}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Right Side: Items */}
-                <div className="w-2/3 py-14 px-20 grid grid-cols-2 gap-16">
+                {/* Right Side: Capabilities & Methods */}
+                <div className="w-2/3 py-10 px-14 grid grid-cols-2 gap-12 bg-white">
                   <div>
-                    <h4 className="text-gray-600 text-xs font-black uppercase tracking-[0.25em] mb-10">Capabilities</h4>
-                    <ul className="space-y-6">
+                    <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-6">
+                      Capabilities
+                    </h4>
+                    <ul className="space-y-4">
                       {servicesDatas[activeTab].map((item) => (
                         <li key={item}>
                           <Link
                             to={`/services/${slugify(item)}`}
                             onClick={() => setIsMegaMenuOpen(false)}
-                            className="group relative text-white text-lg font-medium inline-block"
+                            className="text-[#202B45] hover:text-[#5279D9] text-base font-medium inline-flex items-center gap-2 transition-colors"
                           >
-                            {item}
-                            <span className={megaUnderline}></span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#5279D9]/50"></span>
+                            <span>{item}</span>
                           </Link>
                         </li>
                       ))}
                     </ul>
                   </div>
+
                   <div>
-                    <h4 className="text-gray-600 text-xs font-black uppercase tracking-[0.25em] mb-10">Methods</h4>
-                    <ul className="space-y-6">
+                    <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-6">
+                      Methods
+                    </h4>
+                    <ul className="space-y-4">
                       {['Design Thinking', 'Lean Product Development', 'Agile Delivery'].map((method) => (
                         <li key={method}>
                           <Link
                             to={`/methods/${slugify(method)}`}
                             onClick={() => setIsMegaMenuOpen(false)}
-                            className="group relative text-gray-400 text-lg font-medium inline-block hover:text-white transition-colors"
+                            className="text-[#667085] hover:text-[#5279D9] text-base font-medium inline-flex items-center gap-2 transition-colors"
                           >
-                            {method}
-                            <span className="absolute left-0 -bottom-1 w-0 h-px bg-gray-400 transition-all duration-300 group-hover:w-full"></span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#E8ECF3]"></span>
+                            <span>{method}</span>
                           </Link>
                         </li>
                       ))}
@@ -218,109 +235,127 @@ const Navbar = () => {
           </li>
         </ul>
 
-        {/* 3. CTA & Mobile Toggle */}
+        {/* 3. CTA (Right) & Mobile Toggle */}
         <div className="flex items-center gap-4 shrink-0">
-          <Link to="/contact" className="hidden lg:block bg-green-500 text-black px-4 xl:px-6 py-2 xl:py-2.5 rounded-sm text-xs xl:text-sm font-bold hover:bg-green-400 transition-all active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.3)] whitespace-nowrap">
-            Get in touch →
+          <Link
+            to="/contact"
+            className="hidden lg:inline-flex items-center gap-1.5 bg-[#5279D9] text-white px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#3F66C5] transition-colors shadow-[0_8px_20px_-4px_rgba(82,121,217,0.4)] whitespace-nowrap"
+          >
+            Let&apos;s Talk →
           </Link>
 
           <button
-            className="lg:hidden text-white z-60 p-2"
+            type="button"
+            aria-label="Toggle navigation menu"
+            className="lg:hidden text-[#202B45] z-60 p-2 cursor-pointer"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <div className="w-6 h-5 relative flex flex-col justify-between">
-              <span className={`w-full h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-              <span className={`w-full h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
-              <span className={`w-full h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+              <span
+                className={`w-full h-0.5 bg-[#202B45] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''
+                }`}
+              ></span>
+              <span
+                className={`w-full h-0.5 bg-[#202B45] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'opacity-0' : ''
+                }`}
+              ></span>
+              <span
+                className={`w-full h-0.5 bg-[#202B45] transition-all duration-300 ${
+                  isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
+                }`}
+              ></span>
             </div>
           </button>
         </div>
+        </div>
+      </nav>
 
-        {/* 4. Mobile Menu Overlay */}
-        <div className={`fixed inset-0 bg-[#0a0a0a] z-50 transform transition-transform duration-500 lg:hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-          <div className="flex flex-col h-full pt-28 px-8 overflow-y-auto pb-10">
-            <ul className="space-y-6 mb-10">
-              <li className="text-gray-500 text-xs font-bold uppercase tracking-widest text-center lg:text-left">Main Menu</li>
-              <li>
-                <Link to="/" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Home</span>
-                  {isLinkActive('/') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/about') ? 'text-green-400' : 'text-white'}`}>
-                  <span>About Us</span>
-                  {isLinkActive('/about') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/solutions') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Solutions</span>
-                  {isLinkActive('/solutions') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/portfolio" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/portfolio') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Portfolio</span>
-                  {isLinkActive('/portfolio') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/technologies" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/technologies') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Technologies</span>
-                  {isLinkActive('/technologies') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/blog') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Blog</span>
-                  {isLinkActive('/blog') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/career" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/career') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Career</span>
-                  {isLinkActive('/career') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" onClick={closeMobileMenu} className={`text-2xl font-bold block transition-colors flex items-center justify-between ${isLinkActive('/contact') ? 'text-green-400' : 'text-white'}`}>
-                  <span>Contact Us</span>
-                  {isLinkActive('/contact') && <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>}
-                </Link>
+      {/* Fixed Header Spacer */}
+      <div aria-hidden="true" className="h-[72px] xl:h-[76px] w-full shrink-0" />
+
+      {/* 4. Mobile Menu Overlay */}
+      <div
+        className={`fixed inset-0 bg-white z-40 transform transition-transform duration-300 lg:hidden ${
+          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+          <div className="container flex flex-col h-full pt-24 overflow-y-auto pb-10">
+            <ul className="space-y-4 mb-8">
+              <li className="text-[#667085] text-xs font-bold uppercase tracking-widest pb-2 border-b border-[#E8ECF3]">
+                Main Menu
               </li>
 
-              <li className="pt-8 text-gray-500 text-xs font-bold uppercase tracking-widest border-t border-gray-800">Our Services</li>
+              {[
+                { label: 'Home', path: '/' },
+                { label: 'About Us', path: '/about' },
+                { label: 'Solutions', path: '/solutions' },
+                { label: 'Portfolio', path: '/portfolio' },
+                { label: 'Technologies', path: '/technologies' },
+                { label: 'Blog', path: '/blog' },
+                { label: 'Career', path: '/career' },
+                { label: 'Contact Us', path: '/contact' },
+              ].map((item) => {
+                const active = isLinkActive(item.path);
+                return (
+                  <li key={item.path}>
+                    <Link
+                      to={item.path}
+                      onClick={closeMobileMenu}
+                      className={`text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
+                        active ? 'bg-[#EAF0FF] text-[#5279D9]' : 'text-[#202B45] hover:bg-[#F7F9FC]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {active && <span className="w-2 h-2 rounded-full bg-[#5279D9]"></span>}
+                    </Link>
+                  </li>
+                );
+              })}
+
+              <li className="pt-6 text-[#667085] text-xs font-bold uppercase tracking-widest border-t border-[#E8ECF3]">
+                Our Services
+              </li>
 
               {Object.keys(servicesDatas).map((category) => (
-                <li key={category} className="border-b border-gray-900 pb-4">
-                  <div className="w-full flex justify-between items-center py-2">
+                <li key={category} className="border-b border-[#E8ECF3] pb-3">
+                  <div className="w-full flex justify-between items-center py-1.5">
                     <Link
                       to={`/${slugify(category)}`}
                       onClick={closeMobileMenu}
-                      className={`text-xl font-bold uppercase tracking-tight transition-colors ${expandedCategory === category ? 'text-green-400' : 'text-white'
-                        }`}
+                      className={`text-lg font-semibold transition-colors ${
+                        expandedCategory === category ? 'text-[#5279D9]' : 'text-[#202B45]'
+                      }`}
                     >
                       {category}
                     </Link>
                     <button
+                      type="button"
                       onClick={() => toggleCategory(category)}
-                      className="p-3 -mr-3 text-green-500"
+                      className="p-2 text-[#5279D9] cursor-pointer"
+                      aria-label={`Toggle ${category}`}
                     >
-                      <span className={`inline-block transition-transform duration-300 ${expandedCategory === category ? 'rotate-180' : ''}`}>
-                        ▾
-                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          expandedCategory === category ? 'rotate-180' : ''
+                        }`}
+                      />
                     </button>
                   </div>
 
-                  <div className={`overflow-hidden transition-all duration-300 ${expandedCategory === category ? 'max-h-125 mt-4 opacity-100' : 'max-h-0 opacity-0'}`}>
-                    <ul className="pl-4 space-y-4 border-l border-green-500/30">
-                      {servicesDatas[category].map(item => (
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ${
+                      expandedCategory === category ? 'max-h-96 mt-2 opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                  >
+                    <ul className="pl-4 space-y-2.5 border-l-2 border-[#EAF0FF]">
+                      {servicesDatas[category].map((item) => (
                         <li key={item}>
                           <Link
                             to={`/services/${slugify(item)}`}
                             onClick={closeMobileMenu}
-                            className="text-gray-400 text-lg hover:text-white transition-colors block py-1"
+                            className="text-[#667085] text-sm hover:text-[#5279D9] transition-colors block py-1"
                           >
                             {item}
                           </Link>
@@ -332,17 +367,16 @@ const Navbar = () => {
               ))}
             </ul>
 
-            <Link
-              to="/contact"
-              onClick={closeMobileMenu}
-              className="w-full bg-green-500 text-black py-4 rounded-sm font-bold text-lg text-center shadow-[0_0_20px_rgba(34,197,94,0.2)] block"
-            >
-              Get in touch
-            </Link>
+              <Link
+                to="/contact"
+                onClick={closeMobileMenu}
+                className="w-full bg-[#5279D9] text-white py-3.5 rounded-full font-semibold text-base text-center shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] hover:bg-[#3F66C5] transition-colors block"
+              >
+                Let&apos;s Talk →
+              </Link>
+            </div>
           </div>
-        </div>
-      </div>
-    </nav>
+    </>
   );
 };
 

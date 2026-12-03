@@ -1,5 +1,3 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
 const STATS = [
@@ -13,96 +11,51 @@ const PortfolioImpact = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-10 md:py-16 bg-[#050505] overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+      <div className="container">
+        <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+                Impact by Numbers
+              </span>
 
-      {/* Ambient Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-6xl pointer-events-none">
-        <div className="absolute inset-0 bg-green-500/5 blur-[160px] rounded-full" />
-      </div>
+              <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
+                Results That{' '}
+                <span className="text-[#5279D9]">Speak Loudest.</span>
+              </h2>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative bg-[#0a0a0a]/40 backdrop-blur-2xl border border-white/5 rounded-4xl p-8 md:p-20 overflow-hidden shadow-2xl"
-        >
-          {/* Top Edge Light */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-            {/* Left Side */}
-            <div className="relative z-10">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-                className="flex items-center gap-3 mb-6"
-              >
-                <div className="h-px w-8 bg-green-500/50" />
-                <span className="text-green-500 text-xs font-bold uppercase tracking-[0.4em]">
-                  Impact by Numbers
-                </span>
-              </motion.div>
-
-              <h3 className="text-white font-black leading-tight uppercase tracking-tighter mb-8">
-                RESULTS THAT
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
-                  SPEAK LOUDEST.
-                </span>
-              </h3>
-
-              <p className="text-gray-500 text-lg leading-relaxed mb-10 max-w-sm">
-                Our track record speaks for itself. Every metric reflects a commitment
-                to engineering excellence and measurable business impact.
+              <p className="text-[#667085] text-base md:text-lg leading-relaxed mb-8 max-w-md">
+                Our track record speaks for itself. Every metric reflects a commitment to engineering excellence and measurable business impact.
               </p>
 
               <button
+                type="button"
                 onClick={() => navigate('/contact')}
-                className="group cursor-pointer relative px-10 py-4 bg-white text-black font-black text-xs uppercase tracking-widest rounded-sm overflow-hidden transition-all duration-300 hover:scale-105"
+                className="cursor-pointer px-8 py-3.5 bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
               >
-                <span className="relative z-10">Start a Project</span>
-                <div className="absolute inset-0 bg-green-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                Start a Project →
               </button>
             </div>
 
-            {/* Right Side: Stats Grid */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:gap-20">
-              {STATS.map((stat, index) => (
-                <motion.div
+            <div className="grid grid-cols-2 gap-6 sm:gap-8">
+              {STATS.map((stat) => (
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + index * 0.1 }}
-                  className="flex flex-col group"
+                  className="p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#5279D9]/40 transition-colors"
                 >
-                  <h4 className="text-white font-black mb-3 tabular-nums tracking-tighter group-hover:text-green-500 transition-all duration-500">
+                  <h3 className="text-[#5279D9] text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums">
                     {stat.value}
-                  </h4>
-                  <div className="flex items-center gap-3">
-                    <div className="w-1 h-1 bg-green-500 rounded-full group-hover:w-4 transition-all duration-500" />
-                    <p className="text-gray-600 text-[10px] font-black uppercase tracking-widest group-hover:text-gray-400">
-                      {stat.label}
-                    </p>
-                  </div>
-                </motion.div>
+                  </h3>
+                  <p className="text-[#202B45] text-xs font-semibold uppercase tracking-wider">
+                    {stat.label}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
-
-          {/* Large Stealth Watermark */}
-          <div className="absolute -bottom-10 -right-10 text-[12rem] font-black text-white/[0.02] select-none pointer-events-none uppercase italic">
-            XRTN
-          </div>
-        </motion.div>
+        </div>
       </div>
-
-      {/* Bottom Line */}
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-green-500/10 to-transparent" />
     </section>
   );
 };

@@ -1,78 +1,74 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Hero from "../../assets/strategy/services-hero.jpg"
+import Hero from '../../assets/strategy/services-hero.jpg';
 
 const AIDataHero = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
-      {/* Background Video Container */}
-          <div className="absolute inset-0 z-0">
-            <img src={Hero} className='w-full h-full object-cover object-center' alt="" />
-            {/* Dark Overlay - Matches your professional dark mode theme */}
-            <div className="absolute inset-0 bg-black/65"></div>
+    <section className="relative py-20 md:py-28 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#EAF0FF]/60 rounded-full opacity-60 pointer-events-none" />
+
+      <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="lg:col-span-7 text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 border border-[#5279D9]/25 bg-[#EAF0FF] rounded-full">
+            <span className="flex h-2 w-2 relative shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5279D9] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5279D9]" />
+            </span>
+            <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase">
+              Intelligence System Initialized
+            </p>
           </div>
 
-      {/* Centered Content Container */}
-      <div className="relative z-10 container mx-auto px-6 text-center">
-        
-        {/* AI Status Tag */}
-<div className="inline-flex items-center gap-2 mb-6 md:mb-8 px-3 md:px-6 py-1 md:py-1.5 border border-green-500/20 bg-green-500/5 backdrop-blur-md rounded-full">
-  {/* The Pulse Dot */}
-  <div className="flex h-1.5 w-1.5 relative shrink-0">
-    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-600"></span>
-  </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
+            Predictive <span className="text-[#5279D9]">Intelligence.</span>
+          </h1>
 
-  {/* Optimized Text for Mobile */}
-  <p className="text-green-400 font-mono text-[7px] md:text-[9px] tracking-[0.2em] md:tracking-[0.5em] uppercase whitespace-nowrap">
-    Intelligence.System_Initialized
-  </p>
-</div>
-        {/* Main Heading - Sharp and Modern */}
-        <h1 className=" lg:text-8xl font-black text-white uppercase tracking-tighter leading-none mb-8">
-          Predictive <br /> 
-          <span className="text-transparent bg-clip-text bg-linear-to-b from-white via-white to-green-500/50">
-            Intelligence.
-          </span>
-        </h1>
-        
-        {/* Centered Subtext */}
-        <p className="max-w-2xl mx-auto text-gray-400 text-sm md:text-base uppercase tracking-[0.4em] leading-relaxed mb-12">
-          Transforming raw datasets into <br className="hidden md:block" /> 
-          autonomous decision-making architectures.
-        </p>
+          <p className="max-w-xl mx-auto lg:mx-0 text-[#667085] text-base md:text-lg leading-relaxed mb-9">
+            Transforming raw datasets into autonomous decision-making architectures.
+          </p>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 px-4">
-          <button className="w-full cursor-pointer sm:w-auto px-12 py-4 bg-white text-black text-xs font-bold uppercase tracking-[0.2em] hover:bg-green-600 hover:text-white transition-all duration-500">
-            View Analytics
-          </button>
-          
-          <button 
-            onClick={() => navigate("/contact")}
-            className="w-full sm:w-auto cursor-pointer px-12 py-4 border border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] hover:border-green-500 hover:text-green-500 transition-all duration-500 backdrop-blur-sm"
-          >
-            Train My Data
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <button
+              type="button"
+              onClick={() => navigate('/solutions')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-sm font-semibold rounded-full shadow-sm transition-all cursor-pointer"
+            >
+              View Analytics →
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EAF0FF] border border-[#E8ECF3] text-[#202B45] text-sm font-semibold rounded-full transition-all cursor-pointer"
+            >
+              Train My Data
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 text-xs">
+            <div className="border-l-2 border-[#5279D9] pl-3 text-left">
+              <p className="text-[#667085] uppercase tracking-wider">Neural Latency</p>
+              <p className="text-[#5279D9] font-bold">0.0042ms Standard</p>
+            </div>
+            <div className="border-l-2 border-[#5279D9] pl-3 text-left">
+              <p className="text-[#667085] uppercase tracking-wider">Data Flow</p>
+              <p className="text-[#5279D9] font-bold">Global Ingestion Active</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <div className="relative rounded-3xl overflow-hidden border border-[#E8ECF3] shadow-lg bg-[#F7F9FC] aspect-[4/3]">
+            <img
+              src={Hero}
+              className="w-full h-full object-cover object-center"
+              alt="Xortican AI and Data Intelligence"
+            />
+          </div>
         </div>
       </div>
-
-      {/* Bottom Technical Bar - Logic Specs */}
-      <div className="absolute bottom-0 left-0 w-full p-8 flex justify-between items-end z-10 border-t border-white/5 bg-black/20 backdrop-blur-sm">
-        <div className="hidden md:block">
-          <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest">Neural Latency</p>
-          <p className="text-[10px] text-green-400 font-mono uppercase tracking-widest">0.0042ms_Standard</p>
-        </div>
-        <div className="text-right hidden md:block">
-          <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest">Data Flow</p>
-          <p className="text-[10px] text-green-400 font-mono uppercase tracking-widest">Global_Ingestion_Active</p>
-        </div>
-      </div>
-
-      {/* Bottom Mask */}
-      <div className="absolute bottom-0 left-0 w-full h-48 bg-linear-to-t from-black to-transparent z-0"></div>
     </section>
   );
 };

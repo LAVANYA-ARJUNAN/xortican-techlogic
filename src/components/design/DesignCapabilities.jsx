@@ -1,64 +1,62 @@
-import React from 'react';
-
 const DesignCapabilities = () => {
   const steps = [
     {
-      label: "Phase 01",
-      title: "Archetype",
-      desc: "WIREFRAMING THE USER FLOW AND INFORMATION ARCHITECTURE."
+      label: 'Phase 01',
+      title: 'Archetype',
+      desc: 'Wireframing the user flow and information architecture.',
     },
     {
-      label: "Phase 02",
-      title: "Visual DNA",
-      desc: "ESTABLISHING TYPOGRAPHY, COLOR SEMANTICS, AND BRAND VOICES."
+      label: 'Phase 02',
+      title: 'Visual DNA',
+      desc: 'Establishing typography, color semantics, and brand voices.',
     },
     {
-      label: "Phase 03",
-      title: "High Fidelity",
-      desc: "DEVELOPING PIXEL-PERFECT INTERFACES WITH INTERACTIVE LOGIC."
-    }
+      label: 'Phase 03',
+      title: 'High Fidelity',
+      desc: 'Developing pixel-perfect interfaces with interactive logic.',
+    },
   ];
 
   return (
-    <section className="bg-black py-12 md:py-22 px-6 md:px-8 lg:px-0 border-t border-white/5 relative overflow-hidden">
-      {/* Background Decorative Grid */}
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none" 
-           style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '100px 100px' }}>
-      </div>
-
-      <div className="container mx-auto relative z-10">
-        <div className="mb-20">
-          <p className="text-emerald-500 font-mono text-[10px] tracking-[0.5em] uppercase mb-4 text-center">Execution_Path</p>
-          <h2 className=" font-black text-white uppercase tracking-tighter text-center">
-            From Draft To <span className="text-emerald-600">Reality.</span>
+    <section className="bg-[#F7F9FC] py-16 md:py-24 border-y border-[#E8ECF3] relative overflow-hidden">
+      <div className="container relative z-10">
+        <div className="mb-14 text-center">
+          <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            Execution Path
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+            From Draft To <span className="text-[#5279D9]">Reality.</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {/* Connecting Line (Desktop) */}
-          <div className="hidden md:block absolute top-1/2 left-0 w-full h-1px bg-emerald-900/30 -z-10"></div>
+          <div className="hidden md:block absolute top-1/2 left-0 w-full h-px bg-[#E8ECF3] -z-10" />
 
           {steps.map((step, i) => (
-            <div key={i} className="group relative bg-[#080808] border border-white/5 p-10 hover:border-emerald-500/50 transition-all duration-500">
-              <span className="text-emerald-500 font-mono text-[10px] tracking-[0.3em] uppercase block mb-6">
+            <div
+              key={i}
+              className="group relative bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:border-[#5279D9]/50 hover:shadow-md transition-all duration-300"
+            >
+              <span className="inline-block px-3 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-semibold tracking-wider uppercase mb-6">
                 {step.label}
               </span>
-              
-              {/* Abstract CSS Shape instead of image */}
-              <div className="w-12 h-12 mb-8 relative">
-                 <div className="absolute inset-0 border border-emerald-500/20 rotate-45 group-hover:rotate-90 transition-transform duration-700"></div>
-                 <div className="absolute inset-2 border border-emerald-500/50 -rotate-45 group-hover:rotate-0 transition-transform duration-700"></div>
+
+              {/* Clean Geometric Icon */}
+              <div className="w-12 h-12 mb-6 relative">
+                <div className="absolute inset-0 border-2 border-[#5279D9]/25 rounded-xl rotate-45 group-hover:rotate-90 transition-transform duration-500" />
+                <div className="absolute inset-2 border-2 border-[#5279D9] rounded-lg -rotate-45 group-hover:rotate-0 transition-transform duration-500" />
               </div>
 
-              <h5 className=" font-bold text-white uppercase tracking-widest mb-4">
+              <h5 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
                 {step.title}
               </h5>
-              <p className="text-gray-500 text-xs leading-loose tracking-widest uppercase">
+              <p className="text-[#667085] text-sm leading-relaxed">
                 {step.desc}
               </p>
 
               {/* Number Background */}
-              <div className="absolute bottom-4 right-6 text-6xl font-black text-white/2 pointer-events-none">
+              <div className="absolute bottom-4 right-6 text-5xl font-bold text-[#F7F9FC] pointer-events-none group-hover:text-[#EAF0FF] transition-colors">
                 0{i + 1}
               </div>
             </div>

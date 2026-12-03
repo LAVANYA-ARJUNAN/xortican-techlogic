@@ -1,87 +1,83 @@
-import React from 'react';
-
 const AIDataCapabilities = () => {
   const capabilities = [
     {
-      title: "Machine Learning",
-      tag: "Autonomous_Logic",
-      desc: "Developing custom neural architectures that adapt and evolve based on incoming data streams.",
-      metric: "99.2% Accuracy"
+      title: 'Machine Learning',
+      tag: 'Autonomous Logic',
+      desc: 'Developing custom neural architectures that adapt and evolve based on incoming data streams.',
+      metric: '99.2% Accuracy',
     },
     {
-      title: "Data Analytics",
-      tag: "Predictive_Modeling",
-      desc: "Deep-tier statistical processing to identify market shifts before they happen.",
-      metric: "Real-time Sync"
+      title: 'Data Analytics',
+      tag: 'Predictive Modeling',
+      desc: 'Deep-tier statistical processing to identify market shifts before they happen.',
+      metric: 'Real-time Sync',
     },
     {
-      title: "Generative AI",
-      tag: "Content_Engine",
-      desc: "Leveraging LLMs and stable diffusion to automate complex creative and technical workflows.",
-      metric: "Zero Latency"
+      title: 'Generative AI',
+      tag: 'Content Engine',
+      desc: 'Leveraging LLMs and generative models to automate complex creative and technical workflows.',
+      metric: 'Zero Latency',
     },
     {
-      title: "Big Data",
-      tag: "High_Volume_Ingestion",
-      desc: "Architecting petabyte-scale pipelines for secure, high-speed data distribution.",
-      metric: "Scalable_Node"
-    }
+      title: 'Big Data',
+      tag: 'High-Volume Ingestion',
+      desc: 'Architecting petabyte-scale pipelines for secure, high-speed data distribution.',
+      metric: 'Scalable Node',
+    },
   ];
 
   return (
-    <section className="bg-black py-12 px-6 md:px-8 lg:px-0 md:py-22 relative overflow-hidden border-t border-white/5">
-      <div className="container mx-auto">
-        
+    <section className="bg-[#F7F9FC] py-16 md:py-24 border-y border-[#E8ECF3] relative overflow-hidden">
+      <div className="container">
         {/* Header Block */}
-        <div className="mb-20">
-          <p className="text-green-500 font-mono text-[10px] tracking-[0.5em] uppercase mb-4">Core_Functions</p>
-          <h2 className=" font-black text-white uppercase tracking-tighter leading-none mb-8">
-            Neural <span className="text-gray-700">Capabilities.</span>
+        <div className="mb-14">
+          <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            Core Functions
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+            Neural <span className="text-[#5279D9]">Capabilities.</span>
           </h2>
         </div>
 
         {/* Capabilities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {capabilities.map((item, i) => (
-            <div 
-              key={i} 
-              className="bg-[#050505] p-8 md:p-16 group hover:bg-green-950/10 transition-all duration-700 relative overflow-hidden"
+            <div
+              key={i}
+              className="bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:border-[#5279D9]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden"
             >
-              {/* Corner Accent */}
-              <div className="absolute top-0 right-0 w-2 h-2 bg-green-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              
-              <div className="flex justify-between items-start mb-12">
-                <span className="text-green-500 font-mono text-[9px] tracking-[0.3em] uppercase border border-green-500/20 px-3 py-1">
+              <div className="flex justify-between items-center mb-8">
+                <span className="text-[#5279D9] text-xs font-semibold tracking-wider uppercase bg-[#EAF0FF] border border-[#5279D9]/20 px-3.5 py-1 rounded-full">
                   {item.tag}
                 </span>
-                <span className="text-gray-700 font-mono text-[10px] uppercase group-hover:text-white transition-colors">
+                <span className="text-[#202B45] text-xs font-bold">
                   {item.metric}
                 </span>
               </div>
 
-              <h3 className=" font-bold text-white uppercase tracking-tight mb-6">
+              <h3 className="text-2xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
                 {item.title}
               </h3>
-              
-              <p className="text-gray-500 text-xs md:text-sm leading-relaxed tracking-widest uppercase max-w-sm mb-12">
+
+              <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-md mb-8">
                 {item.desc}
               </p>
 
               <div className="flex items-center gap-4">
-                <div className="h-1px w-full bg-white/5 relative overflow-hidden">
-                   <div className="absolute inset-0 bg-green-600 -translate-x-full group-hover:translate-x-[0%] transition-transform duration-700"></div>
+                <div className="h-1.5 w-full bg-[#EAF0FF] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#5279D9] w-1/3 group-hover:w-full transition-all duration-500 rounded-full" />
                 </div>
-                <span className="text-green-500 text-xs font-mono">0{i+1}</span>
+                <span className="text-[#5279D9] text-xs font-bold">0{i + 1}</span>
               </div>
             </div>
           ))}
         </div>
 
         {/* Technical Specification Bar */}
-        <div className="mt-20 flex flex-wrap justify-between items-center opacity-20 border-b border-white/10 pb-8">
-           <div className="text-[9px] text-white font-mono uppercase tracking-[0.4em]">TensorFlow_v2.0_Verified</div>
-           <div className="text-[9px] text-white font-mono uppercase tracking-[0.4em]">PyTorch_Optimized</div>
-           <div className="text-[9px] text-white font-mono uppercase tracking-[0.4em]">HuggingFace_Integrated</div>
+        <div className="mt-12 flex flex-wrap justify-center md:justify-between items-center gap-6 border-t border-[#E8ECF3] pt-8 text-xs font-semibold text-[#667085]">
+          <div>TensorFlow v2.0 Verified</div>
+          <div>PyTorch Optimized</div>
+          <div>HuggingFace Integrated</div>
         </div>
       </div>
     </section>

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, TrendingUp, ShieldCheck, Blocks, Code2, Sparkles } from 'lucide-react';
-import TechnologyHeroImg from '../../assets/strategy/technology-hero.jpg';
+import HeroIllustration from '../../assets/home/hero-illustration.jpg';
 import HomeHeroPoster from '../../assets/home/HomeHeroPoster.png';
 import FrontendImg from '../../assets/course/Frontend.jpg';
 import AppDevImg from '../../assets/course/App Development.jpg';
@@ -129,7 +128,6 @@ const TECHNOLOGY_APPROACH = [
       'Every millisecond counts. We optimize rendering, database queries, and network payloads for instant responsiveness.',
     icon: Zap,
     spanClass: 'md:col-span-2 lg:col-span-2',
-    featured: true,
     tag: 'Low-Latency Execution',
   },
   {
@@ -139,7 +137,6 @@ const TECHNOLOGY_APPROACH = [
       'Architectures designed to grow effortlessly from initial launch to millions of concurrent requests.',
     icon: TrendingUp,
     spanClass: 'md:col-span-1 lg:col-span-1',
-    featured: false,
   },
   {
     number: '03',
@@ -148,7 +145,6 @@ const TECHNOLOGY_APPROACH = [
       'Zero-trust practices, encrypted data pipelines, and automated testing built into every layer of the stack.',
     icon: ShieldCheck,
     spanClass: 'md:col-span-1 lg:col-span-1',
-    featured: false,
   },
   {
     number: '04',
@@ -157,7 +153,6 @@ const TECHNOLOGY_APPROACH = [
       'Modular, API-first systems that adapt quickly to new integrations, markets, and evolving business models.',
     icon: Blocks,
     spanClass: 'md:col-span-1 lg:col-span-1',
-    featured: false,
   },
   {
     number: '05',
@@ -166,7 +161,6 @@ const TECHNOLOGY_APPROACH = [
       'Clean, strongly typed, and well-documented codebases that keep long-term engineering velocity high.',
     icon: Code2,
     spanClass: 'md:col-span-1 lg:col-span-1',
-    featured: false,
   },
   {
     number: '06',
@@ -230,233 +224,173 @@ const TechnologyListing = ({ onSelectTechnology }) => {
   const visibleDomains = showAll ? TECH_DOMAINS : TECH_DOMAINS.slice(0, 3);
 
   return (
-    <motion.div
-      key="listing-view"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      className="bg-[#050505] text-white w-full overflow-x-hidden"
-    >
+    <div className="bg-white text-[#667085] w-full overflow-x-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-[#050505]">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={TechnologyHeroImg}
-            alt="Technologies at Xortican"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]"></div>
-        </div>
+      <section className="relative w-full overflow-hidden bg-white py-16 md:py-24 lg:py-28 border-b border-[#E8ECF3]">
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#EAF0FF] opacity-75 pointer-events-none"
+        />
 
-        <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+              Modern Tech Stack
             </span>
-            Modern Tech Stack
+
+            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight">
+              Building With{' '}
+              <span className="text-[#5279D9]">Modern</span>{' '}
+              Technologies
+            </h1>
+
+            <p className="mt-6 text-[#667085] text-base md:text-lg max-w-xl leading-relaxed">
+              Get experts in modern technologies. Explore the tools, languages, and frameworks we use to build powerful, scalable digital solutions.
+            </p>
+
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
+              <a
+                href="#tech-stack"
+                className="px-8 py-3.5 cursor-pointer bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] text-center"
+              >
+                Explore Technologies →
+              </a>
+
+              <Link
+                to="/contact"
+                className="px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors text-center"
+              >
+                Hire Developers
+              </Link>
+            </div>
           </div>
 
-          <h1 className="lg:text-6xl font-black text-white lg:leading-[1.1] uppercase">
-            BUILDING WITH <br />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
-              MODERN
-            </span>{' '}
-            TECHNOLOGIES
-          </h1>
-
-          <h6 className="mt-8 text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Get experts in modern technologies. Explore the tools, languages, and frameworks we use to build powerful, scalable digital solutions.
-          </h6>
-
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
-            <a
-              href="#tech-stack"
-              className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105 text-center"
-            >
-              Explore Technologies
-            </a>
-
-            <Link
-              to="/contact"
-              className="group relative px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-sm hover:border-white transition-all overflow-hidden text-center"
-            >
-              <span className="relative z-10">Hire Developers</span>
-              <div className="absolute inset-0 bg-white translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300 z-0"></div>
-              <span className="absolute cursor-pointer inset-0 z-10 flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                Hire Developers
-              </span>
-            </Link>
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(82,121,217,0.16)] p-3 sm:p-4 overflow-hidden">
+              <img
+                src={HeroIllustration}
+                alt="Xortican Modern Tech Stack"
+                className="w-full h-auto rounded-2xl object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. TECH STACK GRID (Modeled on Home DynamicServiceHero) */}
-      <section id="tech-stack" className="md:py-24 py-16 bg-[#050505] w-full overflow-hidden border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-          <div className="mb-16 md:mb-20 text-center">
-            <motion.h2
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-4"
-            >
+      {/* 2. TECH STACK GRID */}
+      <section id="tech-stack" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="mb-14 md:mb-16 text-center">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
               What We Use
-            </motion.h2>
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="font-black text-white uppercase tracking-tight text-4xl md:text-5xl"
-            >
-              Our{' '}
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
-                Tech Stack
-              </span>
-            </motion.h1>
+            </span>
+            <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
+              Our <span className="text-[#5279D9]">Tech Stack</span>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AnimatePresence mode="popLayout">
-              {visibleDomains.map((domain, index) => (
-                <motion.div
-                  key={domain.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9, y: 40 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
-                  className="group relative bg-[#0C0C0C] border border-white/10 rounded-sm overflow-hidden hover:border-green-500/50 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.25)] transition-all duration-500 flex flex-col min-h-[460px]"
-                >
-                  <div className="relative w-full h-48 overflow-hidden shrink-0">
-                    <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                    <img
-                      src={domain.image}
-                      alt={domain.title}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute top-4 left-4 z-20">
-                      <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/60 backdrop-blur-md text-green-400 text-[10px] font-bold uppercase tracking-widest">
-                        {domain.label}
-                      </span>
+            {visibleDomains.map((domain) => (
+              <div
+                key={domain.id}
+                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col"
+              >
+                <div className="relative w-full h-48 overflow-hidden shrink-0">
+                  <img
+                    src={domain.image}
+                    alt={domain.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#5279D9] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                      {domain.label}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="relative flex-1 p-7 flex flex-col justify-between bg-white">
+                  <div>
+                    <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#5279D9] transition-colors">
+                      {domain.title}
+                    </h3>
+                    <p className="text-[#667085] text-sm leading-relaxed mb-5">
+                      {domain.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {domain.techs.map((techName) => {
+                        const slug = slugByTechName[techName];
+                        return (
+                          <button
+                            key={techName}
+                            type="button"
+                            onClick={() => slug && onSelectTechnology(slug)}
+                            className="text-xs font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
+                          >
+                            {techName}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  <div className="relative flex-1 p-7 flex flex-col justify-between bg-linear-to-t from-[#0a0a0a] to-[#0C0C0C]">
-                    <div>
-                      <h3 className="text-xl font-black text-white mb-2.5 group-hover:text-green-400 transition-colors duration-300">
-                        {domain.title}
-                      </h3>
-                      <p className="text-gray-400 text-sm leading-relaxed mb-5">
-                        {domain.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2 relative z-10 mb-6">
-                        {domain.techs.map((techName) => {
-                          const slug = slugByTechName[techName];
-                          return (
-                            <button
-                              key={techName}
-                              type="button"
-                              onClick={() => slug && onSelectTechnology(slug)}
-                              className="text-[11px] font-medium px-2.5 py-1 rounded-sm bg-white/5 border border-white/10 text-gray-300 hover:border-green-500 hover:text-green-400 transition-colors cursor-pointer"
-                            >
-                              {techName}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="pt-4 border-t border-white/10 relative z-10">
-                      <Link
-                        to={`/technologies?category=${domain.id}`}
-                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white hover:text-green-400 transition-colors duration-200"
-                      >
-                        <span>View Details</span>
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </div>
-
-                    <div className="absolute bottom-3 right-4 text-6xl font-black text-white/5 pointer-events-none group-hover:text-green-500/10 transition-colors duration-500">
-                      {domain.number}
-                    </div>
+                  <div className="pt-4 border-t border-[#E8ECF3]">
+                    <Link
+                      to={`/technologies?category=${domain.id}`}
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#5279D9] hover:text-[#3F66C5] transition-colors"
+                    >
+                      <span>View Details</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {!showAll && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              className="mt-16 flex justify-center"
+          <div className="mt-14 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
             >
-              <button
-                type="button"
-                onClick={() => setShowAll(true)}
-                className="px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-all duration-300 flex items-center gap-3 cursor-pointer"
-              >
-                View All Technologies
-                <span className="text-xl">↓</span>
-              </button>
-            </motion.div>
-          )}
+              <span>{showAll ? 'Show Featured Tech Stack' : 'View All Technologies'}</span>
+              <span>{showAll ? '↑' : '↓'}</span>
+            </button>
+          </div>
         </div>
       </section>
 
       {/* 3. TECHNOLOGIES BY INDUSTRY */}
-      <section className="py-20 md:py-28 bg-[#030303] border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-          <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-4"
-              >
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
                 Domain Expertise
-              </motion.p>
-              <motion.h2
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter"
-              >
-                Technologies by{' '}
-                <span className="text-gray-500">Industry</span>
-              </motion.h2>
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+                Technologies by <span className="text-[#5279D9]">Industry</span>
+              </h2>
             </div>
-            <p className="text-gray-400 text-sm max-w-md leading-relaxed">
+            <p className="text-[#667085] text-sm max-w-md leading-relaxed">
               Tailored software stacks designed around the regulatory, performance, and operational demands of your sector.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {INDUSTRY_SOLUTIONS.map((item, index) => (
-              <motion.div
+            {INDUSTRY_SOLUTIONS.map((item) => (
+              <div
                 key={item.industry}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-                className="p-8 bg-[#0a0a0a] border border-white/10 rounded-sm hover:border-green-500/40 transition-colors duration-300 flex flex-col justify-between"
+                className="p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-3">
-                    {item.industry}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                    {item.description}
-                  </p>
+                  <h3 className="text-xl font-bold text-[#202B45] mb-3">{item.industry}</h3>
+                  <p className="text-[#667085] text-sm leading-relaxed mb-6">{item.description}</p>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-3">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#667085] mb-3">
                     Applied Stack
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -467,7 +401,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                           key={techName}
                           type="button"
                           onClick={() => slug && onSelectTechnology(slug)}
-                          className="text-[11px] font-medium px-2.5 py-1 rounded-sm bg-white/5 border border-white/10 text-gray-300 hover:border-green-500 hover:text-green-400 transition-colors cursor-pointer"
+                          className="text-xs font-medium px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
                         >
                           {techName}
                         </button>
@@ -475,175 +409,101 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                     })}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* 4. TECHNOLOGY CAPABILITIES */}
-      <section className="py-20 md:py-28 bg-[#050505] border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-          <div className="mb-16">
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-4"
-            >
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="mb-14">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
               What We Build
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter"
-            >
-              Technology{' '}
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
-                Capabilities
-              </span>
-            </motion.h2>
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              Technology <span className="text-[#5279D9]">Capabilities</span>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TECHNOLOGY_CAPABILITIES.map((cap, index) => (
-              <motion.div
+            {TECHNOLOGY_CAPABILITIES.map((cap) => (
+              <div
                 key={cap.code}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-                className="group bg-[#0a0a0a] border border-white/10 rounded-sm overflow-hidden hover:border-green-500/40 transition-colors duration-300 flex flex-col justify-between"
+                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col"
               >
-                <div>
-                  <div className="relative w-full h-44 overflow-hidden">
-                    <img
-                      src={cap.image}
-                      alt={cap.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-[#0a0a0a] via-black/25 to-transparent" />
-                    <span className="absolute top-4 left-4 px-2.5 py-1 rounded-sm bg-black/70 border border-green-500/30 text-xs font-mono font-bold text-green-400 tracking-widest">
-                      {cap.code}
-                    </span>
-                  </div>
-
-                  <div className="p-8">
-                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors">
-                      {cap.title}
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {cap.description}
-                    </p>
-                  </div>
+                <div className="relative w-full h-44 overflow-hidden">
+                  <img
+                    src={cap.image}
+                    alt={cap.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-xs font-bold text-[#5279D9] shadow-xs">
+                    {cap.code}
+                  </span>
                 </div>
-              </motion.div>
+
+                <div className="p-8">
+                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                    {cap.title}
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed">{cap.description}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. OUR TECHNOLOGY APPROACH (Bento Grid) */}
-      <section className="py-20 md:py-28 bg-[#050505] border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-          <div className="mb-16 md:mb-20 text-center">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-xs font-bold tracking-[0.4em] text-[#00C875] uppercase mb-4"
-            >
-              ENGINEERING PRINCIPLES
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter"
-            >
-              OUR TECHNOLOGY{' '}
-              <span className="text-[#00C875]">APPROACH</span>
-            </motion.h2>
+      {/* 5. OUR TECHNOLOGY APPROACH */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="mb-14 md:mb-16 text-center">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+              Engineering Principles
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              Our Technology <span className="text-[#5279D9]">Approach</span>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TECHNOLOGY_APPROACH.map((principle, index) => {
+            {TECHNOLOGY_APPROACH.map((principle) => {
               const Icon = principle.icon;
               return (
-                <motion.div
+                <div
                   key={principle.number}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className={`group relative overflow-hidden rounded-xl border border-[#252525] bg-[#101010] hover:bg-[#141414] hover:border-[#00C875] hover:-translate-y-1 transition-all duration-300 p-8 md:p-9 flex flex-col justify-between ${principle.spanClass} ${
-                    principle.featured
-                      ? 'bg-linear-to-br from-[#131313] via-[#101010] to-[#0a140f] min-h-[260px]'
-                      : principle.wide
-                      ? 'bg-linear-to-r from-[#101010] via-[#111111] to-[#0b130f]'
-                      : 'min-h-[240px]'
-                  }`}
+                  className={`group relative rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 p-8 flex flex-col justify-between ${principle.spanClass}`}
                 >
-                  {/* Subtle Abstract Grid Accent for Featured / Wide Cards */}
-                  {(principle.featured || principle.wide) && (
-                    <div
-                      className="absolute inset-0 opacity-[0.04] pointer-events-none"
-                      style={{
-                        backgroundImage:
-                          'radial-gradient(#00C875 1px, transparent 1px)',
-                        backgroundSize: '24px 24px',
-                      }}
-                    />
-                  )}
-
-                  {/* Top Row: Icon + Number */}
-                  <div className="relative z-10 flex items-start justify-between gap-4 mb-8">
+                  <div className="flex items-start justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-lg bg-[#00C875]/10 border border-[#00C875]/25 flex items-center justify-center text-[#00C875] group-hover:scale-110 group-hover:bg-[#00C875]/15 transition-all duration-300">
+                      <div className="w-11 h-11 rounded-xl bg-[#EAF0FF] text-[#5279D9] flex items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
                         <Icon className="w-5 h-5" strokeWidth={2} />
                       </div>
                       {principle.tag && (
-                        <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-[#00C875] px-2.5 py-1 rounded-full border border-[#00C875]/25 bg-[#00C875]/5">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5279D9] px-3 py-1 rounded-full bg-[#EAF0FF]">
                           {principle.tag}
                         </span>
                       )}
                     </div>
 
-                    <span className="text-4xl md:text-5xl font-black tracking-tighter text-white/[0.06] group-hover:text-[#00C875]/20 transition-colors duration-300 select-none">
+                    <span className="text-3xl font-bold text-[#202B45]/10 group-hover:text-[#5279D9]/30 transition-colors select-none">
                       {principle.number}
                     </span>
                   </div>
 
-                  {/* Content */}
-                  <div
-                    className={`relative z-10 ${
-                      principle.wide
-                        ? 'lg:flex lg:items-end lg:justify-between lg:gap-10'
-                        : ''
-                    }`}
-                  >
+                  <div className={principle.wide ? 'lg:flex lg:items-end lg:justify-between lg:gap-10' : ''}>
                     <div>
-                      <h3 className="text-xl md:text-2xl font-bold text-white mb-2.5 group-hover:text-[#00C875] transition-colors duration-300">
+                      <h3 className="text-xl font-bold text-[#202B45] mb-2 group-hover:text-[#5279D9] transition-colors">
                         {principle.title}
                       </h3>
-                      <p
-                        className={`text-sm md:text-[15px] text-[#A1A1AA] leading-relaxed ${
-                          principle.wide ? 'max-w-2xl' : ''
-                        }`}
-                      >
+                      <p className={`text-sm text-[#667085] leading-relaxed ${principle.wide ? 'max-w-2xl' : ''}`}>
                         {principle.description}
                       </p>
                     </div>
-
-                    {principle.wide && (
-                      <div className="mt-5 lg:mt-0 shrink-0 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#00C875]">
-                        <span className="w-2 h-2 rounded-full bg-[#00C875]" />
-                        <span>Continuous Evolution</span>
-                      </div>
-                    )}
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -651,135 +511,98 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 6. FROM IDEA TO DIGITAL PRODUCT */}
-      <section className="py-20 md:py-28 bg-[#050505]">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-          <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="text-xs font-bold tracking-[0.4em] text-green-500 uppercase mb-4"
-              >
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
                 Delivery Lifecycle
-              </motion.p>
-              <motion.h2
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter"
-              >
-                From Idea to{' '}
-                <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
-                  Digital Product
-                </span>
-              </motion.h2>
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+                From Idea to <span className="text-[#5279D9]">Digital Product</span>
+              </h2>
             </div>
             <Link
               to="/contact"
-              className="px-7 py-3.5 bg-green-500 text-black text-xs font-bold uppercase tracking-[0.2em] rounded-sm hover:bg-green-400 transition-colors w-fit"
+              className="px-7 py-3.5 bg-[#5279D9] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#3F66C5] transition-colors w-fit shadow-sm"
             >
               Start Your Journey →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PRODUCT_JOURNEY_STAGES.map((item, index) => (
-              <motion.div
+            {PRODUCT_JOURNEY_STAGES.map((item) => (
+              <div
                 key={item.stage}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-                className="group p-8 bg-[#0a0a0a] border border-white/10 rounded-sm hover:border-green-500/40 transition-colors duration-300 flex flex-col justify-between"
+                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="text-xs font-mono font-bold text-green-500 tracking-widest">
+                    <span className="px-3 py-1 rounded-full bg-[#EAF0FF] text-xs font-bold text-[#5279D9] tracking-wider">
                       STAGE {item.stage}
                     </span>
-                    <span className="h-px w-8 bg-white/10 group-hover:bg-green-500/50 transition-colors" />
+                    <span className="h-px w-8 bg-[#E8ECF3]" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors">
+                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                  <p className="text-[#667085] text-sm leading-relaxed mb-6">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#E8ECF3]">
                   {item.deliverables.map((deliverable) => (
                     <span
                       key={deliverable}
-                      className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-white/5 text-gray-300"
+                      className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#667085]"
                     >
                       {deliverable}
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* 7. FINAL CALL-TO-ACTION SECTION */}
-      <section className="relative w-full py-24 md:py-32 bg-black border-t border-white/5 overflow-hidden">
-        {/* Subtle Dot Grid & Ambient Green Glow */}
-        <div
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-green-500/10 blur-[140px] rounded-full pointer-events-none" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 max-w-4xl mx-auto px-6 md:px-8 text-center"
-        >
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/10 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-green-400 text-[11px] font-bold uppercase tracking-[0.35em]">
-              LET&apos;S BUILD THE FUTURE
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container">
+          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-sm">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+              Let&apos;s Build The Future
             </span>
+
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
+              Turn Your Ideas Into{' '}
+              <span className="text-[#5279D9]">Powerful Digital</span> Solutions.
+            </h2>
+
+            <p className="max-w-2xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
+              Have an innovative idea or a business challenge to solve? Let&apos;s bring it to life with the right technologies, modern engineering, and scalable digital solutions.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] text-white text-sm font-semibold rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
+              >
+                Start a Project →
+              </Link>
+
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+              >
+                Hire Developers
+              </Link>
+            </div>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tighter leading-[1.08] mb-6">
-            TURN YOUR IDEAS INTO{' '}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">
-              POWERFUL DIGITAL
-            </span>{' '}
-            SOLUTIONS.
-          </h2>
-
-          <p className="max-w-2xl mx-auto text-gray-400 text-sm md:text-base leading-relaxed mb-12">
-            Have an innovative idea or a business challenge to solve? Let&apos;s bring it to life with the right technologies, modern engineering, and scalable digital solutions. Our team is ready to help you build what&apos;s next.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-green-500 text-black text-xs font-bold uppercase tracking-[0.2em] rounded-sm hover:bg-green-400 hover:scale-[1.03] transition-all duration-300 shadow-[0_0_25px_rgba(34,197,94,0.25)]"
-            >
-              Start a Project →
-            </Link>
-
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-transparent text-white text-xs font-bold uppercase tracking-[0.2em] border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-all duration-300"
-            >
-              Hire Developers →
-            </Link>
-          </div>
-        </motion.div>
+        </div>
       </section>
-    </motion.div>
+    </div>
   );
 };
 

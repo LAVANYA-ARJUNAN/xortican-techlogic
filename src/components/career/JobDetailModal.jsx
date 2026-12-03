@@ -3,11 +3,7 @@ import { X, MapPin, Briefcase, DollarSign, Clock, CheckCircle2 } from 'lucide-re
 
 const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -17,46 +13,41 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#202B45]/50 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
-      {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-3xl max-h-[90vh] bg-[#0C0C0C] border border-white/10 rounded-sm shadow-2xl flex flex-col z-10 overflow-hidden">
-        
-        {/* Top Header Bar */}
-        <div className="p-6 md:p-8 border-b border-white/10 flex items-start justify-between gap-4 bg-[#050505]">
+      <div className="relative w-full max-w-3xl max-h-[90vh] bg-white border border-[#E8ECF3] rounded-3xl shadow-2xl flex flex-col z-10 overflow-hidden">
+        <div className="p-6 md:p-8 border-b border-[#E8ECF3] flex items-start justify-between gap-4 bg-[#F7F9FC]">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/50 text-green-400 text-[10px] font-bold uppercase tracking-widest">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-semibold">
                 {job.department}
               </span>
-              <span className="inline-block px-3 py-1 rounded-full border border-white/10 text-gray-400 text-[10px] font-bold uppercase tracking-widest">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#667085] text-xs font-semibold">
                 {job.badge}
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#202B45] tracking-tight">
               {job.title}
             </h2>
 
-            {/* Quick Meta Items */}
-            <div className="flex flex-wrap items-center gap-y-2 gap-x-5 mt-4 text-xs text-gray-400">
+            <div className="flex flex-wrap items-center gap-y-2 gap-x-5 mt-4 text-xs text-[#667085]">
               <span className="flex items-center gap-1.5">
-                <MapPin size={14} className="text-green-400" />
+                <MapPin size={14} className="text-[#5279D9]" />
                 {job.location}
               </span>
               <span className="flex items-center gap-1.5">
-                <Briefcase size={14} className="text-green-400" />
+                <Briefcase size={14} className="text-[#5279D9]" />
                 {job.type}
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock size={14} className="text-green-400" />
+                <Clock size={14} className="text-[#5279D9]" />
                 {job.experience}
               </span>
-              <span className="flex items-center gap-1.5 text-green-400 font-semibold">
+              <span className="flex items-center gap-1.5 text-[#5279D9] font-semibold">
                 <DollarSign size={14} />
                 {job.salary}
               </span>
@@ -64,34 +55,33 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white rounded-sm hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 text-[#667085] hover:text-[#202B45] rounded-full hover:bg-[#EAF0FF] transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X size={20} />
           </button>
         </div>
 
-        {/* Modal Scrollable Body */}
-        <div className="p-6 md:p-8 overflow-y-auto space-y-8 flex-1 text-sm leading-relaxed text-gray-300">
-          
+        <div className="p-6 md:p-8 overflow-y-auto space-y-8 flex-1 text-sm leading-relaxed text-[#667085]">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-green-500 mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#5279D9] mb-2.5">
               The Mission
             </h4>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+            <p className="text-[#667085] text-sm md:text-base leading-relaxed">
               {job.summary}
             </p>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-green-500 mb-4">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#5279D9] mb-4">
               Key Responsibilities
             </h4>
             <ul className="space-y-3">
               {job.responsibilities.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-gray-300">
-                  <CheckCircle2 size={16} className="text-green-500 shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start gap-3 text-sm text-[#202B45]">
+                  <CheckCircle2 size={16} className="text-[#5279D9] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -99,13 +89,13 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-green-500 mb-4">
-              Qualifications & Expectations
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#5279D9] mb-4">
+              Qualifications &amp; Expectations
             </h4>
             <ul className="space-y-3">
               {job.requirements.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-gray-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0 mt-2" />
+                <li key={idx} className="flex items-start gap-3 text-sm text-[#667085]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5279D9] shrink-0 mt-2" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -113,14 +103,14 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-green-500 mb-3">
-              Tech Stack & Tooling
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#5279D9] mb-3">
+              Tech Stack &amp; Tooling
             </h4>
             <ul className="flex flex-wrap gap-2">
               {job.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="text-[10px] uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full text-gray-400"
+                  className="text-xs font-medium bg-[#F7F9FC] border border-[#E8ECF3] px-3 py-1 rounded-full text-[#202B45]"
                 >
                   {tech}
                 </li>
@@ -129,31 +119,29 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
           </div>
         </div>
 
-        {/* Modal Footer Actions */}
-        <div className="p-6 md:p-8 border-t border-white/10 bg-[#050505] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-gray-500 font-bold uppercase tracking-widest">
-            Role ID: <span className="text-gray-300">{job.id}</span>
+        <div className="p-6 md:p-8 border-t border-[#E8ECF3] bg-[#F7F9FC] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-[#667085] font-medium">
+            Role ID: <span className="text-[#202B45] font-semibold">{job.id}</span>
           </div>
 
-          <div className="flex items-center gap-4 w-full sm:w-auto">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto px-6 py-3 border border-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-sm hover:border-green-500 hover:text-green-400 transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-6 py-2.5 bg-white border border-[#E8ECF3] text-[#202B45] text-xs font-semibold rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors cursor-pointer"
             >
               Close
             </button>
             <button
               type="button"
               onClick={() => onApply(job)}
-              className="w-full sm:w-auto px-8 py-3 bg-green-500 text-black text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-green-400 transition-all flex items-center justify-center gap-2 hover:scale-105 cursor-pointer"
+              className="w-full sm:w-auto px-7 py-2.5 bg-[#5279D9] text-white text-xs font-semibold rounded-full hover:bg-[#3F66C5] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Apply For This Role</span>
               <span>→</span>
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

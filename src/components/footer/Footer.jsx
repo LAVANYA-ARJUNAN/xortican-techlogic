@@ -1,153 +1,345 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [subscribeStatus, setSubscribeStatus] = useState('idle'); // 'idle' | 'success' | 'error'
+  const [subscribeMessage, setSubscribeMessage] = useState('');
 
-  const footerLinks = {
-    Company: [
-      { name: 'About Us', href: '/about' },
-      { name: 'Our Process', href: '/#' },
-      { name: 'Careers', href: '/#' },
-      { name: 'Contact', href: '/contact' },
-    ],
-    Services: [
-      { name: 'Web Development', href: '/services/web-development' },
-      { name: 'Mobile Apps', href: '/services/mobile-apps' },
-      { name: 'UI/UX Design', href: '/services/uiux-design' },
-      { name: 'AI Integration', href: '/services/ai-and-data' },
-    ],
-    Resources: [
-      { name: 'Case Studies', href: '/#' },
-      { name: 'Insights', href: '/blog' },
-      { name: 'Documentation', href: '/#' },
-      { name: 'Open Source', href: '/#' },
-    ],
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    const trimmed = newsletterEmail.trim();
+
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setSubscribeStatus('error');
+      setSubscribeMessage('Please enter a valid email address.');
+      return;
+    }
+
+    setSubscribeStatus('success');
+    setSubscribeMessage('Subscribed! Thank you for joining Xortican updates.');
+    setNewsletterEmail('');
   };
 
-  return (
-    <footer className="bg-[#050505] border-t border-white/5 pt-20 pb-8 w-full">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
-          {/* Brand Block */}
-          <div className="lg:col-span-4">
-            <Link to="/" aria-label="Xortican Technologies Home" className="inline-block mb-6">
-              <BrandLogo size="md" />
-            </Link>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-8">
-              Architecting high-performance digital products for visionary brands. 
-              We blend engineering precision with creative intuition.
-            </p>
-            
-            <form className="relative max-w-xs" onSubmit={(e) => e.preventDefault()}>
-              <input 
-                type="email" 
-                placeholder="Updates in your inbox" 
-                className="w-full bg-[#0C0C0C] border border-white/10 rounded-sm py-3 px-4 text-xs text-white focus:outline-none focus:border-green-500/50 transition-colors"
-              />
-              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-green-500 hover:text-white transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-            </form>
-          </div>
+  const companyLinks = [
+    { name: 'About Us', href: '/about' },
+    { name: 'Our Process', href: '/solutions' },
+    { name: 'Our Team', href: '/about' },
+    { name: 'Careers', href: '/career' },
+    { name: 'Contact Us', href: '/contact' },
+  ];
 
-          {/* Links Columns */}
-          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8">
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
-                <h4 className="text-white text-[10px] font-black uppercase tracking-[0.3em] mb-6">
-                  {title}
+  const serviceLinks = [
+    { name: 'Web Development', href: '/services/web-development' },
+    { name: 'Mobile App Development', href: '/services/mobile-apps' },
+    { name: 'UI/UX Design', href: '/services/uiux-design' },
+    { name: 'Software Development', href: '/engineering' },
+    { name: 'AI & Automation', href: '/ai-and-data' },
+    { name: 'Cloud Solutions', href: '/services/cloud-architecture' },
+  ];
+
+  const exploreLinks = [
+    { name: 'Our Solutions', href: '/solutions' },
+    { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Technologies', href: '/technologies' },
+    { name: 'Blog / Insights', href: '/blog' },
+    { name: 'Case Studies', href: '/portfolio' },
+  ];
+
+  const socialLinks = [
+    {
+      name: 'LinkedIn',
+      href: 'https://in.linkedin.com/company/xorticantechnologies',
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Instagram',
+      href: '#',
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Facebook',
+      href: '#',
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <footer className="bg-[#202B45] text-white w-full border-t border-white/10">
+      {/* Main 4-Column Footer */}
+      <div className="py-12 md:py-14">
+        <div className="container">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.05fr_0.65fr_1.4fr_1.45fr] gap-8 lg:gap-7 xl:gap-10 items-start">
+            {/* Column 1: Company Branding */}
+            <div className="flex flex-col items-start">
+              <Link
+                to="/"
+                aria-label="Xortican Technologies Home"
+                className="inline-block mb-4"
+              >
+                <BrandLogo size="md" />
+              </Link>
+
+              <p className="text-slate-300 text-sm leading-relaxed mb-5">
+                Delivering digital transformation, innovative technology, and custom software development services for forward-thinking enterprises.
+              </p>
+
+              <div className="flex items-center gap-2.5">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target={social.href !== '#' ? '_blank' : undefined}
+                    rel={social.href !== '#' ? 'noopener noreferrer' : undefined}
+                    aria-label={social.name}
+                    className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#5279D9] hover:bg-[#5279D9] hover:text-white transition-colors duration-200"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 2: Company */}
+            <div className="flex flex-col items-start">
+              <h4 className="text-white text-sm font-bold tracking-wide mb-4">
+                Company
+              </h4>
+              <ul className="space-y-2.5">
+                {companyLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      to={link.href}
+                      className="text-slate-300 text-sm hover:text-[#9CB7F5] transition-colors duration-200 inline-block"
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Our Services & Explore */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-5 items-start">
+              <div>
+                <h4 className="text-white text-sm font-bold tracking-wide mb-4">
+                  Our Services
                 </h4>
-                <ul className="space-y-4">
-                  {links.map((link) => (
+                <ul className="space-y-2.5">
+                  {serviceLinks.map((link) => (
                     <li key={link.name}>
-                      <a href={link.href} className="text-gray-500 text-sm hover:text-green-400 transition-colors duration-300">
+                      <Link
+                        to={link.href}
+                        className="text-slate-300 text-sm hover:text-[#9CB7F5] transition-colors duration-200 inline-block"
+                      >
                         {link.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
+
+              <div>
+                <h4 className="text-white text-sm font-bold tracking-wide mb-4">
+                  Explore
+                </h4>
+                <ul className="space-y-2.5">
+                  {exploreLinks.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        to={link.href}
+                        className="text-slate-300 text-sm hover:text-[#9CB7F5] transition-colors duration-200 inline-block"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Column 4: Get In Touch & Newsletter */}
+            <div className="flex flex-col items-start w-full">
+              <h4 className="text-white text-sm font-bold tracking-wide mb-4">
+                Get In Touch
+              </h4>
+
+              <ul className="space-y-3 text-sm text-slate-300 w-full">
+                <li className="flex items-start gap-2.5">
+                  <Mail className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <a
+                    href="mailto:contact@xorticantechnologies.com"
+                    className="hover:text-[#9CB7F5] transition-colors break-all"
+                  >
+                    contact@xorticantechnologies.com
+                  </a>
+                </li>
+
+                <li className="flex items-start gap-2.5">
+                  <Phone className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                    <a
+                      href="tel:+918531073444"
+                      className="hover:text-[#9CB7F5] transition-colors"
+                    >
+                      +91 85310 73444
+                    </a>
+                    <span className="text-white/25" aria-hidden="true">|</span>
+                    <a
+                      href="tel:04224218177"
+                      className="hover:text-[#9CB7F5] transition-colors"
+                    >
+                      0422-4218177
+                    </a>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#9CB7F5] transition-colors leading-relaxed"
+                  >
+                    243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+                  </a>
+                </li>
+
+                <li className="flex items-start gap-2.5">
+                  <Clock className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <span className="leading-relaxed">
+                    Consultation by Inquiry · 24–48h Response
+                  </span>
+                </li>
+              </ul>
+
+              {/* Newsletter Form inside Column 4 */}
+              <div className="w-full mt-5 pt-4 border-t border-white/10">
+                <p className="text-white text-xs font-bold uppercase tracking-wider mb-2.5">
+                  NEWSLETTER
+                </p>
+                <form
+                  onSubmit={handleSubscribe}
+                  noValidate
+                  className="flex items-center gap-2 w-full"
+                >
+                  <input
+                    type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => {
+                      setNewsletterEmail(e.target.value);
+                      if (subscribeStatus !== 'idle') {
+                        setSubscribeStatus('idle');
+                        setSubscribeMessage('');
+                      }
+                    }}
+                    placeholder="Enter email address"
+                    aria-label="Email address for newsletter"
+                    className="w-full min-w-0 flex-1 bg-white/10 border border-white/15 rounded-full py-2 px-3.5 text-xs text-white placeholder:text-slate-300 focus:outline-none focus:border-[#5279D9] transition-colors"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold rounded-full transition-colors shrink-0 cursor-pointer"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+
+                {subscribeStatus === 'success' && (
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#EAF0FF]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0" />
+                    <span>{subscribeMessage}</span>
+                  </p>
+                )}
+
+                {subscribeStatus === 'error' && (
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-red-300">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{subscribeMessage}</span>
+                  </p>
+                )}
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Business Contact Section */}
-        <div className="py-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-center md:text-left">
-            <p className="text-gray-500 text-[10px] font-bold uppercase tracking-widest mb-1">New Business</p>
-            <a href="mailto:hello@xortican.com" className="text-md md:text-2xl font-bold text-white hover:text-green-500 transition-colors">
-              contact@xorticantechnologies.com
-            </a>
-          </div>
-          
-          <div className="flex gap-4">
-            {[
-              {
-                name: 'LinkedIn',
-                href: 'https://in.linkedin.com/company/xorticantechnologies',
-                icon: (
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                ),
-              },
-              {
-                name: 'Instagram',
-                href: '#',
-                icon: (
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                ),
-              },
-              {
-                name: 'Facebook',
-                href: '#',
-                icon: (
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
-                ),
-              },
-            ].map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target={social.href !== '#' ? '_blank' : undefined}
-                rel={social.href !== '#' ? 'noopener noreferrer' : undefined}
-                aria-label={social.name}
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-500 hover:border-green-500/50 hover:text-green-500 transition-all duration-300"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
-        </div>
+      {/* Bottom Legal & Copyright Bar */}
+      <div className="border-t border-white/10 py-5">
+        <div className="container">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <p className="text-xs text-slate-300 font-medium">
+              © {currentYear} Xortican Technologies. All Rights Reserved.
+            </p>
 
-        {/* Copyright and System Status */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-          <div className="flex flex-wrap justify-center md:justify-start gap-4 md:gap-6 text-[10px] font-bold text-gray-600 uppercase tracking-widest">
-            <p>© {currentYear} Xortican All Rights Reserved</p>
-            <a href="/#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="/#" className="hover:text-white transition-colors">Terms</a>
-          </div>
-
-          <div className="flex items-center gap-3 bg-[#0C0C0C] border border-white/5 px-4 py-1.5 rounded-full">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-              Systems Operational
-            </span>
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 text-xs text-slate-300 font-medium">
+              <Link to="/about" className="hover:text-[#9CB7F5] transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/contact" className="hover:text-[#9CB7F5] transition-colors">
+                Terms &amp; Conditions
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -1,73 +1,58 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const AIDataFinalCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-12 md:py-22 bg-black overflow-hidden">
-      {/* Background Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-green-600/3 blur-[120px] pointer-events-none"></div>
-
-      <div className="container mx-auto px-6 md:px-8 lg:px-0 relative z-10 text-center">
-        
-        {/* Terminal Header */}
-        <div className="max-w-4xl mx-auto border border-white/10 bg-[#080808] p-12 md:p-24 relative">
-          
-          {/* Decorative Corner Accents */}
-          <div className="absolute top-4 left-4 flex gap-1.5">
-            <div className="w-2 h-2 rounded-full bg-red-500/20"></div>
-            <div className="w-2 h-2 rounded-full bg-yellow-500/20"></div>
-            <div className="w-2 h-2 rounded-full bg-green-500/50"></div>
-          </div>
-          
-          <div className="mb-10">
-            <p className="text-green-500 font-mono text-[10px] tracking-[0.5em] uppercase mb-4">Final_Inquiry.Status_Pending</p>
-            <h2 className="font-black text-white uppercase tracking-tighter leading-tight mb-8">
-              Ready To <br /> 
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-green-600">
-                Automate?
-              </span>
+    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden">
+      <div className="container relative z-10 text-center">
+        <div className="border border-[#E8ECF3] bg-white rounded-3xl p-8 md:p-16 shadow-sm relative">
+          <div className="mb-8">
+            <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+              Final Inquiry · Ready
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-5">
+              Ready To <span className="text-[#5279D9]">Automate?</span>
             </h2>
-            <p className="max-w-lg mx-auto text-gray-500 text-xs md:text-sm leading-loose tracking-[0.3em] uppercase mb-16">
-              Transition from static data to dynamic intelligence. Let's engineer your autonomous future.
+            <p className="max-w-lg mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
+              Transition from static data to dynamic intelligence. Let’s engineer your autonomous future.
             </p>
           </div>
 
-          {/* Large Action Button */}
-          <div className="flex flex-col items-center gap-6">
-            <button 
-              onClick={() => navigate("/contact")}
-              className="group relative cursor-pointer w-full md:w-auto px-16 py-6 bg-green-600 text-white font-black uppercase tracking-[0.4em] text-xs transition-all duration-500 hover:bg-green-500 hover:scale-[1.02] active:scale-95 shadow-[0_0_30px_rgba(79,70,229,0.3)]"
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white font-semibold text-sm rounded-full shadow-sm transition-all cursor-pointer"
             >
               Deploy Intelligence Model →
             </button>
-            
-            <button 
-              onClick={() => navigate("/contact")}
-              className="text-gray-600 hover:text-green-400 font-mono text-[10px] uppercase tracking-widest transition-colors"
+
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EAF0FF] border border-[#E8ECF3] text-[#202B45] font-semibold text-sm rounded-full transition-all cursor-pointer"
             >
-              Request_Architecture_Audit
+              Request Architecture Audit
             </button>
           </div>
 
-          {/* Bottom Data Stream (Decorative) */}
-          <div className="mt-20 pt-10 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-8 opacity-30">
-            <div className="text-left">
-              <p className="text-white text-[9px] font-mono">NODE_LOCATION</p>
-              <p className="text-green-400 text-[9px] font-mono">COIMBATORE_HQ</p>
+          <div className="mt-12 pt-8 border-t border-[#E8ECF3] grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
+            <div>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Node Location</p>
+              <p className="text-[#202B45] text-xs font-bold">Coimbatore HQ</p>
             </div>
-            <div className="text-left">
-              <p className="text-white text-[9px] font-mono">UPTIME</p>
-              <p className="text-green-400 text-[9px] font-mono">99.99%</p>
+            <div>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Uptime</p>
+              <p className="text-[#5279D9] text-xs font-bold">99.99%</p>
             </div>
-            <div className="text-left">
-              <p className="text-white text-[9px] font-mono">ENCRYPTION</p>
-              <p className="text-green-400 text-[9px] font-mono">AES_256</p>
+            <div>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Encryption</p>
+              <p className="text-[#202B45] text-xs font-bold">AES 256</p>
             </div>
-            <div className="text-left">
-              <p className="text-white text-[9px] font-mono">VERSION</p>
-              <p className="text-green-400 text-[9px] font-mono">V3.0.4_STABLE</p>
+            <div>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Version</p>
+              <p className="text-[#5279D9] text-xs font-bold">v3.0.4 Stable</p>
             </div>
           </div>
         </div>

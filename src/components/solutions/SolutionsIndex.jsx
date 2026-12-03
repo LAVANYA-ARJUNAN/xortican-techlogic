@@ -1,4 +1,3 @@
-import React from 'react'
 import SolutionHero from './SolutionHero'
 import SolutionServices from './SolutionServices'
 import SolutionProcess from './SolutionProcess'

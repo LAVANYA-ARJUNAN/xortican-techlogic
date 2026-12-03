@@ -35,48 +35,41 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
   };
 
   return (
-    <section id="open-roles" className="md:py-24 py-16 bg-[#050505] w-full overflow-hidden border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-0">
+    <section id="open-roles" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+      <div className="container">
         
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-px w-8 bg-green-500/50" />
-              <span className="text-green-500 text-xs font-bold uppercase tracking-[0.4em]">
-                Open Positions
-              </span>
-            </div>
-            <h1 className="font-black text-white uppercase tracking-tight text-4xl md:text-5xl">
-              Join Our <span className="text-transparent bg-clip-text bg-linear-to-r from-green-400 to-emerald-600">Squad</span>
-            </h1>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+              Open Positions
+            </span>
+            <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
+              Join Our <span className="text-[#5279D9]">Squad</span>
+            </h2>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
-            </span>
-            <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
+          <div className="flex items-center gap-2.5 bg-white border border-[#E8ECF3] px-4 py-2 rounded-full w-fit">
+            <span className="w-2 h-2 rounded-full bg-[#5279D9]" />
+            <span className="text-xs font-semibold text-[#202B45]">
               {openPositions.length} Open Roles Available
             </span>
           </div>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between mb-12 p-4 bg-[#0C0C0C] border border-white/10 rounded-sm">
-          
-          {/* Department Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0">
+        <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between mb-12 p-3 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
             {departments.map((dept) => {
               const isActive = selectedCategory === dept.id;
               return (
                 <button
                   key={dept.id}
+                  type="button"
                   onClick={() => setSelectedCategory(dept.id)}
-                  className={`px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-green-500 text-black'
-                      : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
+                      ? 'bg-[#5279D9] text-white'
+                      : 'text-[#667085] hover:text-[#5279D9] hover:bg-[#EAF0FF]'
                   }`}
                 >
                   {dept.label}
@@ -85,20 +78,20 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
             })}
           </div>
 
-          {/* Search Box */}
-          <div className="relative min-w-[280px]">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+          <div className="relative min-w-[260px]">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#667085]" />
             <input
               type="text"
               placeholder="Search role or skill (e.g. React)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#050505] border border-white/10 rounded-sm py-2.5 pl-11 pr-4 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-green-500/60 transition-colors"
+              className="w-full bg-[#F7F9FC] border border-[#E8ECF3] rounded-full py-2.5 pl-10 pr-14 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#5279D9] transition-colors"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase text-gray-400 hover:text-white cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#5279D9] hover:text-[#3F66C5] cursor-pointer"
               >
                 Clear
               </button>
@@ -106,55 +99,54 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
           </div>
         </div>
 
-        {/* Jobs Grid - 3 Card Containers Per Row */}
+        {/* 3 Card Containers Per Row */}
         {filteredPositions.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
             {filteredPositions.map((job) => (
               <div
                 key={job.id}
-                className="group relative p-6 sm:p-8 bg-[#0C0C0C] border border-white/10 rounded-sm hover:border-green-500/50 transition-colors duration-300 flex flex-col justify-between h-full"
+                className="group p-6 sm:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
               >
-                {/* Top: Concise Role Info */}
                 <div className="flex flex-col flex-1">
                   <div className="mb-4">
-                    <span className="inline-block px-3 py-1 rounded-full border border-green-500/30 bg-black/50 text-green-400 text-[10px] font-bold uppercase tracking-widest">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-[11px] font-semibold uppercase tracking-wider">
                       {job.department}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-black text-white group-hover:text-green-400 transition-colors duration-300 mb-3 lg:min-h-[3.5rem]">
+                  <h3 className="text-xl font-bold text-[#202B45] group-hover:text-[#5279D9] transition-colors mb-3 lg:min-h-[3.5rem]">
                     {job.title}
                   </h3>
 
-                  <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 mb-5">
+                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-2 mb-5">
                     {job.summary}
                   </p>
 
-                  {/* Compact Meta */}
-                  <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-gray-400 mt-auto">
+                  <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-[#667085] mt-auto">
                     <span className="flex items-center gap-1.5">
-                      <MapPin size={14} className="text-green-400 shrink-0" />
+                      <MapPin size={14} className="text-[#5279D9] shrink-0" />
                       {job.location}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Clock size={14} className="text-green-400 shrink-0" />
+                      <Clock size={14} className="text-[#5279D9] shrink-0" />
                       {job.experience}
                     </span>
                   </div>
                 </div>
 
-                {/* Bottom: Actions */}
-                <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 gap-3 shrink-0">
+                <div className="mt-6 pt-5 border-t border-[#E8ECF3] grid grid-cols-2 gap-3 shrink-0">
                   <button
+                    type="button"
                     onClick={() => setActiveJobModal(job)}
-                    className="cursor-pointer px-4 py-2.5 bg-transparent text-white font-bold text-xs uppercase tracking-wider border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-colors duration-300 text-center"
+                    className="cursor-pointer px-4 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] hover:border-[#5279D9]/30 transition-colors text-center"
                   >
                     View Details
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleApplyClick(job)}
-                    className="cursor-pointer px-4 py-2.5 bg-green-500 text-black font-bold text-xs uppercase tracking-wider rounded-sm hover:bg-green-400 transition-colors flex items-center justify-center gap-1.5"
+                    className="cursor-pointer px-4 py-2.5 bg-[#5279D9] text-white font-semibold text-xs rounded-full hover:bg-[#3F66C5] transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>Apply Now</span>
                     <span>→</span>
@@ -164,29 +156,28 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
             ))}
           </div>
         ) : (
-          <div className="p-16 border border-white/10 bg-[#0C0C0C] rounded-sm text-center">
-            <Filter size={32} className="mx-auto text-gray-600 mb-4" />
-            <h4 className="text-xl font-black text-white uppercase tracking-tight mb-2">
+          <div className="p-16 border border-[#E8ECF3] bg-white rounded-2xl text-center">
+            <Filter size={32} className="mx-auto text-[#5279D9] mb-4" />
+            <h4 className="text-xl font-bold text-[#202B45] mb-2">
               No matching positions found
             </h4>
-            <p className="text-gray-400 text-sm max-w-md mx-auto mb-6">
-              We couldn't find any openings matching your filter criteria. Try adjusting your search query or department filter.
+            <p className="text-[#667085] text-sm max-w-md mx-auto mb-6">
+              We couldn&apos;t find any openings matching your filter criteria. Try adjusting your search query or department filter.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
-              className="px-8 py-3 bg-transparent text-white font-bold text-xs uppercase tracking-wider border border-white/20 rounded-sm hover:border-green-500 hover:text-green-400 transition-colors duration-300 cursor-pointer"
+              className="px-7 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
           </div>
         )}
-
       </div>
 
-      {/* Modal */}
       <JobDetailModal
         job={activeJobModal}
         isOpen={!!activeJobModal}

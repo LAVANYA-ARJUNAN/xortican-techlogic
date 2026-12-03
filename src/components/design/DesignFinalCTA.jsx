@@ -1,74 +1,67 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const DesignFinalCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-12 md:py-22 bg-[#050505] overflow-hidden border-t border-white/5">
-      
-
-      <div className="container mx-auto px-6 md:px-8 lg:px-0 relative z-10">
-        <div className="max-w-5xl mx-auto border border-white/5 bg-white/1 backdrop-blur-md p-12 md:p-24 text-center relative">
-          
-          {/* Corner Accents */}
-          <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-emerald-500/40"></div>
-          <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-emerald-500/40"></div>
-
+    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+      <div className="container relative z-10">
+        <div className="border border-[#E8ECF3] bg-[#F7F9FC] rounded-3xl p-8 md:p-16 text-center shadow-sm relative">
           {/* Status Header */}
-          <div className="flex justify-center mb-10">
-            <div className="inline-flex items-center gap-3 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+          <div className="flex justify-center mb-8">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-[#EAF0FF] border border-[#5279D9]/25 rounded-full">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5279D9] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5279D9]" />
               </span>
-              <p className="text-emerald-500 font-mono text-[9px] tracking-[0.5em] uppercase">Ready_For_Deployment</p>
+              <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase">
+                Ready For Deployment
+              </p>
             </div>
           </div>
 
           {/* Main Headline */}
-          <h1 className=" font-black text-white uppercase tracking-tighter leading-none mb-8">
-            Elevate Your <br /> 
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-emerald-400 to-emerald-600">
-              Interface Logic.
-            </span>
-          </h1>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
+            Elevate Your <span className="text-[#5279D9]">Interface Logic.</span>
+          </h2>
 
-          <p className="max-w-xl mx-auto text-gray-500 text-xs md:text-sm uppercase tracking-[0.3em] leading-loose mb-16">
-            Does your current design reflect the power of your engineering? <br />
+          <p className="max-w-xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
+            Does your current design reflect the power of your engineering?
             Let’s bridge the gap between function and aesthetic.
           </p>
 
           {/* Final Button Group */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-            <button 
-              onClick={() => navigate("/contact")}
-              className="group relative w-full cursor-pointer sm:w-auto px-12 py-6 bg-white text-black font-black uppercase tracking-[0.3em] text-xs hover:bg-emerald-500 hover:text-white transition-all duration-500"
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white font-semibold text-sm rounded-full shadow-sm transition-all cursor-pointer"
             >
-              Start Design Audit
+              Start Design Audit →
             </button>
-            
-            <button 
-              onClick={() => navigate("/contact")}
-              className="group w-full sm:w-auto cursor-pointer px-12 py-6 border border-white/20 text-white font-black uppercase tracking-[0.3em] text-xs hover:border-emerald-500 hover:text-emerald-500 transition-all duration-500"
+
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EAF0FF] border border-[#E8ECF3] text-[#202B45] font-semibold text-sm rounded-full transition-all cursor-pointer"
             >
               Consult Expert
             </button>
           </div>
 
-          {/* Technical System Status Footer */}
-          <div className="mt-20 pt-10 border-t border-white/5 flex flex-wrap justify-center gap-x-12 gap-y-4">
+          {/* Metadata Footer */}
+          <div className="mt-12 pt-8 border-t border-[#E8ECF3] flex flex-wrap justify-center gap-x-10 gap-y-4">
             <div className="flex flex-col items-center">
-              <span className="text-gray-600 font-mono text-[8px] uppercase tracking-widest">Protocol</span>
-              <span className="text-white font-mono text-[10px] uppercase">AES_256_Visual</span>
+              <span className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Protocol</span>
+              <span className="text-[#202B45] text-xs font-bold">AES 256 Visual</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-gray-600 font-mono text-[8px] uppercase tracking-widest">UX_Score</span>
-              <span className="text-white font-mono text-[10px] uppercase">9.8_OPTIMIZED</span>
+              <span className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">UX Score</span>
+              <span className="text-[#5279D9] text-xs font-bold">9.8 Optimized</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-gray-600 font-mono text-[8px] uppercase tracking-widest">Framework</span>
-              <span className="text-white font-mono text-[10px] uppercase">XRT_CORE_V3</span>
+              <span className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Framework</span>
+              <span className="text-[#202B45] text-xs font-bold">XRT Core v3</span>
             </div>
           </div>
         </div>

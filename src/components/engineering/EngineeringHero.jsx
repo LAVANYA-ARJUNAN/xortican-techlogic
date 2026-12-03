@@ -1,69 +1,77 @@
-import React from 'react';
-import Hero from "../../assets/strategy/services-hero.jpg"
+import { useNavigate } from 'react-router-dom';
+import Hero from '../../assets/strategy/services-hero.jpg';
 
 const EngineeringHero = () => {
+  const navigate = useNavigate();
+
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
-      {/* Background Video Container */}
-          <div className="absolute inset-0 z-0">
-            <img src={Hero} className='w-full h-full object-cover object-center' alt="" />
-            {/* Dark Overlay - Matches your professional dark mode theme */}
-            <div className="absolute inset-0 bg-black/65"></div>
+    <section className="relative py-20 md:py-28 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
+      {/* Subtle Background Shapes */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#EAF0FF]/60 rounded-full opacity-60 pointer-events-none" />
+
+      <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left Column */}
+        <div className="lg:col-span-7 text-center lg:text-left">
+          <div className="inline-flex items-center gap-2.5 mb-6 px-4 py-1.5 border border-[#5279D9]/25 bg-[#EAF0FF] rounded-full">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5279D9] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5279D9]" />
+            </span>
+            <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase">
+              Dev Environment Active
+            </p>
           </div>
 
-      {/* Centered Content Container */}
-      <div className="relative z-10 container mx-auto px-6 md:px-8 lg:px-0 text-center">
-        
-        {/* Technical Status Tag */}
-        <div className="inline-flex items-center gap-3 mb-8 px-4 py-1.5 border border-white/10 bg-white/5 backdrop-blur-md rounded-full">
-          <div className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-600"></span>
-          </div>
-          <p className="text-green-500 font-mono text-[10px] tracking-[0.4em] uppercase">
-            Dev.Environment_Active
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
+            Architecting <span className="text-[#5279D9]">Digital Power</span>
+          </h1>
+
+          <p className="max-w-xl mx-auto lg:mx-0 text-[#667085] text-base md:text-lg leading-relaxed mb-9">
+            High-performance MERN engineering built for global scalability and speed.
           </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <button
+              type="button"
+              onClick={() => navigate('/technologies')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-sm font-semibold rounded-full shadow-sm transition-all cursor-pointer"
+            >
+              System Stack →
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EAF0FF] border border-[#E8ECF3] text-[#202B45] text-sm font-semibold rounded-full transition-all cursor-pointer"
+            >
+              Core Logic
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 text-xs">
+            <div className="border-l-2 border-[#5279D9] pl-3 text-left">
+              <p className="text-[#667085] uppercase tracking-wider">Build Version</p>
+              <p className="text-[#202B45] font-bold">v2.4.0 Stable</p>
+            </div>
+            <div className="border-l-2 border-[#5279D9] pl-3 text-left">
+              <p className="text-[#667085] uppercase tracking-wider">Deployment Region</p>
+              <p className="text-[#202B45] font-bold">International Node</p>
+            </div>
+          </div>
         </div>
 
-        {/* Main Heading */}
-        <h1 className=" lg:text-8xl font-black text-white uppercase tracking-tighter leading-none mb-8">
-          Architecting <br /> 
-          <span className="text-transparent bg-clip-text bg-linear-to-b from-white to-gray-500">
-            Digital Power
-          </span>
-        </h1>
-        
-        {/* Subtext */}
-        <p className="max-w-xl mx-auto text-gray-400 text-sm md:text-base uppercase tracking-[0.3em] leading-relaxed mb-12">
-          High-performance MERN engineering <br className="hidden md:block" /> 
-          built for global scalability and speed.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 px-4">
-          <button className="w-full sm:w-auto px-10 py-4 bg-white text-black text-xs font-bold uppercase tracking-[0.2em] hover:bg-green-600 hover:text-white transition-all duration-500">
-            System Stack
-          </button>
-          
-          <button className="w-full sm:w-auto px-10 py-4 border border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] hover:border-white transition-all duration-500 backdrop-blur-sm">
-            Core Logic
-          </button>
+        {/* Right Visual */}
+        <div className="lg:col-span-5">
+          <div className="relative rounded-3xl overflow-hidden border border-[#E8ECF3] shadow-lg bg-[#F7F9FC] aspect-[4/3]">
+            <img
+              src={Hero}
+              className="w-full h-full object-cover object-center"
+              alt="Xortican Engineering Architecture"
+            />
+          </div>
         </div>
       </div>
-
-      {/* Bottom Technical Bar */}
-      <div className="absolute bottom-0 left-0 w-full p-8 flex justify-between items-end z-10">
-        <div className="hidden md:block border-l border-green-600 pl-4">
-          <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest">Build Version</p>
-          <p className="text-[10px] text-white font-mono uppercase tracking-widest">v2.4.0_Stable</p>
-        </div>
-        <div className="text-right hidden md:block">
-          <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest">Deployment Region</p>
-          <p className="text-[10px] text-white font-mono uppercase tracking-widest">International_Node</p>
-        </div>
-      </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-black to-transparent z-0"></div>
     </section>
   );
 };

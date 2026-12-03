@@ -1,4 +1,3 @@
-import React from 'react';
 import PortfolioHero from './PortfolioHero';
 import PortfolioGrid from './PortfolioGrid';
 import PortfolioProcess from './PortfolioProcess';
