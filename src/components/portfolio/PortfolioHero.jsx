@@ -33,13 +33,6 @@ const PortfolioHero = () => {
       <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 py-12 lg:px-0 w-full">
         <div className="flex flex-col items-center text-center">
 
-          {/* Label */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="h-0.5 bg-green-500 w-12"></div>
-            <span className="text-green-400 text-sm font-bold uppercase tracking-[0.4em]">
-              Our Work
-            </span>
-          </div>
 
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-8">

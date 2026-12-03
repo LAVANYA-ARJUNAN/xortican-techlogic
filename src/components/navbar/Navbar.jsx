@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import BrandLogo from '../BrandLogo';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -72,8 +73,8 @@ const Navbar = () => {
 
         {/* 1. Logo */}
         <div className="flex items-center gap-2 z-60 shrink-0">
-          <Link to="/" className="text-xl xl:text-2xl font-bold text-white flex items-center gap-1 whitespace-nowrap">
-            <span className="text-green-500 text-2xl xl:text-3xl font-black">X</span> xortican Tech Logic
+          <Link to="/" aria-label="Xortican Technologies Home" className="flex items-center">
+            <BrandLogo size="sm" />
           </Link>
         </div>
 
