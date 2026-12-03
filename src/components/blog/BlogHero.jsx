@@ -1,7 +1,6 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
-import Hero from '../../assets/strategy/main-hero.jpg';
+import { useNavigate } from 'react-router-dom';
+import Hero from '../../assets/strategy/blog-hero.jpg';
 
 const BlogHero = ({ onExploreArticles, featuredSlug }) => {
   const navigate = useNavigate();
@@ -21,23 +20,6 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
 
       {/* 3. Content Container (centered across all screens) */}
       <div className="relative z-20 sm:mt-0 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400">
-            <li>
-              <Link to="/" className="text-gray-300 hover:text-green-400 transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-            </li>
-            <li className="text-green-400 font-bold" aria-current="page">
-              Blog
-            </li>
-          </ol>
-        </nav>
-
         {/* Innovation Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
           <span className="relative flex h-2 w-2">

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, TrendingUp, ShieldCheck, Blocks, Code2, Sparkles } from 'lucide-react';
-import HomeHeroVideo from '../../assets/home/v_mp_.mp4';
+import TechnologyHeroImg from '../../assets/strategy/technology-hero.jpg';
 import HomeHeroPoster from '../../assets/home/HomeHeroPoster.png';
 import FrontendImg from '../../assets/course/Frontend.jpg';
 import AppDevImg from '../../assets/course/App Development.jpg';
@@ -238,21 +238,16 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       transition={{ duration: 0.25 }}
       className="bg-[#050505] text-white w-full overflow-x-hidden"
     >
-      {/* 1. HERO SECTION (Modeled on HomeHero) */}
-      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster={HomeHeroPoster}
-          className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
-        >
-          <source src={HomeHeroVideo} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-
-        <div className="absolute z-10 w-full h-full bg-black/65 backdrop-blur-[2px]"></div>
+      {/* 1. HERO SECTION */}
+      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-[#050505]">
+        <div className="absolute inset-0 z-0">
+          <img
+            src={TechnologyHeroImg}
+            alt="Technologies at Xortican"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]"></div>
+        </div>
 
         <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">

@@ -1,4 +1,4 @@
-import Hero from '../../assets/strategy/main-hero.jpg';
+import Hero from '../../assets/strategy/career-hero.jpg';
 
 const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
   return (
