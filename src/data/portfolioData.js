@@ -71,8 +71,7 @@ export const PROJECTS = [
     tech: ['React Native', 'Firebase', 'ML Kit', 'HealthKit'],
     description:
       'A cross-platform health & wellness app integrating wearable data, AI diagnostics, and personalized care plans.',
-    image:
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://i.pinimg.com/1200x/b3/a5/2f/b3a52f165f5971d80ad0e7abe198a64c.jpg',
     result: '500K+ active users',
     year: '2026',
     client: 'HealthSync Care Networks',
@@ -456,7 +455,7 @@ export const PROJECTS = [
     description:
       'Real-time fleet management app for logistics operators with driver analytics, route optimization, and live alerts.',
     image:
-      'https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1200&auto=format&fit=crop',
+      'https://i.pinimg.com/736x/b3/4c/a0/b34ca0d0be1bc7f5b42bfb62c850e4e8.jpg',
     result: '22% fuel cost savings',
     year: '2026',
     client: 'FleetTrack Logistics',

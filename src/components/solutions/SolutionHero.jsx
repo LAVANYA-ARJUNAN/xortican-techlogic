@@ -1,26 +1,26 @@
 import React from 'react';
-import Hero from "../../assets/strategy/main-hero.jpg"
+import Hero from "../../assets/strategy/solution-hero.png"
 
 const SolutionHero = () => {
   return (
     <section className="relative h-[80vh] min-h-150 w-full overflow-hidden flex items-center justify-center bg-black">
-{/* Background Image */}
-<div className="absolute inset-0 z-0">
-  <img
-    src={Hero}
-    alt="About Background"
-    className="w-full h-full object-cover object-center"
-  />
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={Hero}
+          alt="About Background"
+          className="w-full h-full object-cover object-center"
+        />
 
-  {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-black/70"></div>
-</div>
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/70"></div>
+      </div>
 
 
 
       {/* 3. Content Container */}
       <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-8 lg:px-0 w-full flex flex-col items-center text-center">
-        
+
         {/* Solution Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest mb-6">
           <span className="relative flex h-2 w-2">
@@ -49,7 +49,7 @@ const SolutionHero = () => {
           <button className="px-8 py-4 cursor-pointer bg-green-500 text-black font-bold rounded-sm hover:bg-green-400 transition-all hover:scale-105">
             Book a Consultation
           </button>
-          
+
           {/* Invert Hover Button */}
           <button className="group relative px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-sm hover:border-white transition-all overflow-hidden">
             <span className="relative z-10">Technical Specs</span>
