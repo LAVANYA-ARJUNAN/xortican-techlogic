@@ -4,9 +4,6 @@ import { CheckCircle2 } from 'lucide-react';
 const BlogCTASection = () => {
   return (
     <section className="relative py-16 md:py-24 bg-white overflow-hidden">
-      {/* Subtle Light-Blue Accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 md:w-140 h-96 md:h-140 bg-[#E6F5FB]/60 blur-[100px] rounded-full pointer-events-none" />
-
       <div className="container relative z-10 text-center">
         {/* Status Badge */}
         <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 border border-[#F28533]/25 bg-[#FFF3E8] rounded-full">

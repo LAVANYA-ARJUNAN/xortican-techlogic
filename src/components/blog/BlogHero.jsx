@@ -6,11 +6,6 @@ const BlogHero = ({ onExploreArticles, featuredSlug }) => {
 
   return (
     <section className="relative w-full overflow-hidden bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 border-b border-[#E8ECF3]">
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#E6F5FB] opacity-75 pointer-events-none"
-      />
-
       <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">

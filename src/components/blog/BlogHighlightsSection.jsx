@@ -150,9 +150,6 @@ const BlogHighlightsSection = () => {
       id="engineering-highlights"
       className="py-16 md:py-24 bg-[#F7F9FC] border-y border-[#E8ECF3] relative overflow-hidden"
     >
-      {/* Subtle Light-Blue Decorative Accent */}
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none" />
-
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
