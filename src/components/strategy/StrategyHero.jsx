@@ -5,7 +5,7 @@ const StrategyHero = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative pt-8 pb-14 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
+    <section className="relative pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
       {/* Soft Light-Blue Background Shapes */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#E6F5FB]/60 rounded-full opacity-60 pointer-events-none" />

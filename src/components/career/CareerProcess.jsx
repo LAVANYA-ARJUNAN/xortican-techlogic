@@ -6,13 +6,20 @@ const CareerProcess = () => {
     <section className="py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         
-        <div className="mb-14 md:mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            Hiring Workflow
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-            The <span className="text-[#F28533]">Blueprint</span> to Join Us
-          </h2>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 md:mb-16">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Hiring Workflow</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              Our <span className="text-[#0894CC]">Hiring Process</span>
+            </h2>
+          </div>
+
+          <p className="text-[#667085] text-base max-w-md leading-relaxed">
+            A clear, respectful four-step process focused on your actual work, technical clarity, and team fit.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
@@ -23,7 +30,7 @@ const CareerProcess = () => {
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-6">
-                  <span className="text-sm font-bold uppercase tracking-wider text-[#0894CC] whitespace-nowrap">
+                  <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-wider whitespace-nowrap">
                     Step {step.step}
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[11px] font-semibold text-[#667085] whitespace-nowrap">
@@ -32,7 +39,7 @@ const CareerProcess = () => {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg xl:text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                   {step.title}
                 </h3>
 

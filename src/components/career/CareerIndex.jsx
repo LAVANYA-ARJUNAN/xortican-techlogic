@@ -23,7 +23,7 @@ const CareerIndex = () => {
   };
 
   const handleGeneralApply = () => {
-    setSelectedPosition('General Speculative Application');
+    setSelectedPosition('General Application');
     scrollToSection('apply-form');
   };
 

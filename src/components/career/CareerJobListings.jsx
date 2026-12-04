@@ -40,11 +40,12 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
         
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              Open Positions
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Open Positions</span>
             </span>
             <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-              Join Our <span className="text-[#F28533]">Squad</span>
+              Current <span className="text-[#0894CC]">Opportunities</span>
             </h2>
           </div>
 
@@ -118,7 +119,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                     {job.title}
                   </h3>
 
-                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-2 mb-4">
+                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-2 min-h-[2.75rem] mb-4">
                     {job.summary}
                   </p>
 

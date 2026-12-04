@@ -2,7 +2,7 @@ import CareerHeroImg from '../../assets/strategy/career-hero.jpg';
 
 const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
   return (
-    <section className="relative w-full overflow-hidden bg-white pt-8 pb-14 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20 border-b border-[#E8ECF3]">
+    <section className="relative w-full overflow-hidden bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 border-b border-[#E8ECF3]">
       <div
         aria-hidden="true"
         className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#E6F5FB] opacity-75 pointer-events-none"
@@ -20,13 +20,13 @@ const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
           </div>
 
           <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight">
-            Engineering{' '}
-            <span className="text-[#0894CC]">The Next</span>{' '}
-            Frontier
+            Build Meaningful{' '}
+            <span className="text-[#0894CC]">Digital Software</span>{' '}
+            With Us
           </h1>
 
           <p className="mt-6 text-[#667085] text-base md:text-lg max-w-xl leading-relaxed">
-            Xortican delivers high-performance software and strategic innovation. Join our team of architects, engineers, and designers shaping the digital landscape.
+            From our engineering studio in Gandhipuram, Coimbatore, Xortican Techlogic builds custom web applications, CRM/ERP platforms, UI/UX systems, and applied AI tools. Join a team that values clean craft and practical engineering.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">

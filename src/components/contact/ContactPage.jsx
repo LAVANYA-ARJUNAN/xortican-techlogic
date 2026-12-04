@@ -1,5 +1,26 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
-import { Mail, Phone, MapPin, ExternalLink, ChevronDown, CheckCircle2, AlertCircle, Check, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  ExternalLink,
+  ChevronDown,
+  CheckCircle2,
+  AlertCircle,
+  Check,
+  Search,
+  MessageSquare,
+  Wrench,
+  Briefcase,
+  FileText,
+  Calendar,
+  Rocket,
+  ArrowRight,
+  Plus,
+  Minus,
+} from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 const SERVICE_MODULE_GROUPS = [
@@ -11,8 +32,8 @@ const SERVICE_MODULE_GROUPS = [
       'UI/UX Design',
       'Custom Web Applications',
       'SEO & Website Optimization',
-      'Website Maintenance'
-    ]
+      'Website Maintenance',
+    ],
   },
   {
     group: 'Strategy & Advisory',
@@ -20,8 +41,8 @@ const SERVICE_MODULE_GROUPS = [
       'Digital Product Strategy',
       'Product Discovery & Roadmapping',
       'Rapid Prototyping & MVP',
-      'Technology Strategy & Consulting'
-    ]
+      'Technology Strategy & Consulting',
+    ],
   },
   {
     group: 'Engineering & Cloud',
@@ -31,8 +52,8 @@ const SERVICE_MODULE_GROUPS = [
       'Mobile App Development (iOS & Android)',
       'Cloud Architecture & DevOps',
       'Custom Enterprise Software & APIs',
-      'Quality Assurance & Automated Testing'
-    ]
+      'Quality Assurance & Automated Testing',
+    ],
   },
   {
     group: 'AI & Data Intelligence',
@@ -40,10 +61,75 @@ const SERVICE_MODULE_GROUPS = [
       'Generative AI & Custom LLM Integration',
       'Machine Learning Solutions',
       'Data Analytics & BI Dashboards',
-      'Big Data & Pipeline Engineering'
-    ]
-  }
+      'Big Data & Pipeline Engineering',
+    ],
+  },
 ];
+
+const RESPONSE_STEPS = [
+  {
+    step: '01',
+    title: 'Inquiry Review',
+    description:
+      'Our team reviews your brief and selected service module, sharing an initial acknowledgment within 24–48 hours.',
+    icon: FileText,
+  },
+  {
+    step: '02',
+    title: 'Discovery Conversation',
+    description:
+      'We schedule a focused call with our Coimbatore technical leads to clarify your goals, users, and core workflows.',
+    icon: Calendar,
+  },
+  {
+    step: '03',
+    title: 'Technical Scope & Quote',
+    description:
+      'Receive a practical architecture recommendation, milestone breakdown, and transparent project estimate.',
+    icon: MessageSquare,
+  },
+  {
+    step: '04',
+    title: 'Structured Kickoff',
+    description:
+      'Once aligned, we initiate design and engineering sprints with clear demos and regular progress check-ins.',
+    icon: Rocket,
+  },
+];
+
+const CONTACT_FAQS = [
+  {
+    question: 'How quickly will Xortican respond after I submit an inquiry?',
+    answer:
+      'We review every inquiry directly from our engineering team in Coimbatore and typically respond within 24 to 48 business hours with next steps or available call slots.',
+  },
+  {
+    question: 'Do you work with clients outside Coimbatore or outside India?',
+    answer:
+      'Yes. While our engineering hub is located in Gandhipuram, Coimbatore, we collaborate with businesses across India and international teams through structured remote calls, demos, and milestone reviews.',
+  },
+  {
+    question: 'What details should I include to get an accurate project estimate?',
+    answer:
+      'Share the type of website, web app, or system you need, key workflows or user roles, any reference links if available, and your target timeline. If you are still shaping the idea, a brief overview is enough to start.',
+  },
+  {
+    question: 'Do you provide ongoing maintenance and updates after launch?',
+    answer:
+      'Yes. We offer ongoing website maintenance, security updates, performance optimization, backups, and feature enhancements after deployment.',
+  },
+  {
+    question: 'Can we sign an NDA before sharing sensitive business requirements?',
+    answer:
+      'Certainly. Mention NDA requirements in your project brief or subject line, and we can formalize mutual confidentiality before detailed technical discovery.',
+  },
+];
+
+const MAP_DIRECTIONS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009';
+
+const MAP_EMBED_URL =
+  'https://www.google.com/maps?q=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009&output=embed';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -54,7 +140,7 @@ const ContactPage = () => {
     location: '',
     serviceType: '',
     customService: '',
-    message: ''
+    message: '',
   });
   const [isManualEntry, setIsManualEntry] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -62,6 +148,7 @@ const ContactPage = () => {
   const [isServiceOpen, setIsServiceOpen] = useState(false);
   const [serviceSearch, setServiceSearch] = useState('');
   const [serviceError, setServiceError] = useState('');
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
@@ -88,9 +175,21 @@ const ContactPage = () => {
       ...group,
       options: group.options.filter(
         (opt) => opt.toLowerCase().includes(q) || group.group.toLowerCase().includes(q)
-      )
+      ),
     })).filter((group) => group.options.length > 0);
   }, [serviceSearch]);
+
+  const scrollToSection = (sectionId, presetService = null) => {
+    if (presetService) {
+      setFormData((prev) => ({ ...prev, serviceType: presetService }));
+      setIsManualEntry(false);
+      setServiceError('');
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -128,7 +227,7 @@ Phone: ${formData.phone || 'Not provided'}
 Location / City: ${formData.location || 'Not provided'}
 
 Project Brief:
-${formData.message}`
+${formData.message}`,
     };
 
     try {
@@ -148,7 +247,7 @@ ${formData.message}`
         location: '',
         serviceType: '',
         customService: '',
-        message: ''
+        message: '',
       });
       setIsManualEntry(false);
     } catch (error) {
@@ -165,335 +264,665 @@ ${formData.message}`
   const labelBaseClass = 'text-xs font-semibold text-[#202B45] tracking-wide';
 
   return (
-    <section className="relative min-h-screen w-full bg-white pt-8 pb-14 md:pt-10 md:pb-20 overflow-hidden">
-      {/* Subtle Light-Blue Background Shape */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none"
-      />
+    <main className="bg-white text-[#667085] w-full overflow-x-clip">
+      {/* 1. CONTACT HERO */}
+      <section className="relative w-full bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -right-24 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none"
+        />
 
-      <div className="container grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 relative z-10 items-center">
-        
-        {/* Left Side: Info & Branding */}
-        <div className="flex flex-col justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6 w-fit">
-            Contact Us
+        <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Contact Xortican</span>
+            </span>
+
+            <h1 className="text-3xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.14] tracking-tight">
+              Let&apos;s Discuss Your{' '}
+              <span className="text-[#0894CC]">Next Digital Project</span>
+            </h1>
+
+            <p className="mt-5 text-[#667085] max-w-xl leading-relaxed text-base md:text-lg">
+              Whether you need a custom business website, enterprise web application, UI/UX redesign, or technical consultation, connect directly with our engineering studio in Coimbatore.
+            </p>
+
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact-form')}
+                className="px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+              >
+                Send an Inquiry →
+              </button>
+
+              <a
+                href="tel:+918531073444"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] hover:border-[#0894CC]/40 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#0894CC]" />
+                <span>+91 85310 73444</span>
+              </a>
+            </div>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#202B45] leading-tight tracking-tight">
-            Let’s Build{' '}
-            <span className="text-[#0894CC]">Something Next.</span>
-          </h1>
-
-          <p className="mt-6 text-[#667085] max-w-md leading-relaxed text-base md:text-lg">
-            Based in Coimbatore, engineering global solutions. Reach out to architect your digital future.
-          </p>
-
-          <div className="mt-10 space-y-6">
-            {/* Email Section */}
-            <div className="flex items-start gap-4 group p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] flex items-center justify-center text-[#0894CC] shrink-0">
-                <Mail size={20} />
+          {/* Right Summary Card */}
+          <div className="lg:col-span-5">
+            <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 shadow-[0_14px_40px_rgba(32,43,69,0.05)] space-y-5">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E8ECF3]">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#F28533]">
+                    Xortican Technologies Pvt Ltd
+                  </p>
+                  <p className="text-sm font-bold text-[#202B45] mt-1">
+                    Gandhipuram, Coimbatore
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold shrink-0">
+                  <span className="w-2 h-2 rounded-full bg-[#0894CC]" />
+                  Active Desk
+                </span>
               </div>
-              <div>
-                <h4 className="text-[#202B45] font-bold text-xs uppercase tracking-wider">Official Inquiry</h4>
-                <p className="text-[#667085] text-sm mt-1 font-medium select-all">
-                  contact@xorticantechnologies.com
-                </p>
-              </div>
-            </div>
 
-            {/* Phone Section */}
-            <div className="flex items-start gap-4 group p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] flex items-center justify-center text-[#F28533] shrink-0">
-                <Phone size={20} />
-              </div>
-              <div>
-                <h4 className="text-[#202B45] font-bold text-xs uppercase tracking-wider">Direct Line</h4>
-                <div className="space-y-0.5 mt-1">
-                  <p className="text-[#667085] text-sm font-medium">+91 85310 73444</p>
-                  <p className="text-[#667085] text-xs">0422-4218177</p>
+              <div className="space-y-3.5 text-sm">
+                <div className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+                  <div>
+                    <p className="text-xs font-semibold text-[#202B45]">Official Email</p>
+                    <a
+                      href="mailto:contact@xorticantechnologies.com"
+                      className="text-[#667085] hover:text-[#0894CC] transition-colors break-all"
+                    >
+                      contact@xorticantechnologies.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
+                  <div>
+                    <p className="text-xs font-semibold text-[#202B45]">Response Window</p>
+                    <p className="text-[#667085]">
+                      Consultation by Inquiry · 24–48h Response
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+                  <div>
+                    <p className="text-xs font-semibold text-[#202B45]">Studio Address</p>
+                    <p className="text-[#667085] leading-relaxed">
+                      243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Address Section */}
-            <div className="flex items-start gap-4 group p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] flex items-center justify-center text-[#0894CC] shrink-0">
-                <MapPin size={20} />
-              </div>
+      {/* 2. DIRECT CONTACT CHANNELS */}
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Direct Channels</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              Multiple Ways to <span className="text-[#0894CC]">Reach Us</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Card 1: Email */}
+            <a
+              href="mailto:contact@xorticantechnologies.com"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+            >
               <div>
-                <h4 className="text-[#202B45] font-bold text-xs uppercase tracking-wider">Operational Base</h4>
-                <p className="text-[#667085] mt-1 leading-relaxed text-sm">
-                  243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+                <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                  Email Inquiry
+                </h3>
+                <p className="text-xs text-[#667085] mb-3">
+                  Share briefs, RFPs, or general questions anytime.
                 </p>
+              </div>
+              <p className="text-sm font-semibold text-[#0894CC] break-all">
+                contact@xorticantechnologies.com
+              </p>
+            </a>
+
+            {/* Card 2: Phone */}
+            <div className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#202B45] mb-1.5">
+                  Phone &amp; Landline
+                </h3>
+                <p className="text-xs text-[#667085] mb-3">
+                  Speak directly with our Coimbatore office desk.
+                </p>
+              </div>
+              <div className="space-y-1 text-sm font-semibold">
                 <a
-                  href="https://in.linkedin.com/company/xorticantechnologies"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5279D9] hover:text-[#3F66C5] mt-2 transition-colors"
+                  href="tel:+918531073444"
+                  className="block text-[#202B45] hover:text-[#0894CC] transition-colors"
                 >
-                  <span>Connect on LinkedIn</span>
-                  <ExternalLink size={12} />
+                  +91 85310 73444
+                </a>
+                <a
+                  href="tel:04224218177"
+                  className="block text-[#667085] hover:text-[#0894CC] transition-colors text-xs"
+                >
+                  0422-4218177
                 </a>
               </div>
             </div>
+
+            {/* Card 3: Office */}
+            <a
+              href={MAP_DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                  Office Location
+                </h3>
+                <p className="text-xs text-[#667085] leading-relaxed mb-3">
+                  243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+                <span>Open in Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
+
+            {/* Card 4: Hours & Social */}
+            <a
+              href="https://in.linkedin.com/company/xorticantechnologies"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                  Consultation &amp; Social
+                </h3>
+                <p className="text-xs text-[#667085] leading-relaxed mb-3">
+                  Consultation by Inquiry · 24–48h Response Window
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+                <span>Connect on LinkedIn</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
           </div>
         </div>
+      </section>
 
-        {/* Right Side: Clean Modern White Form Card */}
-        <div className="relative">
-          <div className="relative p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)] overflow-visible">
-            <form className="relative z-10 space-y-6" onSubmit={handleSubmit}>
-              {/* Row 1: Client Name & Email Address */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-1.5">
-                  <label className={labelBaseClass}>Client Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="e.g. Harvey Specter"
-                    className={inputBaseClass}
-                  />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className={labelBaseClass}>Email Address *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="client@company.com"
-                    className={inputBaseClass}
-                  />
-                </div>
-              </div>
+      {/* 3. PROJECT INQUIRY FORM */}
+      <section id="contact-form" className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Project Inquiry Form</span>
+            </span>
 
-              {/* Subject Field */}
-              <div className="flex flex-col gap-1.5">
-                <label className={labelBaseClass}>Subject *</label>
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  required
-                  placeholder="e.g. Business Website Development Enquiry"
-                  className={inputBaseClass}
-                />
-              </div>
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-[#202B45] leading-tight tracking-tight">
+              Tell Us About Your{' '}
+              <span className="text-[#0894CC]">Requirements</span>
+            </h2>
 
-              {/* Row 2: Phone Number & Location / City */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-1.5">
-                  <label className={labelBaseClass}>Phone Number</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="e.g. +91 98765 43210"
-                    className={inputBaseClass}
-                  />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className={labelBaseClass}>Location / City</label>
-                  <input
-                    type="text"
-                    name="location"
-                    value={formData.location}
-                    onChange={handleInputChange}
-                    placeholder="e.g. Coimbatore / Chennai / Global"
-                    className={inputBaseClass}
-                  />
-                </div>
-              </div>
+            <p className="text-[#667085] text-base leading-relaxed">
+              Select the service area closest to your goals and share a brief summary. Our technical team will review your requirements and get back to you promptly.
+            </p>
 
-              {/* Row 3: Custom Modern White Service Module Dropdown */}
-              <div className="flex flex-col gap-1.5 relative z-30" ref={dropdownRef}>
-                <label className={labelBaseClass}>Service Module *</label>
-                <div className="relative">
-                  <button
-                    type="button"
-                    aria-haspopup="listbox"
-                    aria-expanded={isServiceOpen}
-                    onClick={() => setIsServiceOpen((prev) => !prev)}
-                    className={`w-full bg-white border-b py-3 pr-8 text-sm text-left flex items-center justify-between transition-colors cursor-pointer ${
-                      isServiceOpen
-                        ? 'border-[#0894CC]'
-                        : serviceError
-                        ? 'border-red-500'
-                        : 'border-[#E8ECF3] hover:border-[#0894CC]/60'
-                    }`}
-                  >
-                    <span className={`truncate ${formData.serviceType ? 'text-[#202B45] font-medium' : 'text-[#667085]/70'}`}>
-                      {formData.serviceType === 'OTHER'
-                        ? 'Other (Specify Custom Requirement)'
-                        : formData.serviceType || 'Select a Service Module'}
-                    </span>
-                    <ChevronDown
-                      size={16}
-                      className={`absolute right-0 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
-                        isServiceOpen ? 'rotate-180 text-[#0894CC]' : 'text-[#667085]'
-                      }`}
+            <div className="p-6 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl space-y-3.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0894CC]">
+                Helpful Details to Share
+              </h3>
+              <ul className="space-y-3 text-sm text-[#667085]">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <span>Main business goal or operational workflow you want to solve.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <span>Whether you need a fresh build, redesign, or existing platform upgrade.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <span>Any preferred launch timeline or integration requirements.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Form Card */}
+          <div className="lg:col-span-7">
+            <div className="relative p-7 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)] overflow-visible">
+              <form className="relative z-10 space-y-6" onSubmit={handleSubmit}>
+                {/* Row 1: Client Name & Email Address */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-1.5">
+                    <label className={labelBaseClass}>Full Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      placeholder="e.g. Karthik Subramanian"
+                      className={inputBaseClass}
                     />
-                  </button>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className={labelBaseClass}>Email Address *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      placeholder="name@company.com"
+                      className={inputBaseClass}
+                    />
+                  </div>
+                </div>
 
-                  {isServiceOpen && (
-                    <div
-                      role="listbox"
-                      className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_24px_60px_rgba(32,43,69,0.12)] overflow-hidden"
+                {/* Subject Field */}
+                <div className="flex flex-col gap-1.5">
+                  <label className={labelBaseClass}>Subject *</label>
+                  <input
+                    type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    required
+                    placeholder="e.g. Business Website Development Enquiry"
+                    className={inputBaseClass}
+                  />
+                </div>
+
+                {/* Row 2: Phone Number & Location / City */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-1.5">
+                    <label className={labelBaseClass}>Phone Number</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      placeholder="e.g. +91 98765 43210"
+                      className={inputBaseClass}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className={labelBaseClass}>Location / City</label>
+                    <input
+                      type="text"
+                      name="location"
+                      value={formData.location}
+                      onChange={handleInputChange}
+                      placeholder="e.g. Coimbatore / Chennai / Remote"
+                      className={inputBaseClass}
+                    />
+                  </div>
+                </div>
+
+                {/* Row 3: Custom Searchable Service Module Dropdown */}
+                <div className="flex flex-col gap-1.5 relative z-30" ref={dropdownRef}>
+                  <label className={labelBaseClass}>Service Module *</label>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      aria-haspopup="listbox"
+                      aria-expanded={isServiceOpen}
+                      onClick={() => setIsServiceOpen((prev) => !prev)}
+                      className={`w-full bg-white border-b py-3 pr-8 text-sm text-left flex items-center justify-between transition-colors cursor-pointer ${
+                        isServiceOpen
+                          ? 'border-[#0894CC]'
+                          : serviceError
+                          ? 'border-red-500'
+                          : 'border-[#E8ECF3] hover:border-[#0894CC]/60'
+                      }`}
                     >
-                      {/* Quick Filter Input */}
-                      <div className="p-2.5 border-b border-[#E8ECF3] bg-[#F7F9FC]">
-                        <div className="relative">
-                          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]" />
-                          <input
-                            type="text"
-                            value={serviceSearch}
-                            onChange={(e) => setServiceSearch(e.target.value)}
-                            placeholder="Search service module..."
-                            autoFocus
-                            className="w-full bg-white border border-[#E8ECF3] rounded-xl py-2 pl-8 pr-3 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#0894CC]"
-                          />
-                        </div>
-                      </div>
+                      <span
+                        className={`truncate ${
+                          formData.serviceType ? 'text-[#202B45] font-medium' : 'text-[#667085]/70'
+                        }`}
+                      >
+                        {formData.serviceType === 'OTHER'
+                          ? 'Other (Specify Custom Requirement)'
+                          : formData.serviceType || 'Select a Service Module'}
+                      </span>
+                      <ChevronDown
+                        size={16}
+                        className={`absolute right-0 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
+                          isServiceOpen ? 'rotate-180 text-[#0894CC]' : 'text-[#667085]'
+                        }`}
+                      />
+                    </button>
 
-                      {/* Scrollable Options List */}
-                      <div className="max-h-64 overflow-y-auto py-1">
-                        {filteredServiceGroups.map((group) => (
-                          <div key={group.group} className="py-1">
-                            <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0894CC]">
-                              {group.group}
+                    {isServiceOpen && (
+                      <div
+                        role="listbox"
+                        className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_24px_60px_rgba(32,43,69,0.12)] overflow-hidden"
+                      >
+                        {/* Quick Filter Input */}
+                        <div className="p-2.5 border-b border-[#E8ECF3] bg-[#F7F9FC]">
+                          <div className="relative">
+                            <Search
+                              size={14}
+                              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]"
+                            />
+                            <input
+                              type="text"
+                              value={serviceSearch}
+                              onChange={(e) => setServiceSearch(e.target.value)}
+                              placeholder="Search service module..."
+                              autoFocus
+                              className="w-full bg-white border border-[#E8ECF3] rounded-xl py-2 pl-8 pr-3 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#0894CC]"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Scrollable Options List */}
+                        <div className="max-h-64 overflow-y-auto py-1">
+                          {filteredServiceGroups.map((group) => (
+                            <div key={group.group} className="py-1">
+                              <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0894CC]">
+                                {group.group}
+                              </div>
+                              {group.options.map((service) => {
+                                const isSelected = formData.serviceType === service;
+                                return (
+                                  <button
+                                    key={service}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={isSelected}
+                                    onClick={() => handleSelectService(service)}
+                                    className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                      isSelected
+                                        ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
+                                        : 'text-[#202B45] hover:bg-[#F7F9FC] hover:text-[#0894CC]'
+                                    }`}
+                                  >
+                                    <span>{service}</span>
+                                    {isSelected && <Check size={14} className="text-[#0894CC] shrink-0" />}
+                                  </button>
+                                );
+                              })}
                             </div>
-                            {group.options.map((service) => {
-                              const isSelected = formData.serviceType === service;
-                              return (
-                                <button
-                                  key={service}
-                                  type="button"
-                                  role="option"
-                                  aria-selected={isSelected}
-                                  onClick={() => handleSelectService(service)}
-                                  className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                                    isSelected
-                                      ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
-                                      : 'text-[#202B45] hover:bg-[#F7F9FC] hover:text-[#0894CC]'
-                                  }`}
-                                >
-                                  <span>{service}</span>
-                                  {isSelected && <Check size={14} className="text-[#0894CC] shrink-0" />}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        ))}
+                          ))}
 
-                        {filteredServiceGroups.length === 0 && (
-                          <div className="px-4 py-4 text-xs text-[#667085] text-center">
-                            No matching module. Choose &ldquo;Other&rdquo; below.
-                          </div>
-                        )}
+                          {filteredServiceGroups.length === 0 && (
+                            <div className="px-4 py-4 text-xs text-[#667085] text-center">
+                              No matching module. Choose &ldquo;Other&rdquo; below.
+                            </div>
+                          )}
 
-                        <div className="border-t border-[#E8ECF3] mt-1 pt-1">
-                          <button
-                            type="button"
-                            role="option"
-                            aria-selected={formData.serviceType === 'OTHER'}
-                            onClick={() => handleSelectService('OTHER')}
-                            className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                              formData.serviceType === 'OTHER'
-                                ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
-                                : 'text-[#0894CC] hover:bg-[#F7F9FC]'
-                            }`}
-                          >
-                            <span>Other (Specify Custom Requirement)</span>
-                            {formData.serviceType === 'OTHER' && <Check size={14} className="text-[#0894CC] shrink-0" />}
-                          </button>
+                          <div className="border-t border-[#E8ECF3] mt-1 pt-1">
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={formData.serviceType === 'OTHER'}
+                              onClick={() => handleSelectService('OTHER')}
+                              className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                formData.serviceType === 'OTHER'
+                                  ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
+                                  : 'text-[#0894CC] hover:bg-[#F7F9FC]'
+                              }`}
+                            >
+                              <span>Other (Specify Custom Requirement)</span>
+                              {formData.serviceType === 'OTHER' && (
+                                <Check size={14} className="text-[#0894CC] shrink-0" />
+                              )}
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
+                  </div>
+                  {serviceError && (
+                    <span className="text-red-500 text-xs font-medium mt-1">{serviceError}</span>
                   )}
                 </div>
-                {serviceError && (
-                  <span className="text-red-500 text-xs font-medium mt-1">{serviceError}</span>
-                )}
-              </div>
 
-              {/* Conditional Manual Entry Field */}
-              {isManualEntry && (
+                {/* Conditional Manual Entry Field */}
+                {isManualEntry && (
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs font-semibold text-[#0894CC] tracking-wide">
+                      Specify Service *
+                    </label>
+                    <input
+                      type="text"
+                      name="customService"
+                      value={formData.customService}
+                      onChange={handleInputChange}
+                      required={isManualEntry}
+                      placeholder="e.g. Custom ERP / Workflow Portal"
+                      className={inputBaseClass}
+                    />
+                  </div>
+                )}
+
+                {/* Row 4: Project Brief */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-[#0894CC] tracking-wide">
-                    Specify Service *
-                  </label>
-                  <input
-                    type="text"
-                    name="customService"
-                    value={formData.customService}
+                  <label className={labelBaseClass}>Project Brief *</label>
+                  <textarea
+                    rows="4"
+                    name="message"
+                    value={formData.message}
                     onChange={handleInputChange}
-                    required={isManualEntry}
-                    placeholder="e.g. Blockchain / Security Audit / ERP"
-                    className={inputBaseClass}
+                    required
+                    placeholder="Describe your project goals, features, or requirements..."
+                    className={`${inputBaseClass} resize-none`}
                   />
                 </div>
-              )}
 
-              {/* Row 4: Project Brief */}
-              <div className="flex flex-col gap-1.5">
-                <label className={labelBaseClass}>Project Brief *</label>
-                <textarea
-                  rows="4"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                  placeholder="Describe the technical challenge or requirements..."
-                  className={`${inputBaseClass} resize-none`}
-                ></textarea>
-              </div>
+                {/* Inline Status Feedback */}
+                {submitStatus === 'success' && (
+                  <div className="flex items-center gap-2.5 px-4 py-3 bg-[#FFF3E8] border border-[#F28533]/30 rounded-xl text-[#202B45] text-xs font-medium">
+                    <CheckCircle2 size={16} className="text-[#0894CC] shrink-0" />
+                    <span>
+                      Message sent successfully! Our team will reach out within 24–48 hours.
+                    </span>
+                  </div>
+                )}
 
-              {/* Inline Status Feedback */}
-              {submitStatus === 'success' && (
-                <div className="flex items-center gap-2.5 px-4 py-3 bg-[#FFF3E8] border border-[#F28533]/30 rounded-xl text-[#202B45] text-xs font-medium">
-                  <CheckCircle2 size={16} className="text-[#0894CC] shrink-0" />
-                  <span>Message deployed successfully! Our engineering team will connect with you shortly.</span>
-                </div>
-              )}
+                {submitStatus === 'error' && (
+                  <div className="flex items-center gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-xs font-medium">
+                    <AlertCircle size={16} className="shrink-0" />
+                    <span>
+                      Could not send message right now. Please try again or email contact@xorticantechnologies.com.
+                    </span>
+                  </div>
+                )}
 
-              {submitStatus === 'error' && (
-                <div className="flex items-center gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-xs font-medium">
-                  <AlertCircle size={16} className="shrink-0" />
-                  <span>Failed to deploy message. Please try again or email contact@xorticantechnologies.com.</span>
-                </div>
-              )}
-
-              {/* Deploy Pill Button */}
-              <button
-                type="submit"
-                disabled={isSending}
-                className="w-full py-3.5 mt-2 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSending ? 'Deploying...' : 'Deploy Message →'}
-              </button>
-            </form>
+                {/* Submit Pill Button */}
+                <button
+                  type="submit"
+                  disabled={isSending}
+                  className="w-full py-3.5 mt-2 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSending ? 'Sending Message...' : 'Send Message →'}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Real Google Map Section */}
-      <div className="container mt-20 md:mt-28 relative z-10">
-        <div className="border-t border-[#E8ECF3] pt-14">
+      {/* 4. INQUIRY CATEGORIES / HOW WE CAN HELP */}
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Inquiry Departments</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              How Can We <span className="text-[#0894CC]">Assist You?</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {/* Department 1 */}
+            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
+                  <MessageSquare className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#202B45] mb-3">
+                  New Software &amp; Web Projects
+                </h3>
+                <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                  Planning a business website, e-commerce store, custom CRM/ERP portal, or AI-enabled SaaS platform? Start with a scoping conversation.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact-form', 'Custom Web Applications')}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer w-fit"
+              >
+                <span>Request Project Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Department 2 */}
+            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-6">
+                  <Wrench className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#202B45] mb-3">
+                  Support &amp; Website Maintenance
+                </h3>
+                <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                  Need ongoing maintenance, UI refinements, technical SEO improvements, or cloud reliability support for an existing platform?
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact-form', 'Website Maintenance')}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer w-fit"
+              >
+                <span>Reach Support Team</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Department 3 */}
+            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
+                  <Briefcase className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-[#202B45] mb-3">
+                  Careers &amp; Talent Desk
+                </h3>
+                <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                  Interested in joining our Coimbatore engineering or UI/UX design team? Explore open roles or submit your portfolio directly.
+                </p>
+              </div>
+              <Link
+                to="/careers"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] w-fit"
+              >
+                <span>Explore Open Positions</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. WHAT HAPPENS NEXT (RESPONSE PROCESS) */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>What To Expect</span>
+              </span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+                Our Inquiry <span className="text-[#0894CC]">Response Process</span>
+              </h2>
+            </div>
+
+            <p className="text-[#667085] text-base max-w-md leading-relaxed">
+              Clear communication from your first message through discovery, technical scoping, and project kickoff.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {RESPONSE_STEPS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tabular-nums">
+                        {item.step}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-[#667085] text-sm leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. OFFICE LOCATION & INTERACTIVE GOOGLE MAP */}
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
-                Our Location
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>Our Location</span>
               </span>
               <h2 className="text-2xl md:text-4xl font-bold text-[#202B45] tracking-tight">
-                Xortican Technologies Pvt Ltd
+                Xortican Technologies{' '}
+                <span className="text-[#0894CC]">Pvt Ltd</span>
               </h2>
               <p className="text-[#667085] text-sm mt-2">
                 243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
@@ -501,7 +930,7 @@ ${formData.message}`
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009"
+              href={MAP_DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#0894CC] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors w-fit shrink-0 shadow-sm"
@@ -511,10 +940,10 @@ ${formData.message}`
             </a>
           </div>
 
-          <div className="relative border border-[#E8ECF3] bg-[#F7F9FC] rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.06)]">
+          <div className="relative border border-[#E8ECF3] bg-white rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.06)]">
             <iframe
               title="Xortican Technologies Pvt Ltd — Gandhipuram, Coimbatore"
-              src="https://www.google.com/maps?q=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009&output=embed"
+              src={MAP_EMBED_URL}
               className="w-full h-[360px] md:h-[440px] border-0"
               loading="lazy"
               allowFullScreen
@@ -522,8 +951,90 @@ ${formData.message}`
             />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* 7. FREQUENTLY ASKED QUESTIONS & NEXT STEPS */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left Info + Quick Links */}
+            <div className="lg:col-span-5 space-y-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>Common Questions</span>
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight">
+                Quick Answers Before You{' '}
+                <span className="text-[#0894CC]">Reach Out</span>
+              </h2>
+
+              <p className="text-[#667085] text-base leading-relaxed">
+                Explore our services or recent case studies anytime, or jump back up to send us your project brief directly.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors"
+                >
+                  <span>Explore Services</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/portfolio"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                >
+                  <span>View Portfolio</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Accordion FAQs */}
+            <div className="lg:col-span-7 space-y-3">
+              {CONTACT_FAQS.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div
+                    key={faq.question}
+                    className={`border rounded-2xl transition-colors ${
+                      isOpen
+                        ? 'bg-[#F7F9FC] border-[#0894CC]/40'
+                        : 'bg-white border-[#E8ECF3] hover:border-[#0894CC]/30'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="text-sm sm:text-base font-bold text-[#202B45]">
+                        {faq.question}
+                      </span>
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                          isOpen
+                            ? 'bg-[#0894CC] text-white'
+                            : 'bg-[#FFF3E8] text-[#F28533]'
+                        }`}
+                      >
+                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-sm text-[#667085] leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 };
 

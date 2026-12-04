@@ -82,7 +82,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 w-full h-[72px] xl:h-[76px] bg-white/95 backdrop-blur-md border-b border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]">
+      <nav className="sticky top-0 left-0 right-0 z-50 w-full h-[72px] xl:h-[76px] bg-white/95 backdrop-blur-md border-b border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]">
         <div className="container h-full flex items-center justify-between relative">
         {/* 1. Logo (Left) */}
         <div className="flex items-center z-60 shrink-0">

@@ -102,17 +102,18 @@ ${formData.notes || 'None provided'}`
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
-              Application Portal
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Application Portal</span>
             </span>
 
             <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
-              Join The{' '}
-              <span className="text-[#0894CC]">Core Squad.</span>
+              Apply to{' '}
+              <span className="text-[#0894CC]">Xortican Techlogic</span>
             </h2>
 
             <p className="text-[#667085] text-base md:text-lg leading-relaxed">
-              Submit your profile directly to our engineering and design leads. We prioritize live code, craft, and curiosity over pedigree.
+              Submit your profile directly to our engineering and design leads in Coimbatore. We review practical projects, portfolios, and clear problem-solving ability.
             </p>
 
             <div className="p-6 bg-white border border-[#E8ECF3] rounded-2xl space-y-4">
@@ -122,15 +123,15 @@ ${formData.notes || 'None provided'}`
               <ul className="space-y-3 text-sm text-[#667085]">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
-                  <span>Link your active GitHub or live portfolio to expedite technical review.</span>
+                  <span>Include your active GitHub or design portfolio for faster technical review.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
-                  <span>Highlight your most challenging projects and architectural decisions.</span>
+                  <span>Mention real projects, frameworks, or systems you have built or contributed to.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
-                  <span>Expect a personal response from our team within 24 to 48 hours.</span>
+                  <span>Our hiring team typically responds within 2–3 business days after review.</span>
                 </li>
               </ul>
             </div>
@@ -185,7 +186,7 @@ ${formData.notes || 'None provided'}`
                         value={formData.fullName}
                         onChange={handleChange}
                         required
-                        placeholder="e.g. Alex Vance"
+                        placeholder="e.g. Karthik Subramanian"
                         className={inputClass}
                       />
                     </div>
@@ -197,7 +198,7 @@ ${formData.notes || 'None provided'}`
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        placeholder="alex@domain.com"
+                        placeholder="name@example.com"
                         className={inputClass}
                       />
                     </div>
@@ -232,8 +233,8 @@ ${formData.notes || 'None provided'}`
                               {job.title} ({job.department})
                             </option>
                           ))}
-                          <option value="General Speculative Application">
-                            General Speculative Application
+                          <option value="General Application">
+                            General Application
                           </option>
                         </select>
                         <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#667085]" />

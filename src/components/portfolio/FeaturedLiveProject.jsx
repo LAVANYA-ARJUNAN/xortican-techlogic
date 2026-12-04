@@ -14,13 +14,13 @@ const FeaturedLiveProject = () => {
     >
       <div className="container">
         <div className="mb-12 text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#5279D9] animate-pulse" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
             Featured Live Project
           </span>
           <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
             Institute CRM &amp; ERP{' '}
-            <span className="text-[#5279D9]">Admin Panel</span>
+            <span className="text-[#0894CC]">Admin Panel</span>
           </h2>
           <p className="mt-4 text-[#667085] text-sm sm:text-base leading-relaxed">
             Explore our latest production web platform in action — built for centralized academic, student, staff, and institutional management.
@@ -87,7 +87,7 @@ const FeaturedLiveProject = () => {
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold">
                     {project.category}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] text-xs font-semibold">
@@ -148,7 +148,7 @@ const FeaturedLiveProject = () => {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
                 >
                   <span>Live Demo</span>
                   <ExternalLink className="w-4 h-4" />
@@ -156,7 +156,7 @@ const FeaturedLiveProject = () => {
 
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-4 h-4" />
