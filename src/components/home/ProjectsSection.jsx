@@ -88,7 +88,7 @@ const ProjectsSection = () => {
         {/* View All Projects Button */}
         <div className="mt-12 flex justify-center">
           <Link
-            to="/portfolio"
+            to="/portfolio#portfolio-work"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0894CC] text-white font-semibold text-sm hover:bg-[#0679A8] transition-all duration-200 shadow-[0_10px_25px_-6px_rgba(8,148,204,0.4)]"
           >
             <span>View All Projects</span>
