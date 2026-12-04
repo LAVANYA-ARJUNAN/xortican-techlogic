@@ -57,32 +57,6 @@ const MissionSection = () => {
                 <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
                   Our Vision
                 </span>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
-                  Empower Growth Through Engineering
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed">
-                  To empower businesses and institutions with fast, user-friendly websites, custom web applications, and dependable technical support that solve real operational challenges.
-                </p>
-              </div>
-              <div className="pt-5 mt-6 border-t border-[#E8ECF3] text-xs font-semibold uppercase tracking-wider text-[#5279D9]">
-                Practical · Reliable · Scalable
-              </div>
-            </div>
-
-            <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 shadow-[0_8px_30px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
-                <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-wider mb-5">
-                  Our Vision
-                </span>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
-                  Setting the Standard for Digital Craft
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed">
-                  To be a trusted global technology partner recognized for technical excellence, clean UI/UX design, and digital products built to stand the test of scale.
-                </p>
-              </div>
-              <div className="pt-5 mt-6 border-t border-[#E8ECF3] text-xs font-semibold uppercase tracking-wider text-[#5279D9]">
-                Xortican Techlogic // 2026
               </div>
 
               <h3 className="text-2xl font-bold text-[#202B45] mb-4">

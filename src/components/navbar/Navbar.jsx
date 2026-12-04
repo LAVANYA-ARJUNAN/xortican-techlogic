@@ -132,7 +132,7 @@ const Navbar = () => {
                 }`}
               />
               <span
-                className={`absolute left-0 bottom-4 h-0.5 rounded-full bg-[#0894CC] transition-all duration-300 ${
+                className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#0894CC] transition-all duration-300 ${
                   isServicesActive ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               ></span>
@@ -201,9 +201,9 @@ const Navbar = () => {
                         <Link
                           to="/services"
                           onClick={() => setIsMegaMenuOpen(false)}
-                          className="text-[#5279D9] hover:text-[#3F66C5] text-base font-semibold inline-flex items-center gap-2 transition-colors"
+                          className="text-[#0894CC] hover:text-[#0679A8] text-base font-semibold inline-flex items-center gap-2 transition-colors"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#5279D9]"></span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0894CC]"></span>
                           <span>All 6 Core Services →</span>
                         </Link>
                       </li>

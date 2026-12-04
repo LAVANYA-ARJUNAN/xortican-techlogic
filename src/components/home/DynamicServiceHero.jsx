@@ -30,7 +30,7 @@ const DynamicServiceHero = () => {
             What We Do
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
-            Our Web &amp; Digital <span className="text-[#5279D9]">Services</span>
+            Our Web &amp; Digital <span className="text-[#0894CC]">Services</span>
           </h2>
           <p className="text-[#667085] text-base md:text-lg leading-relaxed">
             Six focused services designed to launch, optimize, and maintain high-performing digital platforms.

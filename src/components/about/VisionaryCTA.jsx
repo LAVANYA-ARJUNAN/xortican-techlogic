@@ -34,7 +34,7 @@ const VisionaryCTA = () => {
               </Link>
 
               <Link
-                to="/solutions"
+                to="/services"
                 className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
               >
                 Explore Our Services
