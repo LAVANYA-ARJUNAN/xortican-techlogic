@@ -59,6 +59,36 @@ body {
   .stroke-text {
     color: #0894CC;
   }
+
+  @keyframes floatSlow {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes floatReverse {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(7px);
+    }
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 5.5s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: floatSlow 4.2s ease-in-out infinite;
+  }
+
+  .animate-float-reverse {
+    animation: floatReverse 6s ease-in-out infinite;
+  }
 }
 
 .container {
