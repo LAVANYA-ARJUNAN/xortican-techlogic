@@ -7,11 +7,11 @@ const CareerProcess = () => {
       <div className="container">
         
         <div className="mb-14 md:mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
             Hiring Workflow
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-            The <span className="text-[#5279D9]">Blueprint</span> to Join Us
+            The <span className="text-[#F28533]">Blueprint</span> to Join Us
           </h2>
         </div>
 
@@ -19,20 +19,20 @@ const CareerProcess = () => {
           {hiringProcessSteps.map((step) => (
             <div
               key={step.step}
-              className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
+              className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-6">
-                  <span className="text-sm font-bold uppercase tracking-wider text-[#5279D9] whitespace-nowrap">
+                  <span className="text-sm font-bold uppercase tracking-wider text-[#0894CC] whitespace-nowrap">
                     Step {step.step}
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[11px] font-semibold text-[#667085] whitespace-nowrap">
-                    <Clock size={12} className="text-[#5279D9] shrink-0" />
+                    <Clock size={12} className="text-[#0894CC] shrink-0" />
                     {step.duration}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                   {step.title}
                 </h3>
 

@@ -226,21 +226,21 @@ const TechnologyListing = ({ onSelectTechnology }) => {
   return (
     <div className="bg-white text-[#667085] w-full overflow-x-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative w-full overflow-hidden bg-white py-16 md:py-24 lg:py-28 border-b border-[#E8ECF3]">
+      <section className="relative w-full overflow-hidden bg-white pt-8 pb-14 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20 border-b border-[#E8ECF3]">
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#EAF0FF] opacity-75 pointer-events-none"
+          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#E6F5FB] opacity-75 pointer-events-none"
         />
 
         <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
               Modern Tech Stack
             </span>
 
             <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight">
               Building With{' '}
-              <span className="text-[#5279D9]">Modern</span>{' '}
+              <span className="text-[#0894CC]">Modern</span>{' '}
               Technologies
             </h1>
 
@@ -251,14 +251,14 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
               <a
                 href="#tech-stack"
-                className="px-8 py-3.5 cursor-pointer bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] text-center"
+                className="px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] text-center"
               >
                 Explore Technologies →
               </a>
 
               <Link
                 to="/contact"
-                className="px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors text-center"
+                className="px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
               >
                 Hire Developers
               </Link>
@@ -266,7 +266,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
           </div>
 
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(82,121,217,0.16)] p-3 sm:p-4 overflow-hidden">
+            <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.16)] p-3 sm:p-4 overflow-hidden">
               <img
                 src={TechnologyHeroImg}
                 alt="Xortican Modern Tech Stack"
@@ -281,11 +281,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       <section id="tech-stack" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
         <div className="container">
           <div className="mb-14 md:mb-16 text-center">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               What We Use
             </span>
             <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-              Our <span className="text-[#5279D9]">Tech Stack</span>
+              Our <span className="text-[#F28533]">Tech Stack</span>
             </h2>
           </div>
 
@@ -293,7 +293,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             {visibleDomains.map((domain) => (
               <div
                 key={domain.id}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col"
+                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
                 <div className="relative w-full h-48 overflow-hidden shrink-0">
                   <img
@@ -302,7 +302,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#5279D9] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                    <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#F28533] text-[10px] font-bold uppercase tracking-wider shadow-xs">
                       {domain.label}
                     </span>
                   </div>
@@ -310,7 +310,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
 
                 <div className="relative flex-1 p-7 flex flex-col justify-between bg-white">
                   <div>
-                    <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#5279D9] transition-colors">
+                    <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
                       {domain.title}
                     </h3>
                     <p className="text-[#667085] text-sm leading-relaxed mb-5">
@@ -325,7 +325,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                             key={techName}
                             type="button"
                             onClick={() => slug && onSelectTechnology(slug)}
-                            className="text-xs font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
+                            className="text-xs font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#E6F5FB] hover:border-[#0894CC]/40 hover:text-[#0894CC] transition-colors cursor-pointer"
                           >
                             {techName}
                           </button>
@@ -337,7 +337,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                   <div className="pt-4 border-t border-[#E8ECF3]">
                     <Link
                       to={`/technologies?category=${domain.id}`}
-                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#5279D9] hover:text-[#3F66C5] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8] transition-colors"
                     >
                       <span>View Details</span>
                       <span aria-hidden="true">→</span>
@@ -352,7 +352,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
+              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
             >
               <span>{showAll ? 'Show Featured Tech Stack' : 'View All Technologies'}</span>
               <span>{showAll ? '↑' : '↓'}</span>
@@ -366,11 +366,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
         <div className="container">
           <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 Domain Expertise
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Technologies by <span className="text-[#5279D9]">Industry</span>
+                Technologies by <span className="text-[#F28533]">Industry</span>
               </h2>
             </div>
             <p className="text-[#667085] text-sm max-w-md leading-relaxed">
@@ -382,7 +382,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             {INDUSTRY_SOLUTIONS.map((item) => (
               <div
                 key={item.industry}
-                className="p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
+                className="p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="text-xl font-bold text-[#202B45] mb-3">{item.industry}</h3>
@@ -401,7 +401,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                           key={techName}
                           type="button"
                           onClick={() => slug && onSelectTechnology(slug)}
-                          className="text-xs font-medium px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
+                          className="text-xs font-medium px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] hover:bg-[#E6F5FB] hover:border-[#0894CC]/40 hover:text-[#0894CC] transition-colors cursor-pointer"
                         >
                           {techName}
                         </button>
@@ -419,11 +419,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
         <div className="container">
           <div className="mb-14">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               What We Build
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              Technology <span className="text-[#5279D9]">Capabilities</span>
+              Technology <span className="text-[#F28533]">Capabilities</span>
             </h2>
           </div>
 
@@ -431,7 +431,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             {TECHNOLOGY_CAPABILITIES.map((cap) => (
               <div
                 key={cap.code}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col"
+                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
                 <div className="relative w-full h-44 overflow-hidden">
                   <img
@@ -439,13 +439,13 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                     alt={cap.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-xs font-bold text-[#5279D9] shadow-xs">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-xs font-bold text-[#F28533] shadow-xs">
                     {cap.code}
                   </span>
                 </div>
 
                 <div className="p-8">
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                     {cap.title}
                   </h3>
                   <p className="text-[#667085] text-sm leading-relaxed">{cap.description}</p>
@@ -460,11 +460,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
         <div className="container">
           <div className="mb-14 md:mb-16 text-center">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               Engineering Principles
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              Our Technology <span className="text-[#5279D9]">Approach</span>
+              Our Technology <span className="text-[#F28533]">Approach</span>
             </h2>
           </div>
 
@@ -474,28 +474,28 @@ const TechnologyListing = ({ onSelectTechnology }) => {
               return (
                 <div
                   key={principle.number}
-                  className={`group relative rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 p-8 flex flex-col justify-between ${principle.spanClass}`}
+                  className={`group relative rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 p-8 flex flex-col justify-between ${principle.spanClass}`}
                 >
                   <div className="flex items-start justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl bg-[#EAF0FF] text-[#5279D9] flex items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
+                      <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                         <Icon className="w-5 h-5" strokeWidth={2} />
                       </div>
                       {principle.tag && (
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5279D9] px-3 py-1 rounded-full bg-[#EAF0FF]">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F28533] px-3 py-1 rounded-full bg-[#FFF3E8]">
                           {principle.tag}
                         </span>
                       )}
                     </div>
 
-                    <span className="text-3xl font-bold text-[#202B45]/10 group-hover:text-[#5279D9]/30 transition-colors select-none">
+                    <span className="text-3xl font-bold text-[#202B45]/10 group-hover:text-[#0894CC]/30 transition-colors select-none">
                       {principle.number}
                     </span>
                   </div>
 
                   <div className={principle.wide ? 'lg:flex lg:items-end lg:justify-between lg:gap-10' : ''}>
                     <div>
-                      <h3 className="text-xl font-bold text-[#202B45] mb-2 group-hover:text-[#5279D9] transition-colors">
+                      <h3 className="text-xl font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
                         {principle.title}
                       </h3>
                       <p className={`text-sm text-[#667085] leading-relaxed ${principle.wide ? 'max-w-2xl' : ''}`}>
@@ -515,16 +515,16 @@ const TechnologyListing = ({ onSelectTechnology }) => {
         <div className="container">
           <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 Delivery Lifecycle
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                From Idea to <span className="text-[#5279D9]">Digital Product</span>
+                From Idea to <span className="text-[#F28533]">Digital Product</span>
               </h2>
             </div>
             <Link
               to="/contact"
-              className="px-7 py-3.5 bg-[#5279D9] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#3F66C5] transition-colors w-fit shadow-sm"
+              className="px-7 py-3.5 bg-[#0894CC] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors w-fit shadow-sm"
             >
               Start Your Journey →
             </Link>
@@ -534,16 +534,16 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             {PRODUCT_JOURNEY_STAGES.map((item) => (
               <div
                 key={item.stage}
-                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
+                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="px-3 py-1 rounded-full bg-[#EAF0FF] text-xs font-bold text-[#5279D9] tracking-wider">
+                    <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold text-[#D96E1E] tracking-wider">
                       STAGE {item.stage}
                     </span>
-                    <span className="h-px w-8 bg-[#E8ECF3]" />
+                    <span className="h-px w-8 bg-[#F28533]/40" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-[#667085] text-sm leading-relaxed mb-6">
@@ -571,13 +571,13 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       <section className="py-16 md:py-24 bg-white">
         <div className="container">
           <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-sm">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
               Let&apos;s Build The Future
             </span>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
               Turn Your Ideas Into{' '}
-              <span className="text-[#5279D9]">Powerful Digital</span> Solutions.
+              <span className="text-[#0894CC]">Powerful Digital</span> Solutions.
             </h2>
 
             <p className="max-w-2xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
@@ -587,14 +587,14 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] text-white text-sm font-semibold rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
               >
                 Start a Project →
               </Link>
 
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
               >
                 Hire Developers
               </Link>

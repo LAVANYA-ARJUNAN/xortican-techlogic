@@ -9,12 +9,12 @@ const DesignFinalCTA = () => {
         <div className="border border-[#E8ECF3] bg-[#F7F9FC] rounded-3xl p-8 md:p-16 text-center shadow-sm relative">
           {/* Status Header */}
           <div className="flex justify-center mb-8">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-[#EAF0FF] border border-[#5279D9]/25 rounded-full">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-[#FFF3E8] border border-[#F28533]/25 rounded-full">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5279D9] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5279D9]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F28533] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F28533]" />
               </span>
-              <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase">
+              <p className="text-[#F28533] text-xs font-bold tracking-[0.2em] uppercase">
                 Ready For Deployment
               </p>
             </div>
@@ -22,7 +22,7 @@ const DesignFinalCTA = () => {
 
           {/* Main Headline */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
-            Elevate Your <span className="text-[#5279D9]">Interface Logic.</span>
+            Elevate Your <span className="text-[#0894CC]">Interface Logic.</span>
           </h2>
 
           <p className="max-w-xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
@@ -35,7 +35,7 @@ const DesignFinalCTA = () => {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white font-semibold text-sm rounded-full shadow-sm transition-all cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full shadow-sm transition-all cursor-pointer"
             >
               Start Design Audit →
             </button>
@@ -43,7 +43,7 @@ const DesignFinalCTA = () => {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EAF0FF] border border-[#E8ECF3] text-[#202B45] font-semibold text-sm rounded-full transition-all cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#E6F5FB] border border-[#E8ECF3] text-[#202B45] font-semibold text-sm rounded-full transition-all cursor-pointer"
             >
               Consult Expert
             </button>
@@ -57,7 +57,7 @@ const DesignFinalCTA = () => {
             </div>
             <div className="flex flex-col items-center">
               <span className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">UX Score</span>
-              <span className="text-[#5279D9] text-xs font-bold">9.8 Optimized</span>
+              <span className="text-[#0894CC] text-xs font-bold">9.8 Optimized</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Framework</span>

@@ -14,11 +14,11 @@ const TechCapabilities = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           {/* Left Side: Description */}
           <div className="w-full md:w-1/3">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#5279D9] uppercase mb-3">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#0894CC] uppercase mb-3">
               Technology Foundation
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight mb-4">
-              The Xortican <span className="text-[#5279D9]">Stack.</span>
+              The Xortican <span className="text-[#0894CC]">Stack.</span>
             </h2>
             <p className="text-[#667085] text-sm md:text-base leading-relaxed">
               Strategy is only as good as the tools used to build it. We leverage modern,
@@ -31,9 +31,9 @@ const TechCapabilities = () => {
             {stack.map((tech, i) => (
               <div
                 key={i}
-                className="px-6 py-5 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#5279D9]/50 hover:shadow-md transition-all duration-300"
+                className="px-6 py-5 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300"
               >
-                <p className="text-[#5279D9] text-xs font-semibold uppercase tracking-wider mb-1">
+                <p className="text-[#0894CC] text-xs font-semibold uppercase tracking-wider mb-1">
                   {tech.type}
                 </p>
                 <p className="text-[#202B45] font-bold text-sm">{tech.name}</p>

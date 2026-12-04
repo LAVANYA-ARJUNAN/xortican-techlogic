@@ -18,11 +18,11 @@ const PortfolioGrid = () => {
     <section id="portfolio-work" className="py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         <div className="mb-12 text-center">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
             Selected Works
           </span>
           <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-            Projects That <span className="text-[#5279D9]">Define</span> Us
+            Projects That <span className="text-[#F28533]">Define</span> Us
           </h2>
         </div>
 
@@ -38,8 +38,8 @@ const PortfolioGrid = () => {
               }}
               className={`px-5 py-2 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
                 activeFilter === filter
-                  ? 'bg-[#5279D9] text-white border-[#5279D9]'
-                  : 'bg-white text-[#667085] border-[#E8ECF3] hover:border-[#5279D9]/40 hover:text-[#5279D9]'
+                  ? 'bg-[#0894CC] text-white border-[#0894CC]'
+                  : 'bg-white text-[#667085] border-[#E8ECF3] hover:border-[#0894CC]/40 hover:text-[#0894CC]'
               }`}
             >
               {filter}
@@ -53,7 +53,7 @@ const PortfolioGrid = () => {
             <div
               key={project.id}
               onClick={() => navigate(`/portfolio/${project.slug}`)}
-              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
             >
               <div className="relative w-full h-52 overflow-hidden shrink-0">
                 <img
@@ -62,7 +62,7 @@ const PortfolioGrid = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-4 left-4">
-                  <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#5279D9] text-[10px] font-bold uppercase tracking-wider">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#F28533] text-[10px] font-bold uppercase tracking-wider">
                     {project.category}
                   </span>
                 </div>
@@ -75,7 +75,7 @@ const PortfolioGrid = () => {
 
               <div className="flex-1 p-7 flex flex-col justify-between bg-white">
                 <div>
-                  <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#5279D9] transition-colors">
+                  <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-[#667085] text-sm leading-relaxed line-clamp-3 mb-4">
@@ -95,11 +95,11 @@ const PortfolioGrid = () => {
                     ))}
                   </div>
                   <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#5279D9]">{project.result}</span>
+                    <span className="text-xs font-semibold text-[#F28533]">{project.result}</span>
                     <Link
                       to={`/portfolio/${project.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#5279D9] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#0894CC] transition-colors"
                     >
                       <span>Case Study</span>
                       <span>→</span>
@@ -116,7 +116,7 @@ const PortfolioGrid = () => {
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors flex items-center gap-2 cursor-pointer"
             >
               <span>Load More Projects</span>
               <span>↓</span>

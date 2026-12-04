@@ -1,50 +1,78 @@
+import { Target, Compass } from 'lucide-react';
+
 const MissionSection = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
       <div className="relative z-10 container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT SIDE */}
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
-              Our Mission
+        {/* Section Header */}
+        <div className="mb-12 md:mb-14 text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Mission &amp; Vision</span>
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+            Purpose-Built Software.{' '}
+            <span className="text-[#0894CC]">Meaningful Progress.</span>
+          </h2>
+        </div>
+
+        {/* Two Differentiated Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {/* MISSION */}
+          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgba(32,43,69,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                  <Target className="w-6 h-6" />
+                </div>
+                <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
+                  Our Mission
+                </span>
+              </div>
+
+              <h3 className="text-2xl font-bold text-[#202B45] mb-4">
+                Architecting High-Performance Digital Products
+              </h3>
+
+              <p className="text-[#667085] text-base leading-relaxed">
+                At Xortican Techlogic, our mission is to turn business requirements into clean, dependable software—blending structured product strategy, intuitive UI/UX design, and full-stack engineering so organizations can streamline operations and launch products with confidence.
+              </p>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#202B45] tracking-tight leading-[1.15]">
-              Bridging{' '}
-              <span className="text-[#5279D9]">The Gap</span>{' '}
-              Between Vision &amp; Reality.
-            </h2>
-
-            <div className="flex items-center gap-3 mt-8">
-              <div className="w-20 h-1 rounded-full bg-[#5279D9]"></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-[#5279D9]/40"></div>
+            <div className="mt-8 pt-6 border-t border-[#E8ECF3] flex items-center gap-3">
+              <span className="w-2 h-2 rounded-full bg-[#0894CC]" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#202B45]">
+                Xortican Techlogic · Engineering Discipline
+              </span>
             </div>
           </div>
 
-          {/* RIGHT SIDE */}
-          <div className="lg:col-span-5">
-            <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 shadow-[0_8px_30px_rgba(32,43,69,0.04)] space-y-6">
-              <p className="text-[#202B45] text-lg md:text-xl font-semibold leading-relaxed">
-                At Xortican, we empower businesses with digital solutions that are not only functional but{' '}
-                <span className="text-[#5279D9] underline decoration-1 underline-offset-8">
-                  transformative
-                </span>.
-              </p>
-
-              <div className="h-px w-full bg-[#E8ECF3]" />
-
-              <p className="text-[#667085] text-base leading-relaxed italic">
-                &ldquo;We don&apos;t just write code; we architect experiences. Our vision is to become the global benchmark for technical excellence.&rdquo;
-              </p>
-
-              <div className="flex items-center gap-3 pt-2">
-                <div className="w-9 h-9 rounded-full bg-[#EAF0FF] flex items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-[#5279D9]" />
+          {/* VISION */}
+          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgba(32,43,69,0.04)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center shrink-0">
+                  <Compass className="w-6 h-6" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#667085]">
-                  Xortican Engineering // 2026
+                <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
+                  Our Vision
                 </span>
               </div>
+
+              <h3 className="text-2xl font-bold text-[#202B45] mb-4">
+                Modernizing Operations Through Intelligent Technology
+              </h3>
+
+              <p className="text-[#667085] text-base leading-relaxed">
+                Our vision is to empower businesses—from growing regional enterprises in India to international teams—to adopt modern web, cloud, and AI capabilities as accessible, everyday business infrastructure rather than distant technical experiments.
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#E8ECF3] flex items-center gap-3">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#202B45]">
+                Sustainable Digital Modernization
+              </span>
             </div>
           </div>
         </div>

@@ -12,15 +12,15 @@ const StrategicImpact = () => {
           {metrics.map((metric, index) => (
             <div
               key={index}
-              className="bg-white border border-[#E8ECF3] rounded-2xl p-8 text-center md:text-left shadow-xs hover:border-[#5279D9]/50 hover:shadow-md transition-all group"
+              className="bg-white border border-[#E8ECF3] rounded-2xl p-8 text-center md:text-left shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group"
             >
-              <p className="text-[#5279D9] text-xs font-bold tracking-wider uppercase mb-4">
+              <p className="text-[#0894CC] text-xs font-bold tracking-wider uppercase mb-4">
                 {metric.label}
               </p>
-              <h3 className="text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight mb-4 group-hover:text-[#5279D9] transition-colors duration-300">
+              <h3 className="text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight mb-4 group-hover:text-[#0894CC] transition-colors duration-300">
                 {metric.value}
               </h3>
-              <div className="h-0.5 w-12 bg-[#EAF0FF] mb-5 mx-auto md:mx-0 group-hover:w-full group-hover:bg-[#5279D9] transition-all duration-500" />
+              <div className="h-0.5 w-12 bg-[#E6F5FB] mb-5 mx-auto md:mx-0 group-hover:w-full group-hover:bg-[#0894CC] transition-all duration-500" />
               <p className="text-[#667085] text-xs font-semibold uppercase tracking-wider">
                 {metric.detail}
               </p>

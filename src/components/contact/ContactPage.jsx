@@ -155,29 +155,29 @@ ${formData.message}`
   };
 
   const inputBaseClass =
-    'w-full bg-white border-b border-[#E8ECF3] py-3 text-sm text-[#202B45] placeholder:text-[#667085]/60 focus:outline-none focus:border-[#5279D9] transition-colors';
+    'w-full bg-white border-b border-[#E8ECF3] py-3 text-sm text-[#202B45] placeholder:text-[#667085]/60 focus:outline-none focus:border-[#0894CC] transition-colors';
 
   const labelBaseClass = 'text-xs font-semibold text-[#202B45] tracking-wide';
 
   return (
-    <section className="relative min-h-screen w-full bg-white py-14 md:py-24 overflow-hidden">
+    <section className="relative min-h-screen w-full bg-white pt-8 pb-14 md:pt-10 md:pb-20 overflow-hidden">
       {/* Subtle Light-Blue Background Shape */}
       <div
         aria-hidden="true"
-        className="absolute -top-24 -right-24 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none"
+        className="absolute -top-24 -right-24 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none"
       />
 
       <div className="container grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 relative z-10 items-center">
         
         {/* Left Side: Info & Branding */}
         <div className="flex flex-col justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6 w-fit">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6 w-fit">
             Contact Us
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#202B45] leading-tight tracking-tight">
             Let’s Build{' '}
-            <span className="text-[#5279D9]">Something Next.</span>
+            <span className="text-[#0894CC]">Something Next.</span>
           </h1>
 
           <p className="mt-6 text-[#667085] max-w-md leading-relaxed text-base md:text-lg">
@@ -187,7 +187,7 @@ ${formData.message}`
           <div className="mt-10 space-y-6">
             {/* Email Section */}
             <div className="flex items-start gap-4 group p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <div className="w-11 h-11 rounded-xl bg-[#EAF0FF] flex items-center justify-center text-[#5279D9] shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] flex items-center justify-center text-[#0894CC] shrink-0">
                 <Mail size={20} />
               </div>
               <div>
@@ -200,7 +200,7 @@ ${formData.message}`
 
             {/* Phone Section */}
             <div className="flex items-start gap-4 group p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <div className="w-11 h-11 rounded-xl bg-[#EAF0FF] flex items-center justify-center text-[#5279D9] shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] flex items-center justify-center text-[#F28533] shrink-0">
                 <Phone size={20} />
               </div>
               <div>
@@ -214,7 +214,7 @@ ${formData.message}`
 
             {/* Address Section */}
             <div className="flex items-start gap-4 group p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <div className="w-11 h-11 rounded-xl bg-[#EAF0FF] flex items-center justify-center text-[#5279D9] shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] flex items-center justify-center text-[#0894CC] shrink-0">
                 <MapPin size={20} />
               </div>
               <div>
@@ -296,10 +296,10 @@ ${formData.message}`
                     onClick={() => setIsServiceOpen((prev) => !prev)}
                     className={`w-full bg-white border-b py-3 pr-8 text-sm text-left flex items-center justify-between transition-colors cursor-pointer ${
                       isServiceOpen
-                        ? 'border-[#5279D9]'
+                        ? 'border-[#0894CC]'
                         : serviceError
                         ? 'border-red-500'
-                        : 'border-[#E8ECF3] hover:border-[#5279D9]/60'
+                        : 'border-[#E8ECF3] hover:border-[#0894CC]/60'
                     }`}
                   >
                     <span className={`truncate ${formData.serviceType ? 'text-[#202B45] font-medium' : 'text-[#667085]/70'}`}>
@@ -310,7 +310,7 @@ ${formData.message}`
                     <ChevronDown
                       size={16}
                       className={`absolute right-0 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
-                        isServiceOpen ? 'rotate-180 text-[#5279D9]' : 'text-[#667085]'
+                        isServiceOpen ? 'rotate-180 text-[#0894CC]' : 'text-[#667085]'
                       }`}
                     />
                   </button>
@@ -330,7 +330,7 @@ ${formData.message}`
                             onChange={(e) => setServiceSearch(e.target.value)}
                             placeholder="Search service module..."
                             autoFocus
-                            className="w-full bg-white border border-[#E8ECF3] rounded-xl py-2 pl-8 pr-3 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#5279D9]"
+                            className="w-full bg-white border border-[#E8ECF3] rounded-xl py-2 pl-8 pr-3 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#0894CC]"
                           />
                         </div>
                       </div>
@@ -339,7 +339,7 @@ ${formData.message}`
                       <div className="max-h-64 overflow-y-auto py-1">
                         {filteredServiceGroups.map((group) => (
                           <div key={group.group} className="py-1">
-                            <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5279D9]">
+                            <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0894CC]">
                               {group.group}
                             </div>
                             {group.options.map((service) => {
@@ -353,12 +353,12 @@ ${formData.message}`
                                   onClick={() => handleSelectService(service)}
                                   className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                                     isSelected
-                                      ? 'bg-[#EAF0FF] text-[#5279D9] font-semibold'
-                                      : 'text-[#202B45] hover:bg-[#F7F9FC] hover:text-[#5279D9]'
+                                      ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
+                                      : 'text-[#202B45] hover:bg-[#F7F9FC] hover:text-[#0894CC]'
                                   }`}
                                 >
                                   <span>{service}</span>
-                                  {isSelected && <Check size={14} className="text-[#5279D9] shrink-0" />}
+                                  {isSelected && <Check size={14} className="text-[#0894CC] shrink-0" />}
                                 </button>
                               );
                             })}
@@ -379,12 +379,12 @@ ${formData.message}`
                             onClick={() => handleSelectService('OTHER')}
                             className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                               formData.serviceType === 'OTHER'
-                                ? 'bg-[#EAF0FF] text-[#5279D9] font-semibold'
-                                : 'text-[#5279D9] hover:bg-[#F7F9FC]'
+                                ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
+                                : 'text-[#0894CC] hover:bg-[#F7F9FC]'
                             }`}
                           >
                             <span>Other (Specify Custom Requirement)</span>
-                            {formData.serviceType === 'OTHER' && <Check size={14} className="text-[#5279D9] shrink-0" />}
+                            {formData.serviceType === 'OTHER' && <Check size={14} className="text-[#0894CC] shrink-0" />}
                           </button>
                         </div>
                       </div>
@@ -399,7 +399,7 @@ ${formData.message}`
               {/* Conditional Manual Entry Field */}
               {isManualEntry && (
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-[#5279D9] tracking-wide">
+                  <label className="text-xs font-semibold text-[#0894CC] tracking-wide">
                     Specify Service *
                   </label>
                   <input
@@ -430,8 +430,8 @@ ${formData.message}`
 
               {/* Inline Status Feedback */}
               {submitStatus === 'success' && (
-                <div className="flex items-center gap-2.5 px-4 py-3 bg-[#EAF0FF] border border-[#5279D9]/30 rounded-xl text-[#202B45] text-xs font-medium">
-                  <CheckCircle2 size={16} className="text-[#5279D9] shrink-0" />
+                <div className="flex items-center gap-2.5 px-4 py-3 bg-[#FFF3E8] border border-[#F28533]/30 rounded-xl text-[#202B45] text-xs font-medium">
+                  <CheckCircle2 size={16} className="text-[#0894CC] shrink-0" />
                   <span>Message deployed successfully! Our engineering team will connect with you shortly.</span>
                 </div>
               )}
@@ -447,7 +447,7 @@ ${formData.message}`
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-full py-3.5 mt-2 cursor-pointer bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3.5 mt-2 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSending ? 'Deploying...' : 'Deploy Message →'}
               </button>
@@ -461,7 +461,7 @@ ${formData.message}`
         <div className="border-t border-[#E8ECF3] pt-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-3">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
                 Our Location
               </span>
               <h2 className="text-2xl md:text-4xl font-bold text-[#202B45] tracking-tight">
@@ -476,7 +476,7 @@ ${formData.message}`
               href="https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#5279D9] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#3F66C5] transition-colors w-fit shrink-0 shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#0894CC] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors w-fit shrink-0 shadow-sm"
             >
               <span>Get Directions</span>
               <ExternalLink className="w-4 h-4" />

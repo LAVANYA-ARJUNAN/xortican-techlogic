@@ -93,7 +93,7 @@ ${formData.notes || 'None provided'}`
   };
 
   const inputClass =
-    'w-full bg-[#F7F9FC] border border-[#E8ECF3] rounded-xl py-3 px-4 text-[#202B45] text-sm focus:outline-none focus:border-[#5279D9] focus:bg-white transition-colors placeholder:text-[#667085]/60';
+    'w-full bg-[#F7F9FC] border border-[#E8ECF3] rounded-xl py-3 px-4 text-[#202B45] text-sm focus:outline-none focus:border-[#0894CC] focus:bg-white transition-colors placeholder:text-[#667085]/60';
   const labelClass = 'text-xs font-semibold text-[#202B45]';
 
   return (
@@ -102,13 +102,13 @@ ${formData.notes || 'None provided'}`
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
               Application Portal
             </span>
 
             <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
               Join The{' '}
-              <span className="text-[#5279D9]">Core Squad.</span>
+              <span className="text-[#0894CC]">Core Squad.</span>
             </h2>
 
             <p className="text-[#667085] text-base md:text-lg leading-relaxed">
@@ -116,20 +116,20 @@ ${formData.notes || 'None provided'}`
             </p>
 
             <div className="p-6 bg-white border border-[#E8ECF3] rounded-2xl space-y-4">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#5279D9]">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0894CC]">
                 Application Checklist
               </h4>
               <ul className="space-y-3 text-sm text-[#667085]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#5279D9] shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
                   <span>Link your active GitHub or live portfolio to expedite technical review.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#5279D9] shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
                   <span>Highlight your most challenging projects and architectural decisions.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#5279D9] shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
                   <span>Expect a personal response from our team within 24 to 48 hours.</span>
                 </li>
               </ul>
@@ -141,7 +141,7 @@ ${formData.notes || 'None provided'}`
               </p>
               <a
                 href="mailto:contact@xorticantechnologies.com"
-                className="text-[#202B45] hover:text-[#5279D9] text-sm font-bold transition-colors"
+                className="text-[#202B45] hover:text-[#0894CC] text-sm font-bold transition-colors"
               >
                 contact@xorticantechnologies.com
               </a>
@@ -152,7 +152,7 @@ ${formData.notes || 'None provided'}`
             <div className="p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
               {submitSuccess ? (
                 <div className="py-12 text-center space-y-6">
-                  <div className="w-16 h-16 bg-[#EAF0FF] rounded-full flex items-center justify-center text-[#5279D9] mx-auto">
+                  <div className="w-16 h-16 bg-[#E6F5FB] rounded-full flex items-center justify-center text-[#0894CC] mx-auto">
                     <CheckCircle2 size={36} />
                   </div>
                   <div>
@@ -168,7 +168,7 @@ ${formData.notes || 'None provided'}`
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-7 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors cursor-pointer"
+                      className="px-7 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer"
                     >
                       Submit Another Application
                     </button>
@@ -299,7 +299,7 @@ ${formData.notes || 'None provided'}`
 
                   <div className="flex flex-col gap-1.5">
                     <label className={labelClass}>Or Upload Resume File (PDF / DOCX up to 10MB)</label>
-                    <div className="relative border border-dashed border-[#E8ECF3] hover:border-[#5279D9] rounded-xl p-4 bg-[#F7F9FC] text-center transition-colors">
+                    <div className="relative border border-dashed border-[#E8ECF3] hover:border-[#0894CC] rounded-xl p-4 bg-[#F7F9FC] text-center transition-colors">
                       <input
                         type="file"
                         accept=".pdf,.docx,.doc"
@@ -307,7 +307,7 @@ ${formData.notes || 'None provided'}`
                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                       />
                       <div className="flex items-center justify-center gap-2 text-xs text-[#667085]">
-                        <UploadCloud size={18} className="text-[#5279D9]" />
+                        <UploadCloud size={18} className="text-[#0894CC]" />
                         <span>{selectedFile ? selectedFile.name : 'Click to select or drag and drop resume'}</span>
                       </div>
                     </div>
@@ -335,7 +335,7 @@ ${formData.notes || 'None provided'}`
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-3 cursor-pointer bg-[#5279D9] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-8 py-3 cursor-pointer bg-[#0894CC] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span>Submitting Application...</span>

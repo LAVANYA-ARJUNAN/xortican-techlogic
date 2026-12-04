@@ -38,11 +38,11 @@ const SolutionProcess = () => {
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => setActiveIndex(index)}
                 className={`cursor-pointer transition-all duration-300 border-l-4 pl-6 py-2 ${
-                  activeIndex === index ? 'border-[#5279D9]' : 'border-[#E8ECF3] opacity-60 hover:opacity-100'
+                  activeIndex === index ? 'border-[#0894CC]' : 'border-[#E8ECF3] opacity-60 hover:opacity-100'
                 }`}
               >
                 <span className={`text-xs font-bold tracking-widest uppercase mb-1.5 block ${
-                  activeIndex === index ? 'text-[#5279D9]' : 'text-[#667085]'
+                  activeIndex === index ? 'text-[#0894CC]' : 'text-[#667085]'
                 }`}>
                   {item.tag}
                 </span>
@@ -57,12 +57,12 @@ const SolutionProcess = () => {
 
           <div className="col-span-6 flex justify-center">
             <div className="relative w-full max-w-md min-h-[360px] bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(32,43,69,0.05)] overflow-hidden">
-              <div className="text-7xl font-extrabold text-[#EAF0FF] select-none leading-none">
+              <div className="text-7xl font-extrabold text-[#E6F5FB] select-none leading-none">
                 {solutions[activeIndex].id}
               </div>
 
               <div>
-                <div className="h-1 w-16 mb-6 bg-[#5279D9] rounded-full"></div>
+                <div className="h-1 w-16 mb-6 bg-[#0894CC] rounded-full"></div>
                 <p className="text-[#202B45] leading-relaxed text-xl font-medium mb-8">
                   &ldquo;{solutions[activeIndex].desc}&rdquo;
                 </p>
@@ -70,9 +70,9 @@ const SolutionProcess = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/portfolio')}
-                  className="inline-flex items-center gap-3 text-[#5279D9] font-semibold text-sm hover:text-[#3F66C5] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-3 text-[#0894CC] font-semibold text-sm hover:text-[#0679A8] transition-colors cursor-pointer"
                 >
-                  <span className="w-10 h-10 rounded-full bg-[#EAF0FF] flex items-center justify-center">
+                  <span className="w-10 h-10 rounded-full bg-[#E6F5FB] flex items-center justify-center">
                     →
                   </span>
                   <span>View Case Studies</span>
@@ -85,11 +85,11 @@ const SolutionProcess = () => {
         {/* Mobile View */}
         <div className="lg:hidden flex flex-col gap-6">
           <div className="mb-4">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
               Capabilities
             </span>
             <h2 className="text-3xl font-bold text-[#202B45]">
-              The <span className="text-[#5279D9]">Edge</span>
+              The <span className="text-[#F28533]">Edge</span>
             </h2>
           </div>
 
@@ -98,7 +98,7 @@ const SolutionProcess = () => {
               key={item.id}
               className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 relative"
             >
-              <span className="text-[#5279D9] text-xs font-bold uppercase tracking-wider mb-2 block">
+              <span className="text-[#0894CC] text-xs font-bold uppercase tracking-wider mb-2 block">
                 {item.id} · {item.tag}
               </span>
               <h3 className="text-xl font-bold text-[#202B45] mb-3">{item.title}</h3>
@@ -106,7 +106,7 @@ const SolutionProcess = () => {
               <button
                 type="button"
                 onClick={() => navigate('/portfolio')}
-                className="text-[#5279D9] text-xs font-semibold hover:underline cursor-pointer"
+                className="text-[#0894CC] text-xs font-semibold hover:underline cursor-pointer"
               >
                 Learn More →
               </button>

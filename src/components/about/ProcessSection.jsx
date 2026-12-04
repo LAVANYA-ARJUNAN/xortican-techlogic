@@ -1,56 +1,103 @@
-const ProcessSection = () => {
-  const steps = [
-    { num: '01', title: 'Strategic Audit', desc: 'We deconstruct your current ecosystem to identify technical bottlenecks and hidden growth vectors.' },
-    { num: '02', title: 'Architecture', desc: 'Visual logic meets structural engineering. We map out every interaction before writing a single line of code.' },
-    { num: '03', title: 'Core Engineering', desc: 'High-velocity development using React and Next.js, built for extreme scalability and speed.' },
-    { num: '04', title: 'Global Launch', desc: 'Rigorous stress-testing and optimization to ensure your product dominates the digital landscape.' }
-  ];
+import { PenTool, Blocks, MonitorCheck, Users } from 'lucide-react';
 
+const STUDIO_STANDARDS = [
+  {
+    code: '01',
+    title: 'Design Before Code',
+    summary:
+      'Every product engagement begins by validating user journeys, information hierarchy, and data models—eliminating guesswork before engineering sprints start.',
+    practices: ['User Flow Mapping', 'UI Wireframing', 'Schema Planning'],
+    icon: PenTool,
+  },
+  {
+    code: '02',
+    title: 'Modular Full-Stack Craft',
+    summary:
+      'We structure React, Next.js, Node.js, and Python/FastAPI applications around clean component boundaries and predictable APIs so software stays easy to extend.',
+    practices: ['Reusable UI Systems', 'API-First Backends', 'Clean Documentation'],
+    icon: Blocks,
+  },
+  {
+    code: '03',
+    title: 'Cross-Viewport Verification',
+    summary:
+      'Before any release ships, our team audits typography, spacing, forms, and interactive states across desktop, laptop, tablet, and mobile screens.',
+    practices: ['Desktop & Mobile QA', 'Accessible Markup', 'Performance Audits'],
+    icon: MonitorCheck,
+  },
+  {
+    code: '04',
+    title: 'Direct Engineer Partnership',
+    summary:
+      'From our Coimbatore studio, clients work directly alongside the engineers building their platform—with transparent demos, structured reviews, and clean handover.',
+    practices: ['Transparent Demos', 'Milestone Reviews', 'Guided Handover'],
+    icon: Users,
+  },
+];
+
+const ProcessSection = () => {
   return (
     <section className="relative py-16 md:py-24 overflow-hidden bg-[#F7F9FC] border-b border-[#E8ECF3]">
       <div className="relative z-10 container">
+        {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
-              Methodology
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Studio Culture &amp; Standards</span>
             </span>
-            <h2 className="text-[#202B45] text-3xl md:text-5xl font-bold tracking-tight">
-              Engineering <span className="text-[#5279D9]">Workflow.</span>
+            <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
+              How We Think &amp; Build Inside{' '}
+              <span className="text-[#0894CC]">Our Studio</span>
             </h2>
-            <p className="text-[#667085] text-base md:text-lg mt-3 max-w-md">
-              A systematic framework designed to transform complex ideas into elite digital products.
-            </p>
           </div>
 
-          <span className="text-[#667085] text-xs font-bold uppercase tracking-widest">
-            Xortican Method // 2026
-          </span>
+          <p className="text-[#667085] text-base max-w-md leading-relaxed">
+            Practical engineering habits at Xortican Techlogic keep codebases reliable, interfaces intuitive, and communication clear.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {steps.map((step, i) => (
-            <div
-              key={i}
-              className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="px-3 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold tracking-wider uppercase">
-                    Phase {step.num}
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#5279D9]/30 group-hover:bg-[#5279D9] transition-colors" />
+        {/* 2x2 Engineering Standards Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {STUDIO_STANDARDS.map((item) => {
+            const IconComponent = item.icon;
+            return (
+              <div
+                key={item.code}
+                className="group bg-white border border-[#E8ECF3] rounded-3xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors shrink-0">
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tracking-wider uppercase">
+                      Standard {item.code}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[#667085] text-sm sm:text-base leading-relaxed mb-6">
+                    {item.summary}
+                  </p>
                 </div>
 
-                <h3 className="text-[#202B45] text-xl font-bold mb-3 group-hover:text-[#5279D9] transition-colors">
-                  {step.title}
-                </h3>
-
-                <p className="text-[#667085] text-sm leading-relaxed">
-                  {step.desc}
-                </p>
+                <div className="pt-5 border-t border-[#E8ECF3] flex flex-wrap gap-2">
+                  {item.practices.map((practice) => (
+                    <span
+                      key={practice}
+                      className="text-xs font-medium bg-[#F7F9FC] border border-[#E8ECF3] px-3.5 py-1 rounded-full text-[#202B45]"
+                    >
+                      {practice}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

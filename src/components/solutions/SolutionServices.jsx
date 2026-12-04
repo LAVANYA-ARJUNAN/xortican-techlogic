@@ -29,12 +29,12 @@ const SolutionServices = () => {
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-10 items-end mb-16">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               Core Capabilities
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] leading-tight">
               Solving Complex{' '}
-              <span className="text-[#5279D9]">Engineering Challenges</span>
+              <span className="text-[#0894CC]">Engineering Challenges</span>
             </h2>
           </div>
           <p className="text-[#667085] text-base md:text-lg lg:border-l lg:border-[#E8ECF3] lg:pl-10">
@@ -48,13 +48,13 @@ const SolutionServices = () => {
             return (
               <div
                 key={index}
-                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300"
+                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300"
               >
-                <div className="mb-6 inline-flex w-12 h-12 rounded-xl bg-[#EAF0FF] text-[#5279D9] items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
+                <div className="mb-6 inline-flex w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   <Icon className="w-6 h-6" />
                 </div>
 
-                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#5279D9] transition-colors">
+                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                   {service.title}
                 </h3>
 

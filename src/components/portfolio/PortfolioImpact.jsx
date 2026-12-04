@@ -16,13 +16,13 @@ const PortfolioImpact = () => {
         <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
                 Impact by Numbers
               </span>
 
               <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
                 Results That{' '}
-                <span className="text-[#5279D9]">Speak Loudest.</span>
+                <span className="text-[#0894CC]">Speak Loudest.</span>
               </h2>
 
               <p className="text-[#667085] text-base md:text-lg leading-relaxed mb-8 max-w-md">
@@ -32,7 +32,7 @@ const PortfolioImpact = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="cursor-pointer px-8 py-3.5 bg-[#5279D9] text-white font-semibold text-sm rounded-full hover:bg-[#3F66C5] transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
+                className="cursor-pointer px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
               >
                 Start a Project →
               </button>
@@ -42,9 +42,9 @@ const PortfolioImpact = () => {
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#5279D9]/40 transition-colors"
+                  className="p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors"
                 >
-                  <h3 className="text-[#5279D9] text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums">
+                  <h3 className="text-[#0894CC] text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums">
                     {stat.value}
                   </h3>
                   <p className="text-[#202B45] text-xs font-semibold uppercase tracking-wider">

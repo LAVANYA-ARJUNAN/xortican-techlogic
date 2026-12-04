@@ -33,13 +33,13 @@ const AIEthicsSecurity = () => {
       <div className="container relative z-10">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+          <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
             Security Verification
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-5">
-            Ethics <span className="text-[#5279D9]">&amp; Integrity.</span>
+            Ethics <span className="text-[#0894CC]">&amp; Integrity.</span>
           </h2>
-          <div className="h-1 w-16 bg-[#5279D9] rounded-full mx-auto mb-6" />
+          <div className="h-1 w-16 bg-[#0894CC] rounded-full mx-auto mb-6" />
           <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
             Artificial Intelligence is only as powerful as the trust behind it. We architect systems that are transparent and secure.
           </p>
@@ -50,22 +50,22 @@ const AIEthicsSecurity = () => {
           {protocols.map((item, i) => (
             <div
               key={i}
-              className="group bg-[#F7F9FC] hover:bg-white border border-[#E8ECF3] hover:border-[#5279D9]/50 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center transition-all duration-300 shadow-xs hover:shadow-md"
+              className="group bg-[#F7F9FC] hover:bg-white border border-[#E8ECF3] hover:border-[#0894CC]/50 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center transition-all duration-300 shadow-xs hover:shadow-md"
             >
               {/* Left Side: Meta Info */}
               <div className="w-full md:w-1/4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EAF0FF] text-[#5279D9] flex items-center justify-center shrink-0 group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   {item.icon}
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-[#5279D9] block">{item.status}</span>
+                  <span className="text-xs font-semibold text-[#0894CC] block">{item.status}</span>
                   <span className="text-xs font-bold text-[#667085]">0{i + 1}</span>
                 </div>
               </div>
 
               {/* Center Side: Title */}
               <div className="w-full md:w-1/4">
-                <h5 className="text-lg font-bold text-[#202B45] group-hover:text-[#5279D9] transition-colors">
+                <h5 className="text-lg font-bold text-[#202B45] group-hover:text-[#0894CC] transition-colors">
                   {item.title}
                 </h5>
               </div>

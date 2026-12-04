@@ -15,11 +15,11 @@ const FeaturedArticle = ({ article }) => {
       <div className="container">
         <div className="mb-12 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               Spotlight Feature
             </span>
             <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-              Featured <span className="text-[#5279D9]">Article</span>
+              Featured <span className="text-[#F28533]">Article</span>
             </h2>
           </div>
           <span className="text-[#667085] text-xs font-bold uppercase tracking-widest hidden sm:inline-block shrink-0">
@@ -29,7 +29,7 @@ const FeaturedArticle = ({ article }) => {
 
         <div
           onClick={() => navigate(articlePath)}
-          className="group bg-white border border-[#E8ECF3] rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(32,43,69,0.05)] hover:border-[#5279D9]/50 hover:shadow-[0_18px_40px_rgba(82,121,217,0.12)] transition-all duration-300 cursor-pointer"
+          className="group bg-white border border-[#E8ECF3] rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(32,43,69,0.05)] hover:border-[#0894CC]/50 hover:shadow-[0_18px_40px_rgba(8,148,204,0.12)] transition-all duration-300 cursor-pointer"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
             <div className="lg:col-span-7 relative overflow-hidden min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] bg-[#F7F9FC]">
@@ -45,7 +45,7 @@ const FeaturedArticle = ({ article }) => {
               />
 
               <div className="absolute top-5 left-5 flex flex-wrap items-center gap-2 z-20">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#5279D9] text-white text-[11px] font-semibold shadow-sm">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F28533] text-white text-[11px] font-semibold shadow-sm">
                   <Sparkles className="w-3 h-3" />
                   Featured
                 </span>
@@ -59,17 +59,17 @@ const FeaturedArticle = ({ article }) => {
               <div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-[#667085] mb-5">
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#5279D9]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#0894CC]" />
                     {article.publishedDate}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#5279D9]" />
+                    <Clock className="w-3.5 h-3.5 text-[#0894CC]" />
                     {article.readTime}
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#202B45] leading-snug mb-4 group-hover:text-[#5279D9] transition-colors">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#202B45] leading-snug mb-4 group-hover:text-[#0894CC] transition-colors">
                   {article.title}
                 </h3>
 
@@ -88,7 +88,7 @@ const FeaturedArticle = ({ article }) => {
                       className="w-10 h-10 rounded-full object-cover border border-[#E8ECF3] shrink-0"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-[#EAF0FF] flex items-center justify-center text-[#5279D9] shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#E6F5FB] flex items-center justify-center text-[#0894CC] shrink-0">
                       <User className="w-5 h-5" />
                     </div>
                   )}
@@ -105,7 +105,7 @@ const FeaturedArticle = ({ article }) => {
                 <Link
                   to={articlePath}
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto lg:w-full xl:w-auto px-7 py-3 bg-[#5279D9] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#3F66C5] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto lg:w-full xl:w-auto px-7 py-3 bg-[#0894CC] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Read Article</span>
                   <span>→</span>
