@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
 const PortfolioGrid = () => {
@@ -55,7 +56,7 @@ const PortfolioGrid = () => {
               onClick={() => navigate(`/portfolio/${project.slug}`)}
               className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
             >
-              <div className="relative w-full h-52 overflow-hidden shrink-0">
+              <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#F7F9FC]">
                 <img
                   src={project.image}
                   alt={project.title}

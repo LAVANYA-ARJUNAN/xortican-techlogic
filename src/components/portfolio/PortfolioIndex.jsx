@@ -1,4 +1,5 @@
 import PortfolioHero from './PortfolioHero';
+import FeaturedLiveProject from './FeaturedLiveProject';
 import PortfolioGrid from './PortfolioGrid';
 import PortfolioProcess from './PortfolioProcess';
 import PortfolioImpact from './PortfolioImpact';
@@ -9,6 +10,7 @@ const PortfolioIndex = () => {
   return (
     <main>
       <PortfolioHero />
+      <FeaturedLiveProject />
       <PortfolioGrid />
       <PortfolioProcess />
       <PortfolioImpact />

@@ -10,6 +10,7 @@ import {
   Building2,
   Cpu,
   TrendingUp,
+  ExternalLink,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
 
@@ -98,36 +99,50 @@ const PortfolioDetail = () => {
             <p className="text-[#667085] text-base sm:text-xl leading-relaxed max-w-3xl">
               {project.overview}
             </p>
+
+            {project.liveUrl && (
+              <div className="mt-6">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            )}
           </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs items-start">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
                 <Building2 className="w-3.5 h-3.5 text-[#0894CC]" />
                 <span>Client</span>
               </div>
-              <p className="text-sm font-bold text-[#202B45]">{project.client}</p>
+              <p className="text-sm font-bold text-[#202B45] leading-snug">{project.client}</p>
             </div>
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#0894CC]" />
                 <span>Timeline</span>
               </div>
-              <p className="text-sm font-bold text-[#202B45]">{project.duration}</p>
+              <p className="text-sm font-bold text-[#202B45] leading-snug">{project.duration}</p>
             </div>
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
                 <Layers className="w-3.5 h-3.5 text-[#0894CC]" />
                 <span>Scope</span>
               </div>
-              <p className="text-sm font-bold text-[#202B45]">{project.role}</p>
+              <p className="text-sm font-bold text-[#202B45] leading-snug">{project.role}</p>
             </div>
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
                 <Cpu className="w-3.5 h-3.5 text-[#0894CC]" />
                 <span>Tech Stack</span>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {project.tech.map((t) => (
                   <span
                     key={t}
@@ -140,12 +155,24 @@ const PortfolioDetail = () => {
             </div>
           </div>
 
-          <div className="mt-10 rounded-3xl overflow-hidden border border-[#E8ECF3] aspect-[16/8] max-h-[520px] w-full bg-white shadow-sm">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
+          <div className="mt-10 rounded-3xl overflow-hidden border border-[#E8ECF3] bg-white p-3 sm:p-4 shadow-sm">
+            {project.liveUrl ? (
+              <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#F7F9FC]">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            ) : (
+              <div className="aspect-[16/8] max-h-[520px] w-full overflow-hidden rounded-2xl">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -198,7 +225,7 @@ const PortfolioDetail = () => {
               Architecture &amp; Feature Highlights
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
               {project.highlights.map((item) => (
                 <div
                   key={item.title}
@@ -214,7 +241,54 @@ const PortfolioDetail = () => {
             </div>
           </div>
 
-          {project.gallery && project.gallery.length > 0 && (
+          {project.modules && project.modules.length > 0 && (
+            <div className="mt-16">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-xs font-bold uppercase tracking-wider text-[#5279D9] mb-3">
+                04 · Core System Modules
+              </span>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
+                Included Platform Modules
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+                {project.modules.map((mod) => (
+                  <div
+                    key={mod}
+                    className="p-4 sm:p-5 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl flex items-center gap-3 h-full"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0" />
+                    <span className="text-sm font-semibold text-[#202B45] leading-snug">
+                      {mod}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.liveUrl && (
+            <div className="mt-14 pt-8 border-t border-[#E8ECF3] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <Link
+                to="/portfolio"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[#202B45] text-xs font-semibold uppercase tracking-wider border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to Portfolio</span>
+              </Link>
+
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
+              >
+                <span>Open Live Demo</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          )}
+
+          {!project.liveUrl && project.gallery && project.gallery.length > 0 && (
             <div className="mt-16">
               <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-3">
                 04 · Visual Showcase
@@ -296,8 +370,7 @@ const PortfolioDetail = () => {
                   </span>
                 </div>
               </Link>
-            ))}
-          </div>
+            </div>
 
           <div className="p-8 md:p-14 bg-white border border-[#E8ECF3] rounded-3xl text-center shadow-sm">
             <p className="text-xs font-bold tracking-widest text-[#0894CC] uppercase mb-3">
@@ -324,8 +397,8 @@ const PortfolioDetail = () => {
               </button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </article>
   );
 };

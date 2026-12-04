@@ -8,6 +8,7 @@ import EngineeringIndex from '../components/engineering/EngineeringIndex';
 import DesignIndex from '../components/design/DesignIndex';
 import AiIndex from '../components/ai-data/AiIndex';
 import ServiceDetail from '../components/services/ServiceDetail';
+import ServicesIndex from '../components/services/ServicesIndex';
 import SolutionsIndex from '../components/solutions/SolutionsIndex';
 import MethodDetail from '../components/methods/MethodDetail';
 import TechnologiesPage from '../components/technologies/TechnologiesPage';
@@ -35,6 +36,7 @@ const AppRoutes = () => {
       <Route path='/career' element={<CareerIndex />} />
       <Route path='/careers' element={<CareerIndex />} />
 
+      <Route path="/services" element={<ServicesIndex />} />
       <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
       <Route path="/methods/:methodSlug" element={<MethodDetail />} />
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -304,7 +304,7 @@ export const blogArticles = [
     author: {
       name: 'Sofia Rodriguez',
       role: 'Design Systems & Product Design Lead',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80',
     },
     coverImage: uiuxImg,
     fallbackImage: uiuxImg,

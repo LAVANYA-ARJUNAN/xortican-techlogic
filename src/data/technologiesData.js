@@ -1513,6 +1513,206 @@ export const technologiesBySlug = {
       'Brings near-C numerical speed to Python codebases with clean, concise array syntax.',
     related: ['Python', 'Pandas', 'Scikit-learn', 'TensorFlow'],
   },
+  figma: {
+    slug: 'figma',
+    name: 'Figma',
+    category: 'UI/UX Design Tools',
+    overview:
+      'Figma is a collaborative, browser-based interface design and prototyping tool used to craft wireframes, responsive UI screens, and scalable design systems.',
+    keyFeatures: [
+      'Real-time multiplayer design collaboration and developer inspect handoff.',
+      'Auto-layout, component variants, and tokenized color/typography variables.',
+      'Interactive clickable prototypes for rapid stakeholder and user validation.',
+      'Plugin ecosystem for accessibility contrast checks and icon workflows.',
+    ],
+    applications:
+      'Used for website wireframes, SaaS dashboard UI design, mobile app screens, and multi-product design systems.',
+    whatWeBuild:
+      'Pixel-accurate UI mockups, interactive prototypes, and developer-ready design token libraries.',
+    benefits:
+      'Aligns clients, designers, and engineers early and eliminates costly UI rework during development.',
+    related: ['Adobe XD', 'Framer', 'Storybook', 'React.js'],
+  },
+  'adobe-xd': {
+    slug: 'adobe-xd',
+    name: 'Adobe XD',
+    category: 'UI/UX Design Tools',
+    overview:
+      'Adobe XD is a vector-based UI/UX design and prototyping platform built for creating wireframes, user flows, and high-fidelity digital product mockups.',
+    keyFeatures: [
+      'Repeat grids and responsive resize for fast multi-screen layout iteration.',
+      'Interactive transitions and shareable review links for client feedback.',
+      'Seamless asset integration with Adobe Illustrator and Photoshop.',
+      'Component states for interactive buttons, menus, and forms.',
+    ],
+    applications:
+      'Used for corporate website mockups, e-commerce storefront layouts, and interactive UX wireframes.',
+    whatWeBuild:
+      'Structured web wireframes, brand-aligned UI screens, and clickable client review prototypes.',
+    benefits:
+      'Speeds up early design exploration and streamlines visual asset preparation.',
+    related: ['Figma', 'Framer', 'CSS3', 'Tailwind CSS'],
+  },
+  framer: {
+    slug: 'framer',
+    name: 'Framer',
+    category: 'UI/UX Design Tools',
+    overview:
+      'Framer is an interactive design and motion prototyping tool for building fluid animations, responsive layouts, and high-craft web experiences.',
+    keyFeatures: [
+      'High-fidelity interactive transitions and spring physics animations.',
+      'Responsive breakpoint previews across mobile, tablet, and desktop.',
+      'Component-driven layout architecture closely aligned with React.',
+      'Rapid visual validation of micro-interactions before production coding.',
+    ],
+    applications:
+      'Used for interactive marketing pages, UI motion prototypes, and high-polish product showcases.',
+    whatWeBuild:
+      'Interactive motion prototypes and responsive landing page experiences.',
+    benefits:
+      'Validates real motion and responsiveness early so production interfaces feel crisp and polished.',
+    related: ['Figma', 'React.js', 'Tailwind CSS', 'CSS3'],
+  },
+  storybook: {
+    slug: 'storybook',
+    name: 'Storybook',
+    category: 'UI/UX Design Tools',
+    overview:
+      'Storybook is an open-source frontend workshop for building, documenting, and visually testing UI components in isolation.',
+    keyFeatures: [
+      'Isolated component sandbox covering all states, variants, and edge cases.',
+      'Interactive controls and auto-generated prop documentation.',
+      'Built-in accessibility (a11y) and responsive viewport testing addons.',
+      'Shared living component catalog between designers and developers.',
+    ],
+    applications:
+      'Used in enterprise design systems, SaaS dashboards, and multi-team React applications.',
+    whatWeBuild:
+      'Documented UI component libraries and reusable frontend design systems.',
+    benefits:
+      'Improves UI consistency across pages and catches visual regressions before release.',
+    related: ['Figma', 'React.js', 'TypeScript', 'Tailwind CSS'],
+  },
+  'vs-code': {
+    slug: 'vs-code',
+    name: 'VS Code',
+    category: 'Development Tools',
+    overview:
+      'Visual Studio Code is a fast, extensible code editor with built-in Git integration, TypeScript IntelliSense, and debugging tools.',
+    keyFeatures: [
+      'Rich TypeScript, JavaScript, Python, and CSS language intelligence.',
+      'Integrated terminal, Git diff viewer, and step-through debugger.',
+      'ESLint and Prettier integration for consistent code quality.',
+      'Lightweight extension ecosystem for frameworks and cloud workflows.',
+    ],
+    applications:
+      'Primary daily development environment for frontend, backend, and full-stack web engineering.',
+    whatWeBuild:
+      'Standardized workspace configs, linting rules, and clean, maintainable source code.',
+    benefits:
+      'Boosts developer productivity and enforces uniform formatting and code quality across teams.',
+    related: ['Git', 'GitHub', 'Vite', 'TypeScript'],
+  },
+  vite: {
+    slug: 'vite',
+    name: 'Vite',
+    category: 'Development Tools',
+    overview:
+      'Vite is a next-generation frontend build tool providing instant dev server startup, lightning-fast HMR, and optimized Rollup production bundles.',
+    keyFeatures: [
+      'Instant native ES module dev server with sub-second Hot Module Replacement.',
+      'Tree-shaken, code-split production builds for fast page loads.',
+      'First-class support for React, Vue, TypeScript, and Tailwind CSS.',
+      'Lean configuration and fast CI build times.',
+    ],
+    applications:
+      'Powers modern single-page web applications, admin dashboards, and corporate websites.',
+    whatWeBuild:
+      'Fast-loading React web applications and optimized production client bundles.',
+    benefits:
+      'Shortens build feedback loops and ships smaller, faster JavaScript bundles to end users.',
+    related: ['React.js', 'Tailwind CSS', 'TypeScript', 'Vercel'],
+  },
+  postman: {
+    slug: 'postman',
+    name: 'Postman',
+    category: 'Development Tools',
+    overview:
+      'Postman is an API development and testing platform used to design, test, document, and monitor REST and GraphQL endpoints.',
+    keyFeatures: [
+      'Shared API request collections and environment variables across teams.',
+      'Automated contract assertions and response schema validation.',
+      'Mock servers for parallel frontend and backend development.',
+      'Clear interactive API documentation for partner integrations.',
+    ],
+    applications:
+      'Used across every custom web app, CRM/ERP backend, payment gateway, and third-party integration.',
+    whatWeBuild:
+      'Verified REST APIs, automated endpoint test suites, and documented integration contracts.',
+    benefits:
+      'Prevents frontend-backend integration bugs and speeds up API delivery.',
+    related: ['Node.js', 'Express.js', 'FastAPI', 'VS Code'],
+  },
+  vercel: {
+    slug: 'vercel',
+    name: 'Vercel',
+    category: 'Deployment and Hosting',
+    overview:
+      'Vercel is a modern cloud deployment platform optimized for React and Next.js applications with global edge CDN, automatic SSL, and Git preview deployments.',
+    keyFeatures: [
+      'Zero-config Git push deployments with instant preview URLs for every branch.',
+      'Global edge network caching for sub-second page delivery.',
+      'Automatic HTTPS certificates and custom domain routing.',
+      'Serverless functions and edge middleware support.',
+    ],
+    applications:
+      'Hosts corporate websites, SaaS frontends, Next.js storefronts, and portfolio/CRM web apps.',
+    whatWeBuild:
+      'Continuous-deployment frontend hosting with instant rollbacks and global CDN speed.',
+    benefits:
+      'Eliminates manual server setup and keeps production sites fast and reliable worldwide.',
+    related: ['Next.js', 'React.js', 'Vite', 'GitHub'],
+  },
+  netlify: {
+    slug: 'netlify',
+    name: 'Netlify',
+    category: 'Deployment and Hosting',
+    overview:
+      'Netlify is a cloud web hosting and automation platform for modern static sites, single-page applications, and serverless web workflows.',
+    keyFeatures: [
+      'Automated Git-based builds, deploy previews, and instant atomic rollbacks.',
+      'Global edge CDN with built-in asset optimization and redirects.',
+      'Serverless functions and form handling support.',
+      'Custom domains with managed SSL/TLS certificates.',
+    ],
+    applications:
+      'Ideal for business websites, landing pages, documentation portals, and React web apps.',
+    whatWeBuild:
+      'Reliable automated web deployments with zero-downtime publishing.',
+    benefits:
+      'Simplifies hosting operations and ensures consistent global availability.',
+    related: ['Vercel', 'Vite', 'React.js', 'Cloudflare'],
+  },
+  cloudflare: {
+    slug: 'cloudflare',
+    name: 'Cloudflare',
+    category: 'Deployment and Hosting',
+    overview:
+      'Cloudflare provides global edge DNS, CDN caching, DDoS mitigation, SSL security, and serverless Workers to keep web platforms fast and protected.',
+    keyFeatures: [
+      'Global Anycast DNS and edge caching across hundreds of cities.',
+      'Web Application Firewall (WAF), DDoS protection, and SSL/TLS encryption.',
+      'Edge Workers and Pages for low-latency web delivery.',
+      'Bandwidth optimization and bot mitigation.',
+    ],
+    applications:
+      'Protects and accelerates business websites, e-commerce stores, and SaaS portals.',
+    whatWeBuild:
+      'Hardened DNS routing, edge caching rules, and protected production web perimeters.',
+    benefits:
+      'Improves global page load speeds while shielding websites from downtime and attacks.',
+    related: ['AWS', 'Vercel', 'Netlify', 'Docker'],
+  },
 };
 
 export const techCategoriesById = {
@@ -1523,79 +1723,79 @@ export const techCategoriesById = {
     title: 'Frontend Technologies',
     description:
       'Modern frontend technologies for building responsive, interactive, accessible, and high-performance user interfaces.',
-    techs: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Angular', 'Vue.js', 'Next.js', 'TypeScript', 'Bootstrap', 'Tailwind CSS'],
-  },
-  programming: {
-    id: 'programming',
-    number: '02',
-    label: 'Programming',
-    title: 'Programming Languages',
-    description:
-      'Powerful and versatile programming languages for developing scalable applications and solving complex business challenges.',
-    techs: ['Java', 'C', 'C++', 'C#', 'Python', 'PHP', 'Ruby', 'Kotlin', 'Swift', 'Go', 'Rust'],
+    techs: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vue.js', 'Angular'],
   },
   backend: {
     id: 'backend',
-    number: '03',
+    number: '02',
     label: 'Backend',
     title: 'Backend Technologies',
     description:
       'Robust server-side technologies for building secure APIs, managing application logic, handling data, and delivering scalable digital solutions.',
-    techs: ['Node.js', '.NET', 'Django', 'Laravel', 'Express.js', 'Spring Boot', 'Flask', 'FastAPI', 'ASP.NET Core'],
-  },
-  frameworks: {
-    id: 'frameworks',
-    number: '04',
-    label: 'Frameworks',
-    title: 'Frameworks & Libraries',
-    description:
-      'Modern frameworks and libraries that accelerate development, improve maintainability, and support scalable application architectures.',
-    techs: ['jQuery', 'Redux', 'Material UI', 'Flutter', 'React Native'],
+    techs: ['Node.js', 'Express.js', 'Python', 'Django', 'FastAPI', 'Laravel', 'PHP', '.NET', 'Spring Boot'],
   },
   database: {
     id: 'database',
-    number: '05',
+    number: '03',
     label: 'Database',
     title: 'Database Technologies',
     description:
       'Reliable relational, document, and in-memory database engines engineered for data integrity, speed, and high availability.',
-    techs: ['MySQL', 'PostgreSQL', 'MongoDB', 'Microsoft SQL Server', 'Oracle Database', 'Redis', 'Firebase', 'SQLite'],
+    techs: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Firebase', 'Microsoft SQL Server', 'SQLite'],
   },
-  cloud: {
-    id: 'cloud',
-    number: '06',
-    label: 'Cloud & Infrastructure',
-    title: 'Cloud & Infrastructure',
+  'ui-ux-tools': {
+    id: 'ui-ux-tools',
+    number: '04',
+    label: 'UI/UX Tools',
+    title: 'UI/UX Design Tools',
     description:
-      'Scalable cloud platforms, container orchestration, and infrastructure-as-code tooling for resilient global deployments.',
-    techs: ['AWS', 'Microsoft Azure', 'Google Cloud Platform', 'Docker', 'Kubernetes', 'Terraform', 'Linux'],
+      'Collaborative design, wireframing, prototyping, and component documentation tools for crafting user-friendly digital experiences.',
+    techs: ['Figma', 'Adobe XD', 'Framer', 'Storybook'],
+  },
+  'dev-tools': {
+    id: 'dev-tools',
+    number: '05',
+    label: 'Dev Tools',
+    title: 'Development Tools',
+    description:
+      'Essential version control, code editing, build tooling, and API testing utilities that keep engineering velocity high.',
+    techs: ['Git', 'GitHub', 'VS Code', 'Vite', 'Postman', 'GitHub Actions'],
+  },
+  deployment: {
+    id: 'deployment',
+    number: '06',
+    label: 'Hosting & Cloud',
+    title: 'Deployment and Hosting',
+    description:
+      'Reliable cloud platforms, edge CDNs, and containerization tools for fast, secure, zero-downtime production hosting.',
+    techs: ['Vercel', 'Netlify', 'AWS', 'Cloudflare', 'Docker', 'Microsoft Azure', 'Google Cloud Platform'],
+  },
+  programming: {
+    id: 'programming',
+    number: '07',
+    label: 'Programming',
+    title: 'Programming Languages',
+    description:
+      'Powerful and versatile programming languages for developing scalable applications and solving complex business challenges.',
+    techs: ['Java', 'C', 'C++', 'C#', 'Python', 'PHP', 'Ruby', 'Kotlin', 'Go', 'Rust'],
+  },
+  frameworks: {
+    id: 'frameworks',
+    number: '08',
+    label: 'Frameworks',
+    title: 'Frameworks & Libraries',
+    description:
+      'Modern frameworks and libraries that accelerate development, improve maintainability, and support scalable application architectures.',
+    techs: ['Bootstrap', 'jQuery', 'Redux', 'Material UI', 'Flutter', 'React Native'],
   },
   'ai-ml': {
     id: 'ai-ml',
-    number: '07',
+    number: '09',
     label: 'AI & Machine Learning',
     title: 'AI & Machine Learning',
     description:
       'Applied artificial intelligence, deep learning, NLP, computer vision, and generative AI systems built for real-world impact.',
     techs: ['Machine Learning', 'Deep Learning', 'Natural Language Processing', 'Computer Vision', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'Generative AI'],
-  },
-  devops: {
-    id: 'devops',
-    number: '08',
-    label: 'DevOps',
-    title: 'DevOps & Version Control',
-    description:
-      'Streamlined source control, automated CI/CD pipelines, and collaborative release workflows for continuous delivery.',
-    techs: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jenkins', 'GitHub Actions'],
-  },
-  'data-analytics': {
-    id: 'data-analytics',
-    number: '09',
-    label: 'Data Analytics',
-    title: 'Data Analytics & Visualization',
-    description:
-      'Business intelligence dashboards, statistical modeling, and distributed data processing tools that turn raw data into clarity.',
-    techs: ['Power BI', 'Tableau', 'Microsoft Excel', 'R', 'Apache Spark', 'Pandas', 'NumPy'],
   },
 };
 

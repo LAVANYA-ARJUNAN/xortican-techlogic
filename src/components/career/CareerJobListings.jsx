@@ -118,9 +118,27 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                     {job.title}
                   </h3>
 
-                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-2 mb-5">
+                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-2 mb-4">
                     {job.summary}
                   </p>
+
+                  {job.stack && job.stack.length > 0 && (
+                    <div className="mb-5">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#202B45] mb-2">
+                        Required Skills
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {job.stack.slice(0, 4).map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#667085]"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-[#667085] mt-auto">
                     <span className="flex items-center gap-1.5">

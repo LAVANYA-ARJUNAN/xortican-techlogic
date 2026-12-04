@@ -12,12 +12,16 @@ const Navbar = () => {
 
   const isLinkActive = (path) => {
     if (path === '/') return location.pathname === '/';
+    if (path === '/careers') {
+      return location.pathname === '/careers' || location.pathname === '/career';
+    }
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
   const isServicesActive =
     isMegaMenuOpen ||
-    location.pathname.startsWith('/services') ||
+    location.pathname === '/services' ||
+    location.pathname.startsWith('/services/') ||
     location.pathname.startsWith('/methods') ||
     ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname);
 
@@ -35,7 +39,17 @@ const Navbar = () => {
     }`;
   };
 
+  const coreServicesMenu = [
+    { label: 'Website Development', slug: 'website-development' },
+    { label: 'E-Commerce Development', slug: 'e-commerce-development' },
+    { label: 'UI/UX Design', slug: 'uiux-design' },
+    { label: 'Custom Web Applications', slug: 'custom-web-applications' },
+    { label: 'SEO & Website Optimization', slug: 'seo-and-website-optimization' },
+    { label: 'Website Maintenance', slug: 'website-maintenance' },
+  ];
+
   const servicesDatas = {
+    'Core Services': coreServicesMenu.map((item) => item.label),
     Strategy: ['Digital Product Strategy', 'Product Discovery', 'Rapid Prototyping', 'Technology Strategy'],
     Engineering: ['Frontend Development', 'Web Development', 'Mobile Apps', 'Cloud Architecture', 'Quality Assurance'],
     Design: ['UI/UX Design', 'Brand Identity', 'Product Design', 'User Research'],
@@ -78,23 +92,34 @@ const Navbar = () => {
         </div>
 
         {/* 2. Desktop Navigation (Center) */}
-        <ul className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6">
-          <li>
+        <ul className="hidden lg:flex items-center h-full gap-3.5 xl:gap-5 2xl:gap-6">
+          <li className="flex items-center">
             <Link to="/" className={getNavLinkStyle('/')}>
               Home
               <span className={getNavUnderline('/')}></span>
             </Link>
           </li>
 
+          <li className="flex items-center">
+            <Link to="/about" className={getNavLinkStyle('/about')}>
+              About Us
+              <span className={getNavUnderline('/about')}></span>
+            </Link>
+          </li>
+
           {/* Mega Menu Trigger */}
           <li
-            className="static"
-            onMouseEnter={() => setIsMegaMenuOpen(true)}
+            className="static h-full flex items-center"
+            onMouseEnter={() => {
+              setActiveTab('Core Services');
+              setIsMegaMenuOpen(true);
+            }}
             onMouseLeave={() => setIsMegaMenuOpen(false)}
           >
-            <button
-              type="button"
-              className={`group relative pb-6 -mb-6 transition-colors text-xs xl:text-sm flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
+            <Link
+              to="/services"
+              onClick={() => setIsMegaMenuOpen(false)}
+              className={`group relative transition-colors text-xs xl:text-sm inline-flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
                 isServicesActive
                   ? 'text-[#0894CC] font-semibold'
                   : 'text-[#202B45] font-medium hover:text-[#0894CC]'
@@ -111,7 +136,7 @@ const Navbar = () => {
                   isServicesActive ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               ></span>
-            </button>
+            </Link>
 
             {/* Mega Menu Content */}
             {isMegaMenuOpen && (
@@ -121,19 +146,19 @@ const Navbar = () => {
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#667085] mb-6">
                     Service Domains
                   </p>
-                  <ul className="space-y-4">
+                  <ul className="space-y-3">
                     {Object.keys(servicesDatas).map((category) => (
                       <li
                         key={category}
                         onMouseEnter={() => setActiveTab(category)}
-                        className={`text-lg font-semibold flex justify-between items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
+                        className={`text-base font-semibold flex justify-between items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
                           activeTab === category
                             ? 'bg-[#E6F5FB] text-[#0894CC]'
                             : 'text-[#202B45] hover:bg-white hover:text-[#0894CC]'
                         }`}
                       >
                         <Link
-                          to={`/${slugify(category)}`}
+                          to={category === 'Core Services' ? '/services' : `/${slugify(category)}`}
                           onClick={() => setIsMegaMenuOpen(false)}
                           className="grow"
                         >
@@ -149,10 +174,10 @@ const Navbar = () => {
                 <div className="w-2/3 py-10 px-14 grid grid-cols-2 gap-12 bg-white">
                   <div>
                     <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-6">
-                      Capabilities
+                      {activeTab === 'Core Services' ? 'Web & Digital Services' : 'Capabilities'}
                     </h4>
                     <ul className="space-y-4">
-                      {servicesDatas[activeTab].map((item) => (
+                      {(servicesDatas[activeTab] || servicesDatas['Core Services']).map((item) => (
                         <li key={item}>
                           <Link
                             to={`/services/${slugify(item)}`}
@@ -169,9 +194,19 @@ const Navbar = () => {
 
                   <div>
                     <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-6">
-                      Methods
+                      Explore &amp; Methods
                     </h4>
                     <ul className="space-y-4">
+                      <li>
+                        <Link
+                          to="/services"
+                          onClick={() => setIsMegaMenuOpen(false)}
+                          className="text-[#5279D9] hover:text-[#3F66C5] text-base font-semibold inline-flex items-center gap-2 transition-colors"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#5279D9]"></span>
+                          <span>All 6 Core Services →</span>
+                        </Link>
+                      </li>
                       {['Design Thinking', 'Lean Product Development', 'Agile Delivery'].map((method) => (
                         <li key={method}>
                           <Link
@@ -192,18 +227,6 @@ const Navbar = () => {
           </li>
 
           <li>
-            <Link to="/about" className={getNavLinkStyle('/about')}>
-              About Us
-              <span className={getNavUnderline('/about')}></span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/solutions" className={getNavLinkStyle('/solutions')}>
-              Solutions
-              <span className={getNavUnderline('/solutions')}></span>
-            </Link>
-          </li>
-          <li>
             <Link to="/portfolio" className={getNavLinkStyle('/portfolio')}>
               Portfolio
               <span className={getNavUnderline('/portfolio')}></span>
@@ -216,15 +239,15 @@ const Navbar = () => {
             </Link>
           </li>
           <li>
-            <Link to="/blog" className={getNavLinkStyle('/blog')}>
-              Blog
-              <span className={getNavUnderline('/blog')}></span>
+            <Link to="/careers" className={getNavLinkStyle('/careers')}>
+              Careers
+              <span className={getNavUnderline('/careers')}></span>
             </Link>
           </li>
           <li>
-            <Link to="/career" className={getNavLinkStyle('/career')}>
-              Career
-              <span className={getNavUnderline('/career')}></span>
+            <Link to="/blog" className={getNavLinkStyle('/blog')}>
+              Blog
+              <span className={getNavUnderline('/blog')}></span>
             </Link>
           </li>
           <li>
@@ -290,11 +313,11 @@ const Navbar = () => {
               {[
                 { label: 'Home', path: '/' },
                 { label: 'About Us', path: '/about' },
-                { label: 'Solutions', path: '/solutions' },
+                { label: 'Services', path: '/services' },
                 { label: 'Portfolio', path: '/portfolio' },
                 { label: 'Technologies', path: '/technologies' },
+                { label: 'Careers', path: '/careers' },
                 { label: 'Blog', path: '/blog' },
-                { label: 'Career', path: '/career' },
                 { label: 'Contact Us', path: '/contact' },
               ].map((item) => {
                 const active = isLinkActive(item.path);
@@ -322,7 +345,7 @@ const Navbar = () => {
                 <li key={category} className="border-b border-[#E8ECF3] pb-3">
                   <div className="w-full flex justify-between items-center py-1.5">
                     <Link
-                      to={`/${slugify(category)}`}
+                      to={category === 'Core Services' ? '/services' : `/${slugify(category)}`}
                       onClick={closeMobileMenu}
                       className={`text-lg font-semibold transition-colors ${
                         expandedCategory === category ? 'text-[#0894CC]' : 'text-[#202B45]'

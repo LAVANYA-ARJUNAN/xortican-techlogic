@@ -1,3 +1,96 @@
+export const CORE_SERVICES = [
+  {
+    id: 1,
+    slug: 'website-development',
+    category: 'Web Presence',
+    title: 'Website Development',
+    description:
+      'Business websites, corporate websites, dynamic websites and custom web applications.',
+    deliverables: [
+      'Business & Corporate Websites',
+      'Dynamic CMS-Powered Sites',
+      'Responsive Multi-Device Layouts',
+      'Custom Web Applications',
+    ],
+    iconName: 'Globe',
+  },
+  {
+    id: 2,
+    slug: 'e-commerce-development',
+    category: 'Online Retail',
+    title: 'E-Commerce Development',
+    description:
+      'Online stores, shopping carts, payment gateway integration and inventory management.',
+    deliverables: [
+      'Custom Online Storefronts',
+      'Shopping Cart & Checkout Flows',
+      'Payment Gateway Integration',
+      'Inventory & Order Management',
+    ],
+    iconName: 'ShoppingCart',
+  },
+  {
+    id: 3,
+    slug: 'uiux-design',
+    category: 'Product Design',
+    title: 'UI/UX Design',
+    description:
+      'Modern user interfaces, wireframes, prototypes and user-friendly experiences.',
+    deliverables: [
+      'Modern User Interfaces',
+      'Wireframes & User Flows',
+      'Interactive Prototypes',
+      'User-Friendly Design Systems',
+    ],
+    iconName: 'Palette',
+  },
+  {
+    id: 4,
+    slug: 'custom-web-applications',
+    category: 'Enterprise Software',
+    title: 'Custom Web Applications',
+    description:
+      'Business portals, dashboards, CRM and workflow applications.',
+    deliverables: [
+      'Role-Based Business Portals',
+      'Interactive Analytics Dashboards',
+      'Custom CRM & ERP Systems',
+      'Automated Workflow Applications',
+    ],
+    iconName: 'LayoutDashboard',
+  },
+  {
+    id: 5,
+    slug: 'seo-and-website-optimization',
+    category: 'Growth & Speed',
+    title: 'SEO & Website Optimization',
+    description:
+      'Technical SEO, website speed, performance and search visibility.',
+    deliverables: [
+      'Technical SEO Audits & Schema',
+      'Core Web Vitals & Speed Tuning',
+      'On-Page Search Visibility',
+      'Asset & Bundle Optimization',
+    ],
+    iconName: 'Gauge',
+  },
+  {
+    id: 6,
+    slug: 'website-maintenance',
+    category: 'Ongoing Support',
+    title: 'Website Maintenance',
+    description:
+      'Website updates, security, backups, bug fixes and ongoing support.',
+    deliverables: [
+      'Routine Updates & Patching',
+      'Security Hardening & Monitoring',
+      'Automated Cloud Backups',
+      'Rapid Bug Fixes & Support',
+    ],
+    iconName: 'ShieldCheck',
+  },
+];
+
 export const subServicesContent = {
   'frontend-development': {
     // 1. Hero Section Data
@@ -1001,5 +1094,260 @@ export const subServicesContent = {
         desc: 'Implementing strict data lineage and security protocols to ensure your massive datasets remain safe and auditable.'
       }
     ]
+  },
+  'website-development': {
+    title: 'Website Development',
+    subtitle: 'Modern. Responsive. Conversion-Ready.',
+    description:
+      'Business websites, corporate websites, dynamic websites and custom web applications built for performance, credibility, and growth.',
+    details:
+      'Xortican Techlogic engineers fast, accessible, and responsive websites tailored to your brand and business goals—from high-converting corporate sites to dynamic content-managed platforms.',
+    primaryStack: 'React • Next.js • Tailwind CSS • Node.js',
+    features: [
+      {
+        name: 'Business & Corporate Websites',
+        desc: 'Authoritative, brand-aligned digital presences designed to build trust and generate qualified leads.',
+      },
+      {
+        name: 'Dynamic Websites',
+        desc: 'Database-backed and CMS-powered platforms that let your team update pages, blogs, and listings effortlessly.',
+      },
+      {
+        name: 'Responsive Multi-Screen Build',
+        desc: 'Fluid layouts engineered and tested across mobile, tablet, laptop, and desktop viewports.',
+      },
+      {
+        name: 'Custom Web Applications',
+        desc: 'Tailored interactive tools and client-facing web modules integrated seamlessly into your site.',
+      },
+    ],
+    philosophy: {
+      tag: 'Core Philosophy',
+      title: 'Built for',
+      titleStroke: 'Growth',
+      sidebar:
+        'Your website is your primary digital storefront. We engineer clean, fast, and scalable sites that turn visitors into customers.',
+    },
+    pillars: [
+      {
+        title: 'Clarity',
+        tag: 'Brand First',
+        desc: 'Structured messaging and intuitive navigation that guide visitors effortlessly to your core offerings.',
+      },
+      {
+        title: 'Speed',
+        tag: 'Fast Loading',
+        desc: 'Optimized assets, clean code splitting, and modern bundling for instant first impressions.',
+      },
+      {
+        title: 'Reliability',
+        tag: 'Production Ready',
+        desc: 'Clean semantic markup, cross-browser compatibility, and rock-solid cloud hosting readiness.',
+      },
+    ],
+  },
+  'e-commerce-development': {
+    title: 'E-Commerce Development',
+    subtitle: 'High-Converting. Secure. Scalable.',
+    description:
+      'Online stores, shopping carts, payment gateway integration and inventory management engineered for seamless digital commerce.',
+    details:
+      'We build fast, trustworthy e-commerce storefronts with intuitive product discovery, frictionless checkout, automated order workflows, and real-time stock synchronization.',
+    primaryStack: 'React • Next.js • Node.js • Stripe / Razorpay • PostgreSQL',
+    features: [
+      {
+        name: 'Custom Online Stores',
+        desc: 'Tailored product catalogs, smart search, category filtering, and mobile-first storefront layouts.',
+      },
+      {
+        name: 'Shopping Cart & Checkout',
+        desc: 'Persistent carts, promo codes, shipping calculators, and streamlined multi-step or one-page checkout.',
+      },
+      {
+        name: 'Payment Gateway Integration',
+        desc: 'Secure integration with Razorpay, Stripe, UPI, cards, and international payment providers.',
+      },
+      {
+        name: 'Inventory Management',
+        desc: 'Centralized SKU tracking, low-stock alerts, order status workflows, and fulfillment dashboards.',
+      },
+    ],
+    philosophy: {
+      tag: 'Commerce Engineering',
+      title: 'Designed to',
+      titleStroke: 'Convert',
+      sidebar:
+        'Every extra second or confusing step at checkout costs sales. We engineer smooth, secure shopping experiences that maximize revenue.',
+    },
+    pillars: [
+      {
+        title: 'Security',
+        tag: 'PCI-Aligned',
+        desc: 'Encrypted checkout flows, tokenized payments, and verified webhook handling for safe transactions.',
+      },
+      {
+        title: 'Scalability',
+        tag: 'Peak Ready',
+        desc: 'Built to handle promotional traffic surges without slowdowns or inventory conflicts.',
+      },
+      {
+        title: 'Usability',
+        tag: 'Frictionless',
+        desc: 'Fast product filtering, clear pricing, and responsive mobile checkout experiences.',
+      },
+    ],
+  },
+  'custom-web-applications': {
+    title: 'Custom Web Applications',
+    subtitle: 'Bespoke. Modular. Role-Based.',
+    description:
+      'Business portals, dashboards, CRM and workflow applications tailored to streamline your unique institutional and operational processes.',
+    details:
+      'From Institute CRM & ERP admin panels to multi-tenant B2B portals, Xortican Techlogic designs and builds custom web applications that centralize data, automate repetitive tasks, and empower teams.',
+    primaryStack: 'React • TypeScript • Node.js • PostgreSQL • MongoDB',
+    features: [
+      {
+        name: 'Business & Client Portals',
+        desc: 'Dedicated login portals with role-based access control for customers, partners, students, or staff.',
+      },
+      {
+        name: 'Interactive Dashboards',
+        desc: 'Real-time KPI cards, visual charts, and filterable data tables for instant operational clarity.',
+      },
+      {
+        name: 'CRM & ERP Systems',
+        desc: 'Custom pipelines for leads, admissions, billing, attendance, and institutional operations.',
+      },
+      {
+        name: 'Workflow Automation',
+        desc: 'Automated approvals, notifications, report exports, and third-party API integrations.',
+      },
+    ],
+    philosophy: {
+      tag: 'Operational Leverage',
+      title: 'Tailored to',
+      titleStroke: 'Your Workflow',
+      sidebar:
+        'Off-the-shelf tools rarely match real operations. Custom web applications adapt to your exact business logic and scale with your team.',
+    },
+    pillars: [
+      {
+        title: 'Access Control',
+        tag: 'Role-Based',
+        desc: 'Granular permissions ensuring admins, staff, and end users only see and act on authorized data.',
+      },
+      {
+        title: 'Maintainability',
+        tag: 'Clean Code',
+        desc: 'Modular component and API architecture designed for easy feature additions over time.',
+      },
+      {
+        title: 'Data Integrity',
+        tag: 'Structured',
+        desc: 'Validated inputs, reliable database schemas, and auditable operational logs.',
+      },
+    ],
+  },
+  'seo-and-website-optimization': {
+    title: 'SEO & Website Optimization',
+    subtitle: 'Fast. Discoverable. High-Ranking.',
+    description:
+      'Technical SEO, website speed, performance and search visibility enhancements that help your business get found and convert faster.',
+    details:
+      'We audit and optimize every technical layer of your website—from semantic HTML, structured metadata, and sitemaps to Core Web Vitals, bundle size reduction, and image compression.',
+    primaryStack: 'Technical SEO • Core Web Vitals • Lighthouse • Schema.org',
+    features: [
+      {
+        name: 'Technical SEO Foundations',
+        desc: 'Clean URL structures, canonical tags, XML sitemaps, robots directives, and structured JSON-LD schema.',
+      },
+      {
+        name: 'Website Speed & Core Web Vitals',
+        desc: 'Improving LCP, INP, and CLS through code splitting, caching, and render-blocking elimination.',
+      },
+      {
+        name: 'Performance Optimization',
+        desc: 'Image compression, lazy loading, font optimization, and efficient asset delivery.',
+      },
+      {
+        name: 'Search Visibility Audits',
+        desc: 'Metadata tuning, heading hierarchy checks, and crawlability improvements for higher organic reach.',
+      },
+    ],
+    philosophy: {
+      tag: 'Measurable Performance',
+      title: 'Engineered for',
+      titleStroke: 'Visibility',
+      sidebar:
+        'Great products deserve to be discovered. Fast load times and clean technical SEO turn organic search into a dependable growth channel.',
+    },
+    pillars: [
+      {
+        title: 'Crawlability',
+        tag: 'Index Ready',
+        desc: 'Structured headings, semantic tags, and clean internal linking for search engine bots.',
+      },
+      {
+        title: 'Efficiency',
+        tag: 'Lean Payloads',
+        desc: 'Smaller JavaScript and media footprints that load smoothly even on mobile networks.',
+      },
+      {
+        title: 'Conversion Lift',
+        tag: 'Better UX',
+        desc: 'Faster pages directly lower bounce rates and improve user engagement across devices.',
+      },
+    ],
+  },
+  'website-maintenance': {
+    title: 'Website Maintenance',
+    subtitle: 'Protected. Updated. Always Online.',
+    description:
+      'Website updates, security, backups, bug fixes and ongoing support to keep your digital platforms running smoothly year-round.',
+    details:
+      'Your website requires continuous care after launch. Our maintenance service provides proactive security patching, dependency updates, scheduled cloud backups, uptime monitoring, and fast bug resolution.',
+    primaryStack: 'Monitoring • Automated Backups • Security Audits • SLA Support',
+    features: [
+      {
+        name: 'Website & Content Updates',
+        desc: 'Timely feature enhancements, banner updates, dependency upgrades, and layout refinements.',
+      },
+      {
+        name: 'Security & Hardening',
+        desc: 'SSL checks, vulnerability patching, dependency audits, and proactive threat mitigation.',
+      },
+      {
+        name: 'Automated Backups',
+        desc: 'Scheduled off-site database and file backups with tested point-in-time recovery.',
+      },
+      {
+        name: 'Bug Fixes & Ongoing Support',
+        desc: 'Rapid troubleshooting for UI glitches, broken links, form issues, and browser updates.',
+      },
+    ],
+    philosophy: {
+      tag: 'Peace of Mind',
+      title: 'Always',
+      titleStroke: 'Dependable',
+      sidebar:
+        'Preventive maintenance eliminates costly downtime and protects your business reputation before issues affect your customers.',
+    },
+    pillars: [
+      {
+        title: 'Proactive Care',
+        tag: 'Preventive',
+        desc: 'Scheduled health checks and dependency updates catch issues early.',
+      },
+      {
+        title: 'Resilience',
+        tag: 'Backup Ready',
+        desc: 'Verified backups ensure your business data can be restored cleanly at any time.',
+      },
+      {
+        title: 'Responsiveness',
+        tag: 'Dedicated Team',
+        desc: 'Direct engineering support whenever you need fixes, changes, or guidance.',
+      },
+    ],
   },
 };
