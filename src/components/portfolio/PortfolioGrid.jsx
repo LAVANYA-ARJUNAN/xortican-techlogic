@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
 const PortfolioGrid = () => {
@@ -7,15 +8,17 @@ const PortfolioGrid = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [showAll, setShowAll] = useState(false);
 
+  const gridProjects = PROJECTS.filter((p) => p.slug !== 'institute-crm-erp-admin-panel');
+
   const filtered =
     activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
+      ? gridProjects
+      : gridProjects.filter((p) => p.category === activeFilter);
 
   const visible = showAll ? filtered : filtered.slice(0, 6);
 
   return (
-    <section id="portfolio-work" className="py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section id="portfolio-work" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         <div className="mb-12 text-center">
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
@@ -48,12 +51,18 @@ const PortfolioGrid = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {visible.map((project) => (
             <div
               key={project.id}
-              onClick={() => navigate(`/portfolio/${project.slug}`)}
-              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
+              onClick={() => {
+                if (project.liveUrl) {
+                  window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+                } else {
+                  navigate(`/portfolio/${project.slug}`);
+                }
+              }}
+              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full cursor-pointer"
             >
               <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#F7F9FC]">
                 <img
@@ -75,17 +84,17 @@ const PortfolioGrid = () => {
 
               <div className="flex-1 p-7 flex flex-col justify-between bg-white">
                 <div>
-                  <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-2.5 group-hover:text-[#0894CC] transition-colors md:min-h-[3.5rem] line-clamp-2">
                     {project.title}
                   </h3>
-                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-3 mb-4">
+                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-3 md:min-h-[4.25rem] mb-5">
                     {project.description}
                   </p>
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {project.tech.map((t) => (
+                  <div className="flex flex-wrap items-center gap-1.5 mb-5 md:min-h-[2rem]">
+                    {project.tech.slice(0, 4).map((t) => (
                       <span
                         key={t}
                         className="text-[11px] font-medium bg-[#F7F9FC] border border-[#E8ECF3] px-2.5 py-0.5 rounded-full text-[#667085]"
@@ -94,16 +103,29 @@ const PortfolioGrid = () => {
                       </span>
                     ))}
                   </div>
-                  <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between gap-3 min-h-[2.75rem]">
                     <span className="text-xs font-semibold text-[#F28533]">{project.result}</span>
-                    <Link
-                      to={`/portfolio/${project.slug}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#0894CC] transition-colors"
-                    >
-                      <span>Case Study</span>
-                      <span>→</span>
-                    </Link>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold hover:bg-[#0894CC] hover:text-white transition-colors shrink-0"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <Link
+                        to={`/portfolio/${project.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#0894CC] transition-colors"
+                      >
+                        <span>Case Study</span>
+                        <span>→</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

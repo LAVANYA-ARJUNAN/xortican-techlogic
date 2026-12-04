@@ -70,7 +70,7 @@ const PortfolioDetail = () => {
             </nav>
 
             <Link
-              to="/portfolio"
+              to="/portfolio#portfolio-work"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0894CC] hover:text-[#0679A8] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -269,11 +269,11 @@ const PortfolioDetail = () => {
           {project.liveUrl && (
             <div className="mt-14 pt-8 border-t border-[#E8ECF3] flex flex-col sm:flex-row items-center justify-between gap-4">
               <Link
-                to="/portfolio"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[#202B45] text-xs font-semibold uppercase tracking-wider border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+                to="/portfolio#portfolio-work"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[#202B45] text-xs font-semibold uppercase tracking-wider border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Back to Portfolio</span>
+                <span>All Projects</span>
               </Link>
 
               <a
@@ -321,85 +321,87 @@ const PortfolioDetail = () => {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-[#F7F9FC]">
-        <div className="container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0894CC] block mb-2">
-                Continue Exploring
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#202B45]">
-                Related Case Studies
-              </h2>
-            </div>
-            <Link
-              to="/portfolio"
-              className="text-xs font-bold uppercase tracking-wider text-[#0894CC] hover:text-[#0679A8] transition-colors inline-flex items-center gap-2"
-            >
-              <span>View All Works</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {relatedProjects.map((rel) => (
+      {!project.liveUrl && (
+        <section className="py-16 md:py-24 bg-[#F7F9FC]">
+          <div className="container">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0894CC] block mb-2">
+                  Continue Exploring
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#202B45]">
+                  Related Case Studies
+                </h2>
+              </div>
               <Link
-                key={rel.id}
-                to={`/portfolio/${rel.slug}`}
-                className="group bg-white border border-[#E8ECF3] hover:border-[#0894CC]/50 rounded-2xl overflow-hidden flex flex-col sm:flex-row transition-all shadow-xs"
+                to="/portfolio#portfolio-work"
+                className="text-xs font-bold uppercase tracking-wider text-[#0894CC] hover:text-[#0679A8] transition-colors inline-flex items-center gap-2"
               >
-                <div className="sm:w-2/5 aspect-[16/10] sm:aspect-auto overflow-hidden">
-                  <img
-                    src={rel.image}
-                    alt={rel.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6 sm:w-3/5 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0894CC]">
-                      {rel.category} • {rel.year}
-                    </span>
-                    <h3 className="text-lg font-bold text-[#202B45] mt-1 mb-2 group-hover:text-[#0894CC] transition-colors">
-                      {rel.title}
-                    </h3>
-                    <p className="text-xs text-[#667085] line-clamp-2">{rel.description}</p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#0894CC]">
-                    Read Case Study <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
+                <span>View All Works</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
-            ))}
-          </div>
+            </div>
 
-          <div className="p-8 md:p-14 bg-white border border-[#E8ECF3] rounded-3xl text-center shadow-sm">
-            <p className="text-xs font-bold tracking-widest text-[#0894CC] uppercase mb-3">
-              Have a similar challenge?
-            </p>
-            <h3 className="text-2xl md:text-4xl font-bold text-[#202B45] mb-6">
-              Let’s Build Your Next{' '}
-              <span className="text-[#0894CC]">Success Story</span>
-            </h3>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => navigate('/contact')}
-                className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-sm"
-              >
-                Start a Project →
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/portfolio')}
-                className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
-              >
-                Browse All Projects
-              </button>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+              {relatedProjects.map((rel) => (
+                <Link
+                  key={rel.id}
+                  to={`/portfolio/${rel.slug}`}
+                  className="group bg-white border border-[#E8ECF3] hover:border-[#0894CC]/50 rounded-2xl overflow-hidden flex flex-col sm:flex-row transition-all shadow-xs"
+                >
+                  <div className="sm:w-2/5 aspect-[16/10] sm:aspect-auto overflow-hidden">
+                    <img
+                      src={rel.image}
+                      alt={rel.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6 sm:w-3/5 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0894CC]">
+                        {rel.category} • {rel.year}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#202B45] mt-1 mb-2 group-hover:text-[#0894CC] transition-colors">
+                        {rel.title}
+                      </h3>
+                      <p className="text-xs text-[#667085] line-clamp-2">{rel.description}</p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#0894CC]">
+                      Read Case Study <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="p-8 md:p-14 bg-white border border-[#E8ECF3] rounded-3xl text-center shadow-sm">
+              <p className="text-xs font-bold tracking-widest text-[#0894CC] uppercase mb-3">
+                Have a similar challenge?
+              </p>
+              <h3 className="text-2xl md:text-4xl font-bold text-[#202B45] mb-6">
+                Let’s Build Your Next{' '}
+                <span className="text-[#0894CC]">Success Story</span>
+              </h3>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact')}
+                  className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-sm"
+                >
+                  Start a Project →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/portfolio#portfolio-work')}
+                  className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                >
+                  Browse All Projects
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </article>
   );
 };

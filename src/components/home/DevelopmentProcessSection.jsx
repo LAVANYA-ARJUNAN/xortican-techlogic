@@ -4,32 +4,36 @@ const PROCESS_STEPS = [
   {
     number: '01',
     title: 'Discover',
-    description: 'Understand project goals and requirements.',
+    description:
+      'We study your business goals, target users, and technical requirements to uncover opportunities and set a clear project scope.',
     icon: Compass,
   },
   {
     number: '02',
     title: 'Plan',
-    description: 'Define strategy, design and development roadmap.',
+    description:
+      'We define the product strategy, system architecture, UI wireframes, and delivery roadmap so every milestone stays well aligned.',
     icon: ClipboardList,
   },
   {
     number: '03',
     title: 'Develop',
-    description: 'Build scalable and user-friendly solutions.',
+    description:
+      'We build scalable, responsive, and user-friendly applications using clean code standards, modern stacks, and thorough QA testing.',
     icon: Code2,
   },
   {
     number: '04',
     title: 'Deliver',
-    description: 'Complete the solution and provide ongoing support.',
+    description:
+      'We deploy your solution smoothly with performance tuning, security verification, team handover, and dependable ongoing support.',
     icon: Rocket,
   },
 ];
 
 const DevelopmentProcessSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
       <div className="container">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 md:mb-16">

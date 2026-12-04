@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, Calendar, Clock, User } from 'lucide-react';
+import { Sparkles, Calendar, Clock, User, CheckCircle2 } from 'lucide-react';
 
 const FeaturedArticle = ({ article }) => {
   const [avatarFailed, setAvatarFailed] = useState(false);
@@ -73,9 +73,23 @@ const FeaturedArticle = ({ article }) => {
                   {article.title}
                 </h3>
 
-                <p className="text-[#667085] text-sm sm:text-base leading-relaxed mb-8">
+                <p className="text-[#667085] text-sm sm:text-base leading-relaxed mb-5">
                   {article.shortDescription}
                 </p>
+
+                {article.content?.keyTakeaways?.length > 0 && (
+                  <ul className="space-y-2.5 mb-7">
+                    {article.content.keyTakeaways.slice(0, 3).map((point, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#202B45] leading-relaxed"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div className="pt-6 border-t border-[#E8ECF3] flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-start xl:items-center justify-between gap-5">
