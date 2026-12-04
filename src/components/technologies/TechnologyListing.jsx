@@ -1,39 +1,46 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, TrendingUp, ShieldCheck, Blocks, Code2, Sparkles } from 'lucide-react';
+import {
+  Zap,
+  TrendingUp,
+  ShieldCheck,
+  Blocks,
+  Code2,
+  Sparkles,
+  Monitor,
+  Server,
+  Database,
+  PenTool,
+  Wrench,
+  Cloud,
+  Cpu,
+  Layers,
+} from 'lucide-react';
 import TechnologyHeroImg from '../../assets/strategy/technology-hero.jpg';
-import HomeHeroPoster from '../../assets/home/HomeHeroPoster.png';
-import FrontendImg from '../../assets/course/Frontend.jpg';
-import AppDevImg from '../../assets/course/App Development.jpg';
-import AIImg from '../../assets/course/AI&ML.jpg';
-import CloudImg from '../../assets/course/Cloud Computing .jpg';
-import CloudInfraImg from '../../assets/course/Cloud.jpg';
-import UIUXImg from '../../assets/course/UIUX.jpg';
-import ResponsiveImg from '../../assets/course/Responsive.jpg';
-import StrategyHeroImg from '../../assets/strategy/main-hero.jpg';
 import WebAppDevImg from '../../assets/technologies/web-app-dev.jpg';
 import EnterpriseSoftwareImg from '../../assets/technologies/enterprise-software.jpg';
 import ApiBackendImg from '../../assets/technologies/api-backend.jpg';
 import CloudAppsImg from '../../assets/technologies/cloud-apps.jpg';
 import DataDrivenImg from '../../assets/technologies/data-driven.jpg';
 import AiPoweredImg from '../../assets/technologies/ai-powered.jpg';
+import TechLogo from './TechLogo';
 import { slugByTechName, techCategoriesById } from '../../data/technologiesData';
 
-const CATEGORY_IMAGES = {
-  frontend: FrontendImg,
-  programming: StrategyHeroImg,
-  backend: AppDevImg,
-  frameworks: UIUXImg,
-  database: CloudInfraImg,
-  cloud: CloudImg,
-  'ai-ml': AIImg,
-  devops: HomeHeroPoster,
-  'data-analytics': ResponsiveImg,
+const CATEGORY_ICONS = {
+  frontend: Monitor,
+  backend: Server,
+  database: Database,
+  'ui-ux-tools': PenTool,
+  'dev-tools': Wrench,
+  deployment: Cloud,
+  programming: Code2,
+  frameworks: Layers,
+  'ai-ml': Cpu,
 };
 
 const TECH_DOMAINS = Object.values(techCategoriesById).map((cat) => ({
   ...cat,
-  image: CATEGORY_IMAGES[cat.id] || FrontendImg,
+  icon: CATEGORY_ICONS[cat.id] || Code2,
 }));
 
 const TECHNOLOGY_CAPABILITIES = [
@@ -221,17 +228,12 @@ const PRODUCT_JOURNEY_STAGES = [
 
 const TechnologyListing = ({ onSelectTechnology }) => {
   const [showAll, setShowAll] = useState(false);
-  const visibleDomains = showAll ? TECH_DOMAINS : TECH_DOMAINS.slice(0, 3);
+  const visibleDomains = showAll ? TECH_DOMAINS : TECH_DOMAINS.slice(0, 6);
 
   return (
     <div className="bg-white text-[#667085] w-full overflow-x-hidden">
       {/* 1. HERO SECTION */}
       <section className="relative w-full overflow-hidden bg-white py-16 md:py-24 lg:py-28 border-b border-[#E8ECF3]">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#EAF0FF] opacity-75 pointer-events-none"
-        />
-
         <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
@@ -290,26 +292,23 @@ const TechnologyListing = ({ onSelectTechnology }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {visibleDomains.map((domain) => (
-              <div
-                key={domain.id}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col"
-              >
-                <div className="relative w-full h-48 overflow-hidden shrink-0">
-                  <img
-                    src={domain.image}
-                    alt={domain.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#5279D9] text-[10px] font-bold uppercase tracking-wider shadow-xs">
-                      {domain.label}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="relative flex-1 p-7 flex flex-col justify-between bg-white">
+            {visibleDomains.map((domain) => {
+              const CategoryIcon = domain.icon;
+              return (
+                <div
+                  key={domain.id}
+                  className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#5279D9]/50 hover:shadow-[0_14px_34px_rgba(82,121,217,0.1)] transition-all duration-300 flex flex-col justify-between"
+                >
                   <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <div className="w-11 h-11 rounded-xl bg-[#EAF0FF] text-[#5279D9] flex items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
+                        <CategoryIcon className="w-5 h-5" />
+                      </div>
+                      <span className="inline-block px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#5279D9] text-[10px] font-bold uppercase tracking-wider">
+                        {domain.label}
+                      </span>
+                    </div>
+
                     <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#5279D9] transition-colors">
                       {domain.title}
                     </h3>
@@ -325,9 +324,10 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                             key={techName}
                             type="button"
                             onClick={() => slug && onSelectTechnology(slug)}
-                            className="text-xs font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium pl-1.5 pr-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
                           >
-                            {techName}
+                            <TechLogo name={techName} />
+                            <span>{techName}</span>
                           </button>
                         );
                       })}
@@ -339,13 +339,13 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                       to={`/technologies?category=${domain.id}`}
                       className="inline-flex items-center gap-2 text-xs font-semibold text-[#5279D9] hover:text-[#3F66C5] transition-colors"
                     >
-                      <span>View Details</span>
+                      <span>View Category Details</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="mt-14 flex justify-center">
@@ -354,7 +354,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
               onClick={() => setShowAll((prev) => !prev)}
               className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
             >
-              <span>{showAll ? 'Show Featured Tech Stack' : 'View All Technologies'}</span>
+              <span>{showAll ? 'Show Core 6 Categories' : 'View All Technology Categories'}</span>
               <span>{showAll ? '↑' : '↓'}</span>
             </button>
           </div>

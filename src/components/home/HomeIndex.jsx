@@ -1,17 +1,23 @@
-import HomeHero from './HomeHero'
-import DynamicServiceHero from './DynamicServiceHero'
-import ProcessSection from './ProcessSection'
-import ImpactSection from './ImpactSection'
+import HomeHero from './HomeHero';
+import DynamicServiceHero from './DynamicServiceHero';
+import HomeAboutSection from './HomeAboutSection';
+import HomePortfolioSection from './HomePortfolioSection';
+import HomeTechSection from './HomeTechSection';
+import ProcessSection from './ProcessSection';
+import ImpactSection from './ImpactSection';
 
 const HomeIndex = () => {
   return (
     <div>
-      <HomeHero/>
-      <DynamicServiceHero/>
-      <ProcessSection/>
-      <ImpactSection/>
+      <HomeHero />
+      <DynamicServiceHero />
+      <HomeAboutSection />
+      <HomePortfolioSection />
+      <HomeTechSection />
+      <ProcessSection />
+      <ImpactSection />
     </div>
-  )
-}
+  );
+};
 
-export default HomeIndex
+export default HomeIndex;

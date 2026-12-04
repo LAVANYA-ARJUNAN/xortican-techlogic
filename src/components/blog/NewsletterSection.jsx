@@ -37,9 +37,6 @@ const NewsletterSection = () => {
 
   return (
     <section className="py-16 md:py-24 bg-[#F7F9FC] border-y border-[#E8ECF3] relative overflow-hidden">
-      {/* Subtle Corner Accent */}
-      <div className="absolute -top-24 -left-24 w-80 h-80 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none" />
-
       <div className="container relative z-10">
         <div className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 overflow-hidden shadow-sm text-center">
           <div className="max-w-3xl mx-auto relative z-10">

@@ -32,28 +32,28 @@ const Footer = () => {
   };
 
   const companyLinks = [
+    { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
-    { name: 'Our Process', href: '/solutions' },
-    { name: 'Our Team', href: '/about' },
-    { name: 'Careers', href: '/career' },
+    { name: 'Services', href: '/services' },
+    { name: 'Careers', href: '/careers' },
     { name: 'Contact Us', href: '/contact' },
   ];
 
   const serviceLinks = [
-    { name: 'Web Development', href: '/services/web-development' },
-    { name: 'Mobile App Development', href: '/services/mobile-apps' },
+    { name: 'Website Development', href: '/services/website-development' },
+    { name: 'E-Commerce Development', href: '/services/e-commerce-development' },
     { name: 'UI/UX Design', href: '/services/uiux-design' },
-    { name: 'Software Development', href: '/engineering' },
-    { name: 'AI & Automation', href: '/ai-and-data' },
-    { name: 'Cloud Solutions', href: '/services/cloud-architecture' },
+    { name: 'Custom Web Applications', href: '/services/custom-web-applications' },
+    { name: 'SEO & Optimization', href: '/services/seo-and-website-optimization' },
+    { name: 'Website Maintenance', href: '/services/website-maintenance' },
   ];
 
   const exploreLinks = [
-    { name: 'Our Solutions', href: '/solutions' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Technologies', href: '/technologies' },
-    { name: 'Blog / Insights', href: '/blog' },
-    { name: 'Case Studies', href: '/portfolio' },
+    { name: 'Blog / Articles', href: '/blog' },
+    { name: 'Solutions', href: '/solutions' },
+    { name: 'Live Case Studies', href: '/portfolio' },
   ];
 
   const socialLinks = [
@@ -79,48 +79,6 @@ const Footer = () => {
         </svg>
       ),
     },
-    {
-      name: 'Instagram',
-      href: '#',
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-        </svg>
-      ),
-    },
-    {
-      name: 'Facebook',
-      href: '#',
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-        </svg>
-      ),
-    },
   ];
 
   return (
@@ -140,7 +98,7 @@ const Footer = () => {
               </Link>
 
               <p className="text-slate-300 text-sm leading-relaxed mb-5">
-                Delivering digital transformation, innovative technology, and custom software development services for forward-thinking enterprises.
+                Xortican Techlogic delivers modern web development, custom web applications, UI/UX design, and scalable digital solutions for growing businesses.
               </p>
 
               <div className="flex items-center gap-2.5">
@@ -329,7 +287,7 @@ const Footer = () => {
         <div className="container">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <p className="text-xs text-slate-300 font-medium">
-              © {currentYear} Xortican Technologies. All Rights Reserved.
+              © {currentYear} Xortican Techlogic (Xortican Technologies). All Rights Reserved.
             </p>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 text-xs text-slate-300 font-medium">

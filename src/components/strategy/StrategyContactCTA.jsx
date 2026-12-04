@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 const StrategyContactCTA = () => {
   return (
     <section className="relative py-16 md:py-24 overflow-hidden bg-white">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-120 h-72 bg-[#EAF0FF]/60 blur-[90px] rounded-full pointer-events-none" />
-
       <div className="container relative z-10 text-center">
         <div className="w-px h-14 bg-gradient-to-b from-transparent to-[#5279D9] mx-auto mb-6" />
 

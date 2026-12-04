@@ -100,8 +100,6 @@ const BlogDetail = () => {
     <article className="bg-white min-h-screen w-full overflow-x-hidden text-[#667085] selection:bg-[#5279D9] selection:text-white">
       {/* 1. Header Banner & Breadcrumbs */}
       <header className="relative pt-12 pb-12 md:pt-16 md:pb-16 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
-        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none" />
-
         <div className="container relative z-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">

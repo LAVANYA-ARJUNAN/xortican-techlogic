@@ -31,11 +31,6 @@ const ServiceDetail = () => {
     <div className="bg-white min-h-screen text-[#667085]">
       {/* 1. HERO SECTION */}
       <section className="relative bg-white py-16 md:py-24 border-b border-[#E8ECF3] overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#EAF0FF] opacity-75 pointer-events-none"
-        />
-
         <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] font-bold uppercase tracking-widest text-xs mb-6">

@@ -4,10 +4,90 @@ import appDevImg from '../assets/course/App Development.jpg';
 import cloudImg from '../assets/course/Cloud Computing .jpg';
 import aiMlImg from '../assets/course/AI&ML.jpg';
 import responsiveImg from '../assets/course/Responsive.jpg';
+import instituteCrmImg from '../assets/portfolio/institute-crm-dashboard.jpg';
 
 export const PORTFOLIO_FILTERS = ['All', 'Web App', 'Mobile', 'AI & Data', 'UI/UX', 'Cloud'];
 
 export const PROJECTS = [
+  {
+    id: 10,
+    slug: 'institute-crm-erp-admin-panel',
+    title: 'Institute CRM & ERP Admin Panel',
+    category: 'Web App',
+    tech: ['React', 'Tailwind CSS', 'Vite', 'REST API', 'CRM', 'ERP'],
+    description:
+      'A modern Institute CRM & ERP Admin Panel designed to manage students, staff, admissions, academic activities, and institutional operations through a centralized dashboard.',
+    image: instituteCrmImg,
+    result: 'Centralized campus ops',
+    year: '2026',
+    liveUrl: 'https://institutute-crm-frontend.vercel.app/',
+    client: 'CloudSwan Education',
+    duration: '12 Weeks',
+    role: 'Full-Stack Web Application & Admin Dashboard UX',
+    overview:
+      'A modern Institute CRM & ERP Admin Panel designed to manage students, staff, admissions, academic activities, and institutional operations through a centralized dashboard. Built for speed and daily administrative clarity, it unifies inquiries, enrollments, faculty schedules, attendance, and institutional reporting in one secure web workspace.',
+    challenge:
+      'Educational institutes often struggle with disconnected spreadsheets, manual admission follow-ups, scattered student records, and separate tools for faculty coordination, attendance, and fee tracking—creating delays and data inconsistencies across departments.',
+    solution:
+      'We designed and engineered a unified React and Tailwind CSS admin control panel with modular role-based dashboards, streamlined admission pipelines, centralized student and staff directories, and real-time operational analytics accessible from any modern browser.',
+    metrics: [
+      { value: '100%', label: 'Centralized Operations' },
+      { value: '3×', label: 'Faster Admission Workflow' },
+      { value: '24/7', label: 'Cloud Admin Access' },
+    ],
+    highlights: [
+      {
+        title: 'Student Lifecycle & Records',
+        detail:
+          'Centralized student profiles, course enrollments, batch assignments, attendance logs, and academic history in one searchable directory.',
+      },
+      {
+        title: 'Admissions & Lead CRM Pipeline',
+        detail:
+          'Structured inquiry capture, counselor follow-up tracking, application status stages, and one-click enrollment onboarding.',
+      },
+      {
+        title: 'Staff & Faculty Administration',
+        detail:
+          'Unified faculty directory, department roles, subject allocations, timetable coordination, and daily staff activity oversight.',
+      },
+      {
+        title: 'Academic Activities & Scheduling',
+        detail:
+          'Course and batch management, class schedules, attendance monitoring, and academic calendar coordination across cohorts.',
+      },
+      {
+        title: 'Fee & Institutional Operations',
+        detail:
+          'Streamlined fee tracking, payment status visibility, operational workflows, and organized institutional record-keeping.',
+      },
+      {
+        title: 'Centralized Analytics & Responsive UI',
+        detail:
+          'Real-time KPI summaries, enrollment and revenue trend charts, and a responsive layout built for desktop, tablet, and mobile screens.',
+      },
+    ],
+    modules: [
+      'Executive Overview Dashboard',
+      'Student Directory & Profiles',
+      'Admissions & Inquiry CRM',
+      'Staff & Faculty Management',
+      'Courses & Batch Scheduling',
+      'Attendance & Academic Logs',
+      'Fee & Finance Tracking',
+      'Role-Based Admin Controls',
+    ],
+    gallery: [
+      {
+        url: instituteCrmImg,
+        caption: 'Centralized Institute CRM & ERP Admin Panel overview dashboard',
+      },
+      {
+        url: frontendImg,
+        caption: 'Component-driven web architecture built for responsive workflows',
+      },
+    ],
+  },
   {
     id: 1,
     slug: 'nexatrade-platform',

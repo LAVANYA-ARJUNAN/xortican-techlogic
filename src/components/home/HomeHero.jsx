@@ -13,20 +13,6 @@ const HomeHero = () => {
 
   return (
     <section className="relative w-full bg-white overflow-hidden py-16 md:py-24 lg:py-28 border-b border-[#E8ECF3]">
-      {/* Subtle Soft Light-Blue Organic Corner Shapes */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-28 -right-24 w-[420px] h-[420px] rounded-full bg-[#EAF0FF] opacity-80 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 right-12 w-72 h-72 rounded-[45%] bg-[#EAF0FF]/60 pointer-events-none hidden lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-[#F7F9FC] border border-[#EAF0FF] pointer-events-none"
-      />
-
       <div className="relative z-10 container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           
@@ -35,19 +21,19 @@ const HomeHero = () => {
             {/* Introductory Label */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-6">
               <span className="w-2 h-2 rounded-full bg-[#5279D9]" />
-              <span>WELCOME TO XORTICAN TECHNOLOGIES</span>
+              <span>WELCOME TO XORTICAN TECHLOGIC</span>
             </div>
 
             {/* Bold Headline */}
             <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.14] tracking-tight">
-              Building Smart{' '}
-              <span className="text-[#5279D9]">IT Solutions</span>{' '}
-              for a Digital Future
+              Building Modern{' '}
+              <span className="text-[#5279D9]">Web &amp; Digital</span>{' '}
+              Solutions
             </h1>
 
             {/* Supporting Description */}
             <p className="mt-6 text-[#667085] text-base md:text-lg max-w-xl leading-relaxed">
-              We deliver innovative technology solutions, modern software development and digital services that help businesses grow, transform and succeed.
+              Xortican Techlogic is a technology and web development company crafting business websites, e-commerce platforms, custom web applications, UI/UX design, and technical SEO solutions.
             </p>
 
             {/* Two Rounded Pill CTA Buttons */}

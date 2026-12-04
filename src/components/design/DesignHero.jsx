@@ -6,9 +6,6 @@ const DesignHero = () => {
 
   return (
     <section className="relative py-20 md:py-28 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#EAF0FF]/60 rounded-full opacity-60 pointer-events-none" />
-
       <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 text-center lg:text-left">
           <div className="inline-flex items-center gap-2.5 mb-6 px-4 py-1.5 border border-[#5279D9]/25 bg-[#EAF0FF] rounded-full">

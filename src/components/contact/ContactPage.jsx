@@ -4,6 +4,17 @@ import emailjs from '@emailjs/browser';
 
 const SERVICE_MODULE_GROUPS = [
   {
+    group: 'Core Web & Digital Services',
+    options: [
+      'Website Development',
+      'E-Commerce Development',
+      'UI/UX Design',
+      'Custom Web Applications',
+      'SEO & Website Optimization',
+      'Website Maintenance'
+    ]
+  },
+  {
     group: 'Strategy & Advisory',
     options: [
       'Digital Product Strategy',
@@ -24,15 +35,6 @@ const SERVICE_MODULE_GROUPS = [
     ]
   },
   {
-    group: 'Design & Experience',
-    options: [
-      'UI/UX Design & Design Systems',
-      'Digital Product Design',
-      'Brand Identity & Visual Systems',
-      'User Research & UX Audits'
-    ]
-  },
-  {
     group: 'AI & Data Intelligence',
     options: [
       'Generative AI & Custom LLM Integration',
@@ -47,6 +49,7 @@ const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    subject: '',
     phone: '',
     location: '',
     serviceType: '',
@@ -116,10 +119,11 @@ const ContactPage = () => {
 
     const finalService = isManualEntry ? formData.customService : formData.serviceType;
     const templateParams = {
-      title: `Project Inquiry - ${finalService || 'General'}`,
+      title: formData.subject || `Project Inquiry - ${finalService || 'General'}`,
       name: formData.name,
       email: formData.email,
-      message: `Selected Module: ${finalService}
+      message: `Subject: ${formData.subject || 'Project Inquiry'}
+Selected Module: ${finalService}
 Phone: ${formData.phone || 'Not provided'}
 Location / City: ${formData.location || 'Not provided'}
 
@@ -139,6 +143,7 @@ ${formData.message}`
       setFormData({
         name: '',
         email: '',
+        subject: '',
         phone: '',
         location: '',
         serviceType: '',
@@ -161,12 +166,6 @@ ${formData.message}`
 
   return (
     <section className="relative min-h-screen w-full bg-white py-14 md:py-24 overflow-hidden">
-      {/* Subtle Light-Blue Background Shape */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 w-96 h-96 bg-[#EAF0FF] rounded-full opacity-70 pointer-events-none"
-      />
-
       <div className="container grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 relative z-10 items-center">
         
         {/* Left Side: Info & Branding */}
@@ -222,6 +221,15 @@ ${formData.message}`
                 <p className="text-[#667085] mt-1 leading-relaxed text-sm">
                   243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
                 </p>
+                <a
+                  href="https://in.linkedin.com/company/xorticantechnologies"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5279D9] hover:text-[#3F66C5] mt-2 transition-colors"
+                >
+                  <span>Connect on LinkedIn</span>
+                  <ExternalLink size={12} />
+                </a>
               </div>
             </div>
           </div>
@@ -257,6 +265,20 @@ ${formData.message}`
                     className={inputBaseClass}
                   />
                 </div>
+              </div>
+
+              {/* Subject Field */}
+              <div className="flex flex-col gap-1.5">
+                <label className={labelBaseClass}>Subject *</label>
+                <input
+                  type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                  required
+                  placeholder="e.g. Business Website Development Enquiry"
+                  className={inputBaseClass}
+                />
               </div>
 
               {/* Row 2: Phone Number & Location / City */}

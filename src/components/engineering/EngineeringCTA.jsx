@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 const EngineeringCTA = () => {
   return (
     <section className="relative py-16 md:py-24 bg-white overflow-hidden border-t border-[#E8ECF3]">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-120 h-120 bg-[#EAF0FF]/60 blur-[90px] rounded-full pointer-events-none" />
-
       <div className="container relative z-10 text-center">
         <div className="inline-flex items-center gap-2.5 mb-8 px-5 py-2 border border-[#5279D9]/25 bg-[#EAF0FF] rounded-full">
           <div className="w-2 h-2 bg-[#5279D9] rounded-full animate-pulse" />
