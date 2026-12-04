@@ -17,6 +17,19 @@ import {
   Layers,
 } from 'lucide-react';
 import TechnologyHeroImg from '../../assets/strategy/technology-hero.jpg';
+import FrontendImg from '../../assets/course/Frontend.jpg';
+import AppDevImg from '../../assets/course/App Development.jpg';
+import AIImg from '../../assets/course/AI&ML.jpg';
+import CloudImg from '../../assets/course/Cloud Computing .jpg';
+import CloudInfraImg from '../../assets/course/Cloud.jpg';
+import UIUXImg from '../../assets/course/UIUX.jpg';
+import ResponsiveImg from '../../assets/course/Responsive.jpg';
+import StrategyHeroImg from '../../assets/strategy/main-hero.jpg';
+import EngineeringHeroImg from '../../assets/strategy/engineering-hero.jpg';
+import DesignHeroImg from '../../assets/strategy/design-hero.jpg';
+import AiDataHeroImg from '../../assets/strategy/ai-data-hero.jpg';
+import SolutionsHeroImg from '../../assets/strategy/solutions-hero.jpg';
+import HomeHeroPoster from '../../assets/home/HomeHeroPoster.png';
 import WebAppDevImg from '../../assets/technologies/web-app-dev.jpg';
 import EnterpriseSoftwareImg from '../../assets/technologies/enterprise-software.jpg';
 import ApiBackendImg from '../../assets/technologies/api-backend.jpg';
@@ -25,6 +38,21 @@ import DataDrivenImg from '../../assets/technologies/data-driven.jpg';
 import AiPoweredImg from '../../assets/technologies/ai-powered.jpg';
 import TechLogo from './TechLogo';
 import { slugByTechName, techCategoriesById } from '../../data/technologiesData';
+
+const CATEGORY_IMAGES = {
+  frontend: FrontendImg,
+  backend: EngineeringHeroImg,
+  database: ResponsiveImg,
+  'ui-ux-tools': UIUXImg,
+  'dev-tools': AppDevImg,
+  deployment: CloudImg,
+  programming: StrategyHeroImg,
+  frameworks: DesignHeroImg,
+  'ai-ml': AIImg,
+  cloud: CloudInfraImg,
+  devops: HomeHeroPoster,
+  'data-analytics': AiDataHeroImg,
+};
 
 const CATEGORY_ICONS = {
   frontend: Monitor,
@@ -40,6 +68,7 @@ const CATEGORY_ICONS = {
 
 const TECH_DOMAINS = Object.values(techCategoriesById).map((cat) => ({
   ...cat,
+  image: CATEGORY_IMAGES[cat.id] || SolutionsHeroImg,
   icon: CATEGORY_ICONS[cat.id] || Code2,
 }));
 
