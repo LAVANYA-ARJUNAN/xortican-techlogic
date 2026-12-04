@@ -26,12 +26,6 @@ const HomeHero = () => {
 
   return (
     <section className="relative w-full bg-white pt-3 pb-12 md:pt-4 md:pb-14 lg:pt-4 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
-      {/* Subtle Light-Blue Ambient Backdrop */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-[#E6F5FB]/60 pointer-events-none"
-      />
-
       <div className="relative z-10 container">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-10 xl:gap-16">
           {/* Left Content (~55%) */}

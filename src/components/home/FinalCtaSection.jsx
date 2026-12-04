@@ -16,14 +16,6 @@ const FinalCtaSection = () => {
               backgroundSize: '24px 24px',
             }}
           />
-          <div
-            aria-hidden="true"
-            className="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-[#E6F5FB]/80 pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-[#FFF3E8]/90 pointer-events-none"
-          />
 
           <div className="relative z-10 max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">

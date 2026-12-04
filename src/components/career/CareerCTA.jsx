@@ -3,11 +3,6 @@ const CareerCTA = ({ onGeneralApply }) => {
     <section className="py-16 md:py-24 bg-white relative overflow-hidden">
       <div className="container relative z-10">
         <div className="relative bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
-          <div
-            aria-hidden="true"
-            className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#E6F5FB] opacity-80 pointer-events-none"
-          />
-
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />

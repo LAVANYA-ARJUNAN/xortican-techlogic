@@ -14,13 +14,6 @@ const ImpactSection = () => {
     <section className="relative py-16 md:py-24 bg-[#F7F9FC] border-t border-[#E8ECF3] overflow-hidden">
       <div className="container relative z-10">
         <div className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)] overflow-hidden">
-          
-          {/* Soft Decorative Light-Blue Shape */}
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#E6F5FB] opacity-70 pointer-events-none"
-          />
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
             
             {/* Left Side: Content */}

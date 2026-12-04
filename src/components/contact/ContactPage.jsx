@@ -267,11 +267,6 @@ ${formData.message}`,
     <main className="bg-white text-[#667085] w-full overflow-x-clip">
       {/* 1. CONTACT HERO */}
       <section className="relative w-full bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -right-24 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none"
-        />
-
         <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-5">
@@ -377,51 +372,53 @@ ${formData.message}`,
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {/* Card 1: Email */}
             <a
               href="mailto:contact@xorticantechnologies.com"
-              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
                   Email Inquiry
                 </h3>
-                <p className="text-xs text-[#667085] mb-3">
-                  Share briefs, RFPs, or general questions anytime.
+                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                  Share project briefs, RFPs, or general business questions with our team anytime.
                 </p>
               </div>
-              <p className="text-sm font-semibold text-[#0894CC] break-all">
-                contact@xorticantechnologies.com
-              </p>
+              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
+                <p className="text-xs sm:text-[13px] font-semibold text-[#0894CC] break-all leading-snug">
+                  contact@xorticantechnologies.com
+                </p>
+              </div>
             </a>
 
             {/* Card 2: Phone */}
-            <div className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between">
+            <div className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
                   <Phone className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-1.5">
+                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
                   Phone &amp; Landline
                 </h3>
-                <p className="text-xs text-[#667085] mb-3">
-                  Speak directly with our Coimbatore office desk.
+                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                  Speak directly with our Coimbatore office desk for quick project consultations.
                 </p>
               </div>
-              <div className="space-y-1 text-sm font-semibold">
+              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex flex-col justify-center space-y-0.5">
                 <a
                   href="tel:+918531073444"
-                  className="block text-[#202B45] hover:text-[#0894CC] transition-colors"
+                  className="block text-xs sm:text-[13px] font-semibold text-[#202B45] hover:text-[#0894CC] transition-colors"
                 >
                   +91 85310 73444
                 </a>
                 <a
                   href="tel:04224218177"
-                  className="block text-[#667085] hover:text-[#0894CC] transition-colors text-xs"
+                  className="block text-xs font-medium text-[#667085] hover:text-[#0894CC] transition-colors"
                 >
                   0422-4218177
                 </a>
@@ -433,23 +430,25 @@ ${formData.message}`,
               href={MAP_DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   <MapPin className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
                   Office Location
                 </h3>
-                <p className="text-xs text-[#667085] leading-relaxed mb-3">
+                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
                   243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
-                <span>Open in Maps</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </span>
+              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0894CC]">
+                  <span>Open in Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </a>
 
             {/* Card 4: Hours & Social */}
@@ -457,23 +456,25 @@ ${formData.message}`,
               href="https://in.linkedin.com/company/xorticantechnologies"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
                   <Clock className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
                   Consultation &amp; Social
                 </h3>
-                <p className="text-xs text-[#667085] leading-relaxed mb-3">
-                  Consultation by Inquiry · 24–48h Response Window
+                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                  Consultation by inquiry with a 24–48h response window and LinkedIn updates.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
-                <span>Connect on LinkedIn</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </span>
+              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0894CC]">
+                  <span>Connect on LinkedIn</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </a>
           </div>
         </div>

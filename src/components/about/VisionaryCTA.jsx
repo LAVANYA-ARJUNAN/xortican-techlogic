@@ -5,11 +5,6 @@ const VisionaryCTA = () => {
     <section className="relative py-16 md:py-24 bg-white overflow-hidden">
       <div className="container">
         <div className="relative border border-[#E8ECF3] bg-[#F7F9FC] p-8 sm:p-12 md:p-16 overflow-hidden rounded-3xl text-center shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
-          <div
-            aria-hidden="true"
-            className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#E6F5FB] opacity-80 pointer-events-none"
-          />
-
           <div className="relative z-10 flex flex-col items-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
