@@ -151,7 +151,7 @@ const Footer = () => {
                     target={social.href !== '#' ? '_blank' : undefined}
                     rel={social.href !== '#' ? 'noopener noreferrer' : undefined}
                     aria-label={social.name}
-                    className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#5279D9] hover:bg-[#5279D9] hover:text-white transition-colors duration-200"
+                    className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#F28533] hover:bg-[#F28533] hover:text-white transition-colors duration-200"
                   >
                     {social.icon}
                   </a>
@@ -169,7 +169,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.href}
-                      className="text-slate-300 text-sm hover:text-[#9CB7F5] transition-colors duration-200 inline-block"
+                      className="text-slate-300 text-sm hover:text-[#7AD3F5] transition-colors duration-200 inline-block"
                     >
                       {link.name}
                     </Link>
@@ -189,7 +189,7 @@ const Footer = () => {
                     <li key={link.name}>
                       <Link
                         to={link.href}
-                        className="text-slate-300 text-sm hover:text-[#9CB7F5] transition-colors duration-200 inline-block"
+                        className="text-slate-300 text-sm hover:text-[#7AD3F5] transition-colors duration-200 inline-block"
                       >
                         {link.name}
                       </Link>
@@ -207,7 +207,7 @@ const Footer = () => {
                     <li key={link.name}>
                       <Link
                         to={link.href}
-                        className="text-slate-300 text-sm hover:text-[#9CB7F5] transition-colors duration-200 inline-block"
+                        className="text-slate-300 text-sm hover:text-[#7AD3F5] transition-colors duration-200 inline-block"
                       >
                         {link.name}
                       </Link>
@@ -225,28 +225,28 @@ const Footer = () => {
 
               <ul className="space-y-3 text-sm text-slate-300 w-full">
                 <li className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <a
                     href="mailto:contact@xorticantechnologies.com"
-                    className="hover:text-[#9CB7F5] transition-colors break-all"
+                    className="hover:text-[#7AD3F5] transition-colors break-all"
                   >
                     contact@xorticantechnologies.com
                   </a>
                 </li>
 
                 <li className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                     <a
                       href="tel:+918531073444"
-                      className="hover:text-[#9CB7F5] transition-colors"
+                      className="hover:text-[#7AD3F5] transition-colors"
                     >
                       +91 85310 73444
                     </a>
                     <span className="text-white/25" aria-hidden="true">|</span>
                     <a
                       href="tel:04224218177"
-                      className="hover:text-[#9CB7F5] transition-colors"
+                      className="hover:text-[#7AD3F5] transition-colors"
                     >
                       0422-4218177
                     </a>
@@ -254,19 +254,19 @@ const Footer = () => {
                 </li>
 
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <MapPin className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <a
                     href="https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#9CB7F5] transition-colors leading-relaxed"
+                    className="hover:text-[#7AD3F5] transition-colors leading-relaxed"
                   >
                     243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
                   </a>
                 </li>
 
                 <li className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-[#5279D9] shrink-0 mt-1" />
+                  <Clock className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <span className="leading-relaxed">
                     Consultation by Inquiry · 24–48h Response
                   </span>
@@ -275,7 +275,7 @@ const Footer = () => {
 
               {/* Newsletter Form inside Column 4 */}
               <div className="w-full mt-5 pt-4 border-t border-white/10">
-                <p className="text-white text-xs font-bold uppercase tracking-wider mb-2.5">
+                <p className="text-[#F28533] text-xs font-bold uppercase tracking-wider mb-2.5">
                   NEWSLETTER
                 </p>
                 <form
@@ -295,19 +295,19 @@ const Footer = () => {
                     }}
                     placeholder="Enter email address"
                     aria-label="Email address for newsletter"
-                    className="w-full min-w-0 flex-1 bg-white/10 border border-white/15 rounded-full py-2 px-3.5 text-xs text-white placeholder:text-slate-300 focus:outline-none focus:border-[#5279D9] transition-colors"
+                    className="w-full min-w-0 flex-1 bg-white/10 border border-white/15 rounded-full py-2 px-3.5 text-xs text-white placeholder:text-slate-300 focus:outline-none focus:border-[#0894CC] transition-colors"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold rounded-full transition-colors shrink-0 cursor-pointer"
+                    className="px-4 py-2 bg-[#0894CC] hover:bg-[#0679A8] text-white text-xs font-semibold rounded-full transition-colors shrink-0 cursor-pointer"
                   >
                     Subscribe
                   </button>
                 </form>
 
                 {subscribeStatus === 'success' && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#EAF0FF]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0" />
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#E6F5FB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0894CC] shrink-0" />
                     <span>{subscribeMessage}</span>
                   </p>
                 )}
@@ -333,10 +333,10 @@ const Footer = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 text-xs text-slate-300 font-medium">
-              <Link to="/about" className="hover:text-[#9CB7F5] transition-colors">
+              <Link to="/about" className="hover:text-[#7AD3F5] transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/contact" className="hover:text-[#9CB7F5] transition-colors">
+              <Link to="/contact" className="hover:text-[#7AD3F5] transition-colors">
                 Terms &amp; Conditions
               </Link>
             </div>

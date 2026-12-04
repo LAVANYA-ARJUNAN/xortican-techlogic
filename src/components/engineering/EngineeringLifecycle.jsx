@@ -11,11 +11,11 @@ const EngineeringLifecycle = () => {
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-14 md:mb-16">
-          <p className="text-[#5279D9] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+          <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
             Architecture Blueprint
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
-            System <span className="text-[#5279D9]">Integrity.</span>
+            System <span className="text-[#0894CC]">Integrity.</span>
           </h2>
           <p className="text-[#667085] text-sm max-w-xl mx-auto">
             Every layer of our engineering stack is built for predictable execution, security, and scalability.
@@ -27,10 +27,10 @@ const EngineeringLifecycle = () => {
           {/* Central Visual Element */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="w-80 h-80 border border-[#E8ECF3] bg-[#F7F9FC] rounded-full flex items-center justify-center shadow-xs">
-              <div className="w-60 h-60 border border-[#5279D9]/25 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
-                <div className="w-full h-full border-t-2 border-[#5279D9] rounded-full" />
+              <div className="w-60 h-60 border border-[#0894CC]/25 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
+                <div className="w-full h-full border-t-2 border-[#0894CC] rounded-full" />
               </div>
-              <div className="absolute font-bold text-[#5279D9] text-2xl tracking-tight">
+              <div className="absolute font-bold text-[#0894CC] text-2xl tracking-tight">
                 XRT CORE
               </div>
             </div>
@@ -39,17 +39,17 @@ const EngineeringLifecycle = () => {
           {callouts.map((item, i) => (
             <div
               key={i}
-              className={`absolute w-64 bg-white border border-[#E8ECF3] rounded-2xl p-5 shadow-xs hover:border-[#5279D9]/50 hover:shadow-md transition-all group ${
+              className={`absolute w-64 bg-white border border-[#E8ECF3] rounded-2xl p-5 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group ${
                 item.side === 'left' ? 'left-0 text-left' : 'right-0 text-right'
               }`}
               style={{ top: item.top }}
             >
               <div
-                className={`absolute top-1/2 w-16 h-px bg-[#5279D9]/30 group-hover:bg-[#5279D9] transition-all ${
+                className={`absolute top-1/2 w-16 h-px bg-[#0894CC]/30 group-hover:bg-[#0894CC] transition-all ${
                   item.side === 'left' ? 'left-full ml-2' : 'right-full mr-2'
                 }`}
               />
-              <h4 className="text-[#202B45] font-bold text-sm mb-1.5 group-hover:text-[#5279D9] transition-colors">
+              <h4 className="text-[#202B45] font-bold text-sm mb-1.5 group-hover:text-[#0894CC] transition-colors">
                 {item.title}
               </h4>
               <p className="text-[#667085] text-xs leading-relaxed">
@@ -63,10 +63,10 @@ const EngineeringLifecycle = () => {
         <div className="md:hidden space-y-8">
           <div className="flex justify-center">
             <div className="w-40 h-40 border border-[#E8ECF3] bg-[#F7F9FC] rounded-full flex items-center justify-center relative">
-              <div className="w-32 h-32 border border-[#5279D9]/25 rounded-full flex items-center justify-center animate-[spin_10s_linear_infinite]">
-                <div className="w-full h-full border-t-2 border-[#5279D9] rounded-full" />
+              <div className="w-32 h-32 border border-[#0894CC]/25 rounded-full flex items-center justify-center animate-[spin_10s_linear_infinite]">
+                <div className="w-full h-full border-t-2 border-[#0894CC] rounded-full" />
               </div>
-              <div className="absolute font-bold text-[#5279D9] text-sm tracking-tight">
+              <div className="absolute font-bold text-[#0894CC] text-sm tracking-tight">
                 XRT CORE
               </div>
             </div>
@@ -74,7 +74,7 @@ const EngineeringLifecycle = () => {
 
           <div className="grid grid-cols-1 gap-4">
             {callouts.map((item, i) => (
-              <div key={i} className="border-l-4 border-[#5279D9] bg-[#F7F9FC] rounded-r-xl pl-5 pr-4 py-4">
+              <div key={i} className="border-l-4 border-[#0894CC] bg-[#F7F9FC] rounded-r-xl pl-5 pr-4 py-4">
                 <h4 className="text-[#202B45] font-bold text-base mb-1">
                   {item.title}
                 </h4>

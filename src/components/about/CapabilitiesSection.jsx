@@ -1,55 +1,122 @@
-const CapabilitiesSection = () => {
-  const expertises = [
-    { id: '01', title: 'Enterprise Software', tag: 'Scalability' },
-    { id: '02', title: 'Visual Storytelling', tag: 'Creative' },
-    { id: '03', title: 'AI Integration', tag: 'Intelligence' },
-    { id: '04', title: 'System Architecture', tag: 'Foundation' },
-  ];
+import { Link } from 'react-router-dom';
+import {
+  Stethoscope,
+  GraduationCap,
+  Briefcase,
+  FolderKanban,
+  Navigation,
+  Cpu,
+} from 'lucide-react';
 
+const DOMAIN_SYSTEMS = [
+  {
+    title: 'Healthcare & Hospital Systems',
+    tag: 'Clinical Ops',
+    description:
+      'Structured patient records, appointment scheduling, billing workflows, and departmental coordination portals tailored for clinics and hospitals.',
+    link: '/solutions',
+    icon: Stethoscope,
+  },
+  {
+    title: 'Education & School Platforms',
+    tag: 'EdTech Systems',
+    description:
+      'Academic administration, student profiles, attendance management, fee tracking, and institution-to-parent communication portals.',
+    link: '/solutions',
+    icon: GraduationCap,
+  },
+  {
+    title: 'Custom CRM & ERP Suites',
+    tag: 'Enterprise Ops',
+    description:
+      'Tailored resource planning, inventory workflows, customer relationship tracking, and operational reporting aligned to your internal processes.',
+    link: '/engineering',
+    icon: Briefcase,
+  },
+  {
+    title: 'Project & Document Control',
+    tag: 'Workflow Governance',
+    description:
+      'Role-based task coordination, versioned document libraries, approval routing, and milestone visibility for structured teams.',
+    link: '/strategy',
+    icon: FolderKanban,
+  },
+  {
+    title: 'Mobility & Fleet Dispatch',
+    tag: 'Real-Time Tracking',
+    description:
+      'Booking workflows, live GPS tracking, automated cab and fleet dispatch panels, and mobile driver companion experiences.',
+    link: '/portfolio',
+    icon: Navigation,
+  },
+  {
+    title: 'AI-Enabled SaaS Platforms',
+    tag: 'Applied Intelligence',
+    description:
+      'Multi-tenant cloud software powered by embedded machine learning, document extraction, and automated analytics pipelines.',
+    link: '/ai-and-data',
+    icon: Cpu,
+  },
+];
+
+const CapabilitiesSection = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
+    <section
+      id="about-services"
+      className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]"
+    >
       <div className="container">
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-8">
-          <div className="max-w-2xl">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
-              Expertise
-            </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
-              We Turn Complexity{' '}
-              <span className="text-[#5279D9]">Into Competitive Advantage.</span>
-            </h2>
-          </div>
-          <div className="pb-1">
-            <p className="text-[#667085] max-w-xs text-sm leading-relaxed">
-              Engineering the standard for high-performance digital ecosystems.
-            </p>
-          </div>
+        {/* Header */}
+        <div className="mb-14 text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Systems &amp; Industries</span>
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
+            Software Systems Built for{' '}
+            <span className="text-[#0894CC]">Real Operations</span>
+          </h2>
+          <p className="text-[#667085] text-base md:text-lg leading-relaxed">
+            Over the years, Xortican Techlogic has engineered dedicated business platforms across diverse operational domains—solving everyday workflow challenges with structured software.
+          </p>
         </div>
 
-        {/* The List */}
-        <div className="divide-y divide-[#E8ECF3] border-y border-[#E8ECF3]">
-          {expertises.map((item) => (
-            <div
-              key={item.id}
-              className="group relative py-8 px-4 md:px-6 flex flex-col md:flex-row md:items-center justify-between transition-colors duration-300 hover:bg-[#F7F9FC] rounded-xl"
-            >
-              <div className="flex items-center gap-6">
-                <span className="w-10 h-10 rounded-xl bg-[#EAF0FF] text-[#5279D9] font-bold text-sm flex items-center justify-center group-hover:bg-[#5279D9] group-hover:text-white transition-colors">
-                  {item.id}
-                </span>
-                <h3 className="text-xl md:text-2xl font-bold text-[#202B45] group-hover:text-[#5279D9] transition-colors">
-                  {item.title}
-                </h3>
-              </div>
+        {/* 3-Column Domain Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {DOMAIN_SYSTEMS.map((domain) => {
+            const IconComponent = domain.icon;
+            return (
+              <Link
+                key={domain.title}
+                to={domain.link}
+                className="group bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300 shrink-0">
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-bold uppercase tracking-wider">
+                      {domain.tag}
+                    </span>
+                  </div>
 
-              <div className="mt-4 md:mt-0 flex items-center gap-4">
-                <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-semibold text-[#5279D9] uppercase tracking-wider group-hover:bg-[#EAF0FF]">
-                  {item.tag}
-                </span>
-              </div>
-            </div>
-          ))}
+                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors duration-300">
+                    {domain.title}
+                  </h3>
+
+                  <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                    {domain.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#E8ECF3] flex items-center gap-2 text-[#0894CC] text-sm font-semibold">
+                  <span>View Related Work</span>
+                  <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

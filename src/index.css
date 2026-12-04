@@ -45,8 +45,10 @@ body {
 }
 
 @theme {
-  --color-primary-blue: #5279D9;
-  --color-light-blue: #EAF0FF;
+  --color-primary: #0894CC;
+  --color-secondary: #F28533;
+  --color-secondary-light: #FFF3E8;
+  --color-primary-light: #E6F5FB;
   --color-deep-navy: #202B45;
   --color-body-grey: #667085;
   --color-border-soft: #E8ECF3;
@@ -55,7 +57,7 @@ body {
 
 @layer utilities {
   .stroke-text {
-    color: #5279D9;
+    color: #0894CC;
   }
 
   @keyframes floatSlow {

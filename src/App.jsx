@@ -8,7 +8,7 @@ const App = () => {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-white text-[#667085] selection:bg-[#EAF0FF] selection:text-[#202B45]">
+      <div className="min-h-screen flex flex-col bg-white text-[#667085] selection:bg-[#E6F5FB] selection:text-[#202B45]">
         <Navbar />
         <main className="flex-1">
           <AppRoutes />

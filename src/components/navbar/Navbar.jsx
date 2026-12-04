@@ -24,13 +24,13 @@ const Navbar = () => {
   const getNavLinkStyle = (path) => {
     const active = isLinkActive(path);
     return `group relative ${
-      active ? 'text-[#5279D9] font-semibold' : 'text-[#202B45] font-medium hover:text-[#5279D9]'
+      active ? 'text-[#0894CC] font-semibold' : 'text-[#202B45] font-medium hover:text-[#0894CC]'
     } text-xs xl:text-sm transition-colors inline-block whitespace-nowrap py-1`;
   };
 
   const getNavUnderline = (path) => {
     const active = isLinkActive(path);
-    return `absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#5279D9] transition-all duration-300 ${
+    return `absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#0894CC] transition-all duration-300 ${
       active ? 'w-full' : 'w-0 group-hover:w-full'
     }`;
   };
@@ -96,18 +96,18 @@ const Navbar = () => {
               type="button"
               className={`group relative pb-6 -mb-6 transition-colors text-xs xl:text-sm flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
                 isServicesActive
-                  ? 'text-[#5279D9] font-semibold'
-                  : 'text-[#202B45] font-medium hover:text-[#5279D9]'
+                  ? 'text-[#0894CC] font-semibold'
+                  : 'text-[#202B45] font-medium hover:text-[#0894CC]'
               }`}
             >
               <span>Services</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                  isMegaMenuOpen ? 'rotate-180 text-[#5279D9]' : ''
+                  isMegaMenuOpen ? 'rotate-180 text-[#0894CC]' : ''
                 }`}
               />
               <span
-                className={`absolute left-0 bottom-4 h-0.5 rounded-full bg-[#5279D9] transition-all duration-300 ${
+                className={`absolute left-0 bottom-4 h-0.5 rounded-full bg-[#0894CC] transition-all duration-300 ${
                   isServicesActive ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               ></span>
@@ -128,8 +128,8 @@ const Navbar = () => {
                         onMouseEnter={() => setActiveTab(category)}
                         className={`text-lg font-semibold flex justify-between items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
                           activeTab === category
-                            ? 'bg-[#EAF0FF] text-[#5279D9]'
-                            : 'text-[#202B45] hover:bg-white hover:text-[#5279D9]'
+                            ? 'bg-[#E6F5FB] text-[#0894CC]'
+                            : 'text-[#202B45] hover:bg-white hover:text-[#0894CC]'
                         }`}
                       >
                         <Link
@@ -139,7 +139,7 @@ const Navbar = () => {
                         >
                           {category}
                         </Link>
-                        {activeTab === category && <ArrowRight className="w-4 h-4 text-[#5279D9]" />}
+                        {activeTab === category && <ArrowRight className="w-4 h-4 text-[#0894CC]" />}
                       </li>
                     ))}
                   </ul>
@@ -157,9 +157,9 @@ const Navbar = () => {
                           <Link
                             to={`/services/${slugify(item)}`}
                             onClick={() => setIsMegaMenuOpen(false)}
-                            className="text-[#202B45] hover:text-[#5279D9] text-base font-medium inline-flex items-center gap-2 transition-colors"
+                            className="text-[#202B45] hover:text-[#0894CC] text-base font-medium inline-flex items-center gap-2 transition-colors"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#5279D9]/50"></span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F28533]/50"></span>
                             <span>{item}</span>
                           </Link>
                         </li>
@@ -177,9 +177,9 @@ const Navbar = () => {
                           <Link
                             to={`/methods/${slugify(method)}`}
                             onClick={() => setIsMegaMenuOpen(false)}
-                            className="text-[#667085] hover:text-[#5279D9] text-base font-medium inline-flex items-center gap-2 transition-colors"
+                            className="text-[#667085] hover:text-[#F28533] text-base font-medium inline-flex items-center gap-2 transition-colors"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#E8ECF3]"></span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F28533]/75"></span>
                             <span>{method}</span>
                           </Link>
                         </li>
@@ -239,7 +239,7 @@ const Navbar = () => {
         <div className="flex items-center gap-4 shrink-0">
           <Link
             to="/contact"
-            className="hidden lg:inline-flex items-center gap-1.5 bg-[#5279D9] text-white px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#3F66C5] transition-colors shadow-[0_8px_20px_-4px_rgba(82,121,217,0.4)] whitespace-nowrap"
+            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#0679A8] transition-colors shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] whitespace-nowrap"
           >
             Let&apos;s Talk →
           </Link>
@@ -304,11 +304,11 @@ const Navbar = () => {
                       to={item.path}
                       onClick={closeMobileMenu}
                       className={`text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
-                        active ? 'bg-[#EAF0FF] text-[#5279D9]' : 'text-[#202B45] hover:bg-[#F7F9FC]'
+                        active ? 'bg-[#E6F5FB] text-[#0894CC]' : 'text-[#202B45] hover:bg-[#F7F9FC]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      {active && <span className="w-2 h-2 rounded-full bg-[#5279D9]"></span>}
+                      {active && <span className="w-2 h-2 rounded-full bg-[#F28533]"></span>}
                     </Link>
                   </li>
                 );
@@ -325,7 +325,7 @@ const Navbar = () => {
                       to={`/${slugify(category)}`}
                       onClick={closeMobileMenu}
                       className={`text-lg font-semibold transition-colors ${
-                        expandedCategory === category ? 'text-[#5279D9]' : 'text-[#202B45]'
+                        expandedCategory === category ? 'text-[#0894CC]' : 'text-[#202B45]'
                       }`}
                     >
                       {category}
@@ -333,7 +333,7 @@ const Navbar = () => {
                     <button
                       type="button"
                       onClick={() => toggleCategory(category)}
-                      className="p-2 text-[#5279D9] cursor-pointer"
+                      className="p-2 text-[#0894CC] cursor-pointer"
                       aria-label={`Toggle ${category}`}
                     >
                       <ChevronDown
@@ -349,13 +349,13 @@ const Navbar = () => {
                       expandedCategory === category ? 'max-h-96 mt-2 opacity-100' : 'max-h-0 opacity-0'
                     }`}
                   >
-                    <ul className="pl-4 space-y-2.5 border-l-2 border-[#EAF0FF]">
+                    <ul className="pl-4 space-y-2.5 border-l-2 border-[#E6F5FB]">
                       {servicesDatas[category].map((item) => (
                         <li key={item}>
                           <Link
                             to={`/services/${slugify(item)}`}
                             onClick={closeMobileMenu}
-                            className="text-[#667085] text-sm hover:text-[#5279D9] transition-colors block py-1"
+                            className="text-[#667085] text-sm hover:text-[#0894CC] transition-colors block py-1"
                           >
                             {item}
                           </Link>
@@ -370,7 +370,7 @@ const Navbar = () => {
               <Link
                 to="/contact"
                 onClick={closeMobileMenu}
-                className="w-full bg-[#5279D9] text-white py-3.5 rounded-full font-semibold text-base text-center shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)] hover:bg-[#3F66C5] transition-colors block"
+                className="w-full bg-[#0894CC] text-white py-3.5 rounded-full font-semibold text-base text-center shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] hover:bg-[#0679A8] transition-colors block"
               >
                 Let&apos;s Talk →
               </Link>

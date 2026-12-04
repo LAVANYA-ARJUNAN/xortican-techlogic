@@ -93,11 +93,11 @@ const BlogIndex = () => {
         <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#E8ECF3]">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 Curated Insights
               </span>
               <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-                Latest <span className="text-[#5279D9]">Insights</span>
+                Latest <span className="text-[#F28533]">Insights</span>
               </h2>
               <p className="text-[#667085] text-sm md:text-base mt-3 max-w-xl leading-relaxed">
                 Explore our latest articles, technology updates and expert insights.
@@ -106,16 +106,16 @@ const BlogIndex = () => {
 
             <div className="flex items-center gap-3 shrink-0">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#667085] whitespace-nowrap">
-                Showing <span className="text-[#5279D9] font-bold">{displayArticles.length}</span>{' '}
+                Showing <span className="text-[#0894CC] font-bold">{displayArticles.length}</span>{' '}
                 {displayArticles.length === 1 ? 'article' : 'articles'}
               </span>
               {(selectedCategory !== 'All Articles' || searchQuery.trim()) && (
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white hover:bg-[#EAF0FF] text-[#202B45] hover:text-[#5279D9] border border-[#E8ECF3] rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white hover:bg-[#E6F5FB] text-[#202B45] hover:text-[#0894CC] border border-[#E8ECF3] rounded-full text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3 h-3 text-[#5279D9]" />
+                  <RotateCcw className="w-3 h-3 text-[#0894CC]" />
                   Reset
                 </button>
               )}
@@ -126,7 +126,7 @@ const BlogIndex = () => {
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2 py-1">
                 <span className="text-xs font-semibold text-[#667085] flex items-center gap-1.5 mr-1 shrink-0">
-                  <Filter className="w-3.5 h-3.5 text-[#5279D9]" /> Filter:
+                  <Filter className="w-3.5 h-3.5 text-[#0894CC]" /> Filter:
                 </span>
 
                 {BLOG_CATEGORIES.map((category) => {
@@ -138,8 +138,8 @@ const BlogIndex = () => {
                       onClick={() => handleSelectCategory(category)}
                       className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-[#5279D9] text-white border border-[#5279D9]'
-                          : 'bg-white text-[#667085] border border-[#E8ECF3] hover:border-[#5279D9]/40 hover:text-[#5279D9]'
+                          ? 'bg-[#0894CC] text-white border border-[#0894CC]'
+                          : 'bg-white text-[#667085] border border-[#E8ECF3] hover:border-[#0894CC]/40 hover:text-[#0894CC]'
                       }`}
                     >
                       <span>{category}</span>
@@ -149,14 +149,14 @@ const BlogIndex = () => {
               </div>
 
               <div className="relative w-full sm:max-w-md xl:w-80 shrink-0">
-                <Search className="w-4 h-4 text-[#5279D9] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#0894CC] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by title, keyword, author..."
                   aria-label="Filter articles by keyword"
-                  className="w-full bg-white border border-[#E8ECF3] focus:border-[#5279D9] rounded-full py-2.5 pl-10 pr-9 text-xs sm:text-sm text-[#202B45] placeholder:text-[#667085] focus:outline-none transition-colors"
+                  className="w-full bg-white border border-[#E8ECF3] focus:border-[#0894CC] rounded-full py-2.5 pl-10 pr-9 text-xs sm:text-sm text-[#202B45] placeholder:text-[#667085] focus:outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -176,7 +176,7 @@ const BlogIndex = () => {
                 <div className="flex flex-wrap items-center gap-2 text-[#202B45] font-medium">
                   <span className="text-[#667085] font-semibold">Active View:</span>
                   {selectedCategory !== 'All Articles' && (
-                    <span className="px-3 py-0.5 bg-[#EAF0FF] text-[#5279D9] rounded-full font-semibold">
+                    <span className="px-3 py-0.5 bg-[#FFF3E8] text-[#F28533] rounded-full font-semibold">
                       {selectedCategory}
                     </span>
                   )}
@@ -189,7 +189,7 @@ const BlogIndex = () => {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="text-[#5279D9] hover:text-[#3F66C5] font-semibold underline cursor-pointer shrink-0"
+                  className="text-[#0894CC] hover:text-[#0679A8] font-semibold underline cursor-pointer shrink-0"
                 >
                   Clear All
                 </button>
@@ -205,7 +205,7 @@ const BlogIndex = () => {
             </div>
           ) : (
             <div className="text-center py-20 px-6 bg-white border border-[#E8ECF3] rounded-3xl max-w-xl mx-auto my-8">
-              <div className="w-16 h-16 rounded-full bg-[#EAF0FF] flex items-center justify-center mx-auto mb-6 text-[#5279D9]">
+              <div className="w-16 h-16 rounded-full bg-[#E6F5FB] flex items-center justify-center mx-auto mb-6 text-[#0894CC]">
                 <SearchX className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-bold text-[#202B45] mb-3">
@@ -217,7 +217,7 @@ const BlogIndex = () => {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="inline-flex items-center gap-2 px-7 py-3 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3 bg-[#0894CC] hover:bg-[#0679A8] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>View All Articles</span>
