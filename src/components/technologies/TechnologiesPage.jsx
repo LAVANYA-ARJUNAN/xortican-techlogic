@@ -45,7 +45,7 @@ const TechnologiesPage = () => {
 
   if (selectedTechnology) {
     return (
-      <section className="w-full min-h-screen bg-white text-[#667085] pt-8 pb-14 md:pt-12 md:pb-20 overflow-x-hidden">
+      <section className="w-full min-h-screen bg-white text-[#667085] pt-4 pb-12 md:pt-6 md:pb-16 overflow-x-hidden">
         <div className="container">
           <TechnologyDetail
             key={selectedTechnology.slug}
@@ -60,7 +60,7 @@ const TechnologiesPage = () => {
 
   if (selectedCategory) {
     return (
-      <section className="w-full min-h-screen bg-white text-[#667085] pt-8 pb-14 md:pt-12 md:pb-20 overflow-x-hidden">
+      <section className="w-full min-h-screen bg-white text-[#667085] pt-4 pb-12 md:pt-6 md:pb-16 overflow-x-hidden">
         <div className="container">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-[#E8ECF3]">
             <Link

@@ -99,7 +99,7 @@ const BlogDetail = () => {
   return (
     <article className="bg-white min-h-screen w-full overflow-x-hidden text-[#667085] selection:bg-[#0894CC] selection:text-white">
       {/* 1. Header Banner & Breadcrumbs */}
-      <header className="relative pt-8 pb-12 md:pt-10 md:pb-14 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+      <header className="relative pt-4 pb-10 md:pt-5 md:pb-12 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
         <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#E6F5FB] rounded-full opacity-70 pointer-events-none" />
 
         <div className="container relative z-10">

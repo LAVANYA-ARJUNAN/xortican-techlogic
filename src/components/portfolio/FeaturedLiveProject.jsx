@@ -14,13 +14,13 @@ const FeaturedLiveProject = () => {
     >
       <div className="container">
         <div className="mb-12 text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#5279D9] animate-pulse" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
             Featured Live Project
           </span>
           <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
             Institute CRM &amp; ERP{' '}
-            <span className="text-[#5279D9]">Admin Panel</span>
+            <span className="text-[#0894CC]">Admin Panel</span>
           </h2>
           <p className="mt-4 text-[#667085] text-sm sm:text-base leading-relaxed">
             Explore our latest production web platform in action — built for centralized academic, student, staff, and institutional management.
@@ -28,14 +28,14 @@ const FeaturedLiveProject = () => {
         </div>
 
         <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Project Preview Card */}
             <div className="lg:col-span-6">
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(82,121,217,0.1)] hover:border-[#5279D9]/50 transition-all duration-300"
+                className="group block bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(8,148,204,0.1)] hover:border-[#0894CC]/50 transition-all duration-300"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-white">
                   <img
@@ -53,7 +53,7 @@ const FeaturedLiveProject = () => {
                     key={metric.label}
                     className="p-3.5 sm:p-4 bg-white border border-[#E8ECF3] rounded-2xl text-center"
                   >
-                    <p className="text-lg sm:text-2xl font-extrabold text-[#5279D9] leading-tight">
+                    <p className="text-lg sm:text-2xl font-extrabold text-[#0894CC] leading-tight">
                       {metric.value}
                     </p>
                     <p className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#202B45]">
@@ -68,7 +68,7 @@ const FeaturedLiveProject = () => {
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#EAF0FF] text-[#5279D9] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold">
                     {project.category}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] text-xs font-semibold">
@@ -94,7 +94,7 @@ const FeaturedLiveProject = () => {
                       key={item.title}
                       className="p-4 bg-white border border-[#E8ECF3] rounded-xl flex items-start gap-3"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
                       <div>
                         <h4 className="text-xs sm:text-sm font-bold text-[#202B45] mb-1">
                           {item.title}
@@ -129,7 +129,7 @@ const FeaturedLiveProject = () => {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
                 >
                   <span>Live Demo</span>
                   <ExternalLink className="w-4 h-4" />
@@ -137,7 +137,7 @@ const FeaturedLiveProject = () => {
 
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#EAF0FF] hover:text-[#5279D9] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-4 h-4" />

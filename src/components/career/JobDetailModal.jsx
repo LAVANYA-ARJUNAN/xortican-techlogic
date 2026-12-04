@@ -67,7 +67,7 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
         <div className="p-6 md:p-8 overflow-y-auto space-y-8 flex-1 text-sm leading-relaxed text-[#667085]">
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-2.5">
-              The Mission
+              Role Overview
             </h4>
             <p className="text-[#667085] text-sm md:text-base leading-relaxed">
               {job.summary}

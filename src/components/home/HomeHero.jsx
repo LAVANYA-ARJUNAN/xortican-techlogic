@@ -25,7 +25,7 @@ const HomeHero = () => {
   };
 
   return (
-    <section className="relative w-full bg-white pt-24 pb-16 md:pt-28 md:pb-20 lg:pt-28 lg:pb-24 overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative w-full bg-white pt-3 pb-12 md:pt-4 md:pb-14 lg:pt-4 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
       {/* Subtle Light-Blue Ambient Backdrop */}
       <div
         aria-hidden="true"
@@ -96,7 +96,7 @@ const HomeHero = () => {
 
           {/* Right Side – Premium Technology Visual (~45%) */}
           <div className="w-full lg:w-[45%] flex justify-center">
-            <div className="relative w-full max-w-[520px] py-4 sm:py-10 sm:px-6">
+            <div className="relative w-full max-w-[520px] py-2 sm:py-2 sm:px-6">
               {/* Subtle Architectural Grid Backdrop */}
               <div
                 aria-hidden="true"

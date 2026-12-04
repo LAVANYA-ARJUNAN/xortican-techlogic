@@ -16,14 +16,16 @@ const CareerPerks = () => {
       <div className="container">
         
         <div className="mb-14 md:mb-16 text-center max-w-2xl mx-auto">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            Total Rewards
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Work Environment</span>
           </span>
           <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-            Perks &amp; <span className="text-[#F28533]">Benefits</span>
+            Supportive{' '}
+            <span className="text-[#0894CC]">Growth &amp; Benefits</span>
           </h2>
           <p className="mt-4 text-[#667085] text-base md:text-lg leading-relaxed">
-            Comprehensive infrastructure, competitive upside, and holistic wellness support so you can focus purely on solving hard problems.
+            Practical workplace support designed to help engineers, designers, and strategists focus on quality software and steady growth.
           </p>
         </div>
 
@@ -40,12 +42,12 @@ const CareerPerks = () => {
                     <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] flex items-center justify-center text-[#0894CC] group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300">
                       <Icon size={22} />
                     </div>
-                    <span className="text-2xl font-bold text-[#202B45]/15 group-hover:text-[#0894CC]/35 transition-colors select-none leading-none">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tabular-nums">
                       0{index + 1}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                  <h3 className="text-lg xl:text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                     {perk.title}
                   </h3>
 

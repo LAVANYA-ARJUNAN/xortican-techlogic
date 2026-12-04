@@ -9,18 +9,18 @@ const CareerCTA = ({ onGeneralApply }) => {
           />
 
           <div className="relative z-10">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#D96E1E] text-xs font-bold uppercase tracking-widest mb-6">
-              Speculative Inquiries
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Open Applications</span>
             </span>
 
             <h3 className="font-bold text-[#202B45] mb-5 leading-tight text-3xl md:text-5xl tracking-tight">
-              Don’t See Your Role?{' '}
-              <span className="text-[#0894CC]">Pitch Us Your Vision.</span>
+              Don’t See an Exact Fit?{' '}
+              <span className="text-[#0894CC]">Share Your Profile.</span>
             </h3>
 
             <p className="text-[#667085] text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-              We are always looking for sharp problem-solvers, systems architects, and product builders.
-              If you believe you belong at Xortican, introduce yourself.
+              We welcome developers, UI/UX designers, and problem-solvers who align with our work at Xortican Techlogic. Send your resume or portfolio for upcoming opportunities.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -29,14 +29,14 @@ const CareerCTA = ({ onGeneralApply }) => {
                 onClick={onGeneralApply}
                 className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
               >
-                Pitch Your Profile →
+                Apply Now →
               </button>
 
               <a
-                href="mailto:contact@xorticantechnologies.com?subject=Speculative%20Career%20Inquiry%20-%20Xortican"
+                href="mailto:contact@xorticantechnologies.com?subject=Career%20Inquiry%20-%20Xortican%20Techlogic"
                 className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
               >
-                Email Talent Leads
+                Email Our Team
               </a>
             </div>
           </div>

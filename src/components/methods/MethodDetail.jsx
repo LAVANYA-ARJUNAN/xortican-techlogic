@@ -24,7 +24,7 @@ const MethodDetail = () => {
   }
 
   return (
-    <div className="bg-white min-h-screen text-[#667085] pt-8 pb-16 md:pt-12 md:pb-24">
+    <div className="bg-white min-h-screen text-[#667085] pt-4 pb-14 md:pt-6 md:pb-20">
       <div className="container lg:flex gap-16">
         {/* LEFT SIDE: Sticky Title Area */}
         <div className="lg:w-1/2 lg:sticky lg:top-28 lg:self-start pb-12 lg:pb-0">

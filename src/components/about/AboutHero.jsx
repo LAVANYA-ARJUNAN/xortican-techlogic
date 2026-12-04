@@ -9,7 +9,7 @@ const AboutHero = () => {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white pt-24 pb-14 md:pt-28 md:pb-16 lg:pt-24 lg:pb-20 border-b border-[#E8ECF3]">
+    <section className="relative w-full overflow-hidden bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-5 lg:pb-16 border-b border-[#E8ECF3]">
       <div
         aria-hidden="true"
         className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#E6F5FB] opacity-75 pointer-events-none"
