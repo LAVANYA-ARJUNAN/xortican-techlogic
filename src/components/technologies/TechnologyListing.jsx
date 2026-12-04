@@ -332,11 +332,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                             key={techName}
                             type="button"
                             onClick={() => slug && onSelectTechnology(slug)}
-<<<<<<< HEAD
-                            className="text-xs font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#E6F5FB] hover:border-[#0894CC]/40 hover:text-[#0894CC] transition-colors cursor-pointer"
-=======
-                            className="inline-flex items-center gap-1.5 text-xs font-medium pl-1.5 pr-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#EAF0FF] hover:border-[#5279D9]/40 hover:text-[#5279D9] transition-colors cursor-pointer"
->>>>>>> origin/kaleeswari
+                            className="inline-flex items-center gap-1.5 text-xs font-medium pl-1.5 pr-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#E6F5FB] hover:border-[#0894CC]/40 hover:text-[#0894CC] transition-colors cursor-pointer"
                           >
                             <TechLogo name={techName} />
                             <span>{techName}</span>
@@ -356,8 +352,8 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                     </Link>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           <div className="mt-14 flex justify-center">

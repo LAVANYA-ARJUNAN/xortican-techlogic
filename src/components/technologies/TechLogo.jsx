@@ -46,8 +46,8 @@ const TECH_BADGE_MAP = {
 const TechLogo = ({ name }) => {
   const badge = TECH_BADGE_MAP[name] || {
     code: name.slice(0, 2).toUpperCase(),
-    bg: '#EAF0FF',
-    text: '#5279D9',
+    bg: '#E6F5FB',
+    text: '#0894CC',
   };
 
   return (

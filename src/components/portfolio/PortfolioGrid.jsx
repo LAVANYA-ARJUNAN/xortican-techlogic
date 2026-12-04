@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
 import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
 const PortfolioGrid = () => {

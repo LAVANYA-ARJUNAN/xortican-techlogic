@@ -370,7 +370,8 @@ const PortfolioDetail = () => {
                   </span>
                 </div>
               </Link>
-            </div>
+            ))}
+          </div>
 
           <div className="p-8 md:p-14 bg-white border border-[#E8ECF3] rounded-3xl text-center shadow-sm">
             <p className="text-xs font-bold tracking-widest text-[#0894CC] uppercase mb-3">
@@ -397,8 +398,8 @@ const PortfolioDetail = () => {
               </button>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </article>
   );
 };

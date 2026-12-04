@@ -85,9 +85,8 @@ const DynamicServiceHero = () => {
 
         {/* View All Services Page Link */}
         <div className="mt-14 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
+          <Link
+            to="/services"
             className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] hover:border-[#0894CC]/30 transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
           >
             <span>Explore Full Services Page</span>
