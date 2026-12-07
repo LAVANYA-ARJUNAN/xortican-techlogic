@@ -5,6 +5,15 @@ import cloudImg from '../assets/course/Cloud Computing .jpg';
 import aiMlImg from '../assets/course/AI&ML.jpg';
 import responsiveImg from '../assets/course/Responsive.jpg';
 import instituteCrmImg from '../assets/portfolio/institute-crm-dashboard.jpg';
+import nexatradeImg from '../assets/portfolio/nexatrade-platform.jpg';
+import healthsyncImg from '../assets/portfolio/healthsync-mobile.jpg';
+import luminaryImg from '../assets/portfolio/luminary-brand-os.jpg';
+import vaultaiImg from '../assets/portfolio/vaultai-document-intelligence.jpg';
+import cloudshieldImg from '../assets/portfolio/cloudshield-infrastructure.jpg';
+import eduverseImg from '../assets/portfolio/eduverse-learning-platform.jpg';
+import retailpulseImg from '../assets/portfolio/retailpulse-analytics.jpg';
+import striaImg from '../assets/portfolio/stria-design-system.jpg';
+import fleetTrackImg from '../assets/portfolio/fleettrack-mobile.jpg';
 
 export const PORTFOLIO_FILTERS = ['All', 'Web App', 'Mobile', 'AI & Data', 'UI/UX', 'Cloud'];
 
@@ -96,8 +105,7 @@ export const PROJECTS = [
     tech: ['React', 'Node.js', 'PostgreSQL', 'WebSockets'],
     description:
       'A high-frequency trading dashboard with real-time data visualization, automated alerts, and AI-powered market insights.',
-    image:
-      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop',
+    image: nexatradeImg,
     result: '3× faster order execution',
     year: '2026',
     client: 'NexaTrade Financial Group',
@@ -134,7 +142,7 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        url: 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?q=80&w=1200&auto=format&fit=crop',
+        url: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop',
         caption: 'Live multi-asset candlestick telemetry & order-book depth view',
       },
       {
@@ -151,7 +159,7 @@ export const PROJECTS = [
     tech: ['React Native', 'Firebase', 'ML Kit', 'HealthKit'],
     description:
       'A cross-platform health & wellness app integrating wearable data, AI diagnostics, and personalized care plans.',
-    image: 'https://i.pinimg.com/1200x/b3/a5/2f/b3a52f165f5971d80ad0e7abe198a64c.jpg',
+    image: healthsyncImg,
     result: '500K+ active users',
     year: '2026',
     client: 'HealthSync Care Networks',
@@ -205,7 +213,7 @@ export const PROJECTS = [
     tech: ['Figma', 'Design System', 'Storybook', 'React'],
     description:
       'A complete brand operating system for a Series-B SaaS startup — from design language to full component library.',
-    image: uiuxImg,
+    image: luminaryImg,
     result: '40% faster product delivery',
     year: '2025',
     client: 'Luminary Cloud Inc.',
@@ -259,8 +267,7 @@ export const PROJECTS = [
     tech: ['Python', 'LangChain', 'GPT-4', 'FastAPI'],
     description:
       'An enterprise-grade AI platform that extracts, classifies, and summarizes legal and financial documents at scale.',
-    image:
-      'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?q=80&w=1200&auto=format&fit=crop',
+    image: vaultaiImg,
     result: '90% reduction in manual review',
     year: '2026',
     client: 'VaultAI Legal & Finance',
@@ -314,8 +321,7 @@ export const PROJECTS = [
     tech: ['AWS', 'Terraform', 'Kubernetes', 'Datadog'],
     description:
       'Zero-downtime cloud migration and auto-scaling architecture for a fintech processing 50M+ transactions monthly.',
-    image:
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop',
+    image: cloudshieldImg,
     result: '99.99% uptime achieved',
     year: '2025',
     client: 'CloudShield Pay',
@@ -369,8 +375,7 @@ export const PROJECTS = [
     tech: ['Next.js', 'GraphQL', 'Stripe', 'AWS'],
     description:
       'A scalable e-learning ecosystem with live classes, AI-powered progress tracking, and gamified learning paths.',
-    image:
-      'https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1200&auto=format&fit=crop',
+    image: eduverseImg,
     result: '10× student engagement',
     year: '2025',
     client: 'EduVerse Global',
@@ -424,8 +429,7 @@ export const PROJECTS = [
     tech: ['Python', 'Tableau', 'BigQuery', 'dbt'],
     description:
       'A predictive analytics engine for retail chains that forecasts demand, optimizes inventory, and surfaces hidden revenue.',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+    image: retailpulseImg,
     result: '28% inventory cost reduction',
     year: '2026',
     client: 'RetailPulse Commerce',
@@ -479,8 +483,7 @@ export const PROJECTS = [
     tech: ['Figma', 'React', 'CSS Variables', 'Zeroheight'],
     description:
       'An atomic design system built for a Fortune-500 enterprise, unifying 12 product teams under one visual language.',
-    image:
-      'https://images.unsplash.com/photo-1617791160505-6f00504e3519?q=80&w=1200&auto=format&fit=crop',
+    image: striaImg,
     result: '60% UI consistency improvement',
     year: '2025',
     client: 'Stria Enterprise',
@@ -521,8 +524,8 @@ export const PROJECTS = [
         caption: 'Atomic component architecture and enterprise UI pattern library',
       },
       {
-        url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=1200&auto=format&fit=crop',
-        caption: 'Wireframing, prototyping, and cross-team design governance',
+        url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop',
+        caption: 'Color tokens, grid architecture, and cross-team design governance',
       },
     ],
   },
@@ -534,8 +537,7 @@ export const PROJECTS = [
     tech: ['Flutter', 'Google Maps SDK', 'Firebase'],
     description:
       'Real-time fleet management app for logistics operators with driver analytics, route optimization, and live alerts.',
-    image:
-      'https://i.pinimg.com/736x/b3/4c/a0/b34ca0d0be1bc7f5b42bfb62c850e4e8.jpg',
+    image: fleetTrackImg,
     result: '22% fuel cost savings',
     year: '2026',
     client: 'FleetTrack Logistics',

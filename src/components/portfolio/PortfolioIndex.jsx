@@ -10,8 +10,8 @@ const PortfolioIndex = () => {
   return (
     <main>
       <PortfolioHero />
-      <FeaturedLiveProject />
       <PortfolioGrid />
+      <FeaturedLiveProject />
       <PortfolioProcess />
       <PortfolioImpact />
       <PortfolioTestimonials />

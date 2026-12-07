@@ -1,21 +1,17 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
 const PortfolioGrid = () => {
-  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('All');
-  const [showAll, setShowAll] = useState(false);
 
-  const gridProjects = PROJECTS.filter((p) => p.slug !== 'institute-crm-erp-admin-panel');
+  const gridProjects = PROJECTS.filter((p) => p.slug !== 'institute-crm-erp-admin-panel').slice(0, 6);
 
-  const filtered =
+  const visible =
     activeFilter === 'All'
       ? gridProjects
       : gridProjects.filter((p) => p.category === activeFilter);
-
-  const visible = showAll ? filtered : filtered.slice(0, 6);
 
   return (
     <section id="portfolio-work" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
@@ -35,10 +31,7 @@ const PortfolioGrid = () => {
             <button
               key={filter}
               type="button"
-              onClick={() => {
-                setActiveFilter(filter);
-                setShowAll(false);
-              }}
+              onClick={() => setActiveFilter(filter)}
               className={`px-5 py-2 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
                 activeFilter === filter
                   ? 'bg-[#0894CC] text-white border-[#0894CC]'
@@ -55,14 +48,7 @@ const PortfolioGrid = () => {
           {visible.map((project) => (
             <div
               key={project.id}
-              onClick={() => {
-                if (project.liveUrl) {
-                  window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
-                } else {
-                  navigate(`/portfolio/${project.slug}`);
-                }
-              }}
-              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full cursor-pointer"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full"
             >
               <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#F7F9FC]">
                 <img
@@ -110,7 +96,6 @@ const PortfolioGrid = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold hover:bg-[#0894CC] hover:text-white transition-colors shrink-0"
                       >
                         <span>Live Demo</span>
@@ -119,11 +104,10 @@ const PortfolioGrid = () => {
                     ) : (
                       <Link
                         to={`/portfolio/${project.slug}`}
-                        onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#0894CC] transition-colors"
                       >
                         <span>Case Study</span>
-                        <span>→</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     )}
                   </div>
@@ -133,20 +117,7 @@ const PortfolioGrid = () => {
           ))}
         </div>
 
-        {!showAll && filtered.length > 6 && (
-          <div className="mt-14 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors flex items-center gap-2 cursor-pointer"
-            >
-              <span>Load More Projects</span>
-              <span>↓</span>
-            </button>
-          </div>
-        )}
-
-        {filtered.length === 0 && (
+        {visible.length === 0 && (
           <div className="text-center py-16 text-[#667085] text-sm">
             No projects in this category yet.
           </div>
