@@ -63,7 +63,7 @@ const CapabilitiesSection = () => {
   return (
     <section
       id="about-services"
-      className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]"
+      className="scroll-mt-20 relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]"
     >
       <div className="container">
         {/* Header */}

@@ -1,18 +1,22 @@
 import StrategyHero from './StrategyHero';
+import StrategyOverview from './StrategyOverview';
 import StrategicPillars from './StrategicPillars';
-import StrategyContactCTA from './StrategyContactCTA';
+import StrategyDiscovery from './StrategyDiscovery';
 import TechCapabilities from './TechCapabilities';
 import StrategicImpact from './StrategicImpact';
+import StrategyContactCTA from './StrategyContactCTA';
 
 const StrategyPage = () => {
   return (
-    <div className="bg-white text-[#667085]">
+    <main className="bg-white text-[#667085]">
       <StrategyHero />
+      <StrategyOverview />
       <StrategicPillars />
-      <StrategyContactCTA />
+      <StrategyDiscovery />
       <TechCapabilities />
       <StrategicImpact />
-    </div>
+      <StrategyContactCTA />
+    </main>
   );
 };
 

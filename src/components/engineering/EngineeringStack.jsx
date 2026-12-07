@@ -1,85 +1,71 @@
+import { Link } from 'react-router-dom';
+
+const STACK_GROUPS = [
+  { group: 'Frontend', tools: 'React · Next.js · TypeScript · Tailwind CSS · Vite' },
+  { group: 'Backend & APIs', tools: 'Node.js · Express · Python · FastAPI · REST' },
+  { group: 'Databases', tools: 'PostgreSQL · MongoDB · Redis' },
+  { group: 'Mobile & Cloud', tools: 'React Native · Flutter · AWS · Docker · GitHub Actions' },
+];
+
+const WORKFLOW_STEPS = [
+  { step: '01', title: 'Technical Scoping', desc: 'Confirm data models, endpoints, and sprint milestones.' },
+  { step: '02', title: 'Sprint Development', desc: 'Build integrated frontend and API features in weekly demos.' },
+  { step: '03', title: 'QA & Code Review', desc: 'Peer code review, automated checks, and multi-device testing.' },
+  { step: '04', title: 'Deploy & Handover', desc: 'Containerized release, environment setup, and clear docs.' },
+];
+
 const EngineeringStack = () => {
-  const stack = [
-    { name: 'Node.js', category: 'Runtime', level: '98%' },
-    { name: 'MongoDB', category: 'Database', level: '95%' },
-    { name: 'Next.js', category: 'Frontend', level: '99%' },
-    { name: 'Express', category: 'Backend', level: '96%' },
-    { name: 'FastAPI', category: 'AI Logic', level: '92%' },
-    { name: 'Docker', category: 'DevOps', level: '90%' },
-  ];
-
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 overflow-hidden border-t border-[#E8ECF3]">
-      {/* Continuous Ticker */}
-      <div className="flex whitespace-nowrap border-b border-[#E8ECF3] pb-10 mb-16">
-        <div className="flex animate-[marquee_30s_linear_infinite] gap-12 items-center">
-          {[...Array(10)].map((_, i) => (
-            <div key={i} className="flex items-center gap-6">
-              <span className="text-[#667085] text-xs font-semibold uppercase tracking-widest">
-                System Status: Optimal
-              </span>
-              <div className="w-2 h-2 bg-[#0894CC] rounded-full" />
-              <span className="text-[#667085] text-xs font-semibold uppercase tracking-widest">
-                Latency: 24ms
-              </span>
-              <div className="w-2 h-2 bg-[#E8ECF3] rounded-full" />
-              <span className="text-[#667085] text-xs font-semibold uppercase tracking-widest">
-                Security: Encrypted
-              </span>
-              <div className="w-2 h-2 bg-[#0894CC] rounded-full" />
-            </div>
-          ))}
-        </div>
-      </div>
-
+    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3]">
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-end">
-          {/* Left: Content */}
-          <div>
-            <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-              Stack Configuration
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
-              Engineered To <span className="text-[#0894CC]">Scale.</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Technologies &amp; Workflow</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight mb-4">
+              Proven Stack, <span className="text-[#0894CC]">Agile Execution</span>
             </h2>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-md">
-              Our engineering philosophy is built on the MERN stack—prioritizing non-blocking I/O,
-              asynchronous data processing, and modular architecture.
+            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-6">
+              We build with widely supported technologies so your internal or future teams can maintain and extend the software comfortably.
             </p>
+            <Link
+              to="/methods/agile-delivery"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8]"
+            >
+              See How We Use Agile Delivery →
+            </Link>
           </div>
 
-          {/* Right: Technical Progress Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {stack.map((item, i) => (
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {STACK_GROUPS.map((item) => (
               <div
-                key={i}
-                className="p-6 rounded-2xl border border-[#E8ECF3] bg-white shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group"
+                key={item.group}
+                className="p-6 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#0894CC]/50 transition-all"
               >
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-[#0894CC] text-xs font-semibold uppercase tracking-wider">
-                    {item.category}
-                  </span>
-                  <span className="text-[#202B45] text-xs font-bold">{item.level}</span>
-                </div>
-                <h4 className="text-[#202B45] font-bold text-base mb-4">{item.name}</h4>
-                <div className="w-full h-1.5 bg-[#E6F5FB] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#0894CC] rounded-full transition-all duration-700"
-                    style={{ width: item.level }}
-                  />
-                </div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0894CC] block mb-2">
+                  {item.group}
+                </span>
+                <p className="text-sm font-semibold text-[#202B45] leading-relaxed">{item.tools}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
 
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
+        {/* 4-Step Engineering Workflow */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-10 border-t border-[#E8ECF3]">
+          {WORKFLOW_STEPS.map((item) => (
+            <div key={item.step} className="p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-3">
+                Step {item.step}
+              </span>
+              <h3 className="text-base font-bold text-[#202B45] mb-1.5">{item.title}</h3>
+              <p className="text-xs text-[#667085] leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

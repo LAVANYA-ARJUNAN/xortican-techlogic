@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   technologiesBySlug,
@@ -13,11 +13,7 @@ const TechnologiesPage = () => {
   const queryTech = searchParams.get('tech');
   const queryCategory = searchParams.get('category');
 
-  const [selectedSlug, setSelectedSlug] = useState(
-    queryTech && technologiesBySlug[queryTech] ? queryTech : null
-  );
-
-  const activeSlug = queryTech && technologiesBySlug[queryTech] ? queryTech : selectedSlug;
+  const activeSlug = queryTech && technologiesBySlug[queryTech] ? queryTech : null;
   const selectedTechnology = activeSlug ? technologiesBySlug[activeSlug] : null;
   const selectedCategory =
     !selectedTechnology && queryCategory && techCategoriesById[queryCategory]
@@ -25,22 +21,16 @@ const TechnologiesPage = () => {
       : null;
 
   useEffect(() => {
-    if (selectedTechnology || selectedCategory) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  }, [selectedTechnology, selectedCategory]);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeSlug, queryCategory]);
 
   const handleSelectTechnology = (slug) => {
     if (!technologiesBySlug[slug]) return;
-    setSelectedSlug(slug);
     setSearchParams({ tech: slug }, { replace: false });
-    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleBackToAll = () => {
-    setSelectedSlug(null);
     setSearchParams({}, { replace: false });
-    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   if (selectedTechnology) {

@@ -1,89 +1,113 @@
+const LEFT_CALLOUTS = [
+  {
+    title: 'Role-Based Auth & APIs',
+    desc: 'JWT authentication, permission guards, and validated REST endpoint contracts.',
+  },
+  {
+    title: 'Modular React UI',
+    desc: 'Clean, reusable component libraries built for responsive multi-screen fidelity.',
+  },
+  {
+    title: 'Payment & Email APIs',
+    desc: 'Verified payment gateway hooks, notification triggers, and third-party syncs.',
+  },
+];
+
+const RIGHT_CALLOUTS = [
+  {
+    title: 'Structured Data Layer',
+    desc: 'Normalized PostgreSQL and MongoDB schemas with predictable input validation.',
+  },
+  {
+    title: 'Cloud & CI/CD Ready',
+    desc: 'Dockerized deployments, GitHub Actions pipelines, and scheduled backups.',
+  },
+  {
+    title: 'Automated QA & Testing',
+    desc: 'Playwright, Jest, and ESLint verification before every production release.',
+  },
+];
+
 const EngineeringLifecycle = () => {
-  const callouts = [
-    { side: 'left', top: '10%', title: 'Edge-Case Logic', desc: 'Handling complex errors with custom middleware protocols.' },
-    { side: 'left', top: '60%', title: 'Atomic Design', desc: 'Modular component architecture for 100% reusability.' },
-    { side: 'right', top: '25%', title: 'Data Integrity', desc: 'Strict schema validation and real-time sync locks.' },
-    { side: 'right', top: '75%', title: 'Cloud Scale', desc: 'Auto-scaling node clusters for zero-downtime updates.' },
-  ];
+  const allCallouts = [...LEFT_CALLOUTS, ...RIGHT_CALLOUTS];
 
   return (
-    <section className="bg-white py-16 md:py-24 relative overflow-hidden">
+    <section className="bg-white py-16 md:py-24 relative overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-14 md:mb-16">
-          <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-            Architecture Blueprint
-          </p>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Architecture &amp; Integration</span>
+          </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
-            System <span className="text-[#0894CC]">Integrity.</span>
+            System <span className="text-[#0894CC]">Architecture.</span>
           </h2>
-          <p className="text-[#667085] text-sm max-w-xl mx-auto">
-            Every layer of our engineering stack is built for predictable execution, security, and scalability.
+          <p className="text-[#667085] text-sm md:text-base max-w-xl mx-auto">
+            Every layer—from UI components and API validation to third-party payment or email integrations—connects cleanly.
           </p>
         </div>
 
-        {/* Desktop View: Schematic */}
-        <div className="hidden md:block relative max-w-5xl mx-auto h-112">
-          {/* Central Visual Element */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-80 h-80 border border-[#E8ECF3] bg-[#F7F9FC] rounded-full flex items-center justify-center shadow-xs">
-              <div className="w-60 h-60 border border-[#0894CC]/25 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
-                <div className="w-full h-full border-t-2 border-[#0894CC] rounded-full" />
-              </div>
-              <div className="absolute font-bold text-[#0894CC] text-2xl tracking-tight">
-                XRT CORE
-              </div>
-            </div>
-          </div>
-
-          {callouts.map((item, i) => (
-            <div
-              key={i}
-              className={`absolute w-64 bg-white border border-[#E8ECF3] rounded-2xl p-5 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group ${
-                item.side === 'left' ? 'left-0 text-left' : 'right-0 text-right'
-              }`}
-              style={{ top: item.top }}
-            >
+        {/* Desktop Schematic: 3 Left + Central Core + 3 Right (All Left-Aligned Text) */}
+        <div className="hidden md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-6 lg:gap-10 items-center max-w-6xl mx-auto">
+          <div className="space-y-4">
+            {LEFT_CALLOUTS.map((item) => (
               <div
-                className={`absolute top-1/2 w-16 h-px bg-[#0894CC]/30 group-hover:bg-[#0894CC] transition-all ${
-                  item.side === 'left' ? 'left-full ml-2' : 'right-full mr-2'
-                }`}
-              />
-              <h4 className="text-[#202B45] font-bold text-sm mb-1.5 group-hover:text-[#0894CC] transition-colors">
-                {item.title}
-              </h4>
-              <p className="text-[#667085] text-xs leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile View: Vertical Grid */}
-        <div className="md:hidden space-y-8">
-          <div className="flex justify-center">
-            <div className="w-40 h-40 border border-[#E8ECF3] bg-[#F7F9FC] rounded-full flex items-center justify-center relative">
-              <div className="w-32 h-32 border border-[#0894CC]/25 rounded-full flex items-center justify-center animate-[spin_10s_linear_infinite]">
-                <div className="w-full h-full border-t-2 border-[#0894CC] rounded-full" />
-              </div>
-              <div className="absolute font-bold text-[#0894CC] text-sm tracking-tight">
-                XRT CORE
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4">
-            {callouts.map((item, i) => (
-              <div key={i} className="border-l-4 border-[#0894CC] bg-[#F7F9FC] rounded-r-xl pl-5 pr-4 py-4">
-                <h4 className="text-[#202B45] font-bold text-base mb-1">
+                key={item.title}
+                className="relative bg-white border border-[#E8ECF3] rounded-2xl p-5 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group text-left"
+              >
+                <div className="hidden lg:block absolute top-1/2 left-full ml-2 w-8 h-px bg-[#0894CC]/30 group-hover:bg-[#0894CC] transition-colors" />
+                <h3 className="text-[#202B45] font-bold text-sm mb-1.5 group-hover:text-[#0894CC] transition-colors">
                   {item.title}
-                </h4>
-                <p className="text-[#667085] text-sm leading-relaxed">
-                  {item.desc}
-                </p>
+                </h3>
+                <p className="text-[#667085] text-xs leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
+
+          <div className="flex items-center justify-center px-2">
+            <div className="relative w-64 h-64 lg:w-80 lg:h-80 border border-[#E8ECF3] bg-[#F7F9FC] rounded-full flex items-center justify-center shadow-xs shrink-0">
+              <div className="w-48 h-48 lg:w-60 lg:h-60 border border-[#0894CC]/25 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
+                <div className="w-full h-full border-t-2 border-[#0894CC] rounded-full" />
+              </div>
+              <div className="absolute text-center">
+                <span className="font-bold text-[#0894CC] text-lg lg:text-xl tracking-tight block">
+                  XORTICAN
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-widest text-[#667085]">
+                  Full-Stack Core
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {RIGHT_CALLOUTS.map((item) => (
+              <div
+                key={item.title}
+                className="relative bg-white border border-[#E8ECF3] rounded-2xl p-5 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group text-left"
+              >
+                <div className="hidden lg:block absolute top-1/2 right-full mr-2 w-8 h-px bg-[#0894CC]/30 group-hover:bg-[#0894CC] transition-colors" />
+                <h3 className="text-[#202B45] font-bold text-sm mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-[#667085] text-xs leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile View */}
+        <div className="md:hidden space-y-4">
+          {allCallouts.map((item) => (
+            <div
+              key={item.title}
+              className="border-l-4 border-[#0894CC] bg-[#F7F9FC] rounded-r-xl pl-5 pr-4 py-4 text-left"
+            >
+              <h3 className="text-[#202B45] font-bold text-base mb-1">{item.title}</h3>
+              <p className="text-[#667085] text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

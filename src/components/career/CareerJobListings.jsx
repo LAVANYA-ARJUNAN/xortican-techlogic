@@ -35,7 +35,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
   };
 
   return (
-    <section id="open-roles" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+    <section id="open-roles" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">

@@ -1,18 +1,20 @@
 import DesignHero from './DesignHero';
+import DesignPhilosophy from './DesignPhilosophy';
 import DesignCapabilities from './DesignCapabilities';
 import DesignTicker from './DesignTicker';
-import DesignPhilosophy from './DesignPhilosophy';
+import DesignWorkflow from './DesignWorkflow';
 import DesignFinalCTA from './DesignFinalCTA';
 
 const DesignIndex = () => {
   return (
-    <div className="bg-white text-[#667085]">
+    <main className="bg-white text-[#667085]">
       <DesignHero />
+      <DesignPhilosophy />
       <DesignCapabilities />
       <DesignTicker />
-      <DesignPhilosophy />
+      <DesignWorkflow />
       <DesignFinalCTA />
-    </div>
+    </main>
   );
 };
 

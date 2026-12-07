@@ -280,12 +280,15 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
-              <a
-                href="#tech-stack"
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('tech-stack')?.scrollIntoView({ behavior: 'smooth' })
+                }
                 className="px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] text-center"
               >
                 Explore Technologies →
-              </a>
+              </button>
 
               <Link
                 to="/contact"
@@ -309,7 +312,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 2. TECH STACK GRID */}
-      <section id="tech-stack" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+      <section id="tech-stack" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
         <div className="container">
           <div className="mb-14 md:mb-16 text-center">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">

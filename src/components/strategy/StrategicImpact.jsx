@@ -1,29 +1,60 @@
-const StrategicImpact = () => {
-  const metrics = [
-    { label: 'Performance Increase', value: '40%', detail: 'Average Load Time Optimization' },
-    { label: 'Scalability Ready', value: '10x', detail: 'Traffic Capacity Architecture' },
-    { label: 'Delivery Speed', value: '2.5x', detail: 'Faster Time-to-Market Logic' },
-  ];
+const STRATEGY_PROCESS = [
+  {
+    step: '01',
+    title: 'Align Business Goals',
+    detail: 'Clarify commercial priorities, target audiences, and success criteria with leadership.',
+  },
+  {
+    step: '02',
+    title: 'Map User Workflows',
+    detail: 'Document daily user tasks, team roles, and bottlenecks across current processes.',
+  },
+  {
+    step: '03',
+    title: 'Define Scope & Stack',
+    detail: 'Establish MVP priorities, database structure, integrations, and technical choices.',
+  },
+  {
+    step: '04',
+    title: 'Sequence Roadmap',
+    detail: 'Deliver an actionable sprint schedule, UI/UX wireframe plan, and transparent estimate.',
+  },
+];
 
+const StrategicImpact = () => {
   return (
     <section className="bg-[#F7F9FC] py-16 md:py-24 border-b border-[#E8ECF3]">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {metrics.map((metric, index) => (
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Strategy Process</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              From Idea to <span className="text-[#0894CC]">Actionable Plan</span>
+            </h2>
+          </div>
+          <p className="text-[#667085] text-sm md:text-base max-w-md leading-relaxed">
+            Four focused steps turn open-ended business challenges into clear technical blueprints.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {STRATEGY_PROCESS.map((item) => (
             <div
-              key={index}
-              className="bg-white border border-[#E8ECF3] rounded-2xl p-8 text-center md:text-left shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group"
+              key={item.step}
+              className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all flex flex-col justify-between"
             >
-              <p className="text-[#0894CC] text-xs font-bold tracking-wider uppercase mb-4">
-                {metric.label}
-              </p>
-              <h3 className="text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight mb-4 group-hover:text-[#0894CC] transition-colors duration-300">
-                {metric.value}
-              </h3>
-              <div className="h-0.5 w-12 bg-[#E6F5FB] mb-5 mx-auto md:mx-0 group-hover:w-full group-hover:bg-[#0894CC] transition-all duration-500" />
-              <p className="text-[#667085] text-xs font-semibold uppercase tracking-wider">
-                {metric.detail}
-              </p>
+              <div>
+                <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                  {item.step}
+                </span>
+                <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+              </div>
             </div>
           ))}
         </div>

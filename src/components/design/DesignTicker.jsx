@@ -1,41 +1,53 @@
-import { Link } from 'react-router-dom';
-
 const DesignTicker = () => {
   const designWords = [
     'Visual Identity',
     'UI Architecture',
-    'Experience Design',
-    'Motion Graphics',
-    'Brand DNA',
+    'Figma Systems',
+    'Wireframing',
     'Prototyping',
-    'Minimalism',
-    'Digital Art',
-    'Interaction Design',
+    'Responsive Grids',
+    'Accessibility',
     'User Research',
   ];
 
+  const responsiveStandards = [
+    {
+      title: 'Mobile-First Breakpoints',
+      detail: 'Clean layout scaling across 360px mobile, 768px tablet, 1024px laptop, and 1440px desktop viewports.',
+    },
+    {
+      title: 'WCAG-Minded Contrast',
+      detail: 'Legible font scales, high-contrast color pairings, and clear focus states for everyday accessibility.',
+    },
+    {
+      title: 'Interactive Clarity',
+      detail: 'Thoughtful hover states, form validation hints, and empty-state guidance across portals.',
+    },
+  ];
+
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3] overflow-hidden">
-      <div className="container mb-12">
-        <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-          Aesthetic Consistency
-        </p>
+    <section className="bg-[#F7F9FC] py-16 md:py-24 border-b border-[#E8ECF3] overflow-hidden">
+      <div className="container mb-10">
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+          <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+          <span>Responsive &amp; Accessible</span>
+        </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-          Our Design <span className="text-[#0894CC]">Philosophy.</span>
+          Consistent Across <span className="text-[#0894CC]">Every Viewport</span>
         </h2>
       </div>
 
-      {/* Infinite Scrolling Ticker */}
-      <div className="relative flex overflow-hidden bg-[#F7F9FC] py-8 border-y border-[#E8ECF3]">
+      {/* Marquee Disciplines Strip */}
+      <div className="relative flex overflow-hidden bg-white py-6 border-y border-[#E8ECF3] mb-12">
         <div className="animate-marquee whitespace-nowrap flex items-center">
           {[...Array(3)].map((_, i) => (
             <div key={i} className="flex items-center">
-              {designWords.map((word, index) => (
-                <div key={index} className="flex items-center">
-                  <span className="text-3xl md:text-5xl font-bold text-[#202B45]/20 hover:text-[#0894CC] transition-colors duration-300 tracking-tight mx-8">
+              {designWords.map((word) => (
+                <div key={word} className="flex items-center">
+                  <span className="text-2xl md:text-4xl font-bold text-[#202B45]/20 hover:text-[#0894CC] transition-colors duration-300 tracking-tight mx-8">
                     {word}
                   </span>
-                  <div className="w-2.5 h-2.5 bg-[#0894CC] rounded-full mx-3" />
+                  <div className="w-2 h-2 bg-[#F28533] rounded-full mx-2" />
                 </div>
               ))}
             </div>
@@ -43,26 +55,13 @@ const DesignTicker = () => {
         </div>
       </div>
 
-      {/* Section CTA */}
-      <div className="container mt-16 text-center">
-        <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-8">
-          Transform Your <span className="text-[#0894CC]">Visual Voice.</span>
-        </h3>
-
-        <div className="flex justify-center">
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center px-8 py-4 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full shadow-sm transition-all"
-          >
-            Begin Discovery →
-          </Link>
-        </div>
-
-        <div className="mt-12 flex flex-wrap justify-center items-center gap-6 text-xs font-semibold text-[#667085]">
-          <span>Grid Standard: 12 Col</span>
-          <span className="w-1.5 h-1.5 bg-[#0894CC] rounded-full" />
-          <span>Aesthetic Lock: Verified</span>
-        </div>
+      <div className="container grid grid-cols-1 md:grid-cols-3 gap-6">
+        {responsiveStandards.map((item) => (
+          <div key={item.title} className="bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-xs">
+            <h3 className="text-lg font-bold text-[#202B45] mb-2">{item.title}</h3>
+            <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
       </div>
 
       <style>{`

@@ -1,79 +1,100 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+
 const StrategicPillars = () => {
   return (
-    <section className="bg-[#F7F9FC] py-14 md:py-24 border-y border-[#E8ECF3]">
+    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3]">
       <div className="container">
-        {/* Header with Technical Metadata */}
-        <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-12 border-b border-[#E8ECF3] pb-6">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12 border-b border-[#E8ECF3] pb-6">
           <div>
-            <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-2">
-              xortican.tech
-            </p>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Transformation &amp; Advisory</span>
+            </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight">
-              Strategic <span className="text-[#0894CC]">Architecture</span>
+              Digital &amp; Business <span className="text-[#0894CC]">Transformation</span>
             </h2>
           </div>
-          <div className="hidden md:block text-right">
-            <p className="text-[#667085] text-xs font-medium uppercase tracking-wider">
-              Coordination: International
-            </p>
-            <p className="text-[#0894CC] text-xs font-semibold uppercase tracking-wider">
-              Status: Optimal
-            </p>
-          </div>
+          <p className="text-[#667085] text-sm max-w-md leading-relaxed">
+            Practical consulting for businesses moving from manual spreadsheets or outdated portals to modern, unified digital systems.
+          </p>
         </div>
 
-        {/* Bento Grid Layout */}
+        {/* Asymmetric Editorial Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {/* Box 1: The Vision (Large) */}
-          <div className="md:col-span-8 relative group overflow-hidden border border-[#E8ECF3] bg-white rounded-2xl p-8 md:p-10 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all">
-            <div className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold mb-4">
-              01 · Core Strategy
-            </div>
-            <h4 className="text-2xl font-bold text-[#202B45] mb-4">
-              Scalable Foundations
-            </h4>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-xl">
-              We build strategies that don't just solve today's problems but anticipate tomorrow's growth, using the MERN stack philosophy of modularity and performance.
-            </p>
-            {/* Background Decorative Element */}
-            <div className="absolute -bottom-6 -right-4 text-7xl md:text-8xl font-bold text-[#F7F9FC] select-none pointer-events-none">
-              XORTICAN
-            </div>
-          </div>
-
-          {/* Box 2: Efficiency (Blue Accent Card) */}
-          <div className="md:col-span-4 rounded-2xl bg-[#0894CC] p-8 flex flex-col justify-between text-white shadow-sm hover:bg-[#0679A8] transition-colors">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#E6F5FB]">
-              02 · Performance
-            </div>
-            <div className="mt-8">
-              <h5 className="text-2xl font-bold mb-2">99.9% Logic Accuracy</h5>
-              <p className="text-[#E6F5FB] text-xs uppercase tracking-wider">
-                Optimized Execution Paths
-              </p>
-            </div>
-          </div>
-
-          {/* Box 3: Analysis (Square) */}
-          <div className="md:col-span-4 border border-[#E8ECF3] bg-white rounded-2xl p-8 shadow-xs hover:border-[#F28533]/50 hover:shadow-md transition-all">
-            <div className="w-10 h-1 bg-[#F28533] rounded-full mb-6" />
-            <h4 className="text-xl font-bold text-[#202B45] mb-3">Deep Audit</h4>
-            <p className="text-[#667085] text-sm leading-relaxed">
-              Comprehensive analysis of digital touchpoints to ensure seamless user flow and backend stability.
-            </p>
-          </div>
-
-          {/* Box 4: Global Connectivity (Horizontal) */}
-          <div className="md:col-span-8 border border-[#E8ECF3] bg-white rounded-2xl p-8 shadow-xs flex items-center justify-between gap-6 group hover:border-[#0894CC]/50 hover:shadow-md transition-all">
+          {/* Block 1: Digital Product Strategy */}
+          <Link
+            to="/services/digital-product-strategy"
+            className="md:col-span-8 group border border-[#E8ECF3] bg-[#F7F9FC] rounded-2xl p-8 md:p-10 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all flex flex-col justify-between"
+          >
             <div>
-              <h4 className="text-xl font-bold text-[#202B45] mb-2">Global Network</h4>
-              <p className="text-[#667085] text-sm leading-relaxed">
-                Integrated logistics and trade corridor visualization for connected operations worldwide.
+              <div className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold mb-4">
+                01 · Product Roadmapping
+              </div>
+              <h3 className="text-2xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                Digital Product Strategy
+              </h3>
+              <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-xl mb-6">
+                Translate commercial goals into clear release milestones—defining core user personas, prioritizing MVP workflows, and sequencing future enhancements without scope creep.
               </p>
             </div>
-            <div className="h-12 w-12 shrink-0 rounded-full bg-[#E6F5FB] border border-[#0894CC]/20 flex items-center justify-center group-hover:bg-[#0894CC] transition-colors">
-              <div className="w-2.5 h-2.5 bg-[#0894CC] group-hover:bg-white rounded-full animate-pulse transition-colors" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+              <span>Explore Digital Product Strategy</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </span>
+          </Link>
+
+          {/* Block 2: Technology Strategy */}
+          <Link
+            to="/services/technology-strategy"
+            className="md:col-span-4 group rounded-2xl bg-[#0894CC] p-8 flex flex-col justify-between text-white shadow-sm hover:bg-[#0679A8] transition-colors"
+          >
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#E6F5FB] mb-4">
+                02 · Technical Advisory
+              </div>
+              <h3 className="text-2xl font-bold mb-3">Technology Strategy</h3>
+              <p className="text-[#E6F5FB] text-sm leading-relaxed mb-6">
+                Stack audits, build-vs-buy evaluations, and phased modernization paths tailored to long-term maintainability.
+              </p>
             </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+              <span>View Tech Strategy</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </span>
+          </Link>
+
+          {/* Block 3: Legacy Workflow Modernization */}
+          <div className="md:col-span-5 border border-[#E8ECF3] bg-[#F7F9FC] rounded-2xl p-8">
+            <div className="w-10 h-1 bg-[#F28533] rounded-full mb-5" />
+            <h3 className="text-xl font-bold text-[#202B45] mb-3">
+              Process &amp; Portal Modernization
+            </h3>
+            <p className="text-[#667085] text-sm leading-relaxed">
+              Map fragmented spreadsheets, paper registers, or disconnected forms into structured CRM, ERP, healthcare, or institutional workflows.
+            </p>
+          </div>
+
+          {/* Block 4: Integration Planning */}
+          <div className="md:col-span-7 border border-[#E8ECF3] bg-[#F7F9FC] rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0894CC] block mb-2">
+                04 · System Readiness
+              </span>
+              <h3 className="text-xl font-bold text-[#202B45] mb-2">
+                Connected API &amp; Cloud Planning
+              </h3>
+              <p className="text-[#667085] text-sm leading-relaxed">
+                Plan payment gateways, automated notifications, role-based access, and analytics readiness before development starts.
+              </p>
+            </div>
+            <Link
+              to="/solutions"
+              className="px-5 py-2.5 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC] hover:text-[#0894CC] shrink-0 transition-colors"
+            >
+              View Solutions →
+            </Link>
           </div>
         </div>
       </div>

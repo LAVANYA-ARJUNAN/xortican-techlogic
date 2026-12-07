@@ -1,66 +1,111 @@
-const DesignCapabilities = () => {
-  const steps = [
-    {
-      label: 'Phase 01',
-      title: 'Archetype',
-      desc: 'Wireframing the user flow and information architecture.',
-    },
-    {
-      label: 'Phase 02',
-      title: 'Visual DNA',
-      desc: 'Establishing typography, color semantics, and brand voices.',
-    },
-    {
-      label: 'Phase 03',
-      title: 'High Fidelity',
-      desc: 'Developing pixel-perfect interfaces with interactive logic.',
-    },
-  ];
+import { Link } from 'react-router-dom';
+import { ArrowRight, LayoutGrid, Palette, Sparkles, Users } from 'lucide-react';
+import ResponsiveImg from '../../assets/course/Responsive.jpg';
 
+const DESIGN_SERVICES = [
+  {
+    title: 'UI/UX Design',
+    tag: 'Interfaces & Flows',
+    desc: 'Modern, user-friendly website and application screens designed with clear visual hierarchy.',
+    to: '/services/uiux-design',
+    icon: Palette,
+  },
+  {
+    title: 'Wireframing & Prototyping',
+    tag: 'Early Validation',
+    desc: 'Structured wireframes and clickable Figma prototypes to test user navigation before coding.',
+    to: '/services/rapid-prototyping',
+    icon: LayoutGrid,
+  },
+  {
+    title: 'Product & Brand Systems',
+    tag: 'Visual Consistency',
+    desc: 'Reusable component libraries, color tokens, and typography kits for SaaS portals and brands.',
+    to: '/services/product-design',
+    icon: Sparkles,
+  },
+  {
+    title: 'User Research & UX Audits',
+    tag: 'Evidence-Led',
+    desc: 'Heuristic usability reviews and task walkthroughs that identify and fix navigation friction.',
+    to: '/services/user-research',
+    icon: Users,
+  },
+];
+
+const DesignCapabilities = () => {
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 border-y border-[#E8ECF3] relative overflow-hidden">
+    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden">
       <div className="container relative z-10">
-        <div className="mb-14 text-center">
-          <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-            Execution Path
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Design Capabilities</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              Visual Craft Across{' '}
+              <span className="text-[#0894CC]">Every Screen</span>
+            </h2>
+          </div>
+
+          <p className="text-[#667085] text-base max-w-md leading-relaxed">
+            From early user research and Figma wireframes to full design systems and responsive visual polish.
           </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-            From Draft To <span className="text-[#0894CC]">Reality.</span>
-          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {/* Connecting Line (Desktop) */}
-          <div className="hidden md:block absolute top-1/2 left-0 w-full h-px bg-[#E8ECF3] -z-10" />
-
-          {steps.map((step, i) => (
-            <div
-              key={i}
-              className="group relative bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300"
-            >
-              <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold tracking-wider uppercase mb-6">
-                {step.label}
-              </span>
-
-              {/* Clean Geometric Icon */}
-              <div className="w-12 h-12 mb-6 relative">
-                <div className="absolute inset-0 border-2 border-[#0894CC]/25 rounded-xl rotate-45 group-hover:rotate-90 transition-transform duration-500" />
-                <div className="absolute inset-2 border-2 border-[#0894CC] rounded-lg -rotate-45 group-hover:rotate-0 transition-transform duration-500" />
-              </div>
-
-              <h5 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
-                {step.title}
-              </h5>
-              <p className="text-[#667085] text-sm leading-relaxed">
-                {step.desc}
-              </p>
-
-              {/* Number Background */}
-              <div className="absolute bottom-4 right-6 text-5xl font-bold text-[#F7F9FC] pointer-events-none group-hover:text-[#E6F5FB] transition-colors">
-                0{i + 1}
+        {/* Left Visual Showcase + Right 2x2 Design Offerings */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl bg-[#F7F9FC] border border-[#E8ECF3] p-3 sm:p-4 shadow-xs">
+              <img
+                src={ResponsiveImg}
+                alt="Responsive UI across desktop, tablet, and mobile devices"
+                className="w-full aspect-[4/3] rounded-2xl object-cover mb-4"
+              />
+              <div className="px-2 pb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0894CC] mb-1">
+                  Responsive &amp; Accessible
+                </p>
+                <p className="text-sm text-[#667085] leading-relaxed">
+                  Every design system accounts for 360px mobile views, readable text contrast, and keyboard-friendly controls.
+                </p>
               </div>
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+            {DESIGN_SERVICES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.title}
+                  to={item.to}
+                  className="group bg-[#F7F9FC] border border-[#E8ECF3] border-t-4 border-t-[#0894CC] rounded-2xl p-7 hover:bg-white hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#667085] text-[10px] font-bold uppercase tracking-wider">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#667085] leading-relaxed mb-5">{item.desc}</p>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+                    <span>Explore Service</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

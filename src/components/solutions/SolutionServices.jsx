@@ -25,7 +25,7 @@ const services = [
 
 const SolutionServices = () => {
   return (
-    <section id="solution-services" className="py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section id="solution-services" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-10 items-end mb-16">
           <div>

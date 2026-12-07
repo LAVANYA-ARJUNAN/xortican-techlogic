@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
+import ServicesMegaMenu from './ServicesMegaMenu';
 
 const Navbar = () => {
   const location = useLocation();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('Strategy');
+  const [activeTab, setActiveTab] = useState('Core Services');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState(null);
 
@@ -18,12 +19,13 @@ const Navbar = () => {
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
-  const isServicesActive =
-    isMegaMenuOpen ||
+  const isServicesRouteActive =
     location.pathname === '/services' ||
     location.pathname.startsWith('/services/') ||
     location.pathname.startsWith('/methods') ||
     ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname);
+
+  const isServicesActive = isMegaMenuOpen || isServicesRouteActive;
 
   const getNavLinkStyle = (path) => {
     const active = isLinkActive(path);
@@ -64,6 +66,28 @@ const Navbar = () => {
       .replace(/[^\w-]+/g, '')
       .replace(/--+/g, '-');
 
+  const domainRouteMap = {
+    'Core Services': '/services',
+    Strategy: '/strategy',
+    Engineering: '/engineering',
+    Design: '/design',
+    'AI & Data': '/ai-and-data',
+  };
+
+  const isDomainRouteActive = (category) => {
+    if (location.pathname === domainRouteMap[category]) return true;
+    return (servicesDatas[category] || []).some(
+      (item) => location.pathname === `/services/${slugify(item)}`
+    );
+  };
+
+  const getActiveServiceDomain = () => {
+    if (location.pathname === '/services') return 'Core Services';
+    return (
+      Object.keys(servicesDatas).find((category) => isDomainRouteActive(category)) || 'Core Services'
+    );
+  };
+
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     setExpandedCategory(null);
@@ -86,7 +110,12 @@ const Navbar = () => {
         <div className="container h-full flex items-center justify-between relative">
         {/* 1. Logo (Left) */}
         <div className="flex items-center z-60 shrink-0">
-          <Link to="/" aria-label="Xortican Technologies Home" className="flex items-center">
+          <Link
+            to="/"
+            onClick={closeMobileMenu}
+            aria-label="Xortican Technologies Home"
+            className="flex items-center"
+          >
             <BrandLogo size="sm" />
           </Link>
         </div>
@@ -111,7 +140,7 @@ const Navbar = () => {
           <li
             className="static h-full flex items-center"
             onMouseEnter={() => {
-              setActiveTab('Core Services');
+              setActiveTab(getActiveServiceDomain());
               setIsMegaMenuOpen(true);
             }}
             onMouseLeave={() => setIsMegaMenuOpen(false)}
@@ -140,89 +169,11 @@ const Navbar = () => {
 
             {/* Mega Menu Content */}
             {isMegaMenuOpen && (
-              <div className="absolute top-full left-0 w-full bg-white border border-[#E8ECF3] rounded-b-2xl shadow-[0_20px_50px_rgba(32,43,69,0.10)] flex min-h-96 overflow-hidden">
-                {/* Left Side: Categories */}
-                <div className="w-1/3 border-r border-[#E8ECF3] py-8 px-10 bg-[#F7F9FC]">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#667085] mb-6">
-                    Service Domains
-                  </p>
-                  <ul className="space-y-3">
-                    {Object.keys(servicesDatas).map((category) => (
-                      <li
-                        key={category}
-                        onMouseEnter={() => setActiveTab(category)}
-                        className={`text-base font-semibold flex justify-between items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
-                          activeTab === category
-                            ? 'bg-[#E6F5FB] text-[#0894CC]'
-                            : 'text-[#202B45] hover:bg-white hover:text-[#0894CC]'
-                        }`}
-                      >
-                        <Link
-                          to={category === 'Core Services' ? '/services' : `/${slugify(category)}`}
-                          onClick={() => setIsMegaMenuOpen(false)}
-                          className="grow"
-                        >
-                          {category}
-                        </Link>
-                        {activeTab === category && <ArrowRight className="w-4 h-4 text-[#0894CC]" />}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Right Side: Capabilities & Methods */}
-                <div className="w-2/3 py-10 px-14 grid grid-cols-2 gap-12 bg-white">
-                  <div>
-                    <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-6">
-                      {activeTab === 'Core Services' ? 'Web & Digital Services' : 'Capabilities'}
-                    </h4>
-                    <ul className="space-y-4">
-                      {(servicesDatas[activeTab] || servicesDatas['Core Services']).map((item) => (
-                        <li key={item}>
-                          <Link
-                            to={`/services/${slugify(item)}`}
-                            onClick={() => setIsMegaMenuOpen(false)}
-                            className="text-[#202B45] hover:text-[#0894CC] text-base font-medium inline-flex items-center gap-2 transition-colors"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#F28533]/50"></span>
-                            <span>{item}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-6">
-                      Explore &amp; Methods
-                    </h4>
-                    <ul className="space-y-4">
-                      <li>
-                        <Link
-                          to="/services"
-                          onClick={() => setIsMegaMenuOpen(false)}
-                          className="text-[#0894CC] hover:text-[#0679A8] text-base font-semibold inline-flex items-center gap-2 transition-colors"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0894CC]"></span>
-                          <span>All 6 Core Services →</span>
-                        </Link>
-                      </li>
-                      {['Design Thinking', 'Lean Product Development', 'Agile Delivery'].map((method) => (
-                        <li key={method}>
-                          <Link
-                            to={`/methods/${slugify(method)}`}
-                            onClick={() => setIsMegaMenuOpen(false)}
-                            className="text-[#667085] hover:text-[#F28533] text-base font-medium inline-flex items-center gap-2 transition-colors"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#F28533]/75"></span>
-                            <span>{method}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              <ServicesMegaMenu
+                activeTab={activeTab}
+                setActiveTab={setActiveTab}
+                onClose={() => setIsMegaMenuOpen(false)}
+              />
             )}
           </li>
 
@@ -320,7 +271,8 @@ const Navbar = () => {
                 { label: 'Blog', path: '/blog' },
                 { label: 'Contact Us', path: '/contact' },
               ].map((item) => {
-                const active = isLinkActive(item.path);
+                const active =
+                  item.path === '/services' ? isServicesRouteActive : isLinkActive(item.path);
                 return (
                   <li key={item.path}>
                     <Link
@@ -341,18 +293,25 @@ const Navbar = () => {
                 Our Services
               </li>
 
-              {Object.keys(servicesDatas).map((category) => (
-                <li key={category} className="border-b border-[#E8ECF3] pb-3">
-                  <div className="w-full flex justify-between items-center py-1.5">
-                    <Link
-                      to={category === 'Core Services' ? '/services' : `/${slugify(category)}`}
-                      onClick={closeMobileMenu}
-                      className={`text-lg font-semibold transition-colors ${
-                        expandedCategory === category ? 'text-[#0894CC]' : 'text-[#202B45]'
-                      }`}
-                    >
-                      {category}
-                    </Link>
+              {Object.keys(servicesDatas).map((category) => {
+                const domainActive = isDomainRouteActive(category);
+                return (
+                  <li key={category} className="border-b border-[#E8ECF3] pb-3">
+                    <div className="w-full flex justify-between items-center py-1.5">
+                      <Link
+                        to={domainRouteMap[category]}
+                        onClick={closeMobileMenu}
+                        className={`text-lg font-semibold transition-colors inline-flex items-center gap-2 ${
+                          domainActive || expandedCategory === category
+                            ? 'text-[#0894CC]'
+                            : 'text-[#202B45]'
+                        }`}
+                      >
+                        <span>{category}</span>
+                        {domainActive && (
+                          <span className="w-2 h-2 rounded-full bg-[#F28533]" aria-hidden="true" />
+                        )}
+                      </Link>
                     <button
                       type="button"
                       onClick={() => toggleCategory(category)}
@@ -373,21 +332,36 @@ const Navbar = () => {
                     }`}
                   >
                     <ul className="pl-4 space-y-2.5 border-l-2 border-[#E6F5FB]">
-                      {servicesDatas[category].map((item) => (
-                        <li key={item}>
-                          <Link
-                            to={`/services/${slugify(item)}`}
-                            onClick={closeMobileMenu}
-                            className="text-[#667085] text-sm hover:text-[#0894CC] transition-colors block py-1"
-                          >
-                            {item}
-                          </Link>
-                        </li>
-                      ))}
+                      {servicesDatas[category].map((item) => {
+                        const subPath = `/services/${slugify(item)}`;
+                        const isSubActive = location.pathname === subPath;
+                        return (
+                          <li key={item}>
+                            <Link
+                              to={subPath}
+                              onClick={closeMobileMenu}
+                              className={`text-sm transition-colors flex items-center justify-between py-1.5 px-2.5 rounded-lg ${
+                                isSubActive
+                                  ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
+                                  : 'text-[#667085] hover:text-[#0894CC]'
+                              }`}
+                            >
+                              <span>{item}</span>
+                              {isSubActive && (
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-[#F28533]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
 
               <Link

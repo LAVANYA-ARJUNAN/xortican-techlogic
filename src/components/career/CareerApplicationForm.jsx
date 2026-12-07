@@ -97,7 +97,7 @@ ${formData.notes || 'None provided'}`
   const labelClass = 'text-xs font-semibold text-[#202B45]';
 
   return (
-    <section id="apply-form" className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section id="apply-form" className="scroll-mt-20 relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
       <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           

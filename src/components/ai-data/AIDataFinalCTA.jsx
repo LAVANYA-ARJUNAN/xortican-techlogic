@@ -4,18 +4,19 @@ const AIDataFinalCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
       <div className="container relative z-10 text-center">
-        <div className="border border-[#E8ECF3] bg-white rounded-3xl p-8 md:p-16 shadow-sm relative">
+        <div className="border border-[#E8ECF3] bg-[#F7F9FC] rounded-3xl p-8 md:p-16 shadow-sm relative">
           <div className="mb-8">
-            <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-              Final Inquiry · Ready
-            </p>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>AI &amp; Data Consultation</span>
+            </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-5">
               Ready To <span className="text-[#0894CC]">Automate?</span>
             </h2>
             <p className="max-w-lg mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
-              Transition from static data to dynamic intelligence. Let’s engineer your autonomous future.
+              Turn scattered operational data into practical dashboards and intelligent workflows built for your business.
             </p>
           </div>
 
@@ -25,34 +26,34 @@ const AIDataFinalCTA = () => {
               onClick={() => navigate('/contact')}
               className="w-full sm:w-auto px-8 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full shadow-sm transition-all cursor-pointer"
             >
-              Deploy Intelligence Model →
+              Discuss an AI Project →
             </button>
 
             <button
               type="button"
-              onClick={() => navigate('/contact')}
+              onClick={() => navigate('/services')}
               className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#E6F5FB] border border-[#E8ECF3] text-[#202B45] font-semibold text-sm rounded-full transition-all cursor-pointer"
             >
-              Request Architecture Audit
+              Explore All Services
             </button>
           </div>
 
           <div className="mt-12 pt-8 border-t border-[#E8ECF3] grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
             <div>
-              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Node Location</p>
-              <p className="text-[#202B45] text-xs font-bold">Coimbatore HQ</p>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Engineering Hub</p>
+              <p className="text-[#202B45] text-xs font-bold">Gandhipuram, Coimbatore</p>
             </div>
             <div>
-              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Uptime</p>
-              <p className="text-[#0894CC] text-xs font-bold">99.99%</p>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Backend Core</p>
+              <p className="text-[#0894CC] text-xs font-bold">Python &amp; FastAPI</p>
             </div>
             <div>
-              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Encryption</p>
-              <p className="text-[#202B45] text-xs font-bold">AES 256</p>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Data Privacy</p>
+              <p className="text-[#202B45] text-xs font-bold">Scoped &amp; Access-Controlled</p>
             </div>
             <div>
-              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Version</p>
-              <p className="text-[#0894CC] text-xs font-bold">v3.0.4 Stable</p>
+              <p className="text-[#667085] text-[10px] font-semibold uppercase tracking-wider">Support</p>
+              <p className="text-[#0894CC] text-xs font-bold">Direct Team Handover</p>
             </div>
           </div>
         </div>

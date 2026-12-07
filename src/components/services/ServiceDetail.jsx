@@ -1,11 +1,75 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { subServicesContent } from '../../data/servicesData';
+import { SERVICE_PAGE_META } from '../../data/servicePageMeta';
 import ServicesHeroImg from '../../assets/strategy/services-hero.jpg';
+import MainHeroImg from '../../assets/strategy/main-hero.jpg';
+import SolutionsHeroImg from '../../assets/strategy/solutions-hero.jpg';
+import DesignHeroImg from '../../assets/strategy/design-hero.jpg';
+import AiDataHeroImg from '../../assets/strategy/ai-data-hero.jpg';
+import FrontendImg from '../../assets/course/Frontend.jpg';
+import UiuxImg from '../../assets/course/UIUX.jpg';
+import AppDevImg from '../../assets/course/App Development.jpg';
+import CloudComputingImg from '../../assets/course/Cloud Computing .jpg';
+import CloudImg from '../../assets/course/Cloud.jpg';
+import ResponsiveImg from '../../assets/course/Responsive.jpg';
+import AiMlImg from '../../assets/course/AI&ML.jpg';
+import WebAppDevImg from '../../assets/technologies/web-app-dev.jpg';
+import EnterpriseSoftwareImg from '../../assets/technologies/enterprise-software.jpg';
+import CloudAppsImg from '../../assets/technologies/cloud-apps.jpg';
+import ApiBackendImg from '../../assets/technologies/api-backend.jpg';
+import DataDrivenImg from '../../assets/technologies/data-driven.jpg';
+import AiPoweredImg from '../../assets/technologies/ai-powered.jpg';
+
+const HERO_IMAGE_MAP = {
+  servicesHero: ServicesHeroImg,
+  mainHero: MainHeroImg,
+  solutionsHero: SolutionsHeroImg,
+  designHero: DesignHeroImg,
+  aiDataHero: AiDataHeroImg,
+  frontend: FrontendImg,
+  uiux: UiuxImg,
+  appDev: AppDevImg,
+  cloudComputing: CloudComputingImg,
+  cloud: CloudImg,
+  responsive: ResponsiveImg,
+  aiMl: AiMlImg,
+  webAppDev: WebAppDevImg,
+  enterpriseSoftware: EnterpriseSoftwareImg,
+  cloudApps: CloudAppsImg,
+  apiBackend: ApiBackendImg,
+  dataDriven: DataDrivenImg,
+  aiPowered: AiPoweredImg,
+};
+
+const DEFAULT_WORKFLOW = [
+  {
+    step: '01',
+    title: 'Scope & Discovery',
+    detail: 'Clarify functional goals, user roles, and technical priorities before sprint planning.',
+  },
+  {
+    step: '02',
+    title: 'Design & Architecture',
+    detail: 'Define clean UI flows, component structure, and database or API schemas.',
+  },
+  {
+    step: '03',
+    title: 'Build & QA Testing',
+    detail: 'Develop modular code and verify responsiveness across desktop, tablet, and mobile.',
+  },
+  {
+    step: '04',
+    title: 'Launch & Handover',
+    detail: 'Deploy smoothly to production with documentation and ongoing technical support.',
+  },
+];
 
 const ServiceDetail = () => {
   const { serviceSlug } = useParams();
   const navigate = useNavigate();
   const content = subServicesContent[serviceSlug];
+  const meta = SERVICE_PAGE_META[serviceSlug] || {};
 
   if (!content) {
     return (
@@ -17,49 +81,84 @@ const ServiceDetail = () => {
           <h1 className="text-3xl font-bold text-[#202B45]">Service Not Found</h1>
           <button
             type="button"
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/services')}
             className="px-7 py-3 bg-[#0894CC] text-white rounded-full text-sm font-semibold hover:bg-[#0679A8] transition-colors cursor-pointer"
           >
-            Back to Home
+            Back to Services
           </button>
         </div>
       </div>
     );
   }
 
+  const heroImage = HERO_IMAGE_MAP[meta.imageKey] || ServicesHeroImg;
+  const highlights = meta.highlights || [];
+  const idealFor = meta.idealFor || [];
+  const deliverables = meta.deliverables || [];
+  const workflowSteps = meta.workflow || DEFAULT_WORKFLOW;
+  const relatedServices = (meta.related || [])
+    .map((slug) => ({ slug, item: subServicesContent[slug] }))
+    .filter((entry) => entry.item);
+
   return (
-    <div className="bg-white min-h-screen text-[#667085]">
-      {/* 1. HERO SECTION */}
+    <main className="bg-white min-h-screen text-[#667085]">
+      {/* 1. SERVICE HERO */}
       <section className="relative bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 border-b border-[#E8ECF3] overflow-hidden">
-        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] font-bold uppercase tracking-widest text-xs mb-6">
-              {content.subtitle}
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] font-bold uppercase tracking-widest text-xs mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>{content.subtitle}</span>
             </span>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.14] tracking-tight mb-5">
               {content.title.split(' ')[0]}{' '}
               <span className="text-[#0894CC]">{content.title.split(' ').slice(1).join(' ')}</span>
             </h1>
 
-            <p className="text-[#667085] max-w-xl leading-relaxed text-base md:text-lg mb-8">
+            <p className="text-[#667085] max-w-xl leading-relaxed text-base md:text-lg mb-6">
               {content.description}
             </p>
 
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] cursor-pointer"
-            >
-              Start a Project →
-            </button>
+            {highlights.length > 0 && (
+              <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-7">
+                {highlights.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-medium text-[#202B45]"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0894CC] shrink-0" />
+                    <span>{tag}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center lg:justify-start">
+              <button
+                type="button"
+                onClick={() => navigate('/contact')}
+                className="px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] cursor-pointer"
+              >
+                Request Consultation →
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('service-overview')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer"
+              >
+                See What&apos;s Included ↓
+              </button>
+            </div>
           </div>
 
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.16)] p-3 sm:p-4 overflow-hidden">
               <img
-                src={ServicesHeroImg}
-                alt={content.title}
+                src={heroImage}
+                alt={`${content.title} at Xortican Technologies`}
                 className="w-full aspect-[16/10] rounded-2xl object-cover"
               />
             </div>
@@ -67,63 +166,109 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      {/* 2. BENTO-STYLE CONTENT SECTION */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
-        <div className="container grid lg:grid-cols-12 gap-12 items-start">
-          {/* Left Side: Overview */}
-          <div className="lg:col-span-5">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] mb-6 leading-tight">
-              Crafting Digital <span className="text-[#0894CC]">Excellence.</span>
-            </h2>
-            <p className="text-[#667085] leading-relaxed mb-8 text-base">
-              {content.details}
-            </p>
-            <div className="p-6 border border-[#E8ECF3] bg-white rounded-2xl shadow-xs">
-              <p className="text-xs text-[#667085] font-bold uppercase tracking-widest mb-2">
-                Primary Stack
-              </p>
-              <p className="text-lg font-bold text-[#0894CC]">{content.primaryStack}</p>
+      {/* 2. WHAT XORTICAN DELIVERS & KEY CAPABILITIES */}
+      <section id="service-overview" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Side: Detailed Service Explanation */}
+            <div className="lg:col-span-5 space-y-5">
+              <div>
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+                  <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                  <span>What We Deliver</span>
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] leading-tight">
+                  {meta.overviewTitle || 'Solutions Built for'}{' '}
+                  <span className="text-[#0894CC]">{meta.overviewAccent || content.title}</span>
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-[#667085] leading-relaxed text-sm sm:text-base">
+                <p>{content.details}</p>
+                {meta.businessValue && <p>{meta.businessValue}</p>}
+              </div>
+            </div>
+
+            {/* Right Side: 4 Core Service Modules */}
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6 items-stretch">
+              {content.features?.map((feature, index) => (
+                <div
+                  key={feature.name}
+                  className="group h-full p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-5">
+                      0{index + 1}
+                    </span>
+                    <h3 className="text-lg font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                      {feature.name}
+                    </h3>
+                    <p className="text-[#667085] text-sm leading-relaxed">{feature.desc}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right Side: Capabilities Grid */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
-            {content.features?.map((feature, index) => (
-              <div
-                key={index}
-                className="group p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-5">
-                    0{index + 1}
-                  </span>
-                  <h5 className="text-lg font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
-                    {feature.name}
-                  </h5>
-                  <p className="text-[#667085] text-sm leading-relaxed">
-                    {feature.desc}
-                  </p>
-                </div>
+          {/* Aligned Summary Row: Primary Stack (5 cols) + Ideal For (7 cols) */}
+          <div className="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div
+              className={`${
+                idealFor.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
+              } p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-start`}
+            >
+              <p className="text-xs text-[#667085] font-bold uppercase tracking-widest mb-4">
+                Primary Stack &amp; Tooling
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {(content.primaryStack || '')
+                  .split(/\s*•\s*/)
+                  .filter(Boolean)
+                  .map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-3.5 py-1.5 rounded-full bg-[#E6F5FB] border border-[#0894CC]/20 text-xs sm:text-sm font-semibold text-[#0894CC]"
+                    >
+                      {tool}
+                    </span>
+                  ))}
               </div>
-            ))}
+            </div>
+
+            {idealFor.length > 0 && (
+              <div className="lg:col-span-7 p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-start">
+                <p className="text-xs text-[#F28533] font-bold uppercase tracking-widest mb-4">
+                  Ideal For
+                </p>
+                <ul className="space-y-3">
+                  {idealFor.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm text-[#202B45] leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 3. CORE PHILOSOPHY & PILLARS */}
+      {/* 3. WHY CHOOSE XORTICAN & STRATEGIC PILLARS */}
       <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
         <div className="container">
           <div className="flex flex-col md:flex-row justify-between md:items-end mb-14 gap-6">
             <div className="max-w-2xl">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                {content.philosophy?.tag || 'Core Philosophy'}
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>{content.philosophy?.tag || 'Core Philosophy'}</span>
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
                 {content.philosophy?.title}{' '}
                 <span className="text-[#0894CC]">{content.philosophy?.titleStroke}</span>
               </h2>
             </div>
-            <p className="text-[#667085] max-w-xs text-sm border-l-2 border-[#E8ECF3] pl-6 leading-relaxed">
+            <p className="text-[#667085] max-w-md text-sm md:text-base border-l-2 border-[#E8ECF3] pl-6 leading-relaxed">
               {content.philosophy?.sidebar}
             </p>
           </div>
@@ -131,47 +276,139 @@ const ServiceDetail = () => {
           <div className="grid md:grid-cols-3 gap-6">
             {content.pillars?.map((pillar, index) => (
               <div
-                key={index}
+                key={pillar.title}
                 className="group p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300"
               >
-                <span className="inline-block px-3.5 py-1 bg-[#FFF3E8] text-xs text-[#F28533] font-semibold uppercase mb-5 rounded-full">
-                  {pillar.tag}
-                </span>
-                <h4 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                <div className="flex items-center justify-between mb-5">
+                  <span className="inline-block px-3.5 py-1 bg-[#FFF3E8] text-xs text-[#F28533] font-semibold uppercase rounded-full">
+                    {pillar.tag}
+                  </span>
+                  <span className="text-xs font-bold text-[#0894CC]">0{index + 1}</span>
+                </div>
+                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
                   {pillar.title}
-                </h4>
-                <p className="text-[#667085] text-sm leading-relaxed">
-                  {pillar.desc}
-                </p>
+                </h3>
+                <p className="text-[#667085] text-sm leading-relaxed">{pillar.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. CTA SECTION */}
-      <section className="py-16 bg-[#F7F9FC]">
+      {/* 4. DELIVERY PROCESS, DELIVERABLES & RELATED SERVICES */}
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
         <div className="container">
-          <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left shadow-sm">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] tracking-tight">
-                Ready to <span className="text-[#0894CC]">Build?</span>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>How We Work</span>
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+                How Xortican Delivers{' '}
+                <span className="text-[#0894CC]">{content.title}</span>
               </h2>
-              <p className="text-[#667085] text-sm md:text-base mt-2">
-                Let&apos;s discuss how our {content.title.toLowerCase()} team can accelerate your roadmap.
+            </div>
+            <p className="text-[#667085] text-sm md:text-base max-w-md leading-relaxed">
+              {meta.workflowSummary ||
+                'Every project moves through clear milestones—keeping scope, timelines, and quality transparent for your team.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            {workflowSteps.map((item) => (
+              <div
+                key={item.step}
+                className="group p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                    {item.step}
+                  </span>
+                  <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {deliverables.length > 0 && (
+            <div className="p-6 sm:p-8 bg-white border border-[#E8ECF3] rounded-2xl mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-4">
+                Key Project Deliverables You Receive
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {deliverables.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 text-sm font-medium text-[#202B45]">
+                    <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {relatedServices.length > 0 && (
+            <div className="pt-8 border-t border-[#E8ECF3] flex flex-wrap items-center justify-between gap-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#202B45]">
+                Explore Related Xortican Services:
+              </span>
+              <div className="flex flex-wrap gap-2.5">
+                {relatedServices.map(({ slug, item }) => (
+                  <Link
+                    key={slug}
+                    to={`/services/${slug}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                  >
+                    <span>{item.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 5. CLIENT CONSULTATION CTA */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container">
+          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left shadow-sm">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>Start With Xortican Techlogic</span>
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] tracking-tight">
+                Ready to Discuss Your{' '}
+                <span className="text-[#0894CC]">{content.title}</span> Project?
+              </h2>
+              <p className="text-[#667085] text-sm md:text-base mt-3 leading-relaxed">
+                {meta.ctaDescription ||
+                  `Let's discuss how our ${content.title.toLowerCase()} team can support your business goals.`}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="cursor-pointer px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] shrink-0"
-            >
-              Start Project →
-            </button>
+            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigate('/contact')}
+                className="cursor-pointer px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+              >
+                Get a Consultation →
+              </button>
+              <Link
+                to="/services"
+                className="px-7 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+              >
+                All Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 

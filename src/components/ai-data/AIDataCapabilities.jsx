@@ -2,40 +2,44 @@ const AIDataCapabilities = () => {
   const capabilities = [
     {
       title: 'Machine Learning',
-      tag: 'Autonomous Logic',
-      desc: 'Developing custom neural architectures that adapt and evolve based on incoming data streams.',
-      metric: '99.2% Accuracy',
+      tag: 'Applied Models',
+      desc: 'Developing custom machine learning workflows tailored to classify records, forecast trends, and assist operational decisions.',
+      metric: 'Custom Models',
     },
     {
       title: 'Data Analytics',
-      tag: 'Predictive Modeling',
-      desc: 'Deep-tier statistical processing to identify market shifts before they happen.',
-      metric: 'Real-time Sync',
+      tag: 'Reporting Insights',
+      desc: 'Structured statistical summaries and interactive KPI dashboards giving teams clear visibility across departments.',
+      metric: 'Actionable KPIs',
     },
     {
       title: 'Generative AI',
-      tag: 'Content Engine',
-      desc: 'Leveraging LLMs and generative models to automate complex creative and technical workflows.',
-      metric: 'Zero Latency',
+      tag: 'Workflow Automation',
+      desc: 'Integrating LLMs and RAG retrieval pipelines to streamline document search, summarization, and intake workflows.',
+      metric: 'RAG & Assistants',
     },
     {
-      title: 'Big Data',
-      tag: 'High-Volume Ingestion',
-      desc: 'Architecting petabyte-scale pipelines for secure, high-speed data distribution.',
-      metric: 'Scalable Node',
+      title: 'Data Pipelines',
+      tag: 'Structured Ingestion',
+      desc: 'Architecting reliable ETL pipelines for clean, deduplicated, and validated business data synchronization.',
+      metric: 'Clean ETL',
     },
   ];
 
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 border-y border-[#E8ECF3] relative overflow-hidden">
+    <section
+      id="ai-data-offerings"
+      className="scroll-mt-20 bg-white py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden"
+    >
       <div className="container">
         {/* Header Block */}
         <div className="mb-14">
-          <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-            Core Functions
-          </p>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Technical Breakdown</span>
+          </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
-            Neural <span className="text-[#0894CC]">Capabilities.</span>
+            Core AI &amp; Data <span className="text-[#0894CC]">Capabilities.</span>
           </h2>
         </div>
 
@@ -43,16 +47,14 @@ const AIDataCapabilities = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {capabilities.map((item, i) => (
             <div
-              key={i}
-              className="bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden"
+              key={item.title}
+              className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden"
             >
               <div className="flex justify-between items-center mb-8">
                 <span className="text-[#F28533] text-xs font-semibold tracking-wider uppercase bg-[#FFF3E8] border border-[#F28533]/20 px-3.5 py-1 rounded-full">
                   {item.tag}
                 </span>
-                <span className="text-[#202B45] text-xs font-bold">
-                  {item.metric}
-                </span>
+                <span className="text-[#202B45] text-xs font-bold">{item.metric}</span>
               </div>
 
               <h3 className="text-2xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
@@ -75,9 +77,10 @@ const AIDataCapabilities = () => {
 
         {/* Technical Specification Bar */}
         <div className="mt-12 flex flex-wrap justify-center md:justify-between items-center gap-6 border-t border-[#E8ECF3] pt-8 text-xs font-semibold text-[#667085]">
-          <div>TensorFlow v2.0 Verified</div>
-          <div>PyTorch Optimized</div>
-          <div>HuggingFace Integrated</div>
+          <div>Python &amp; FastAPI</div>
+          <div>PyTorch &amp; Scikit-Learn</div>
+          <div>LangChain &amp; RAG Pipelines</div>
+          <div>PostgreSQL &amp; Structured ETL</div>
         </div>
       </div>
     </section>

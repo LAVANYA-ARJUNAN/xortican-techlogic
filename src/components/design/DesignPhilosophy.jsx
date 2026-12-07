@@ -2,48 +2,51 @@ const DesignPhilosophy = () => {
   return (
     <section className="bg-[#F7F9FC] py-16 md:py-24 relative overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Left Column: The Vision */}
-          <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-14 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold tracking-wider uppercase mb-6">
-              Vision Protocol
-            </span>
-            <h3 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight mb-5 leading-tight">
-              Aesthetic <span className="text-[#F28533]">Precision.</span>
-            </h3>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-8">
-              We eliminate the noise to focus on the signal. Every pixel serves a functional purpose within the user journey.
-            </p>
-            <div className="flex gap-3">
-              <div className="h-1 w-12 bg-[#0894CC] rounded-full" />
-              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
-              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
-            </div>
-          </div>
-
-          {/* Right Column: The Logic */}
-          <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-14 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all group">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold tracking-wider uppercase mb-6">
-              Interaction Logic
-            </span>
-            <h3 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight mb-5 leading-tight">
-              Emotional <span className="text-[#F28533]">Response.</span>
-            </h3>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-8">
-              Design is a dialogue. We engineer interfaces that react intuitively, creating a lasting connection with the user.
-            </p>
-            <div className="flex gap-3">
-              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
-              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
-              <div className="h-1 w-12 bg-[#0894CC] rounded-full" />
-            </div>
-          </div>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Design Philosophy</span>
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+            Where Visual Clarity Meets{' '}
+            <span className="text-[#0894CC]">Everyday Usability</span>
+          </h2>
         </div>
 
-        {/* Metadata Bar */}
-        <div className="mt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold text-[#667085]">
-          <div>User Retention Target: 85%</div>
-          <div>Micro-Interaction Latency: 0ms</div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-12 shadow-xs">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold tracking-wider uppercase mb-5">
+              Purposeful Hierarchy
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#202B45] tracking-tight mb-4 leading-tight">
+              Clarity Over <span className="text-[#0894CC]">Clutter</span>
+            </h3>
+            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-6">
+              Every heading, button, form input, and card spacing is chosen so visitors immediately understand what to read and what action to take—without visual noise or distraction.
+            </p>
+            <div className="flex gap-2.5">
+              <div className="h-1 w-12 bg-[#0894CC] rounded-full" />
+              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
+              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
+            </div>
+          </div>
+
+          <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 md:p-12 shadow-xs">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold tracking-wider uppercase mb-5">
+              Design-to-Code Fidelity
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#202B45] tracking-tight mb-4 leading-tight">
+              Built for Real <span className="text-[#0894CC]">Developers</span>
+            </h3>
+            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-6">
+              Our Figma libraries mirror clean grid rules, reusable tokens, and explicit hover, loading, empty, and error states so React and CSS implementation matches design intent smoothly.
+            </p>
+            <div className="flex gap-2.5">
+              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
+              <div className="h-1 w-4 bg-[#E6F5FB] rounded-full" />
+              <div className="h-1 w-12 bg-[#F28533] rounded-full" />
+            </div>
+          </div>
         </div>
       </div>
     </section>

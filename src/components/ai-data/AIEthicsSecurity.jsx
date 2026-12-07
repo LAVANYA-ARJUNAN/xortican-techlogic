@@ -16,9 +16,9 @@ const AIEthicsSecurity = () => {
     },
     {
       icon: <Lock size={20} />,
-      title: 'End-to-End Encryption',
-      desc: 'Enterprise-grade AES-256 encryption for data at rest and in transit across all intelligence nodes.',
-      status: 'AES 256 Standard',
+      title: 'Encrypted Data Flows',
+      desc: 'TLS transport security and encrypted storage practices for sensitive application and analytics payloads.',
+      status: 'Access Controlled',
     },
     {
       icon: <EyeOff size={20} />,
@@ -81,10 +81,10 @@ const AIEthicsSecurity = () => {
         </div>
 
         {/* Bottom Compliance Metadata */}
-        <div className="mt-12 flex flex-wrap justify-center gap-6 text-xs font-semibold text-[#667085]">
-          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">GDPR Ready</span>
-          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">SOC2 Audited</span>
-          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">ISO 27001</span>
+        <div className="mt-12 flex flex-wrap justify-center gap-4 text-xs font-semibold text-[#667085]">
+          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">Role-Based Access</span>
+          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">Input Validation</span>
+          <span className="px-4 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3]">Scoped API Keys</span>
         </div>
       </div>
     </section>

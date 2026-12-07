@@ -4,35 +4,35 @@ const StrategyContactCTA = () => {
   return (
     <section className="relative py-16 md:py-24 overflow-hidden bg-white">
       <div className="container relative z-10 text-center">
-        <div className="w-px h-14 bg-gradient-to-b from-transparent to-[#0894CC] mx-auto mb-6" />
+        <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 sm:p-12 md:p-16 shadow-xs">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-5">
+            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span>Start Strategic Planning</span>
+          </span>
 
-        <p className="text-[#0894CC] text-xs font-bold tracking-[0.2em] uppercase mb-4">
-          Ready to Initiate?
-        </p>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-5">
+            Ready to Plan Your{' '}
+            <span className="text-[#0894CC]">Digital Roadmap?</span>
+          </h2>
 
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
-          Your Vision. <span className="text-[#0894CC]">Our Execution.</span>
-        </h2>
+          <p className="max-w-xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-9">
+            Share your product vision or operational challenge with Xortican Technologies and leave with a clear technical scope and phased delivery plan.
+          </p>
 
-        <p className="max-w-xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
-          Transform your technical roadmap into a market-leading reality.
-          Let’s architect your next move together.
-        </p>
-
-        <div className="flex justify-center">
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full shadow-sm transition-all"
-          >
-            <span>Initiate Connection</span>
-            <span>→</span>
-          </Link>
-        </div>
-
-        <div className="mt-12 flex flex-wrap justify-center items-center gap-6 text-xs font-semibold text-[#667085]">
-          <span>Global Ops · 2026</span>
-          <div className="w-2 h-2 bg-[#0894CC] rounded-full" />
-          <span>Encrypted Connection</span>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] transition-all"
+            >
+              <span>Schedule a Strategy Call →</span>
+            </Link>
+            <Link
+              to="/services"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-white hover:bg-[#E6F5FB] text-[#202B45] hover:text-[#0894CC] font-semibold text-sm border border-[#E8ECF3] rounded-full transition-all"
+            >
+              Explore Core Services
+            </Link>
+          </div>
         </div>
       </div>
     </section>

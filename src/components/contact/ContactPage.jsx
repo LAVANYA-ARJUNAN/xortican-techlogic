@@ -481,7 +481,7 @@ ${formData.message}`,
       </section>
 
       {/* 3. PROJECT INQUIRY FORM */}
-      <section id="contact-form" className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+      <section id="contact-form" className="scroll-mt-20 py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column */}
           <div className="lg:col-span-5 space-y-6">

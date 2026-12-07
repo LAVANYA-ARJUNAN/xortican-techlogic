@@ -22,7 +22,7 @@ const DynamicServiceHero = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="services-overview" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+    <section id="services-overview" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
         {/* Header */}
         <div className="mb-14 md:mb-16 text-center max-w-2xl mx-auto">
@@ -45,7 +45,7 @@ const DynamicServiceHero = () => {
             return (
               <div
                 key={service.id}
-                onClick={() => navigate(service.link)}
+                onClick={() => navigate(link)}
                 className="group bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer"
               >
                 <div>

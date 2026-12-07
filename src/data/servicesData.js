@@ -195,13 +195,13 @@ export const subServicesContent = {
     pillars: [
       {
         title: 'Performance',
-        tag: '0-100 Score',
-        desc: 'Optimized for Core Web Vitals to ensure lightning-fast interaction and superior search engine visibility.'
+        tag: 'Speed Focused',
+        desc: 'Optimized for Core Web Vitals to support fast interaction and dependable search engine visibility.'
       },
       {
         title: 'Scalability',
-        tag: 'Cloud-Native',
-        desc: 'Architected to handle massive traffic surges through elastic load balancing and distributed global caching.'
+        tag: 'Cloud-Ready',
+        desc: 'Architected to handle growing user traffic smoothly through caching and clean server deployment.'
       },
       {
         title: 'Security',
@@ -259,8 +259,8 @@ export const subServicesContent = {
       },
       {
         title: 'Responsiveness',
-        tag: '60 FPS',
-        desc: 'Butter-smooth animations and transitions that ensure a high-end feel regardless of the device hardware.'
+        tag: 'Fluid UI',
+        desc: 'Smooth animations and transitions that maintain a responsive feel across modern mobile devices.'
       },
       {
         title: 'Connectivity',
@@ -273,12 +273,12 @@ export const subServicesContent = {
     // 1. Hero Section Data
     title: 'Cloud Architecture',
     subtitle: 'Scalable. Resilient. Secure.',
-    description: 'We design and deploy robust cloud infrastructures that empower your business to scale infinitely without operational compromise.',
+    description: 'We design and deploy reliable cloud infrastructures that help your business scale smoothly without operational compromise.',
     videoSrc: '/videos/cloud-architecture.mp4',
     poster: '/images/cloud-poster.jpg',
 
     // 2. Overview Section Data
-    details: 'Our architectural approach focuses on high availability and cost-efficiency. By leveraging containerization and serverless computing, we build systems that grow automatically with your user base while maintaining 99.9% uptime.',
+    details: 'Our architectural approach focuses on reliability and cost-efficiency. By leveraging containerization and managed cloud services, we build systems that scale cleanly alongside your growing user base.',
     primaryStack: 'AWS • Azure • Docker • Kubernetes • Terraform',
 
     // 3. Bento Grid / Features Section Data
@@ -348,7 +348,7 @@ export const subServicesContent = {
       },
       {
         name: 'Performance & Load',
-        desc: 'Stress-testing your application to identify bottlenecks and ensure the system remains stable during massive traffic surges.'
+        desc: 'Testing your application under realistic usage loads to identify bottlenecks and keep the system responsive.'
       },
       {
         name: 'API Validation',
@@ -356,7 +356,7 @@ export const subServicesContent = {
       },
       {
         name: 'Security Auditing',
-        desc: 'Proactively identifying vulnerabilities and ensuring your data handling complies with global industry standards like GDPR and SOC2.'
+        desc: 'Proactively identifying vulnerabilities and aligning your data handling with practical security best practices.'
       }
     ],
 
@@ -382,8 +382,8 @@ export const subServicesContent = {
       },
       {
         title: 'Reliability',
-        tag: '99.9% Logic',
-        desc: 'Verifying edge cases and complex business logic to ensure the software behaves correctly even in unpredictable scenarios.'
+        tag: 'Edge Tested',
+        desc: 'Verifying edge cases and business rules so your software behaves predictably across scenarios.'
       }
     ]
   },
@@ -627,7 +627,7 @@ export const subServicesContent = {
     // 1. Hero Section Data
     title: 'UI/UX Design',
     subtitle: 'Human-Centric. Aesthetic. Intuitive.',
-    description: 'We blend artistic vision with psychological principles to create interfaces that aren’t just beautiful, but effortless to navigate.',
+    description: 'We blend visual clarity with practical user-flow research to design interfaces that look refined, feel effortless to navigate, and turn complex business workflows into intuitive digital experiences.',
     videoSrc: '/videos/uiux-design.mp4',
     poster: '/images/uiux-poster.jpg',
 
@@ -1040,48 +1040,48 @@ export const subServicesContent = {
     // 1. Hero Section Data
     title: 'Big Data',
     subtitle: 'High-Volume. Velocity. Variety.',
-    description: 'We architect distributed systems capable of processing petabytes of information with zero compromise on speed or integrity.',
+    description: 'We design structured data pipelines built to process high-volume business datasets with speed and accuracy.',
     videoSrc: '/videos/big-data-nodes.mp4',
     poster: '/images/bigdata-poster.jpg',
 
     // 2. Overview Section Data
-    details: 'Handling big data requires more than just storage; it requires a specialized ecosystem of distributed computing. We build robust data pipelines that ingest, transform, and store massive datasets, turning raw noise into a structured asset for your entire organization.',
-    primaryStack: 'Apache Spark • Hadoop • Kafka • Snowflake • Databricks',
+    details: 'Working with growing datasets requires organized ingestion, transformation, and storage. We build practical data pipelines that turn scattered logs and operational records into structured insights.',
+    primaryStack: 'Python • PostgreSQL • Apache Kafka • Cloud Storage',
 
     // 3. Bento Grid / Features Section Data
     features: [
       {
-        name: 'Distributed Processing',
-        desc: 'Utilizing Spark and Hadoop clusters to process massive datasets across multiple nodes simultaneously for maximum speed.'
+        name: 'Structured Processing',
+        desc: 'Building modular batch and stream processing jobs to keep large operational datasets organized.'
       },
       {
-        name: 'Real-Time Streaming',
-        desc: 'Implementing Kafka pipelines to ingest and process data as it happens, allowing for instant reaction to user events.'
+        name: 'Event Streaming',
+        desc: 'Implementing message queues and streaming connectors to process application events reliably.'
       },
       {
-        name: 'Data Lakehouse',
-        desc: 'Combining the flexibility of data lakes with the management of data warehouses using platforms like Snowflake or Databricks.'
+        name: 'Data Warehousing',
+        desc: 'Organizing analytics-ready schemas and storage layers tailored for reporting and dashboards.'
       },
       {
         name: 'ETL Pipelines',
-        desc: 'Building automated "Extract, Transform, Load" workflows that clean and prep data for machine learning and analytics.'
+        desc: 'Building automated Extract, Transform, and Load workflows that clean and prepare data for analytics.'
       }
     ],
 
     // 4. Premium Philosophy Header Data
     philosophy: {
-      tag: 'Infinite Scale',
-      title: 'Powering the',
-      titleStroke: 'Enterprise',
-      sidebar: "Scale shouldn't be a constraint; it should be an advantage. We build the pipelines that allow your business to grow without hitting technical ceilings."
+      tag: 'Scalable Foundations',
+      title: 'Structured Data',
+      titleStroke: 'Pipelines',
+      sidebar: 'Clean data infrastructure prevents reporting bottlenecks and gives teams dependable visibility as operations grow.'
     },
 
     // 5. Strategic Pillars Section Data
     pillars: [
       {
         title: 'Throughput',
-        tag: 'High Velocity',
-        desc: 'Ensuring your systems can handle millions of events per second without latency or data loss.'
+        tag: 'Efficient Flow',
+        desc: 'Optimizing ingestion and query indexing so dashboards and batch tasks remain responsive.'
       },
       {
         title: 'Integrity',
@@ -1099,9 +1099,9 @@ export const subServicesContent = {
     title: 'Website Development',
     subtitle: 'Modern. Responsive. Conversion-Ready.',
     description:
-      'Business websites, corporate websites, dynamic websites and custom web applications built for performance, credibility, and growth.',
+      'Xortican Technologies designs and develops business websites, corporate portals, dynamic CMS platforms, and tailored web modules built for credibility, fast loading, and lead generation.',
     details:
-      'Xortican Techlogic engineers fast, accessible, and responsive websites tailored to your brand and business goals—from high-converting corporate sites to dynamic content-managed platforms.',
+      'Xortican Techlogic engineers fast, accessible, and responsive websites tailored to your brand and business goals—from high-converting corporate sites to dynamic content-managed platforms that your team can update effortlessly.',
     primaryStack: 'React • Next.js • Tailwind CSS • Node.js',
     features: [
       {
@@ -1150,9 +1150,9 @@ export const subServicesContent = {
     title: 'E-Commerce Development',
     subtitle: 'High-Converting. Secure. Scalable.',
     description:
-      'Online stores, shopping carts, payment gateway integration and inventory management engineered for seamless digital commerce.',
+      'We build custom online stores featuring fast product discovery, persistent shopping carts, verified Razorpay/Stripe/UPI payment integration, and centralized inventory & order management.',
     details:
-      'We build fast, trustworthy e-commerce storefronts with intuitive product discovery, frictionless checkout, automated order workflows, and real-time stock synchronization.',
+      'We build fast, trustworthy e-commerce storefronts with intuitive product filtering, mobile-friendly checkout flows, automated order notifications, and real-time stock synchronization.',
     primaryStack: 'React • Next.js • Node.js • Stripe / Razorpay • PostgreSQL',
     features: [
       {
@@ -1188,7 +1188,7 @@ export const subServicesContent = {
       {
         title: 'Scalability',
         tag: 'Peak Ready',
-        desc: 'Built to handle promotional traffic surges without slowdowns or inventory conflicts.',
+        desc: 'Built to handle promotional traffic increases smoothly without checkout slowdowns or inventory conflicts.',
       },
       {
         title: 'Usability',
@@ -1201,7 +1201,7 @@ export const subServicesContent = {
     title: 'Custom Web Applications',
     subtitle: 'Bespoke. Modular. Role-Based.',
     description:
-      'Business portals, dashboards, CRM and workflow applications tailored to streamline your unique institutional and operational processes.',
+      'We engineer custom business portals, interactive KPI dashboards, CRM & ERP admin panels, Healthcare and School management software, and automated workflow applications tailored to your exact operations.',
     details:
       'From Institute CRM & ERP admin panels to multi-tenant B2B portals, Xortican Techlogic designs and builds custom web applications that centralize data, automate repetitive tasks, and empower teams.',
     primaryStack: 'React • TypeScript • Node.js • PostgreSQL • MongoDB',
@@ -1252,7 +1252,7 @@ export const subServicesContent = {
     title: 'SEO & Website Optimization',
     subtitle: 'Fast. Discoverable. High-Ranking.',
     description:
-      'Technical SEO, website speed, performance and search visibility enhancements that help your business get found and convert faster.',
+      'We strengthen your website’s technical SEO, Core Web Vitals speed, structured metadata, and mobile loading performance so qualified clients find your business faster in search results.',
     details:
       'We audit and optimize every technical layer of your website—from semantic HTML, structured metadata, and sitemaps to Core Web Vitals, bundle size reduction, and image compression.',
     primaryStack: 'Technical SEO • Core Web Vitals • Lighthouse • Schema.org',
@@ -1303,7 +1303,7 @@ export const subServicesContent = {
     title: 'Website Maintenance',
     subtitle: 'Protected. Updated. Always Online.',
     description:
-      'Website updates, security, backups, bug fixes and ongoing support to keep your digital platforms running smoothly year-round.',
+      'Keep your website secure, fast, and up to date with Xortican’s ongoing technical care—covering routine package updates, SSL & security checks, automated cloud backups, and responsive bug fixes.',
     details:
       'Your website requires continuous care after launch. Our maintenance service provides proactive security patching, dependency updates, scheduled cloud backups, uptime monitoring, and fast bug resolution.',
     primaryStack: 'Monitoring • Automated Backups • Security Audits • SLA Support',
