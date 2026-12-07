@@ -21,7 +21,7 @@ import {
   Plus,
   Minus,
 } from 'lucide-react';
-import emailjs from '@emailjs/browser';
+import { FORM_RECIPIENT_EMAIL, sendFormEmail } from '../../config/mailConfig';
 
 const SERVICE_MODULE_GROUPS = [
   {
@@ -145,6 +145,7 @@ const ContactPage = () => {
   const [isManualEntry, setIsManualEntry] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [submitErrorMsg, setSubmitErrorMsg] = useState('');
   const [isServiceOpen, setIsServiceOpen] = useState(false);
   const [serviceSearch, setServiceSearch] = useState('');
   const [serviceError, setServiceError] = useState('');
@@ -215,28 +216,24 @@ const ContactPage = () => {
     }
     setIsSending(true);
     setSubmitStatus(null);
+    setSubmitErrorMsg('');
 
     const finalService = isManualEntry ? formData.customService : formData.serviceType;
-    const templateParams = {
-      title: formData.subject || `Project Inquiry - ${finalService || 'General'}`,
-      name: formData.name,
-      email: formData.email,
-      message: `Subject: ${formData.subject || 'Project Inquiry'}
+    const messageBody = `Subject: ${formData.subject || 'Project Inquiry'}
 Selected Module: ${finalService}
 Phone: ${formData.phone || 'Not provided'}
 Location / City: ${formData.location || 'Not provided'}
 
 Project Brief:
-${formData.message}`,
-    };
+${formData.message}`;
 
     try {
-      await emailjs.send(
-        'service_l6sb5jz',
-        'template_1oeskdb',
-        templateParams,
-        'fNYrh70Ytc4wpQcHS'
-      );
+      await sendFormEmail({
+        title: formData.subject || `Project Inquiry - ${finalService || 'General'}`,
+        name: formData.name,
+        email: formData.email,
+        message: messageBody,
+      });
 
       setSubmitStatus('success');
       setFormData({
@@ -251,8 +248,12 @@ ${formData.message}`,
       });
       setIsManualEntry(false);
     } catch (error) {
-      console.error('EmailJS Error:', error);
+      console.error('Contact Mail Error:', error);
       setSubmitStatus('error');
+      setSubmitErrorMsg(
+        error.message ||
+          `Could not send message right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`
+      );
     } finally {
       setIsSending(false);
     }
@@ -320,16 +321,16 @@ ${formData.message}`,
                 </span>
               </div>
 
-              <div className="space-y-3.5 text-sm">
+              <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs font-semibold text-[#202B45]">Official Email</p>
+                    <p className="text-xs font-semibold text-[#202B45] mb-0.5">Official Email</p>
                     <a
-                      href="mailto:contact@xorticantechnologies.com"
-                      className="text-[#667085] hover:text-[#0894CC] transition-colors break-all"
+                      href="mailto:contact@xorticantechlogic.com"
+                      className="text-sm text-[#667085] hover:text-[#0894CC] transition-colors break-all"
                     >
-                      contact@xorticantechnologies.com
+                      contact@xorticantechlogic.com
                     </a>
                   </div>
                 </div>
@@ -337,8 +338,8 @@ ${formData.message}`,
                 <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs font-semibold text-[#202B45]">Response Window</p>
-                    <p className="text-[#667085]">
+                    <p className="text-xs font-semibold text-[#202B45] mb-0.5">Response Window</p>
+                    <p className="text-sm text-[#667085]">
                       Consultation by Inquiry · 24–48h Response
                     </p>
                   </div>
@@ -347,8 +348,8 @@ ${formData.message}`,
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs font-semibold text-[#202B45]">Studio Address</p>
-                    <p className="text-[#667085] leading-relaxed">
+                    <p className="text-xs font-semibold text-[#202B45] mb-0.5">Studio Address</p>
+                    <p className="text-sm text-[#667085] leading-relaxed">
                       243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
                     </p>
                   </div>
@@ -375,7 +376,7 @@ ${formData.message}`,
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {/* Card 1: Email */}
             <a
-              href="mailto:contact@xorticantechnologies.com"
+              href="mailto:contact@xorticantechlogic.com"
               className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
@@ -391,7 +392,7 @@ ${formData.message}`,
               </div>
               <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
                 <p className="text-xs sm:text-[13px] font-semibold text-[#0894CC] break-all leading-snug">
-                  contact@xorticantechnologies.com
+                  contact@xorticantechlogic.com
                 </p>
               </div>
             </a>
@@ -758,19 +759,22 @@ ${formData.message}`,
                   <div className="flex items-center gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-xs font-medium">
                     <AlertCircle size={16} className="shrink-0" />
                     <span>
-                      Could not send message right now. Please try again or email contact@xorticantechnologies.com.
+                      {submitErrorMsg ||
+                        `Could not send message right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`}
                     </span>
                   </div>
                 )}
 
                 {/* Submit Pill Button */}
-                <button
-                  type="submit"
-                  disabled={isSending}
-                  className="w-full py-3.5 mt-2 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSending ? 'Sending Message...' : 'Send Message →'}
-                </button>
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSending}
+                    className="w-full sm:w-auto px-9 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isSending ? 'Sending Message...' : 'Send Message →'}
+                  </button>
+                </div>
               </form>
             </div>
           </div>

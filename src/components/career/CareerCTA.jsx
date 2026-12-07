@@ -28,7 +28,7 @@ const CareerCTA = ({ onGeneralApply }) => {
               </button>
 
               <a
-                href="mailto:contact@xorticantechnologies.com?subject=Career%20Inquiry%20-%20Xortican%20Techlogic"
+                href="mailto:contact@xorticantechlogic.com?subject=Career%20Inquiry%20-%20Xortican%20Techlogic"
                 className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
               >
                 Email Our Team

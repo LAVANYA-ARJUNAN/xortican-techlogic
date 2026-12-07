@@ -22,6 +22,7 @@ const STATIC_PAGE_TITLES = {
   '/technologies': `Technologies | ${SITE_NAME}`,
   '/career': `Careers | ${SITE_NAME}`,
   '/careers': `Careers | ${SITE_NAME}`,
+  '/apply': `Career Application | ${SITE_NAME}`,
   '/blog': `Blog | ${SITE_NAME}`,
   '/contact': `Contact Us | ${SITE_NAME}`,
 };

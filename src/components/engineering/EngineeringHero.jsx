@@ -43,14 +43,14 @@ const EngineeringHero = () => {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 text-xs">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8">
             <div className="border-l-2 border-[#0894CC] pl-3 text-left">
-              <p className="text-[#667085] uppercase tracking-wider">Core Stack</p>
-              <p className="text-[#202B45] font-bold">React · Next.js · Node.js · Python</p>
+              <p className="text-xs text-[#667085] uppercase tracking-wider">Core Stack</p>
+              <p className="text-xs sm:text-sm text-[#202B45] font-bold">React · Next.js · Node.js · Python</p>
             </div>
             <div className="border-l-2 border-[#F28533] pl-3 text-left">
-              <p className="text-[#667085] uppercase tracking-wider">Engineering Hub</p>
-              <p className="text-[#202B45] font-bold">Gandhipuram, Coimbatore</p>
+              <p className="text-xs text-[#667085] uppercase tracking-wider">Engineering Hub</p>
+              <p className="text-xs sm:text-sm text-[#202B45] font-bold">Gandhipuram, Coimbatore</p>
             </div>
           </div>
         </div>

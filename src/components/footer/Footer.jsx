@@ -82,7 +82,7 @@ const Footer = () => {
     },
     {
       name: 'Email Us',
-      href: 'mailto:contact@xorticantechnologies.com',
+      href: 'mailto:contact@xorticantechlogic.com',
       external: false,
       icon: <Mail className="w-4 h-4" aria-hidden="true" />,
     },
@@ -237,10 +237,10 @@ const Footer = () => {
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <a
-                    href="mailto:contact@xorticantechnologies.com"
+                    href="mailto:contact@xorticantechlogic.com"
                     className="hover:text-[#7AD3F5] transition-colors break-all"
                   >
-                    contact@xorticantechnologies.com
+                    contact@xorticantechlogic.com
                   </a>
                 </li>
 

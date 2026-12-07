@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import HomeIndex from '../components/home/HomeIndex';
 import CareerIndex from '../components/career/CareerIndex';
+import CareerTrackApplicationPage from '../components/career/CareerTrackApplicationPage';
 import AboutIndex from '../components/about/AboutIndex';
 import ContactPage from '../components/contact/ContactPage';
 import StrategyIndex from "../components/strategy/StrategyIndex"
@@ -35,6 +36,7 @@ const AppRoutes = () => {
       <Route path='/ai-and-data' element={<AiIndex />} />
       <Route path='/career' element={<CareerIndex />} />
       <Route path='/careers' element={<CareerIndex />} />
+      <Route path='/apply' element={<CareerTrackApplicationPage />} />
 
       <Route path="/services" element={<ServicesIndex />} />
       <Route path="/services/:serviceSlug" element={<ServiceDetail />} />

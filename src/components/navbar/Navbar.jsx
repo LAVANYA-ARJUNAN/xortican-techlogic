@@ -3,10 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import ServicesMegaMenu from './ServicesMegaMenu';
+import EnquiryModal from './EnquiryModal';
 
 const Navbar = () => {
   const location = useLocation();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Core Services');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState(null);
@@ -209,14 +211,15 @@ const Navbar = () => {
           </li>
         </ul>
 
-        {/* 3. CTA (Right) & Mobile Toggle */}
+        {/* 3. CTA Enquiry Button (Right) & Mobile Toggle */}
         <div className="flex items-center gap-4 shrink-0">
-          <Link
-            to="/contact"
-            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#0679A8] transition-colors shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] whitespace-nowrap"
+          <button
+            type="button"
+            onClick={() => setIsEnquiryOpen(true)}
+            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#0679A8] transition-colors shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] whitespace-nowrap cursor-pointer"
           >
             Let&apos;s Talk →
-          </Link>
+          </button>
 
           <button
             type="button"
@@ -364,15 +367,20 @@ const Navbar = () => {
               })}
             </ul>
 
-              <Link
-                to="/contact"
-                onClick={closeMobileMenu}
-                className="w-full bg-[#0894CC] text-white py-3.5 rounded-full font-semibold text-base text-center shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] hover:bg-[#0679A8] transition-colors block"
+              <button
+                type="button"
+                onClick={() => {
+                  closeMobileMenu();
+                  setIsEnquiryOpen(true);
+                }}
+                className="w-full bg-[#0894CC] text-white py-3.5 rounded-full font-semibold text-base text-center shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] hover:bg-[#0679A8] transition-colors block cursor-pointer"
               >
                 Let&apos;s Talk →
-              </Link>
+              </button>
             </div>
           </div>
+
+          <EnquiryModal isOpen={isEnquiryOpen} onClose={() => setIsEnquiryOpen(false)} />
     </>
   );
 };
