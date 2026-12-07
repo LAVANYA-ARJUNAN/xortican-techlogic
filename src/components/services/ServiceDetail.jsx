@@ -183,7 +183,7 @@ const ServiceDetail = () => {
                 </h2>
               </div>
 
-              <div className="space-y-4 text-[#667085] leading-relaxed text-sm sm:text-base">
+              <div className="space-y-4 text-[#667085] leading-relaxed text-sm sm:text-base text-justify">
                 <p>{content.details}</p>
                 {meta.businessValue && <p>{meta.businessValue}</p>}
               </div>
