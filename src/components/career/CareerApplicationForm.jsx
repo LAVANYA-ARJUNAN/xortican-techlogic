@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { openPositions } from '../../data/careersData';
 import { Send, CheckCircle2, UploadCloud, AlertCircle, ChevronDown } from 'lucide-react';
-import { FORM_RECIPIENT_EMAIL, sendFormEmail } from '../../config/mailConfig';
+import {
+  buildMailtoFallbackUrl,
+  FORM_RECIPIENT_EMAIL,
+  sendFormEmail,
+} from '../../config/mailConfig';
 
 const CareerApplicationForm = ({ selectedPosition = '', onPositionChange }) => {
   const [formData, setFormData] = useState({
@@ -325,9 +329,20 @@ ${formData.notes || 'None provided'}`;
                   </div>
 
                   {errorMessage && (
-                    <div className="flex items-center gap-2 text-red-500 text-xs">
-                      <AlertCircle size={14} />
-                      <span>{errorMessage}</span>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+                      <div className="flex items-start gap-2">
+                        <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                        <span>{errorMessage}</span>
+                      </div>
+                      <a
+                        href={buildMailtoFallbackUrl({
+                          title: `Career Application: ${selectedPosition || 'General Application'}`,
+                          message: `Name: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nRole: ${selectedPosition || 'General Application'}\nExperience: ${formData.experienceLevel}\nPortfolio: ${formData.portfolioUrl}\nLinkedIn: ${formData.linkedinUrl}\nResume Link: ${formData.resumeLink}\n\n${formData.notes}`,
+                        })}
+                        className="px-3 py-1.5 rounded-full bg-white border border-red-200 text-[#0894CC] font-semibold whitespace-nowrap hover:bg-[#E6F5FB] transition-colors shrink-0 text-center"
+                      >
+                        Open in Email App →
+                      </a>
                     </div>
                   )}
 

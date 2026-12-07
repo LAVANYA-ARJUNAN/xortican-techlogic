@@ -21,7 +21,11 @@ import {
   Plus,
   Minus,
 } from 'lucide-react';
-import { FORM_RECIPIENT_EMAIL, sendFormEmail } from '../../config/mailConfig';
+import {
+  buildMailtoFallbackUrl,
+  FORM_RECIPIENT_EMAIL,
+  sendFormEmail,
+} from '../../config/mailConfig';
 
 const SERVICE_MODULE_GROUPS = [
   {
@@ -209,6 +213,7 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
     if (!formData.serviceType) {
       setServiceError('Please select a service module.');
       setIsServiceOpen(true);
@@ -232,6 +237,9 @@ ${formData.message}`;
         title: formData.subject || `Project Inquiry - ${finalService || 'General'}`,
         name: formData.name,
         email: formData.email,
+        phone: formData.phone,
+        location: formData.location,
+        service: finalService,
         message: messageBody,
       });
 
@@ -756,12 +764,25 @@ ${formData.message}`;
                 )}
 
                 {submitStatus === 'error' && (
-                  <div className="flex items-center gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-xs font-medium">
-                    <AlertCircle size={16} className="shrink-0" />
-                    <span>
-                      {submitErrorMsg ||
-                        `Could not send message right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`}
-                    </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-medium">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                      <span>
+                        {submitErrorMsg ||
+                          `Could not send message right now. Please email ${FORM_RECIPIENT_EMAIL}.`}
+                      </span>
+                    </div>
+                    <a
+                      href={buildMailtoFallbackUrl({
+                        title:
+                          formData.subject ||
+                          `Project Inquiry - ${isManualEntry ? formData.customService : formData.serviceType}`,
+                        message: `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nLocation: ${formData.location}\n\n${formData.message}`,
+                      })}
+                      className="px-3 py-1.5 rounded-full bg-white border border-red-200 text-[#0894CC] font-semibold whitespace-nowrap hover:bg-[#E6F5FB] transition-colors shrink-0 text-center"
+                    >
+                      Open in Email App →
+                    </a>
                   </div>
                 )}
 

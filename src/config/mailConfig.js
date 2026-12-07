@@ -1,14 +1,10 @@
-import emailjs from '@emailjs/browser';
-
-// Temporary test recipient; switch back to 'contact@xorticantechlogic.com' after verification.
+// Temporary test recipient displayed in fallback prompts; switch to 'contact@xorticantechlogic.com' after verification.
 export const FORM_RECIPIENT_EMAIL = 'lavanyaarjunan4@gmail.com';
 
-const EMAILJS_SERVICE_ID = 'service_l6sb5jz';
-const EMAILJS_TEMPLATE_ID = 'template_1oeskdb';
-const EMAILJS_PUBLIC_KEY = 'fNYrh70Ytc4wpQcHS';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
 
-// Optional Web3Forms key (set VITE_WEB3FORMS_KEY in .env / Vercel if using Web3Forms)
-const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
+const submittedFingerprints = new Set();
 
 /**
  * Builds a pre-filled mailto: fallback URL if browser mail delivery is unavailable.
@@ -20,63 +16,67 @@ export function buildMailtoFallbackUrl({ title, message }) {
 }
 
 /**
- * Sends form submissions using Web3Forms (if configured) or EmailJS.
+ * Submits form fields directly to the official Web3Forms API endpoint.
  */
-export async function sendFormEmail({ title, name, email, message }) {
-  const recipient = FORM_RECIPIENT_EMAIL;
-
-  if (WEB3FORMS_ACCESS_KEY) {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: title,
-        from_name: name,
-        replyto: email,
-        name,
-        email,
-        message,
-      }),
-    });
-
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.success) {
-      throw new Error(
-        data.message || `Could not send mail right now. Please email ${recipient} directly.`
-      );
-    }
-    return { ok: true, provider: 'web3forms' };
+export async function sendFormEmail({
+  title,
+  name,
+  email,
+  phone = '',
+  location = '',
+  service = '',
+  message,
+  botcheck = '',
+}) {
+  if (botcheck) {
+    throw new Error('Submission rejected.');
   }
 
-  try {
-    await emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_ID,
-      {
-        title,
-        name,
-        email,
-        to_email: recipient,
-        message,
-      },
-      EMAILJS_PUBLIC_KEY
-    );
-    return { ok: true, provider: 'emailjs' };
-  } catch (err) {
-    const detail = err?.text || err?.message || '';
-    if (detail.toLowerCase().includes('invalid grant')) {
-      throw new Error(
-        `Email service Gmail connection expired. Reconnect Gmail in EmailJS (${EMAILJS_SERVICE_ID}) or add VITE_WEB3FORMS_KEY.`,
-        { cause: err }
-      );
-    }
+  if (!WEB3FORMS_ACCESS_KEY) {
+    console.error('Missing VITE_WEB3FORMS_ACCESS_KEY environment configuration.');
     throw new Error(
-      `Could not send message right now. Please try again or email ${recipient} directly.`,
-      { cause: err }
+      `Mail form is not configured yet. Please email ${FORM_RECIPIENT_EMAIL} or use "Open in Email App".`
     );
   }
+
+  const fingerprint = [
+    email.trim().toLowerCase(),
+    (service || title || '').trim().toLowerCase(),
+    message.trim().toLowerCase(),
+  ].join('::');
+
+  if (submittedFingerprints.has(fingerprint)) {
+    throw new Error('This enquiry has already been submitted. Please avoid duplicate submissions.');
+  }
+
+  const res = await fetch(WEB3FORMS_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: title,
+      from_name: 'Xortican Technologies Website',
+      replyto: email,
+      name,
+      email,
+      ...(phone ? { phone } : {}),
+      ...(location ? { company_city: location } : {}),
+      ...(service ? { service_needed: service } : {}),
+      message,
+      botcheck: false,
+    }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success) {
+    throw new Error(
+      data.message || `Could not send message right now. Please email ${FORM_RECIPIENT_EMAIL} directly.`
+    );
+  }
+
+  submittedFingerprints.add(fingerprint);
+  return { ok: true, provider: 'web3forms' };
 }

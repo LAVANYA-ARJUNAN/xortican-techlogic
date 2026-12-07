@@ -66,6 +66,7 @@ const INITIAL_ENQUIRY = {
   customService: '',
   subject: '',
   message: '',
+  botcheck: '',
 };
 
 const EnquiryModal = ({ isOpen, onClose }) => {
@@ -112,6 +113,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
     setErrorMessage('');
 
     const finalService = isOtherService ? formData.customService.trim() : formData.serviceType;
@@ -139,7 +141,11 @@ ${formData.message.trim()}`;
         title: subjectTitle,
         name: formData.name.trim(),
         email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        location: formData.location.trim(),
+        service: finalService,
         message: formattedMessage,
+        botcheck: formData.botcheck,
       });
       setSubmitStatus('success');
       setFormData(INITIAL_ENQUIRY);
@@ -232,6 +238,17 @@ ${formData.message.trim()}`;
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={Boolean(formData.botcheck)}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, botcheck: e.target.checked ? '1' : '' }))
+                }
+                tabIndex={-1}
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="enq-name" className={labelClass}>
