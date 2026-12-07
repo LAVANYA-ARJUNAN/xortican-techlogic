@@ -14,12 +14,12 @@ const PortfolioHero = () => {
 
           <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight">
             Crafted With{' '}
-            <span className="text-[#0894CC]">Precision,</span>{' '}
+            <span className="text-[#0894CC]">Precision</span>,{' '}
             Built To Last.
           </h1>
 
           <p className="mt-6 text-[#667085] text-base md:text-lg max-w-xl leading-relaxed">
-            Every project in our portfolio is a testament to engineering discipline and creative vision. From high-performance web apps to AI-powered platforms — we build digital products that dominate.
+            Every project in our portfolio is a testament to engineering discipline and creative vision. From high-performance web apps to AI-powered platforms — we build digital products that make an impact.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
@@ -55,12 +55,12 @@ const PortfolioHero = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6 flex justify-center lg:justify-end">
-          <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.16)] p-3 sm:p-4 overflow-hidden">
+        <div className="lg:col-span-6">
+          <div className="w-full rounded-3xl bg-[#F7F9FC] border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.16)] overflow-hidden aspect-[16/10]">
             <img
               src={PortfolioHeroImg}
-              alt="Xortican Portfolio Showcase"
-              className="w-full aspect-[16/10] rounded-2xl object-cover"
+              alt="Xortican Product Engineering Studio"
+              className="w-full h-full object-cover object-center"
             />
           </div>
         </div>
