@@ -82,26 +82,26 @@ const CapabilitiesSection = () => {
         </div>
 
         {/* 3-Column Domain Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {DOMAIN_SYSTEMS.map((domain) => {
             const IconComponent = domain.icon;
             return (
               <Link
                 key={domain.title}
                 to={domain.link}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300 shrink-0">
-                      <IconComponent className="w-6 h-6" />
+                <div className="flex-1">
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300 shrink-0">
+                      <IconComponent className="w-5 h-5 xl:w-6 xl:h-6" />
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-bold uppercase tracking-wider">
+                    <span className="px-2.5 xl:px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] xl:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
                       {domain.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors duration-300">
                     {domain.title}
                   </h3>
 

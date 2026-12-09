@@ -174,7 +174,7 @@ const BlogHighlightsSection = () => {
         </div>
 
         {/* Highlights Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {highlights.map((item, index) => {
             const IconComp = item.icon;
             return (
@@ -205,7 +205,7 @@ const BlogHighlightsSection = () => {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.25rem] lg:min-h-[4.5rem] xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors duration-300">
+                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.25rem] xl:min-h-[4.5rem] 2xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors duration-300">
                     {item.title}
                   </h3>
 
@@ -217,7 +217,7 @@ const BlogHighlightsSection = () => {
 
                 {/* Bottom Row */}
                 <div className="mt-auto pt-5 border-t border-[#E8ECF3] relative z-10">
-                  <div className="flex flex-row lg:flex-col xl:flex-row items-center lg:items-start xl:items-center justify-between gap-2 lg:gap-1 xl:gap-2 mb-4">
+                  <div className="flex flex-row xl:flex-col 2xl:flex-row items-center xl:items-start 2xl:items-center justify-between gap-2 xl:gap-1 2xl:gap-2 mb-4">
                     <span className="text-[11px] font-semibold text-[#667085] uppercase tracking-wider shrink-0">
                       Target Metric
                     </span>

@@ -22,14 +22,14 @@ const CareerProcess = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {hiringProcessSteps.map((step) => (
             <div
               key={step.step}
               className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
             >
               <div>
-                <div className="flex items-center justify-between gap-3 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                   <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-wider whitespace-nowrap">
                     Step {step.step}
                   </span>
@@ -39,7 +39,7 @@ const CareerProcess = () => {
                   </span>
                 </div>
 
-                <h3 className="text-lg xl:text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.25rem] lg:min-h-0 xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                   {step.title}
                 </h3>
 

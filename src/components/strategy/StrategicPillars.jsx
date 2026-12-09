@@ -22,7 +22,7 @@ const StrategicPillars = () => {
         </div>
 
         {/* Asymmetric Editorial Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
           {/* Block 1: Digital Product Strategy */}
           <Link
             to="/services/digital-product-strategy"

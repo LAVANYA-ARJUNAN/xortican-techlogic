@@ -84,18 +84,18 @@ const ServicesSection = () => {
               <Link
                 key={service.title}
                 to={service.link}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 sm:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6 group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300">
                     <Icon className="w-5 h-5" strokeWidth={1.85} />
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors duration-300">
                     {service.title}
                   </h3>
 
-                  <p className="text-[#667085] text-sm md:text-[15px] leading-relaxed mb-6">
+                  <p className="text-[#667085] text-sm md:text-[15px] leading-relaxed mb-6 lg:min-h-[6.5rem] xl:min-h-[5rem]">
                     {service.description}
                   </p>
                 </div>

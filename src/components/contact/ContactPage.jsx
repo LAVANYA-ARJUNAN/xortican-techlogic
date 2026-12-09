@@ -376,7 +376,7 @@ const ContactPage = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {/* Card 1: Email */}
             <a
               href="mailto:hr@xorticantechlogic.com"
@@ -386,10 +386,10 @@ const ContactPage = () => {
                 <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
                   Email Inquiry
                 </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
                   Share project briefs, RFPs, or general business questions with our team anytime.
                 </p>
               </div>
@@ -406,10 +406,10 @@ const ContactPage = () => {
                 <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
                   <Phone className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
                   Phone &amp; Landline
                 </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
                   Speak directly with our Coimbatore office desk for quick project consultations.
                 </p>
               </div>
@@ -440,10 +440,10 @@ const ContactPage = () => {
                 <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   <MapPin className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
                   Office Location
                 </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
                   243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
                 </p>
               </div>
@@ -466,10 +466,10 @@ const ContactPage = () => {
                 <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
                   <Clock className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
                   Consultation &amp; Social
                 </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
+                <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
                   Consultation by inquiry with a 24–48h response window and LinkedIn updates.
                 </p>
               </div>
@@ -821,73 +821,79 @@ const ContactPage = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-6 xl:gap-8 items-stretch">
             {/* Department 1 */}
-            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
+            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col h-full">
+              <div className="flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
                   <MessageSquare className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
+                <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem]">
                   New Software &amp; Web Projects
                 </h3>
                 <p className="text-[#667085] text-sm leading-relaxed mb-6">
                   Planning a business website, e-commerce store, custom CRM/ERP portal, or AI-enabled SaaS platform? Start with a scoping conversation.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact-form', 'Custom Web Applications')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer w-fit"
-              >
-                <span>Request Project Consultation</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="pt-5 border-t border-[#E8ECF3]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact-form', 'Custom Web Applications')}
+                  className="inline-flex items-center gap-2 text-sm lg:text-[13px] xl:text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer text-left whitespace-nowrap"
+                >
+                  <span>Request Project Consultation</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
             </div>
 
             {/* Department 2 */}
-            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
+            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col h-full">
+              <div className="flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-6">
                   <Wrench className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
+                <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem]">
                   Support &amp; Website Maintenance
                 </h3>
                 <p className="text-[#667085] text-sm leading-relaxed mb-6">
                   Need ongoing maintenance, UI refinements, technical SEO improvements, or cloud reliability support for an existing platform?
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact-form', 'Website Maintenance')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer w-fit"
-              >
-                <span>Reach Support Team</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="pt-5 border-t border-[#E8ECF3]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact-form', 'Website Maintenance')}
+                  className="inline-flex items-center gap-2 text-sm lg:text-[13px] xl:text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer text-left whitespace-nowrap"
+                >
+                  <span>Reach Support Team</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
             </div>
 
             {/* Department 3 */}
-            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
+            <div className="md:col-span-2 lg:col-span-1 bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col h-full">
+              <div className="flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
                   <Briefcase className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
+                <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.5rem]">
                   Careers &amp; Talent Desk
                 </h3>
                 <p className="text-[#667085] text-sm leading-relaxed mb-6">
                   Interested in joining our Coimbatore engineering or UI/UX design team? Explore open roles or submit your portfolio directly.
                 </p>
               </div>
-              <Link
-                to="/careers"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] w-fit"
-              >
-                <span>Explore Open Positions</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="pt-5 border-t border-[#E8ECF3]">
+                <Link
+                  to="/careers"
+                  className="inline-flex items-center gap-2 text-sm lg:text-[13px] xl:text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] text-left whitespace-nowrap"
+                >
+                  <span>Explore Open Positions</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -912,13 +918,13 @@ const ContactPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {RESPONSE_STEPS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.step}
-                  className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                  className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-6">
@@ -929,7 +935,7 @@ const ContactPage = () => {
                         {item.step}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-[#667085] text-sm leading-relaxed">

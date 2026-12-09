@@ -138,7 +138,7 @@ const ServicesIndex = () => {
     <div className="bg-white min-h-screen text-[#667085] overflow-x-hidden">
       {/* 1. HERO SECTION */}
       <section className="relative w-full overflow-hidden bg-white pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 border-b border-[#E8ECF3]">
-        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
@@ -155,11 +155,11 @@ const ServicesIndex = () => {
               From business websites and e-commerce storefronts to custom CRM portals, UI/UX design, SEO optimization, and ongoing maintenance — Xortican Technologies builds reliable digital solutions engineered for business growth.
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
+            <div className="mt-10 flex flex-col sm:flex-row gap-3.5 xl:gap-4 w-full sm:w-auto justify-center lg:justify-start">
               <button
                 type="button"
                 onClick={() => document.getElementById('all-services')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                className="px-7 xl:px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] whitespace-nowrap"
               >
                 Explore All 6 Services →
               </button>
@@ -167,7 +167,7 @@ const ServicesIndex = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                className="px-7 xl:px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors whitespace-nowrap"
               >
                 Request a Consultation
               </button>
@@ -229,18 +229,20 @@ const ServicesIndex = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5 items-stretch">
             {CORE_CAPABILITY_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_4px_18px_rgba(32,43,69,0.03)]"
+                  className="bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_4px_18px_rgba(32,43,69,0.03)] h-full flex flex-col"
                 >
                   <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-[#202B45] mb-2">{item.title}</h3>
+                  <h3 className="text-base font-bold text-[#202B45] leading-snug mb-2 sm:min-h-[2.75rem] lg:min-h-[3rem] xl:min-h-0">
+                    {item.title}
+                  </h3>
                   <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
                 </div>
               );
@@ -265,30 +267,30 @@ const ServicesIndex = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 items-stretch">
             {CORE_SERVICES.map((service) => {
               const IconComponent = ICON_MAP[service.iconName] || Globe;
               return (
                 <div
                   key={service.id}
                   onClick={() => navigate(`/services/${service.slug}`)}
-                  className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer h-full"
+                  className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer h-full"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-4 mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300">
-                        <IconComponent className="w-6 h-6" />
+                    <div className="flex items-center justify-between gap-2 xl:gap-3 mb-6">
+                      <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300 shrink-0">
+                        <IconComponent className="w-5 h-5 xl:w-6 xl:h-6" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-semibold uppercase tracking-wider">
+                      <span className="px-2.5 xl:px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
                         {service.category}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.25rem] xl:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
                       {service.title}
                     </h3>
 
-                    <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                    <p className="text-[#667085] text-sm leading-relaxed mb-6 md:min-h-[4.25rem] lg:min-h-[5.5rem] xl:min-h-[4.25rem]">
                       {service.description}
                     </p>
 
@@ -350,7 +352,7 @@ const ServicesIndex = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {INDUSTRY_SOLUTIONS.map((item) => {
               const IconComp = item.icon;
               return (
@@ -364,11 +366,11 @@ const ServicesIndex = () => {
                       <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors shrink-0">
                         <IconComp className="w-5 h-5" />
                       </div>
-                      <span className="px-2.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
                         {item.tag}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-[#667085] text-sm leading-relaxed mb-5">
@@ -416,7 +418,7 @@ const ServicesIndex = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10 items-stretch">
             {DELIVERY_STANDARDS.map((step) => (
               <div
                 key={step.number}
@@ -426,7 +428,7 @@ const ServicesIndex = () => {
                   <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                     {step.number}
                   </span>
-                  <h3 className="text-lg xl:text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                  <h3 className="text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                     {step.title}
                   </h3>
                   <p className="text-[#667085] text-sm leading-relaxed">{step.description}</p>
@@ -435,13 +437,15 @@ const ServicesIndex = () => {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {BUSINESS_BENEFITS.map((benefit) => (
               <div
                 key={benefit.title}
-                className="p-6 rounded-2xl border border-[#E8ECF3] bg-white shadow-xs"
+                className="p-6 rounded-2xl border border-[#E8ECF3] bg-white shadow-xs h-full flex flex-col"
               >
-                <h3 className="text-base font-bold text-[#202B45] mb-2">{benefit.title}</h3>
+                <h3 className="text-base font-bold text-[#202B45] leading-snug mb-2 md:min-h-[2.75rem] xl:min-h-0">
+                  {benefit.title}
+                </h3>
                 <p className="text-sm text-[#667085] leading-relaxed">{benefit.detail}</p>
               </div>
             ))}

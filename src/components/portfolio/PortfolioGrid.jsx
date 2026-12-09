@@ -79,7 +79,7 @@ const PortfolioGrid = () => {
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap items-center gap-1.5 mb-5 md:min-h-[2rem]">
+                  <div className="flex flex-wrap items-start content-start gap-1.5 mb-5 md:min-h-[3.75rem] xl:min-h-[2rem]">
                     {project.tech.slice(0, 4).map((t) => (
                       <span
                         key={t}

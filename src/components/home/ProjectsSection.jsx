@@ -24,17 +24,17 @@ const ProjectsSection = () => {
         </div>
 
         {/* Featured Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-6 xl:gap-8 items-stretch">
           {FEATURED_PROJECTS.map((project) => (
             <article
               key={project.id}
-              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full"
             >
-              <div>
+              <div className="flex-1 flex flex-col">
                 {/* Project Image */}
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className="block relative aspect-[16/10] bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]"
+                  className="block relative aspect-[16/10] bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3] shrink-0"
                 >
                   <img
                     src={project.image}
@@ -48,17 +48,19 @@ const ProjectsSection = () => {
                 </Link>
 
                 {/* Project Content */}
-                <div className="p-6 sm:p-7">
-                  <h3 className="text-xl font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
-                    <Link to={`/portfolio/${project.slug}`}>{project.title}</Link>
-                  </h3>
+                <div className="p-6 lg:p-5 xl:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-2.5 md:min-h-[3.5rem] line-clamp-2 group-hover:text-[#0894CC] transition-colors">
+                      <Link to={`/portfolio/${project.slug}`}>{project.title}</Link>
+                    </h3>
 
-                  <p className="text-[#667085] text-sm leading-relaxed mb-5 line-clamp-3">
-                    {project.description}
-                  </p>
+                    <p className="text-[#667085] text-sm leading-relaxed mb-5 line-clamp-3 md:min-h-[4.25rem]">
+                      {project.description}
+                    </p>
+                  </div>
 
                   {/* Technology Tags */}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap items-start content-start gap-2 md:min-h-[3.75rem] lg:min-h-[5.75rem] xl:min-h-[4rem]">
                     {project.tech.map((tag) => (
                       <span
                         key={tag}
@@ -72,7 +74,7 @@ const ProjectsSection = () => {
               </div>
 
               {/* Card Footer */}
-              <div className="px-6 sm:px-7 py-4 border-t border-[#E8ECF3] bg-[#F7F9FC]/50">
+              <div className="px-6 lg:px-5 xl:px-7 py-4 border-t border-[#E8ECF3] bg-[#F7F9FC]/50">
                 <Link
                   to={`/portfolio/${project.slug}`}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] transition-colors"

@@ -39,13 +39,15 @@ const PortfolioTestimonials = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {TESTIMONIALS.map((item, index) => (
             <div
               key={index}
-              className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 hover:bg-white hover:border-[#0894CC]/40 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              className={`group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 lg:p-8 hover:bg-white hover:border-[#0894CC]/40 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full ${
+                index === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+              }`}
             >
-              <div>
+              <div className="flex-1">
                 <div className="text-5xl font-bold text-[#0894CC]/30 leading-none mb-4">
                   &ldquo;
                 </div>
@@ -54,16 +56,16 @@ const PortfolioTestimonials = () => {
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 border-t border-[#E8ECF3] pt-5">
+              <div className="flex items-center gap-4 border-t border-[#E8ECF3] pt-5 min-h-[4.5rem]">
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-12 h-12 rounded-full object-cover border border-[#E8ECF3]"
+                  className="w-12 h-12 rounded-full object-cover border border-[#E8ECF3] shrink-0"
                   loading="lazy"
                 />
-                <div>
-                  <p className="text-[#202B45] text-sm font-bold">{item.name}</p>
-                  <p className="text-[#667085] text-xs font-medium">{item.role}</p>
+                <div className="min-w-0">
+                  <p className="text-[#202B45] text-sm font-bold leading-snug">{item.name}</p>
+                  <p className="text-[#667085] text-xs font-medium leading-snug">{item.role}</p>
                 </div>
               </div>
             </div>

@@ -40,17 +40,17 @@ const StrategicImpact = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 items-stretch">
           {STRATEGY_PROCESS.map((item) => (
             <div
               key={item.step}
-              className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all flex flex-col justify-between"
+              className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-5 xl:p-7 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all flex flex-col justify-between h-full"
             >
               <div>
                 <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   {item.step}
                 </span>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg lg:text-base xl:text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] lg:min-h-[3rem] xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>

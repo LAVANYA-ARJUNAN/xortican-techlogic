@@ -59,7 +59,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
 
         {/* Filter Controls Bar */}
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between mb-12 p-3 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             {departments.map((dept) => {
               const isActive = selectedCategory === dept.id;
               return (
@@ -67,10 +67,10 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                   key={dept.id}
                   type="button"
                   onClick={() => setSelectedCategory(dept.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap text-center transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#0894CC] text-white'
-                      : 'text-[#667085] hover:text-[#0894CC] hover:bg-[#E6F5FB]'
+                      : 'bg-[#F7F9FC] sm:bg-transparent text-[#667085] hover:text-[#0894CC] hover:bg-[#E6F5FB]'
                   }`}
                 >
                   {dept.label}
@@ -106,7 +106,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
             {filteredPositions.map((job) => (
               <div
                 key={job.id}
-                className="group p-6 sm:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
+                className="group p-6 sm:p-8 lg:p-6 xl:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
               >
                 <div className="flex flex-col flex-1">
                   <div className="mb-4">
@@ -115,7 +115,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] group-hover:text-[#0894CC] transition-colors mb-3 lg:min-h-[3.5rem]">
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug group-hover:text-[#0894CC] transition-colors mb-3 md:min-h-[3.5rem]">
                     {job.title}
                   </h3>
 
@@ -128,7 +128,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                       <p className="text-[10px] font-bold uppercase tracking-wider text-[#202B45] mb-2">
                         Required Skills
                       </p>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap items-start content-start gap-1.5 md:min-h-[5.5rem] xl:min-h-[3.75rem]">
                         {job.stack.slice(0, 4).map((skill) => (
                           <span
                             key={skill}
@@ -141,7 +141,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-[#667085] mt-auto">
+                  <div className="flex flex-wrap items-start content-start gap-y-2 gap-x-4 text-xs text-[#667085] mt-auto md:min-h-[2.75rem] xl:min-h-[1.25rem]">
                     <span className="flex items-center gap-1.5">
                       <MapPin size={14} className="text-[#0894CC] shrink-0" />
                       {job.location}
@@ -153,11 +153,11 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E8ECF3] grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
+                <div className="mt-6 pt-5 border-t border-[#E8ECF3] grid grid-cols-1 sm:grid-cols-2 gap-2.5 xl:gap-3 shrink-0">
                   <button
                     type="button"
                     onClick={() => setActiveJobModal(job)}
-                    className="cursor-pointer px-4 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] hover:border-[#0894CC]/30 transition-colors text-center"
+                    className="cursor-pointer px-4 lg:px-3 xl:px-4 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] hover:border-[#0894CC]/30 transition-colors text-center whitespace-nowrap"
                   >
                     View Details
                   </button>
@@ -165,7 +165,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                   <button
                     type="button"
                     onClick={() => handleApplyClick(job)}
-                    className="cursor-pointer px-4 py-2.5 bg-[#0894CC] text-white font-semibold text-xs rounded-full hover:bg-[#0679A8] transition-colors flex items-center justify-center gap-1.5"
+                    className="cursor-pointer px-4 lg:px-3 xl:px-4 py-2.5 bg-[#0894CC] text-white font-semibold text-xs rounded-full hover:bg-[#0679A8] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <span>Apply Now</span>
                     <span>→</span>

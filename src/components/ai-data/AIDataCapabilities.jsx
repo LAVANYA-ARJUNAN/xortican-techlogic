@@ -44,26 +44,30 @@ const AIDataCapabilities = () => {
         </div>
 
         {/* Capabilities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {capabilities.map((item, i) => (
             <div
               key={item.title}
-              className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden"
+              className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 lg:p-9 shadow-xs hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden flex flex-col h-full"
             >
-              <div className="flex justify-between items-center mb-8">
-                <span className="text-[#F28533] text-xs font-semibold tracking-wider uppercase bg-[#FFF3E8] border border-[#F28533]/20 px-3.5 py-1 rounded-full">
-                  {item.tag}
-                </span>
-                <span className="text-[#202B45] text-xs font-bold">{item.metric}</span>
+              <div className="flex-1">
+                <div className="flex flex-wrap justify-between items-center gap-2 mb-7 min-h-[2rem]">
+                  <span className="text-[#F28533] text-xs font-semibold tracking-wider uppercase bg-[#FFF3E8] border border-[#F28533]/20 px-3 py-1 rounded-full whitespace-nowrap shrink-0">
+                    {item.tag}
+                  </span>
+                  <span className="text-[#202B45] text-xs font-bold whitespace-nowrap shrink-0">
+                    {item.metric}
+                  </span>
+                </div>
+
+                <h3 className="text-2xl font-bold text-[#202B45] leading-snug mb-3 group-hover:text-[#0894CC] transition-colors">
+                  {item.title}
+                </h3>
+
+                <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-md mb-8">
+                  {item.desc}
+                </p>
               </div>
-
-              <h3 className="text-2xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
-                {item.title}
-              </h3>
-
-              <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-md mb-8">
-                {item.desc}
-              </p>
 
               <div className="flex items-center gap-4">
                 <div className="h-1.5 w-full bg-[#E6F5FB] rounded-full overflow-hidden">

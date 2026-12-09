@@ -92,7 +92,7 @@ const DesignCapabilities = () => {
                         {item.tag}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-sm text-[#667085] leading-relaxed mb-5">{item.desc}</p>

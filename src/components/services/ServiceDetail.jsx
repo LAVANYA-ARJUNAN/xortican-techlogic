@@ -138,7 +138,7 @@ const ServiceDetail = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] cursor-pointer"
+                className="px-7 xl:px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] cursor-pointer whitespace-nowrap"
               >
                 Request Consultation →
               </button>
@@ -147,7 +147,7 @@ const ServiceDetail = () => {
                 onClick={() =>
                   document.getElementById('service-overview')?.scrollIntoView({ behavior: 'smooth' })
                 }
-                className="px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer"
+                className="px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer whitespace-nowrap"
               >
                 See What&apos;s Included ↓
               </button>
@@ -190,17 +190,17 @@ const ServiceDetail = () => {
             </div>
 
             {/* Right Side: 4 Core Service Modules */}
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6 items-stretch">
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5 xl:gap-6 items-stretch">
               {content.features?.map((feature, index) => (
                 <div
                   key={feature.name}
-                  className="group h-full p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                  className="group h-full p-6 xl:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-5">
                       0{index + 1}
                     </span>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-3 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                       {feature.name}
                     </h3>
                     <p className="text-[#667085] text-sm leading-relaxed">{feature.desc}</p>
@@ -257,7 +257,7 @@ const ServiceDetail = () => {
       {/* 3. WHY CHOOSE XORTICAN & STRATEGIC PILLARS */}
       <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
         <div className="container">
-          <div className="flex flex-col md:flex-row justify-between md:items-end mb-14 gap-6">
+          <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-14 gap-6">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
@@ -268,24 +268,26 @@ const ServiceDetail = () => {
                 <span className="text-[#0894CC]">{content.philosophy?.titleStroke}</span>
               </h2>
             </div>
-            <p className="text-[#667085] max-w-md text-sm md:text-base border-l-2 border-[#E8ECF3] pl-6 leading-relaxed">
+            <p className="text-[#667085] max-w-md text-sm md:text-base lg:border-l-2 lg:border-[#E8ECF3] lg:pl-6 leading-relaxed">
               {content.philosophy?.sidebar}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {content.pillars?.map((pillar, index) => (
               <div
                 key={pillar.title}
-                className="group p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300"
+                className={`group p-7 lg:p-6 xl:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full ${
+                  index === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="inline-block px-3.5 py-1 bg-[#FFF3E8] text-xs text-[#F28533] font-semibold uppercase rounded-full">
+                <div className="flex items-center justify-between gap-2 mb-5 min-h-[1.75rem]">
+                  <span className="inline-block px-3 xl:px-3.5 py-1 bg-[#FFF3E8] text-[11px] xl:text-xs text-[#F28533] font-semibold uppercase rounded-full whitespace-nowrap shrink-0">
                     {pillar.tag}
                   </span>
-                  <span className="text-xs font-bold text-[#0894CC]">0{index + 1}</span>
+                  <span className="text-xs font-bold text-[#0894CC] shrink-0">0{index + 1}</span>
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.25rem] xl:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
                   {pillar.title}
                 </h3>
                 <p className="text-[#667085] text-sm leading-relaxed">{pillar.desc}</p>
@@ -315,16 +317,16 @@ const ServiceDetail = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 mb-10 items-stretch">
             {workflowSteps.map((item) => (
               <div
                 key={item.step}
-                className="group p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
+                className="group p-6 lg:p-5 xl:p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
                 <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 shrink-0 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
                   {item.step}
                 </span>
-                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-lg lg:text-base xl:text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
@@ -373,32 +375,32 @@ const ServiceDetail = () => {
       {/* 5. CLIENT CONSULTATION CTA */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container">
-          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left shadow-sm">
-            <div className="max-w-xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-7 sm:p-10 xl:p-14 flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-8 text-center lg:text-left shadow-sm">
+            <div className="lg:flex-1 max-w-2xl min-w-0">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4 whitespace-nowrap">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>Start With Xortican Techlogic</span>
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl xl:text-4xl font-bold text-[#202B45] tracking-tight leading-tight">
                 Ready to Discuss Your{' '}
                 <span className="text-[#0894CC]">{content.title}</span> Project?
               </h2>
-              <p className="text-[#667085] text-sm md:text-base mt-3 leading-relaxed">
+              <p className="text-[#667085] text-sm md:text-base mt-3 leading-relaxed max-w-xl mx-auto lg:mx-0">
                 {meta.ctaDescription ||
                   `Let's discuss how our ${content.title.toLowerCase()} team can support your business goals.`}
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="cursor-pointer px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                className="cursor-pointer px-7 xl:px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] whitespace-nowrap"
               >
                 Get a Consultation →
               </button>
               <Link
                 to="/services"
-                className="px-7 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                className="px-7 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors whitespace-nowrap"
               >
                 All Services
               </Link>

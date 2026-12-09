@@ -30,7 +30,7 @@ const FeaturedLiveProject = () => {
         <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left Column: Preview, Metrics & Modules */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-6 flex flex-col gap-5">
               <div className="space-y-5">
                 <Link
                   to={project.demoPath}
@@ -65,15 +65,15 @@ const FeaturedLiveProject = () => {
 
               {/* Included Modules Summary */}
               {project.modules && project.modules.length > 0 && (
-                <div className="p-5 bg-white border border-[#E8ECF3] rounded-2xl">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#202B45] mb-3">
+                <div className="p-5 sm:p-6 bg-white border border-[#E8ECF3] rounded-2xl flex-1 flex flex-col justify-center">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#202B45] mb-3.5">
                     Core Platform Modules
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2.5">
                     {project.modules.map((mod) => (
-                      <div key={mod} className="flex items-center gap-2 text-xs font-medium text-[#667085]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0" />
-                        <span className="truncate">{mod}</span>
+                      <div key={mod} className="flex items-start gap-2 text-xs font-medium text-[#667085] leading-snug">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0 mt-0.5" />
+                        <span>{mod}</span>
                       </div>
                     ))}
                   </div>
@@ -113,7 +113,7 @@ const FeaturedLiveProject = () => {
                     >
                       <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0 mt-0.5" />
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-sm font-bold text-[#202B45] leading-snug mb-1.5 sm:min-h-[2.5rem]">
+                        <h4 className="text-sm font-bold text-[#202B45] leading-snug mb-1.5 sm:min-h-[2.5rem] lg:min-h-[3.75rem] xl:min-h-[2.5rem]">
                           {item.title}
                         </h4>
                         <p className="text-xs text-[#667085] leading-relaxed">

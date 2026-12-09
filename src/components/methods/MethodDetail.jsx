@@ -144,7 +144,7 @@ const MethodDetail = () => {
             {content.steps.map((step) => (
               <div
                 key={step.num}
-                className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                className="group p-7 lg:p-5 xl:p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -153,7 +153,7 @@ const MethodDetail = () => {
                     </span>
                     <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
                     {step.label}
                   </h3>
                   <p className="text-[#667085] text-sm leading-relaxed">{step.text}</p>
@@ -177,20 +177,24 @@ const MethodDetail = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-8">
-            {content.outcomes.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch mb-8">
+            {content.outcomes.map((item, idx) => (
               <div
                 key={item.title}
-                className="h-full p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)]"
+                className={`h-full p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] ${
+                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
               >
-                <h3 className="text-lg font-bold text-[#202B45] mb-2.5">{item.title}</h3>
+                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 md:min-h-[3.25rem]">
+                  {item.title}
+                </h3>
                 <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
 
-          <div className="pt-8 border-t border-[#E8ECF3] grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <div className="p-6 bg-white/70 border border-[#E8ECF3] rounded-2xl flex flex-col justify-center">
+          <div className="pt-8 border-t border-[#E8ECF3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div className="md:col-span-2 lg:col-span-1 p-6 bg-white/70 border border-[#E8ECF3] rounded-2xl flex flex-col justify-center">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F28533] mb-1.5">
                 Explore Other Methods
               </span>
@@ -225,7 +229,7 @@ const MethodDetail = () => {
       {/* 5. CTA SECTION */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container">
-          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left shadow-sm">
+          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row justify-between items-center gap-8 text-center lg:text-left shadow-sm">
             <div className="max-w-xl">
               <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] tracking-tight">
                 Apply <span className="text-[#0894CC]">{content.title}</span> to Your Build
@@ -234,7 +238,7 @@ const MethodDetail = () => {
                 Partner with Xortican Techlogic to plan, design, and ship reliable digital software with structured transparency.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-3 shrink-0">
               <Link
                 to="/contact"
                 className="px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"

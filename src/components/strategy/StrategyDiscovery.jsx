@@ -4,9 +4,9 @@ import { ArrowRight, Compass, Layers, Lightbulb, Repeat } from 'lucide-react';
 const StrategyDiscovery = () => {
   return (
     <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
-      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-stretch">
         {/* Left: Product Discovery & Rapid Prototyping */}
-        <div className="lg:col-span-7 bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-10 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
           <div>
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
@@ -20,42 +20,46 @@ const StrategyDiscovery = () => {
               Through structured Product Discovery and Rapid Prototyping, we verify screen flows, role permissions, and integration assumptions before committing engineering sprints.
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 gap-5 items-stretch">
               <Link
                 to="/services/product-discovery"
-                className="group p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+                className="group p-6 lg:p-5 xl:p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all flex flex-col justify-between h-full"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-4">
-                  <Compass className="w-5 h-5" />
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-4">
+                    <Compass className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#202B45] group-hover:text-[#0894CC] leading-snug mb-2 sm:min-h-[3.25rem] transition-colors">
+                    Product Discovery
+                  </h3>
+                  <p className="text-xs text-[#667085] leading-relaxed mb-4">
+                    Stakeholder interviews, workflow mapping, and sprint-ready user story specifications.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] group-hover:text-[#0894CC] mb-2 transition-colors">
-                  Product Discovery
-                </h3>
-                <p className="text-xs text-[#667085] leading-relaxed mb-3">
-                  Stakeholder interviews, workflow mapping, and sprint-ready user story specifications.
-                </p>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0894CC]">
                   <span>Learn More</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
 
               <Link
                 to="/services/rapid-prototyping"
-                className="group p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+                className="group p-6 lg:p-5 xl:p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all flex flex-col justify-between h-full"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-4">
-                  <Layers className="w-5 h-5" />
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-4">
+                    <Layers className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#202B45] group-hover:text-[#0894CC] leading-snug mb-2 sm:min-h-[3.25rem] transition-colors">
+                    Rapid Prototyping
+                  </h3>
+                  <p className="text-xs text-[#667085] leading-relaxed mb-4">
+                    Interactive Figma wireframes built quickly to test navigation and gather team feedback early.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] group-hover:text-[#0894CC] mb-2 transition-colors">
-                  Rapid Prototyping
-                </h3>
-                <p className="text-xs text-[#667085] leading-relaxed mb-3">
-                  Interactive Figma wireframes built quickly to test navigation and gather team feedback early.
-                </p>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0894CC]">
                   <span>Learn More</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
             </div>
@@ -63,7 +67,7 @@ const StrategyDiscovery = () => {
         </div>
 
         {/* Right: Design Thinking & Lean Methods */}
-        <div className="lg:col-span-5 bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-10 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
               Supporting Methods

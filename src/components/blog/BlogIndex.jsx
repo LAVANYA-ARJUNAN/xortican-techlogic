@@ -124,28 +124,30 @@ const BlogIndex = () => {
 
           <div className="mb-12 space-y-4">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2 py-1">
-                <span className="text-xs font-semibold text-[#667085] flex items-center gap-1.5 mr-1 shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 py-1">
+                <span className="text-xs font-semibold text-[#667085] flex items-center gap-1.5 sm:mr-1 shrink-0">
                   <Filter className="w-3.5 h-3.5 text-[#0894CC]" /> Filter:
                 </span>
 
-                {BLOG_CATEGORIES.map((category) => {
-                  const isActive = selectedCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      onClick={() => handleSelectCategory(category)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
-                        isActive
-                          ? 'bg-[#0894CC] text-white border border-[#0894CC]'
-                          : 'bg-white text-[#667085] border border-[#E8ECF3] hover:border-[#0894CC]/40 hover:text-[#0894CC]'
-                      }`}
-                    >
-                      <span>{category}</span>
-                    </button>
-                  );
-                })}
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                  {BLOG_CATEGORIES.map((category) => {
+                    const isActive = selectedCategory === category;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => handleSelectCategory(category)}
+                        className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition-colors shrink-0 cursor-pointer text-center ${
+                          isActive
+                            ? 'bg-[#0894CC] text-white border border-[#0894CC]'
+                            : 'bg-white text-[#667085] border border-[#E8ECF3] hover:border-[#0894CC]/40 hover:text-[#0894CC]'
+                        }`}
+                      >
+                        <span>{category}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="relative w-full sm:max-w-md xl:w-80 shrink-0">

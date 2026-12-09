@@ -47,7 +47,7 @@ const CareerPerks = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-lg xl:text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                  <h3 className="text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
                     {perk.title}
                   </h3>
 

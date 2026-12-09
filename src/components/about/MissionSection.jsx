@@ -30,7 +30,7 @@ const MissionSection = () => {
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold text-[#202B45] mb-4">
+              <h3 className="text-2xl font-bold text-[#202B45] leading-snug mb-4 lg:min-h-[6.25rem] xl:min-h-[4.25rem]">
                 Architecting High-Performance Digital Products
               </h3>
 
@@ -59,7 +59,7 @@ const MissionSection = () => {
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold text-[#202B45] mb-4">
+              <h3 className="text-2xl font-bold text-[#202B45] leading-snug mb-4 lg:min-h-[6.25rem] xl:min-h-[4.25rem]">
                 Modernizing Operations Through Intelligent Technology
               </h3>
 

@@ -54,16 +54,16 @@ const DevelopmentProcessSection = () => {
           {/* Desktop Horizontal Connector Line */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-14 left-[12%] right-[12%] h-px bg-[#E8ECF3] z-0"
+            className="hidden xl:block absolute top-14 left-[12%] right-[12%] h-px bg-[#E8ECF3] z-0"
           />
 
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {PROCESS_STEPS.map((step) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.number}
-                  className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col"
+                  className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full"
                 >
                   {/* Step Icon & Number */}
                   <div className="flex items-center justify-between gap-4 mb-6">
