@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PROJECTS, PORTFOLIO_FILTERS as FILTERS } from '../../data/portfolioData';
 
 const PortfolioGrid = () => {
@@ -91,16 +91,14 @@ const PortfolioGrid = () => {
                   </div>
                   <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between gap-3 min-h-[2.75rem]">
                     <span className="text-xs font-semibold text-[#F28533]">{project.result}</span>
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    {project.demoPath ? (
+                      <Link
+                        to={project.demoPath}
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold hover:bg-[#0894CC] hover:text-white transition-colors shrink-0"
                       >
                         <span>Live Demo</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     ) : (
                       <Link
                         to={`/portfolio/${project.slug}`}

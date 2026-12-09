@@ -17,6 +17,7 @@ import BlogIndex from '../components/blog/BlogIndex';
 import BlogDetail from '../components/blog/BlogDetail';
 import Portfolio from '../components/portfolio/PortfolioIndex';
 import PortfolioDetail from '../components/portfolio/PortfolioDetail';
+import InstituteAdminDemo from '../components/portfolio/InstituteAdminDemo';
 
 const AppRoutes = () => {
   return (
@@ -26,6 +27,7 @@ const AppRoutes = () => {
       <Route path='/contact' element={<ContactPage />} />
       <Route path='/blog' element={<BlogIndex />} />
       <Route path='/portfolio' element={<Portfolio />} />
+      <Route path='/portfolio/institute-crm-erp-admin-panel/demo' element={<InstituteAdminDemo />} />
       <Route path='/portfolio/:slug' element={<PortfolioDetail />} />
       <Route path='/blog/:slug' element={<BlogDetail />} />
       <Route path='/solutions' element={<SolutionsIndex />} />

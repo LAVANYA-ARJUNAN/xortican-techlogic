@@ -42,19 +42,19 @@ const SolutionServices = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
                 key={index}
-                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300"
+                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
-                <div className="mb-6 inline-flex w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                <div className="mb-6 inline-flex w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors shrink-0">
                   <Icon className="w-6 h-6" />
                 </div>
 
-                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
                   {service.title}
                 </h3>
 

@@ -10,7 +10,6 @@ import {
   Building2,
   Cpu,
   TrendingUp,
-  ExternalLink,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
 
@@ -100,17 +99,15 @@ const PortfolioDetail = () => {
               {project.overview}
             </p>
 
-            {project.liveUrl && (
+            {project.demoPath && (
               <div className="mt-6">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={project.demoPath}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
                 >
                   <span>Live Demo</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             )}
           </div>
@@ -156,16 +153,16 @@ const PortfolioDetail = () => {
           </div>
 
           <div className="mt-10 rounded-3xl overflow-hidden border border-[#E8ECF3] bg-white p-3 sm:p-4 shadow-sm">
-            {project.liveUrl ? (
+            {project.demoPath ? (
               <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#F7F9FC]">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover"
                 />
               </div>
             ) : (
-              <div className="aspect-[16/8] max-h-[520px] w-full overflow-hidden rounded-2xl">
+              <div className="aspect-[16/9] max-h-[540px] w-full overflow-hidden rounded-2xl">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -266,7 +263,7 @@ const PortfolioDetail = () => {
             </div>
           )}
 
-          {project.liveUrl && (
+          {project.demoPath && (
             <div className="mt-14 pt-8 border-t border-[#E8ECF3] flex flex-col sm:flex-row items-center justify-between gap-4">
               <Link
                 to="/portfolio#portfolio-work"
@@ -276,19 +273,17 @@ const PortfolioDetail = () => {
                 <span>All Projects</span>
               </Link>
 
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to={project.demoPath}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(82,121,217,0.4)]"
               >
                 <span>Open Live Demo</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           )}
 
-          {!project.liveUrl && project.gallery && project.gallery.length > 0 && (
+          {!project.demoPath && project.gallery && project.gallery.length > 0 && (
             <div className="mt-16">
               <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-3">
                 04 · Visual Showcase
@@ -321,7 +316,7 @@ const PortfolioDetail = () => {
         </div>
       </section>
 
-      {!project.liveUrl && (
+      {!project.demoPath && (
         <section className="py-16 md:py-24 bg-[#F7F9FC]">
           <div className="container">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

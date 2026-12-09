@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
 
 const FeaturedLiveProject = () => {
@@ -32,20 +32,18 @@ const FeaturedLiveProject = () => {
             {/* Left Column: Preview, Metrics & Modules */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-5">
               <div className="space-y-5">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={project.demoPath}
                   className="group block bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(82,121,217,0.1)] hover:border-[#5279D9]/50 transition-all duration-300"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-white">
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
-                </a>
+                </Link>
 
                 {/* Key Metrics Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
@@ -144,15 +142,13 @@ const FeaturedLiveProject = () => {
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3.5 pt-5 border-t border-[#E8ECF3]">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={project.demoPath}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
                 >
                   <span>Live Demo</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
 
                 <Link
                   to={`/portfolio/${project.slug}`}
