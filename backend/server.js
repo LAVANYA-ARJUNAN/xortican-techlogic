@@ -39,6 +39,16 @@ export function createApp({ sendEnquiryNotificationOverride } = {}) {
 
   app.use(express.json({ limit: '100kb' }));
 
+  app.get('/', (req, res) => {
+    const dbReadyState = mongoose.connection.readyState;
+    res.status(200).json({
+      ok: true,
+      service: 'Xortican Techlogic Enquiry API',
+      database: dbReadyState === 1 ? 'connected' : 'disconnected',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (req, res) => {
     const dbReadyState = mongoose.connection.readyState;
     res.status(200).json({
