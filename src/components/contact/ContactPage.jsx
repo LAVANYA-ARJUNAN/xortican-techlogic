@@ -18,8 +18,6 @@ import {
   Calendar,
   Rocket,
   ArrowRight,
-  Plus,
-  Minus,
 } from 'lucide-react';
 import {
   buildMailtoFallbackUrl,
@@ -1045,7 +1043,11 @@ ${formData.message}`;
                             : 'bg-[#FFF3E8] text-[#F28533]'
                         }`}
                       >
-                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
                       </span>
                     </button>
                     {isOpen && (

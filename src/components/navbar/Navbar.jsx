@@ -25,7 +25,9 @@ const Navbar = () => {
     location.pathname === '/services' ||
     location.pathname.startsWith('/services/') ||
     location.pathname.startsWith('/methods') ||
-    ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(location.pathname);
+    ['/strategy', '/engineering', '/design', '/ai-and-data', '/solutions'].includes(
+      location.pathname
+    );
 
   const isServicesActive = isMegaMenuOpen || isServicesRouteActive;
 

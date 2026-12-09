@@ -417,18 +417,18 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             {INDUSTRY_SOLUTIONS.map((item) => (
               <div
                 key={item.industry}
-                className="p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                className="p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
-                <div>
+                <div className="flex-1">
                   <h3 className="text-xl font-bold text-[#202B45] mb-3">{item.industry}</h3>
                   <p className="text-[#667085] text-sm leading-relaxed mb-6">{item.description}</p>
                 </div>
 
-                <div>
+                <div className="pt-5 border-t border-[#E8ECF3]">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#667085] mb-3">
                     Applied Stack
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 items-start content-start min-h-[64px]">
                     {item.applications.map((techName) => {
                       const slug = slugByTechName[techName];
                       return (
@@ -569,9 +569,9 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             {PRODUCT_JOURNEY_STAGES.map((item) => (
               <div
                 key={item.stage}
-                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                className="group p-8 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
-                <div>
+                <div className="flex-1">
                   <div className="flex items-center justify-between mb-5">
                     <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold text-[#D96E1E] tracking-wider">
                       STAGE {item.stage}
@@ -586,15 +586,17 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#E8ECF3]">
-                  {item.deliverables.map((deliverable) => (
-                    <span
-                      key={deliverable}
-                      className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#667085]"
-                    >
-                      {deliverable}
-                    </span>
-                  ))}
+                <div className="pt-4 border-t border-[#E8ECF3]">
+                  <div className="flex flex-wrap gap-2 items-start content-start min-h-[64px]">
+                    {item.deliverables.map((deliverable) => (
+                      <span
+                        key={deliverable}
+                        className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#667085]"
+                      >
+                        {deliverable}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}

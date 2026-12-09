@@ -1,9 +1,3 @@
-import uiuxImg from '../assets/course/UIUX.jpg';
-import frontendImg from '../assets/course/Frontend.jpg';
-import appDevImg from '../assets/course/App Development.jpg';
-import cloudImg from '../assets/course/Cloud Computing .jpg';
-import aiMlImg from '../assets/course/AI&ML.jpg';
-import responsiveImg from '../assets/course/Responsive.jpg';
 import instituteCrmImg from '../assets/portfolio/institute-crm-dashboard.jpg';
 import nexatradeImg from '../assets/portfolio/nexatrade-platform.jpg';
 import healthsyncImg from '../assets/portfolio/healthsync-mobile.jpg';
@@ -29,7 +23,7 @@ export const PROJECTS = [
     image: instituteCrmImg,
     result: 'Centralized campus ops',
     year: '2026',
-    liveUrl: 'https://institutute-crm-frontend.vercel.app/',
+    demoPath: '/portfolio/institute-crm-erp-admin-panel/demo',
     client: 'CloudSwan Education',
     duration: '12 Weeks',
     role: 'Full-Stack Web Application & Admin Dashboard UX',
@@ -92,8 +86,8 @@ export const PROJECTS = [
         caption: 'Centralized Institute CRM & ERP Admin Panel overview dashboard',
       },
       {
-        url: frontendImg,
-        caption: 'Component-driven web architecture built for responsive workflows',
+        url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Campus academic operations and admissions team collaboration',
       },
     ],
   },
@@ -146,8 +140,8 @@ export const PROJECTS = [
         caption: 'Live multi-asset candlestick telemetry & order-book depth view',
       },
       {
-        url: frontendImg,
-        caption: 'Component-driven frontend architecture built for zero-lag execution',
+        url: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Live market ticker execution and technical analysis desk',
       },
     ],
   },
@@ -196,8 +190,8 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        url: appDevImg,
-        caption: 'Cross-platform mobile experience engineered with React Native',
+        url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Clinician-connected mobile health workflows and remote care triage',
       },
       {
         url: 'https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop',
@@ -254,8 +248,8 @@ export const PROJECTS = [
         caption: 'Tokenized typography, color palettes, and modular layout grids',
       },
       {
-        url: responsiveImg,
-        caption: 'Responsive component system tested across desktop, tablet, and mobile',
+        url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Interactive wireframing, typography scale, and responsive components',
       },
     ],
   },
@@ -304,8 +298,8 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        url: aiMlImg,
-        caption: 'Neural document classification and semantic retrieval pipeline',
+        url: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Structured data extraction metrics and audit-ready summary tables',
       },
       {
         url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
@@ -358,8 +352,8 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        url: cloudImg,
-        caption: 'Multi-region cloud topology and Kubernetes orchestration',
+        url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Multi-region global cloud edge topology and automated failover',
       },
       {
         url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1200&auto=format&fit=crop',
@@ -412,12 +406,12 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop',
-        caption: 'Collaborative cohort learning and live workshop experience',
+        url: 'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Interactive live virtual classroom and cohort workshop session',
       },
       {
-        url: responsiveImg,
-        caption: 'Seamless learning interface across desktop and tablet devices',
+        url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Guided online learning modules and progress tracking interface',
       },
     ],
   },
@@ -470,8 +464,8 @@ export const PROJECTS = [
         caption: 'Executive demand forecasting and store-level inventory telemetry',
       },
       {
-        url: aiMlImg,
-        caption: 'Automated ML pipeline powering SKU replenishment alerts',
+        url: 'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Real-time store performance and SKU replenishment telemetry',
       },
     ],
   },
@@ -520,8 +514,8 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        url: uiuxImg,
-        caption: 'Atomic component architecture and enterprise UI pattern library',
+        url: 'https://images.unsplash.com/photo-1545235617-9465d2a55698?q=85&w=1200&auto=format&fit=crop',
+        caption: 'Atomic component architecture and multi-device design screens',
       },
       {
         url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop',
@@ -578,8 +572,8 @@ export const PROJECTS = [
         caption: 'Connected logistics operations and real-time dispatch tracking',
       },
       {
-        url: appDevImg,
-        caption: 'Offline-resilient Flutter mobile interface for drivers in the field',
+        url: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=85&w=1200&auto=format&fit=crop',
+        caption: 'In-transit driver route interface and real-time fleet alerts',
       },
     ],
   },

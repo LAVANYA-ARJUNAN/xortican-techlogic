@@ -62,6 +62,10 @@ const resolvePageTitle = (pathname, search) => {
     return method ? `${method.title} | ${SITE_NAME}` : `Methods | ${SITE_NAME}`;
   }
 
+  if (pathname === '/portfolio/institute-crm-erp-admin-panel/demo') {
+    return `Institute CRM & ERP Admin Panel — Live Demo | ${SITE_NAME}`;
+  }
+
   if (pathname.startsWith('/portfolio/')) {
     const slug = pathname.slice('/portfolio/'.length);
     const project = PROJECTS.find((item) => item.slug === slug);
