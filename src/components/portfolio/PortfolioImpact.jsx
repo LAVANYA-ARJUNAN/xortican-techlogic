@@ -13,7 +13,7 @@ const PortfolioImpact = () => {
   return (
     <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
       <div className="container">
-        <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+        <div className="bg-white border border-[#E8ECF3] rounded-3xl p-5 sm:p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
               <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
@@ -38,11 +38,11 @@ const PortfolioImpact = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors"
+                  className="p-5 sm:p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors"
                 >
                   <h3 className="text-[#0894CC] text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums">
                     {stat.value}

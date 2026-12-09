@@ -5,7 +5,7 @@ const AIDataHero = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
+    <section className="relative pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 w-full flex items-center justify-center overflow-hidden bg-white border-b border-[#E8ECF3]">
       <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 text-center lg:text-left">
           <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 bg-[#FFF3E8] rounded-full">

@@ -168,7 +168,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
         className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_28px_70px_rgba(32,43,69,0.22)]"
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-[#E8ECF3] px-6 sm:px-8 py-5 flex items-center justify-between gap-4">
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-[#E8ECF3] px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <span className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
               <MessageSquare className="w-5 h-5" />
@@ -197,7 +197,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Body */}
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-8">
           {submitStatus === 'success' ? (
             <div className="py-8 text-center space-y-5">
               <div className="w-16 h-16 bg-[#E6F5FB] text-[#0894CC] rounded-full flex items-center justify-center mx-auto">

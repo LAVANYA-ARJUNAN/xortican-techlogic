@@ -349,8 +349,8 @@ const CareerTrackApplicationPage = () => {
     }`;
 
   return (
-    <main className="bg-[#F7F9FC] min-h-screen text-[#667085]">
-      <section className="bg-white pt-6 pb-10 md:pt-8 md:pb-12 border-b border-[#E8ECF3]">
+    <div className="bg-[#F7F9FC] min-h-screen text-[#667085]">
+      <section className="bg-white pt-8 pb-10 sm:pt-10 md:pt-12 md:pb-12 border-b border-[#E8ECF3]">
         <div className="container flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
@@ -428,7 +428,7 @@ const CareerTrackApplicationPage = () => {
 
             {/* Right Application Card */}
             <div className="lg:col-span-7">
-              <div className="p-6 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
+              <div className="p-5 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
                 {submitResult ? (
                   <div className="py-10 text-center space-y-6">
                     <div className="w-16 h-16 bg-[#E6F5FB] rounded-full flex items-center justify-center text-[#0894CC] mx-auto">
@@ -1145,7 +1145,7 @@ const CareerTrackApplicationPage = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

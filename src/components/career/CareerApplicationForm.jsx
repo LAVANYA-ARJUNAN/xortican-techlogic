@@ -143,16 +143,16 @@ ${formData.notes || 'None provided'}`;
                 Direct Talent Desk
               </p>
               <a
-                href="mailto:contact@xorticantechlogic.com"
-                className="text-[#202B45] hover:text-[#0894CC] text-sm font-bold transition-colors"
+                href="mailto:hr@xorticantechlogic.com"
+                className="text-[#202B45] hover:text-[#0894CC] text-sm font-bold transition-colors break-all"
               >
-                contact@xorticantechlogic.com
+                hr@xorticantechlogic.com
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
+            <div className="p-5 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
               {submitSuccess ? (
                 <div className="py-12 text-center space-y-6">
                   <div className="w-16 h-16 bg-[#E6F5FB] rounded-full flex items-center justify-center text-[#0894CC] mx-auto">
@@ -309,8 +309,8 @@ ${formData.notes || 'None provided'}`;
                         onChange={handleFileChange}
                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                       />
-                      <div className="flex items-center justify-center gap-2 text-xs text-[#667085]">
-                        <UploadCloud size={18} className="text-[#0894CC]" />
+                      <div className="flex items-center justify-center gap-2 text-xs text-[#667085] break-all">
+                        <UploadCloud size={18} className="text-[#0894CC] shrink-0" />
                         <span>{selectedFile ? selectedFile.name : 'Click to select or drag and drop resume'}</span>
                       </div>
                     </div>

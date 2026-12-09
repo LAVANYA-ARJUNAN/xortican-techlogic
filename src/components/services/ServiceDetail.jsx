@@ -101,9 +101,9 @@ const ServiceDetail = () => {
     .filter((entry) => entry.item);
 
   return (
-    <main className="bg-white min-h-screen text-[#667085]">
+    <div className="bg-white min-h-screen text-[#667085]">
       {/* 1. SERVICE HERO */}
-      <section className="relative bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 border-b border-[#E8ECF3] overflow-hidden">
+      <section className="relative bg-white pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 border-b border-[#E8ECF3] overflow-hidden">
         <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] font-bold uppercase tracking-widest text-xs mb-5">
@@ -408,7 +408,7 @@ const ServiceDetail = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

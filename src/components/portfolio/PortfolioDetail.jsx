@@ -55,7 +55,7 @@ const PortfolioDetail = () => {
 
   return (
     <article className="bg-white text-[#667085] min-h-screen">
-      <section className="relative pt-4 pb-12 md:pt-5 md:pb-14 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section className="relative pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 bg-[#F7F9FC] border-b border-[#E8ECF3]">
         <div className="container">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085]">

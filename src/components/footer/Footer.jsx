@@ -82,7 +82,7 @@ const Footer = () => {
     },
     {
       name: 'Email Us',
-      href: 'mailto:contact@xorticantechlogic.com',
+      href: 'mailto:hr@xorticantechlogic.com',
       external: false,
       icon: <Mail className="w-4 h-4" aria-hidden="true" />,
     },
@@ -237,10 +237,10 @@ const Footer = () => {
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
                   <a
-                    href="mailto:contact@xorticantechlogic.com"
+                    href="mailto:hr@xorticantechlogic.com"
                     className="hover:text-[#7AD3F5] transition-colors break-all"
                   >
-                    contact@xorticantechlogic.com
+                    hr@xorticantechlogic.com
                   </a>
                 </li>
 
@@ -291,7 +291,7 @@ const Footer = () => {
                 <form
                   onSubmit={handleSubscribe}
                   noValidate
-                  className="flex items-center gap-2 w-full"
+                  className="flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2 w-full"
                 >
                   <input
                     type="email"

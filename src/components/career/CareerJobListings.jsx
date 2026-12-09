@@ -79,7 +79,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
             })}
           </div>
 
-          <div className="relative min-w-[260px]">
+          <div className="relative w-full lg:w-72">
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#667085]" />
             <input
               type="text"
@@ -153,7 +153,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E8ECF3] grid grid-cols-2 gap-3 shrink-0">
+                <div className="mt-6 pt-5 border-t border-[#E8ECF3] grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
                   <button
                     type="button"
                     onClick={() => setActiveJobModal(job)}

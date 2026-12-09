@@ -125,7 +125,7 @@ const Navbar = () => {
         </div>
 
         {/* 2. Desktop Navigation (Center) */}
-        <ul className="hidden lg:flex items-center h-full gap-3.5 xl:gap-5 2xl:gap-6">
+        <ul className="hidden lg:flex items-center h-full gap-3 xl:gap-5 2xl:gap-6">
           <li className="flex items-center">
             <Link to="/" className={getNavLinkStyle('/')}>
               Home
@@ -214,11 +214,11 @@ const Navbar = () => {
         </ul>
 
         {/* 3. CTA Enquiry Button (Right) & Mobile Toggle */}
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <button
             type="button"
             onClick={() => setIsEnquiryOpen(true)}
-            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#0679A8] transition-colors shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] whitespace-nowrap cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#0679A8] transition-colors shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] whitespace-nowrap cursor-pointer"
           >
             Let&apos;s Talk →
           </button>
@@ -250,9 +250,6 @@ const Navbar = () => {
         </div>
         </div>
       </nav>
-
-      {/* Fixed Header Spacer */}
-      <div aria-hidden="true" className="h-[72px] xl:h-[76px] w-full shrink-0" />
 
       {/* 4. Mobile Menu Overlay */}
       <div

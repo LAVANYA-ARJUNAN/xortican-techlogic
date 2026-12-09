@@ -99,7 +99,7 @@ const BlogDetail = () => {
   return (
     <article className="bg-white min-h-screen w-full overflow-x-hidden text-[#667085] selection:bg-[#0894CC] selection:text-white">
       {/* 1. Header Banner & Breadcrumbs */}
-      <header className="relative pt-4 pb-10 md:pt-5 md:pb-12 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+      <header className="relative pt-8 pb-10 sm:pt-10 md:pt-12 md:pb-12 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
         <div className="container relative z-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -120,7 +120,7 @@ const BlogDetail = () => {
               <li>
                 <ChevronRight className="w-3.5 h-3.5 text-[#667085]/60" />
               </li>
-              <li className="text-[#0894CC] font-semibold truncate max-w-xs sm:max-w-md" aria-current="page">
+              <li className="text-[#0894CC] font-semibold truncate max-w-[180px] sm:max-w-md" aria-current="page">
                 {article.title}
               </li>
             </ol>
@@ -188,7 +188,7 @@ const BlogDetail = () => {
       </header>
 
       {/* 2. Main Article Content Container */}
-      <main className="container py-12 md:py-16">
+      <div className="container py-12 md:py-16">
         {/* Cover Image */}
         <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#F7F9FC] border border-[#E8ECF3] mb-12 shadow-md">
           <img
@@ -390,7 +390,7 @@ const BlogDetail = () => {
             </button>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* 3. Related Articles Section */}
       <section className="py-16 md:py-24 bg-[#F7F9FC] border-t border-[#E8ECF3]">

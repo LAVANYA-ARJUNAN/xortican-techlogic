@@ -268,9 +268,9 @@ const ContactPage = () => {
   const labelBaseClass = 'text-xs font-semibold text-[#202B45] tracking-wide';
 
   return (
-    <main className="bg-white text-[#667085] w-full overflow-x-clip">
+    <div className="bg-white text-[#667085] w-full overflow-x-clip">
       {/* 1. CONTACT HERO */}
-      <section className="relative w-full bg-white pt-4 pb-12 md:pt-5 md:pb-14 lg:pt-6 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
+      <section className="relative w-full bg-white pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
         <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-5">
@@ -308,8 +308,8 @@ const ContactPage = () => {
 
           {/* Right Summary Card */}
           <div className="lg:col-span-5">
-            <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 shadow-[0_14px_40px_rgba(32,43,69,0.05)] space-y-5">
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E8ECF3]">
+            <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-5 sm:p-8 shadow-[0_14px_40px_rgba(32,43,69,0.05)] space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E8ECF3]">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#F28533]">
                     Xortican Technologies Pvt Ltd
@@ -330,10 +330,10 @@ const ContactPage = () => {
                   <div>
                     <p className="text-xs font-semibold text-[#202B45] mb-0.5">Official Email</p>
                     <a
-                      href="mailto:contact@xorticantechlogic.com"
+                      href="mailto:hr@xorticantechlogic.com"
                       className="text-sm text-[#667085] hover:text-[#0894CC] transition-colors break-all"
                     >
-                      contact@xorticantechlogic.com
+                      hr@xorticantechlogic.com
                     </a>
                   </div>
                 </div>
@@ -379,7 +379,7 @@ const ContactPage = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {/* Card 1: Email */}
             <a
-              href="mailto:contact@xorticantechlogic.com"
+              href="mailto:hr@xorticantechlogic.com"
               className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
@@ -395,7 +395,7 @@ const ContactPage = () => {
               </div>
               <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
                 <p className="text-xs sm:text-[13px] font-semibold text-[#0894CC] break-all leading-snug">
-                  contact@xorticantechlogic.com
+                  hr@xorticantechlogic.com
                 </p>
               </div>
             </a>
@@ -526,7 +526,7 @@ const ContactPage = () => {
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="relative p-7 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)] overflow-visible">
+            <div className="relative p-5 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)] overflow-visible">
               <form className="relative z-10 space-y-6" onSubmit={handleSubmit}>
                 {/* Row 1: Client Name & Email Address */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1070,7 +1070,7 @@ const ContactPage = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 
