@@ -1,0 +1,16 @@
+# Dependencies & logs
+node_modules/
+logs/
+*.log
+npm-debug.log*
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/

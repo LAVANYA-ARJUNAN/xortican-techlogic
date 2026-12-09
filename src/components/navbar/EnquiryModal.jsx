@@ -11,8 +11,8 @@ import {
 import {
   buildMailtoFallbackUrl,
   FORM_RECIPIENT_EMAIL,
-  sendFormEmail,
 } from '../../config/mailConfig';
+import { submitWebsiteEnquiry } from '../../config/apiConfig';
 
 const SERVICE_MODULE_GROUPS = [
   {
@@ -73,6 +73,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState(INITIAL_ENQUIRY);
   const [isSending, setIsSending] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+  const [submissionInfo, setSubmissionInfo] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
@@ -108,6 +109,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
   const handleReset = () => {
     setFormData(INITIAL_ENQUIRY);
     setSubmitStatus(null);
+    setSubmissionInfo(null);
     setErrorMessage('');
   };
 
@@ -118,43 +120,31 @@ const EnquiryModal = ({ isOpen, onClose }) => {
 
     const finalService = isOtherService ? formData.customService.trim() : formData.serviceType;
 
-    if (!formData.name.trim() || !formData.email.trim() || !finalService || !formData.message.trim()) {
-      setSubmitStatus('error');
-      setErrorMessage('Please fill in your Name, Email, Service Module, and Project Brief.');
-      return;
-    }
-
     setIsSending(true);
     setSubmitStatus(null);
-
-    const subjectTitle = formData.subject.trim() || `Project Enquiry - ${finalService}`;
-    const formattedMessage = `Subject: ${formData.subject.trim() || 'Project Enquiry'}
-Selected Module: ${finalService}
-Phone: ${formData.phone.trim() || 'Not provided'}
-Location / Company: ${formData.location.trim() || 'Not provided'}
-
-Project Brief:
-${formData.message.trim()}`;
+    setSubmissionInfo(null);
 
     try {
-      await sendFormEmail({
-        title: subjectTitle,
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        location: formData.location.trim(),
+      const response = await submitWebsiteEnquiry({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        location: formData.location,
         service: finalService,
-        message: formattedMessage,
+        subject: formData.subject,
+        message: formData.message,
+        source: 'quick-modal',
         botcheck: formData.botcheck,
       });
+      setSubmissionInfo(response?.enquiry || null);
       setSubmitStatus('success');
       setFormData(INITIAL_ENQUIRY);
     } catch (err) {
-      console.error('Enquiry Mail Error:', err);
+      console.error('Enquiry Submission Error:', err);
       setSubmitStatus('error');
       setErrorMessage(
         err.message ||
-          `Could not send enquiry right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`
+          `Could not submit enquiry right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`
       );
     } finally {
       setIsSending(false);
@@ -216,8 +206,15 @@ ${formData.message.trim()}`;
               <div>
                 <h3 className="text-2xl font-bold text-[#202B45]">Enquiry Sent Successfully</h3>
                 <p className="text-sm text-[#667085] max-w-md mx-auto mt-2 leading-relaxed">
-                  Thank you for reaching out to Xortican Technologies. Your project enquiry has been delivered to our team and we will respond within 24–48 hours.
+                  {submissionInfo?.emailStatus === 'sent'
+                    ? 'Thank you for reaching out to Xortican Techlogic. Your enquiry has been saved and emailed to our team—we will respond within 24–48 hours.'
+                    : 'Thank you for reaching out to Xortican Techlogic. Your enquiry has been safely saved in our database and queued for email delivery.'}
                 </p>
+                {submissionInfo?.enquiryId && (
+                  <p className="mt-3 inline-block px-3.5 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-semibold text-[#0894CC]">
+                    Enquiry ID: {submissionInfo.enquiryId}
+                  </p>
+                )}
               </div>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <button
@@ -286,7 +283,7 @@ ${formData.message.trim()}`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="enq-phone" className={labelClass}>
-                    Phone / WhatsApp
+                    Phone / WhatsApp <span className="text-[#F28533]">*</span>
                   </label>
                   <input
                     id="enq-phone"
@@ -294,6 +291,7 @@ ${formData.message.trim()}`;
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
+                    required
                     placeholder="+91 98765 43210"
                     className={inputClass}
                   />
@@ -301,7 +299,7 @@ ${formData.message.trim()}`;
 
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="enq-location" className={labelClass}>
-                    Company / City
+                    Company / City <span className="text-[#F28533]">*</span>
                   </label>
                   <input
                     id="enq-location"
@@ -309,6 +307,7 @@ ${formData.message.trim()}`;
                     name="location"
                     value={formData.location}
                     onChange={handleChange}
+                    required
                     placeholder="Coimbatore / Company Name"
                     className={inputClass}
                   />
@@ -347,7 +346,7 @@ ${formData.message.trim()}`;
 
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="enq-subject" className={labelClass}>
-                    Subject
+                    Subject <span className="text-[#F28533]">*</span>
                   </label>
                   <input
                     id="enq-subject"
@@ -355,6 +354,7 @@ ${formData.message.trim()}`;
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
+                    required
                     placeholder="e.g. Company Website Redesign"
                     className={inputClass}
                   />

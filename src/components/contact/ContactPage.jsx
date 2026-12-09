@@ -22,8 +22,8 @@ import {
 import {
   buildMailtoFallbackUrl,
   FORM_RECIPIENT_EMAIL,
-  sendFormEmail,
 } from '../../config/mailConfig';
+import { submitWebsiteEnquiry } from '../../config/apiConfig';
 
 const SERVICE_MODULE_GROUPS = [
   {
@@ -147,6 +147,7 @@ const ContactPage = () => {
   const [isManualEntry, setIsManualEntry] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [submissionInfo, setSubmissionInfo] = useState(null);
   const [submitErrorMsg, setSubmitErrorMsg] = useState('');
   const [isServiceOpen, setIsServiceOpen] = useState(false);
   const [serviceSearch, setServiceSearch] = useState('');
@@ -219,28 +220,24 @@ const ContactPage = () => {
     }
     setIsSending(true);
     setSubmitStatus(null);
+    setSubmissionInfo(null);
     setSubmitErrorMsg('');
 
-    const finalService = isManualEntry ? formData.customService : formData.serviceType;
-    const messageBody = `Subject: ${formData.subject || 'Project Inquiry'}
-Selected Module: ${finalService}
-Phone: ${formData.phone || 'Not provided'}
-Location / City: ${formData.location || 'Not provided'}
-
-Project Brief:
-${formData.message}`;
+    const finalService = isManualEntry ? formData.customService.trim() : formData.serviceType;
 
     try {
-      await sendFormEmail({
-        title: formData.subject || `Project Inquiry - ${finalService || 'General'}`,
+      const response = await submitWebsiteEnquiry({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
         location: formData.location,
         service: finalService,
-        message: messageBody,
+        subject: formData.subject,
+        message: formData.message,
+        source: 'contact-page',
       });
 
+      setSubmissionInfo(response?.enquiry || null);
       setSubmitStatus('success');
       setFormData({
         name: '',
@@ -254,11 +251,11 @@ ${formData.message}`;
       });
       setIsManualEntry(false);
     } catch (error) {
-      console.error('Contact Mail Error:', error);
+      console.error('Contact Enquiry Error:', error);
       setSubmitStatus('error');
       setSubmitErrorMsg(
         error.message ||
-          `Could not send message right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`
+          `Could not submit enquiry right now. Please try again or email ${FORM_RECIPIENT_EMAIL}.`
       );
     } finally {
       setIsSending(false);
@@ -576,23 +573,25 @@ ${formData.message}`;
                 {/* Row 2: Phone Number & Location / City */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-1.5">
-                    <label className={labelBaseClass}>Phone Number</label>
+                    <label className={labelBaseClass}>Phone Number *</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
+                      required
                       placeholder="e.g. +91 98765 43210"
                       className={inputBaseClass}
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className={labelBaseClass}>Location / City</label>
+                    <label className={labelBaseClass}>Location / City *</label>
                     <input
                       type="text"
                       name="location"
                       value={formData.location}
                       onChange={handleInputChange}
+                      required
                       placeholder="e.g. Coimbatore / Chennai / Remote"
                       className={inputBaseClass}
                     />
@@ -753,11 +752,20 @@ ${formData.message}`;
 
                 {/* Inline Status Feedback */}
                 {submitStatus === 'success' && (
-                  <div className="flex items-center gap-2.5 px-4 py-3 bg-[#FFF3E8] border border-[#F28533]/30 rounded-xl text-[#202B45] text-xs font-medium">
-                    <CheckCircle2 size={16} className="text-[#0894CC] shrink-0" />
-                    <span>
-                      Message sent successfully! Our team will reach out within 24–48 hours.
-                    </span>
+                  <div className="flex items-start gap-2.5 px-4 py-3 bg-[#FFF3E8] border border-[#F28533]/30 rounded-xl text-[#202B45] text-xs font-medium">
+                    <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p>
+                        {submissionInfo?.emailStatus === 'sent'
+                          ? 'Enquiry saved and delivered successfully! Our team will reach out within 24–48 hours.'
+                          : 'Your enquiry has been saved in our system and queued for email delivery. Our team will reach out within 24–48 hours.'}
+                      </p>
+                      {submissionInfo?.enquiryId && (
+                        <p className="text-[11px] font-semibold text-[#0894CC]">
+                          Enquiry ID: {submissionInfo.enquiryId}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 )}
 

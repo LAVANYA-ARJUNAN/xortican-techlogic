@@ -1,5 +1,4 @@
-// Temporary test recipient displayed in fallback prompts; switch to 'contact@xorticantechlogic.com' after verification.
-export const FORM_RECIPIENT_EMAIL = 'lavanyaarjunan4@gmail.com';
+export const FORM_RECIPIENT_EMAIL = 'hr@xorticantechlogic.com';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
