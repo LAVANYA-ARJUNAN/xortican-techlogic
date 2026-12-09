@@ -4,6 +4,13 @@ export function getEnvConfig(env = process.env) {
     .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
+  const hasExplicitSecure =
+    env.SMTP_SECURE !== undefined && String(env.SMTP_SECURE).trim() !== '';
+  const explicitSecure = String(env.SMTP_SECURE || '').trim().toLowerCase() === 'true';
+  const rawPort = String(env.SMTP_PORT || '').trim();
+  const smtpPort = Number(rawPort) || (hasExplicitSecure ? (explicitSecure ? 465 : 587) : 465);
+  const smtpSecure = hasExplicitSecure ? explicitSecure : smtpPort === 465;
+
   return {
     port: Number(env.PORT) || 5000,
     nodeEnv: env.NODE_ENV || 'development',
@@ -11,9 +18,11 @@ export function getEnvConfig(env = process.env) {
     mongoUri: (env.MONGODB_URI || '').trim(),
     allowedOrigins: frontendUrls,
     smtpHost: (env.SMTP_HOST || 'smtp.gmail.com').trim(),
-    smtpPort: Number(env.SMTP_PORT) || 465,
+    smtpPort,
+    smtpSecure,
     smtpUser: (env.SMTP_USER || '').trim(),
     smtpPass: env.SMTP_PASS || '',
+    mailFrom: String(env.MAIL_FROM || '').trim(),
     receiverEmail: (env.RECEIVER_EMAIL || 'hr@xorticantechlogic.com').trim(),
   };
 }

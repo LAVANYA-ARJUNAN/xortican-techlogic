@@ -6,7 +6,10 @@ import {
   buildEnquiryEmailHtml,
   buildEnquiryEmailText,
   ENQUIRY_EMAIL_SUBJECT,
+  hasValidSmtpConfig,
+  sendEnquiryNotification,
 } from '../config/mail.js';
+import { getEnvConfig } from '../utils/env.js';
 
 function createQueryChain(resultPromise) {
   return {
@@ -236,4 +239,50 @@ test('Nodemailer HTML and plaintext templates contain all required customer fiel
   assert.ok(text.includes('Customer Name: <script>alert(1)</script> Karthik'));
   assert.ok(text.includes('Selected Service: Custom Web Applications'));
   assert.ok(text.includes('Location: Coimbatore'));
+});
+
+test('getEnvConfig and sendEnquiryNotification handle SMTP_SECURE=false, empty SMTP_PORT, and MAIL_FROM', async () => {
+  const cfg = getEnvConfig({
+    SMTP_HOST: 'smtp.gmail.com',
+    SMTP_PORT: '',
+    SMTP_SECURE: 'false',
+    SMTP_USER: 'sender@gmail.com',
+    SMTP_PASS: 'app-password-16ch',
+    MAIL_FROM: 'Xortican Website <sender@gmail.com>',
+    RECEIVER_EMAIL: 'hr@xorticantechlogic.com',
+  });
+
+  assert.equal(cfg.smtpPort, 587);
+  assert.equal(cfg.smtpSecure, false);
+  assert.equal(cfg.mailFrom, 'Xortican Website <sender@gmail.com>');
+  assert.equal(hasValidSmtpConfig(cfg), true);
+
+  let sentArgs = null;
+  const mockTransporter = {
+    async sendMail(mailOptions) {
+      sentArgs = mailOptions;
+      return { messageId: 'smtp-test-id' };
+    },
+  };
+
+  await sendEnquiryNotification(
+    {
+      enquiryId: 'XRT-20261209-SMTP1',
+      name: 'Customer One',
+      email: 'customer@example.com',
+      phone: '+91 9876543210',
+      location: 'Coimbatore',
+      service: 'Website Development',
+      subject: 'SMTP Test',
+      message: 'Testing STARTTLS 587 and custom MAIL_FROM header.',
+      status: 'New',
+      createdAt: new Date('2026-12-09T09:00:00.000Z'),
+    },
+    cfg,
+    mockTransporter
+  );
+
+  assert.equal(sentArgs.from, 'Xortican Website <sender@gmail.com>');
+  assert.equal(sentArgs.to, 'hr@xorticantechlogic.com');
+  assert.equal(sentArgs.replyTo, 'customer@example.com');
 });

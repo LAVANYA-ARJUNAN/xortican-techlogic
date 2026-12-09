@@ -110,7 +110,7 @@ export function createMailTransporter(config = getEnvConfig()) {
   return nodemailer.createTransport({
     host: config.smtpHost,
     port: config.smtpPort,
-    secure: config.smtpPort === 465,
+    secure: typeof config.smtpSecure === 'boolean' ? config.smtpSecure : config.smtpPort === 465,
     auth: {
       user: config.smtpUser,
       pass: config.smtpPass,
@@ -121,9 +121,11 @@ export function createMailTransporter(config = getEnvConfig()) {
 export async function sendEnquiryNotification(enquiry, config = getEnvConfig(), customTransporter = null) {
   const receiver = config.receiverEmail || 'hr@xorticantechlogic.com';
   const transporter = customTransporter || createMailTransporter(config);
+  const fromAddress =
+    config.mailFrom || `"Xortican Techlogic Enquiries" <${config.smtpUser || receiver}>`;
 
   const info = await transporter.sendMail({
-    from: `"Xortican Techlogic Enquiries" <${config.smtpUser || receiver}>`,
+    from: fromAddress,
     to: receiver,
     replyTo: enquiry.email,
     subject: ENQUIRY_EMAIL_SUBJECT,
