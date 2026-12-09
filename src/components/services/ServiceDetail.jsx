@@ -315,21 +315,19 @@ const ServiceDetail = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 items-stretch">
             {workflowSteps.map((item) => (
               <div
                 key={item.step}
-                className="group p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+                className="group p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
               >
-                <div>
-                  <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                    {item.step}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
-                </div>
+                <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 shrink-0 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                  {item.step}
+                </span>
+                <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
