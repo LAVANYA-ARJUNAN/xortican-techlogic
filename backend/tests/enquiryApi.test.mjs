@@ -80,11 +80,12 @@ test('public enquiry submission validates input, saves to MongoDB, handles dupli
 
   Enquiry.findOneAndUpdate = (filter, update) =>
     createQueryChain(async () => {
-      const target = enquiryStore.find(
-        (row) =>
-          row.enquiryId === filter.enquiryId &&
-          (!filter.emailStatus || row.emailStatus === filter.emailStatus)
-      );
+      const target = enquiryStore.find((row) => {
+        if (row.enquiryId !== filter.enquiryId) return false;
+        if (!filter.emailStatus) return true;
+        if (filter.emailStatus.$in) return filter.emailStatus.$in.includes(row.emailStatus);
+        return row.emailStatus === filter.emailStatus;
+      });
       if (!target) return null;
       Object.assign(target, update);
       return target;
@@ -285,4 +286,82 @@ test('getEnvConfig and sendEnquiryNotification handle SMTP_SECURE=false, empty S
   assert.equal(sentArgs.from, 'Xortican Website <sender@gmail.com>');
   assert.equal(sentArgs.to, 'hr@xorticantechlogic.com');
   assert.equal(sentArgs.replyTo, 'customer@example.com');
+});
+
+test('sendEnquiryNotification supports Brevo HTTPS port 443 API for Render Free Tier', async () => {
+  const originalFetch = globalThis.fetch;
+  let brevoReq = null;
+  globalThis.fetch = async (url, init) => {
+    brevoReq = { url: String(url), headers: init.headers, body: JSON.parse(init.body) };
+    return new Response(JSON.stringify({ messageId: 'brevo-msg-123' }), { status: 201 });
+  };
+
+  try {
+    const cfg = getEnvConfig({
+      BREVO_API_KEY: 'xkeysib-test-key',
+      RECEIVER_EMAIL: 'hr@xorticantechlogic.com',
+      MAIL_FROM: 'Xortican Website <noreply@xorticantechlogic.com>',
+    });
+
+    const result = await sendEnquiryNotification(
+      {
+        enquiryId: 'XRT-20261209-BREVO1',
+        name: 'Test02',
+        email: 'test02@gmail.com',
+        phone: '+91876536789',
+        location: 'COIMBATORE',
+        service: 'Mobile App Development',
+        subject: 'Company website redesign',
+        message: 'Testing HTTPS delivery on Render free tier.',
+        status: 'New',
+        createdAt: new Date('2026-12-09T15:15:08.660Z'),
+      },
+      cfg
+    );
+
+    assert.equal(brevoReq.url, 'https://api.brevo.com/v3/smtp/email');
+    assert.equal(brevoReq.headers['api-key'], 'xkeysib-test-key');
+    assert.equal(brevoReq.body.to[0].email, 'hr@xorticantechlogic.com');
+    assert.equal(result.messageId, 'brevo-msg-123');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('sendEnquiryNotification delivers directly to hr@xorticantechlogic.com via HTTPS EMAIL_WEBHOOK_URL', async () => {
+  const originalFetch = globalThis.fetch;
+  let hookReq = null;
+  globalThis.fetch = async (url, init) => {
+    hookReq = { url: String(url), body: JSON.parse(init.body) };
+    return new Response(JSON.stringify({ ok: true, messageId: 'gas-ok-1' }), { status: 200 });
+  };
+
+  try {
+    const cfg = getEnvConfig({
+      EMAIL_WEBHOOK_URL: 'https://script.google.com/macros/s/demo/exec',
+      RECEIVER_EMAIL: 'hr@xorticantechlogic.com',
+    });
+
+    const result = await sendEnquiryNotification(
+      {
+        enquiryId: 'XRT-20261209-HOOK1',
+        name: 'Test02',
+        email: 'test02@gmail.com',
+        phone: '+91876536789',
+        location: 'COIMBATORE',
+        service: 'Mobile App Development',
+        subject: 'Company website redesign',
+        message: 'Testing direct HR delivery via HTTPS webhook.',
+        status: 'New',
+        createdAt: new Date('2026-12-09T15:15:08.660Z'),
+      },
+      cfg
+    );
+
+    assert.equal(hookReq.body.to, 'hr@xorticantechlogic.com');
+    assert.equal(hookReq.body.enquiryId, 'XRT-20261209-HOOK1');
+    assert.equal(result.messageId, 'gas-ok-1');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
