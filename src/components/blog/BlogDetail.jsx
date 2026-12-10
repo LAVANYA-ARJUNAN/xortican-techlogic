@@ -3,10 +3,11 @@ import { useParams, Link } from 'react-router-dom';
 import { blogArticles } from '../../data/blogData';
 import BlogCard from './BlogCard';
 import NewsletterSection from './NewsletterSection';
+import { EditorialHeroShell, HeroBreadcrumbs } from '../common/PageHero';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 import {
   Calendar,
   Clock,
-  ChevronRight,
   ArrowLeft,
   Share2,
   Copy,
@@ -97,45 +98,28 @@ const BlogDetail = () => {
   };
 
   return (
-    <article className="bg-white min-h-screen w-full overflow-x-hidden text-[#667085] selection:bg-[#0894CC] selection:text-white">
+    <article className="bg-white min-h-screen w-full overflow-x-hidden text-[#667085] selection:bg-[#079BD0] selection:text-white">
       {/* 1. Header Banner & Breadcrumbs */}
-      <header className="relative pt-8 pb-10 sm:pt-10 md:pt-12 md:pb-12 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
-        <div className="container relative z-10">
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085]">
-              <li>
-                <Link to="/" className="hover:text-[#0894CC] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <ChevronRight className="w-3.5 h-3.5 text-[#667085]/60" />
-              </li>
-              <li>
-                <Link to="/blog" className="hover:text-[#0894CC] transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <ChevronRight className="w-3.5 h-3.5 text-[#667085]/60" />
-              </li>
-              <li className="text-[#0894CC] font-semibold truncate max-w-[180px] sm:max-w-md" aria-current="page">
-                {article.title}
-              </li>
-            </ol>
-          </nav>
+      <EditorialHeroShell compact className="bg-[#FAFBFD]">
+        <header>
+          <HeroBreadcrumbs
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Blog', to: '/blog' },
+              { label: article.title, accent: true },
+            ]}
+          />
 
           {/* Category Badge & Status */}
-          <div className="flex flex-wrap items-center gap-3 mb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-5">
             <Link
               to={`/blog?category=${encodeURIComponent(article.category)}`}
-              className="px-4 py-1.5 bg-[#FFF3E8] border border-[#F28533]/20 text-[#F28533] text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#F28533] hover:text-white transition-colors"
+              className="px-4 py-1.5 bg-[#FFF4EC] border border-[#FF8738]/25 text-[#DF6719] text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#FF8738] hover:text-white transition-colors"
             >
               {article.category}
             </Link>
             {article.featured && (
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#F28533] text-white text-xs font-semibold uppercase tracking-wider rounded-full">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#FF8738] text-white text-xs font-semibold uppercase tracking-wider rounded-full">
                 <Sparkles className="w-3 h-3" />
                 Featured Article
               </span>
@@ -143,71 +127,74 @@ const BlogDetail = () => {
           </div>
 
           {/* Article Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-8">
+          <h1 className="text-[30px] sm:text-[40px] lg:text-[46px] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.12] mb-8 max-w-4xl">
             {article.title}
           </h1>
 
           {/* Meta Bar: Author, Published Date, Read Time */}
-          <div className="pt-6 border-t border-[#E8ECF3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="pt-6 border-t border-[#E6ECF4] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-3.5">
               {article.author?.avatar && !avatarFailed ? (
                 <img
                   src={article.author.avatar}
                   alt={article.author.name}
                   onError={() => setFailedAvatarSlug(slug)}
-                  className="w-12 h-12 rounded-full object-cover border border-[#0894CC]/30 shadow-xs shrink-0"
+                  className="w-12 h-12 rounded-full object-cover border border-[#079BD0]/30 shadow-xs shrink-0"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-[#E6F5FB] border border-[#0894CC]/30 flex items-center justify-center text-[#0894CC] text-sm font-bold shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#E6F5FB] border border-[#079BD0]/30 flex items-center justify-center text-[#079BD0] text-sm font-bold shrink-0">
                   {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
                 </div>
               )}
               <div>
-                <p className="text-sm font-bold text-[#202B45] leading-none mb-1">
+                <p className="text-sm font-bold text-[#1D2945] leading-none mb-1">
                   {article.author.name}
                 </p>
-                <p className="text-xs text-[#667085]">
+                <p className="text-xs text-[#5B667E]">
                   {article.author.role}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-[#667085] font-medium">
+            <div className="flex items-center gap-4 text-xs text-[#5B667E] font-medium">
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#0894CC]" />
+                <Calendar className="w-3.5 h-3.5 text-[#079BD0]" />
                 {article.publishedDate}
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#0894CC]" />
+                <Clock className="w-3.5 h-3.5 text-[#079BD0]" />
                 {article.readTime}
               </span>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </EditorialHeroShell>
 
       {/* 2. Main Article Content Container */}
       <div className="container py-12 md:py-16">
         {/* Cover Image */}
-        <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#F7F9FC] border border-[#E8ECF3] mb-12 shadow-md">
-          <img
-            src={article.coverImage}
-            alt={article.title}
-            onError={(e) => {
-              if (article.fallbackImage && e.currentTarget.src !== article.fallbackImage) {
-                e.currentTarget.src = article.fallbackImage;
-              }
-            }}
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#202B45]/80 via-[#202B45]/30 to-transparent p-4 sm:p-6 text-xs text-white/90 font-medium">
-            Source: Xortican Techlogic Systems Engineering Library
+        <Reveal direction="scale" delay={0.06} trigger="mount">
+          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#F7F9FC] border border-[#E8ECF3] mb-12 shadow-md">
+            <img
+              src={article.coverImage}
+              alt={article.title}
+              onError={(e) => {
+                if (article.fallbackImage && e.currentTarget.src !== article.fallbackImage) {
+                  e.currentTarget.src = article.fallbackImage;
+                }
+              }}
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#202B45]/80 via-[#202B45]/30 to-transparent p-4 sm:p-6 text-xs text-white/90 font-medium">
+              Source: Xortican Techlogic Systems Engineering Library
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Action Bar: Back to Blog + Social Share */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-12 border-b border-[#E8ECF3]">
+        <Reveal direction="up" delay={0.1}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-12 border-b border-[#E8ECF3]">
           <Link
             to="/blog"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0894CC] hover:text-[#202B45] transition-colors group"
@@ -262,133 +249,150 @@ const BlogDetail = () => {
             </button>
           </div>
         </div>
+        </Reveal>
 
         {/* Article Body */}
         <div className="max-w-3xl mx-auto space-y-10">
           {/* Executive Intro */}
-          <p className="text-lg sm:text-xl md:text-2xl text-[#202B45] font-normal leading-relaxed border-l-4 border-[#0894CC] pl-6">
-            {article.content.intro}
-          </p>
+          <Reveal direction="left">
+            <p className="text-lg sm:text-xl md:text-2xl text-[#202B45] font-normal leading-relaxed border-l-4 border-[#0894CC] pl-6">
+              {article.content.intro}
+            </p>
+          </Reveal>
 
           {/* Key Takeaways Box */}
           {article.content.keyTakeaways && (
-            <div className="bg-[#F7F9FC] border border-[#E8ECF3] p-6 sm:p-8 rounded-2xl shadow-xs">
-              <div className="flex items-center gap-2 mb-4 text-[#0894CC] text-xs font-bold uppercase tracking-wider">
-                <BookOpen className="w-4 h-4" />
-                <span>Executive Summary &amp; Key Takeaways</span>
+            <Reveal direction="up" delay={0.08}>
+              <div className="bg-[#F7F9FC] border border-[#E8ECF3] p-6 sm:p-8 rounded-2xl shadow-xs">
+                <div className="flex items-center gap-2 mb-4 text-[#0894CC] text-xs font-bold uppercase tracking-wider">
+                  <BookOpen className="w-4 h-4" />
+                  <span>Executive Summary &amp; Key Takeaways</span>
+                </div>
+                <ul className="space-y-3">
+                  {article.content.keyTakeaways.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-[#202B45] leading-relaxed">
+                      <CheckCircle className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-3">
-                {article.content.keyTakeaways.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-[#202B45] leading-relaxed">
-                    <CheckCircle className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </Reveal>
           )}
 
           {/* Detailed Content Sections */}
           {article.content.sections?.map((section, sIdx) => (
             <section key={sIdx} className="space-y-6 pt-4">
               {/* Main Section Heading */}
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#202B45] tracking-tight leading-snug">
-                {section.heading}
-              </h2>
+              <Reveal direction="up">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#202B45] tracking-tight leading-snug">
+                  {section.heading}
+                </h2>
+              </Reveal>
 
               {/* Section Paragraphs */}
               {section.paragraphs?.map((p, pIdx) => (
-                <p key={pIdx} className="text-[#667085] text-base sm:text-lg leading-relaxed font-normal">
-                  {p}
-                </p>
+                <Reveal key={pIdx} direction="up" delay={pIdx * 0.04}>
+                  <p className="text-[#667085] text-base sm:text-lg leading-relaxed font-normal">
+                    {p}
+                  </p>
+                </Reveal>
               ))}
 
               {/* Optional Callout Quote */}
               {section.quote && (
-                <div className="relative my-8 p-6 sm:p-8 bg-[#E6F5FB]/50 border-l-4 border-[#0894CC] rounded-r-2xl">
-                  <Quote className="w-8 h-8 text-[#0894CC]/40 mb-3" />
-                  <blockquote className="text-lg sm:text-xl italic text-[#202B45] mb-4 leading-relaxed">
-                    "{section.quote.text}"
-                  </blockquote>
-                  <div className="text-xs uppercase tracking-wider text-[#0894CC] font-semibold">
-                    — {section.quote.author}, <span className="text-[#667085]">{section.quote.role}</span>
+                <Reveal direction="left">
+                  <div className="relative my-8 p-6 sm:p-8 bg-[#E6F5FB]/50 border-l-4 border-[#0894CC] rounded-r-2xl">
+                    <Quote className="w-8 h-8 text-[#0894CC]/40 mb-3" />
+                    <blockquote className="text-lg sm:text-xl italic text-[#202B45] mb-4 leading-relaxed">
+                      "{section.quote.text}"
+                    </blockquote>
+                    <div className="text-xs uppercase tracking-wider text-[#0894CC] font-semibold">
+                      — {section.quote.author}, <span className="text-[#667085]">{section.quote.role}</span>
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               )}
 
               {/* Subheadings and Lists */}
               {section.subheadings?.map((sub, subIdx) => (
-                <div key={subIdx} className="bg-[#F7F9FC] border border-[#E8ECF3] p-6 rounded-2xl space-y-4 my-6">
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#0894CC]">
-                    {sub.title}
-                  </h3>
-                  <p className="text-[#667085] text-sm sm:text-base leading-relaxed">
-                    {sub.content}
-                  </p>
-                  {sub.bulletPoints && (
-                    <ul className="space-y-2.5 pt-2">
-                      {sub.bulletPoints.map((point, ptIdx) => (
-                        <li key={ptIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#202B45] leading-relaxed">
-                          <span className="text-[#0894CC] font-bold shrink-0">→</span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                <Reveal key={subIdx} direction="up" delay={subIdx * 0.05}>
+                  <div className="bg-[#F7F9FC] border border-[#E8ECF3] p-6 rounded-2xl space-y-4 my-6 xrt-card-hover">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#0894CC]">
+                      {sub.title}
+                    </h3>
+                    <p className="text-[#667085] text-sm sm:text-base leading-relaxed">
+                      {sub.content}
+                    </p>
+                    {sub.bulletPoints && (
+                      <ul className="space-y-2.5 pt-2">
+                        {sub.bulletPoints.map((point, ptIdx) => (
+                          <li key={ptIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#202B45] leading-relaxed">
+                            <span className="text-[#0894CC] font-bold shrink-0">→</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </Reveal>
               ))}
             </section>
           ))}
 
           {/* Author Bio Box */}
-          <div className="mt-14 bg-[#F7F9FC] border border-[#E8ECF3] p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            {article.author?.avatar && !avatarFailed ? (
-              <img
-                src={article.author.avatar}
-                alt={article.author.name}
-                onError={() => setFailedAvatarSlug(slug)}
-                className="w-16 h-16 rounded-full object-cover border-2 border-[#0894CC]/40 shrink-0"
-              />
-            ) : (
-              <div className="w-16 h-16 rounded-full bg-[#E6F5FB] border-2 border-[#0894CC]/40 flex items-center justify-center text-[#0894CC] text-lg font-bold shrink-0">
-                {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
+          <Reveal direction="scale">
+            <div className="mt-14 bg-[#F7F9FC] border border-[#E8ECF3] p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-6 xrt-card-hover">
+              {article.author?.avatar && !avatarFailed ? (
+                <img
+                  src={article.author.avatar}
+                  alt={article.author.name}
+                  onError={() => setFailedAvatarSlug(slug)}
+                  className="w-16 h-16 rounded-full object-cover border-2 border-[#0894CC]/40 shrink-0"
+                />
+              ) : (
+                <div className="w-16 h-16 rounded-full bg-[#E6F5FB] border-2 border-[#0894CC]/40 flex items-center justify-center text-[#0894CC] text-lg font-bold shrink-0">
+                  {article.author?.name?.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('')}
+                </div>
+              )}
+              <div className="text-center sm:text-left">
+                <span className="text-[11px] font-semibold text-[#0894CC] uppercase tracking-wider block mb-1">
+                  Written By
+                </span>
+                <h4 className="text-lg font-bold text-[#202B45] mb-1">
+                  {article.author.name}
+                </h4>
+                <p className="text-xs text-[#667085] font-medium mb-3">
+                  {article.author.role} at Xortican Techlogic
+                </p>
+                <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
+                  Specializing in next-generation cloud architectures, reactive systems, and digital product modernization for global enterprise operations.
+                </p>
               </div>
-            )}
-            <div className="text-center sm:text-left">
-              <span className="text-[11px] font-semibold text-[#0894CC] uppercase tracking-wider block mb-1">
-                Written By
-              </span>
-              <h4 className="text-lg font-bold text-[#202B45] mb-1">
-                {article.author.name}
-              </h4>
-              <p className="text-xs text-[#667085] font-medium mb-3">
-                {article.author.role} at Xortican Techlogic
-              </p>
-              <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
-                Specializing in next-generation cloud architectures, reactive systems, and digital product modernization for global enterprise operations.
-              </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Bottom Back Button & Share */}
-          <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <Link
-              to="/blog"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 bg-white hover:bg-[#E6F5FB] border border-[#E8ECF3] text-[#202B45] text-sm font-semibold rounded-full transition-all text-center"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to All Articles</span>
-            </Link>
+          <Reveal direction="up">
+            <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <Link
+                to="/blog"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 bg-white hover:bg-[#E6F5FB] border border-[#E8ECF3] text-[#202B45] text-sm font-semibold rounded-full hover:-translate-y-0.5 active:scale-[0.98] transition-all text-center"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to All Articles</span>
+              </Link>
 
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 bg-[#0894CC] hover:bg-[#0679A8] text-white text-sm font-semibold rounded-full transition-all shadow-sm cursor-pointer"
-            >
-              {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
-              <span>{copied ? 'Link Copied!' : 'Share Article'}</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 bg-[#0894CC] hover:bg-[#0679A8] text-white text-sm font-semibold rounded-full hover:-translate-y-0.5 active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+                <span>{copied ? 'Link Copied!' : 'Share Article'}</span>
+              </button>
+            </div>
+          </Reveal>
         </div>
       </div>
 
@@ -397,26 +401,34 @@ const BlogDetail = () => {
         <div className="container">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-[#E8ECF3]">
             <div>
-              <p className="text-[#0894CC] text-xs font-bold uppercase tracking-[0.2em] mb-2">
-                Keep Exploring
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Related <span className="text-[#0894CC]">Articles</span>
-              </h2>
+              <Reveal direction="down" distance={16} duration={0.5}>
+                <p className="text-[#0894CC] text-xs font-bold uppercase tracking-[0.2em] mb-2">
+                  Keep Exploring
+                </p>
+              </Reveal>
+              <Reveal direction="up" delay={0.08}>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+                  Related <span className="text-[#0894CC]">Articles</span>
+                </h2>
+              </Reveal>
             </div>
-            <Link
-              to="/blog"
-              className="text-xs font-semibold text-[#0894CC] hover:text-[#202B45] transition-colors uppercase tracking-wider flex items-center gap-1.5"
-            >
-              View Full Archive →
-            </Link>
+            <Reveal direction="left" delay={0.14}>
+              <Link
+                to="/blog"
+                className="text-xs font-semibold text-[#0894CC] hover:text-[#202B45] transition-colors uppercase tracking-wider flex items-center gap-1.5"
+              >
+                View Full Archive →
+              </Link>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <StaggerGroup staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {relatedArticles.map((relArt, idx) => (
-              <BlogCard key={relArt.id} article={relArt} index={idx} />
+              <StaggerItem key={relArt.id} direction="up" className="h-full">
+                <BlogCard article={relArt} index={idx} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 

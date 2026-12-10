@@ -5,7 +5,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Websites Built for',
     overviewAccent: 'Brand Credibility & Leads',
     businessValue:
-      'At Xortican Technologies (Coimbatore), we design and engineer websites that make a clear first impression and convert visitors into inquiries. Whether you need a multi-page company website, a product landing portal, or an editable dynamic website powered by a clean admin panel, we structure every page around fast loading, mobile readability, and straightforward contact flows.',
+      'At Xortican Techlogic (Coimbatore), we design and engineer websites that make a clear first impression and convert visitors into inquiries. Whether you need a multi-page company website, a product landing portal, or an editable dynamic website powered by a clean admin panel, we structure every page around fast loading, mobile readability, and straightforward contact flows.',
     idealFor: [
       'Growing companies establishing a credible online presence',
       'Service businesses looking to capture qualified client inquiries',
@@ -47,7 +47,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['uiux-design', 'seo-and-website-optimization', 'website-maintenance', 'custom-web-applications'],
     ctaDescription:
-      'Need a trustworthy corporate website or dynamic business platform? Talk to Xortican Technologies in Coimbatore for a clear project scope and timeline.',
+      'Need a trustworthy corporate website or dynamic business platform? Talk to Xortican Techlogic in Coimbatore for a clear project scope and timeline.',
   },
   'e-commerce-development': {
     imageKey: 'cloudApps',
@@ -55,7 +55,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Online Stores Engineered for',
     overviewAccent: 'Smooth Shopping & Checkout',
     businessValue:
-      'Xortican Technologies builds reliable e-commerce platforms tailored to how your business sells—without forcing you into cluttered templates. From clean category browsing, product variants, and search filters to frictionless shopping carts, Razorpay/Stripe/UPI payment integration, and order management dashboards, we engineer stores built to turn browsers into repeat buyers.',
+      'Xortican Techlogic builds reliable e-commerce platforms tailored to how your business sells—without forcing you into cluttered templates. From clean category browsing, product variants, and search filters to frictionless shopping carts, Razorpay/Stripe/UPI payment integration, and order management dashboards, we engineer stores built to turn browsers into repeat buyers.',
     idealFor: [
       'Retail & D2C brands launching a dedicated online storefront',
       'Wholesale or B2B suppliers needing structured catalog & order flows',
@@ -97,7 +97,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['website-development', 'uiux-design', 'seo-and-website-optimization', 'website-maintenance'],
     ctaDescription:
-      'Ready to launch your online store or upgrade an existing checkout experience? Let Xortican Technologies scope your e-commerce build.',
+      'Ready to launch your online store or upgrade an existing checkout experience? Let Xortican Techlogic scope your e-commerce build.',
   },
   'uiux-design': {
     imageKey: 'uiux',
@@ -105,7 +105,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Digital Interfaces Crafted for',
     overviewAccent: 'Usability & Brand Trust',
     businessValue:
-      'Confusing navigation and cluttered screens cost businesses customers every day. At Xortican Technologies, our UI/UX design team maps real user tasks first, validates layouts through clear wireframes, and delivers polished Figma interfaces and reusable component systems that look refined and translate cleanly into production code.',
+      'Confusing navigation and cluttered screens cost businesses customers every day. At Xortican Techlogic, our UI/UX design team maps real user tasks first, validates layouts through clear wireframes, and delivers polished Figma interfaces and reusable component systems that look refined and translate cleanly into production code.',
     idealFor: [
       'Web & mobile products needing an intuitive, modern interface',
       'SaaS dashboards & CRM portals with dense operational tables',
@@ -155,7 +155,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Tailored Business Software Built for',
     overviewAccent: 'Everyday Operations',
     businessValue:
-      'Off-the-shelf software rarely fits how growing institutions and businesses actually operate. Xortican Technologies engineers custom web applications—including CRM & ERP admin panels, Healthcare and School Management portals, Document Control tools, and Fleet Dispatch dashboards—centralizing data, automating approvals, and giving every team member clear, role-based visibility.',
+      'Off-the-shelf software rarely fits how growing institutions and businesses actually operate. Xortican Techlogic engineers custom web applications—including CRM & ERP admin panels, Healthcare and School Management portals, Document Control tools, and Fleet Dispatch dashboards—centralizing data, automating approvals, and giving every team member clear, role-based visibility.',
     idealFor: [
       'Institutes, clinics & enterprises outgrowing manual spreadsheets',
       'Teams needing role-based admin, staff & client portals',
@@ -197,7 +197,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['web-development', 'frontend-development', 'cloud-architecture', 'website-maintenance'],
     ctaDescription:
-      'Ready to replace fragmented spreadsheets with a custom CRM, ERP, or operations portal? Let Xortican Technologies scope your build.',
+      'Ready to replace fragmented spreadsheets with a custom CRM, ERP, or operations portal? Let Xortican Techlogic scope your build.',
   },
   'seo-and-website-optimization': {
     imageKey: 'webAppDev',
@@ -205,7 +205,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Optimization Focused on',
     overviewAccent: 'Faster Loads & Visibility',
     businessValue:
-      'Even a well-designed website loses business if search engines cannot index it cleanly or pages take too long to load on mobile connections. Xortican Technologies audits your site’s technical SEO, semantic markup, metadata, image payloads, and JavaScript bundles—making measurable improvements in speed, crawlability, and search readiness.',
+      'Even a well-designed website loses business if search engines cannot index it cleanly or pages take too long to load on mobile connections. Xortican Techlogic audits your site’s technical SEO, semantic markup, metadata, image payloads, and JavaScript bundles—making measurable improvements in speed, crawlability, and search readiness.',
     idealFor: [
       'Company websites struggling with slow mobile loading times',
       'Businesses aiming to improve organic search visibility on Google',
@@ -255,7 +255,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Reliable Website Care for',
     overviewAccent: 'Peace of Mind',
     businessValue:
-      'Websites and web apps are business-critical assets that need regular upkeep after launch. Xortican Technologies provides ongoing technical care—handling framework updates, security patching, SSL checks, scheduled backups, broken-link or form fixes, and timely content or UI updates so your team stays focused on running the business.',
+      'Websites and web apps are business-critical assets that need regular upkeep after launch. Xortican Techlogic provides ongoing technical care—handling framework updates, security patching, SSL checks, scheduled backups, broken-link or form fixes, and timely content or UI updates so your team stays focused on running the business.',
     idealFor: [
       'Businesses without an in-house web maintenance developer',
       'Companies needing reliable backups, security checks & bug fixes',
@@ -297,7 +297,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['website-development', 'seo-and-website-optimization', 'cloud-architecture', 'quality-assurance'],
     ctaDescription:
-      'Looking for dependable ongoing support, backups, and quick updates for your live website? Connect with Xortican Technologies.',
+      'Looking for dependable ongoing support, backups, and quick updates for your live website? Connect with Xortican Techlogic.',
   },
   'digital-product-strategy': {
     imageKey: 'mainHero',
@@ -305,7 +305,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Product Strategy Grounded in',
     overviewAccent: 'Real Business ROI',
     businessValue:
-      'Building software without clear product priorities wastes budget on features users rarely touch. Xortican Technologies partners with founders and business leaders to align product scope with real operational needs—defining clear MVP milestones, technical stack decisions, and phased release plans before engineering starts.',
+      'Building software without clear product priorities wastes budget on features users rarely touch. Xortican Techlogic partners with founders and business leaders to align product scope with real operational needs—defining clear MVP milestones, technical stack decisions, and phased release plans before engineering starts.',
     idealFor: [
       'Founders turning a new software idea into a structured MVP',
       'Businesses planning a multi-phase digital portal or SaaS tool',
@@ -347,7 +347,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['product-discovery', 'rapid-prototyping', 'technology-strategy', 'custom-web-applications'],
     ctaDescription:
-      'Planning a new digital product or SaaS platform? Let Xortican Technologies help shape a clear, practical roadmap.',
+      'Planning a new digital product or SaaS platform? Let Xortican Techlogic help shape a clear, practical roadmap.',
   },
   'product-discovery': {
     imageKey: 'solutionsHero',
@@ -405,7 +405,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Interactive Prototypes for',
     overviewAccent: 'Confident Decisions',
     businessValue:
-      'Instead of imagining how an application will feel from text documents, Rapid Prototyping lets your team click through real screen flows within days. Xortican Technologies builds navigable Figma prototypes and targeted technical proofs so stakeholders and early users can validate ideas quickly before full-scale coding.',
+      'Instead of imagining how an application will feel from text documents, Rapid Prototyping lets your team click through real screen flows within days. Xortican Techlogic builds navigable Figma prototypes and targeted technical proofs so stakeholders and early users can validate ideas quickly before full-scale coding.',
     idealFor: [
       'Teams pitching a new digital product to partners or investors',
       'Businesses validating new portal layouts with internal staff',
@@ -447,7 +447,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['product-discovery', 'uiux-design', 'product-design', 'digital-product-strategy'],
     ctaDescription:
-      'Need to visualize and validate your software idea quickly? Let Xortican Technologies craft an interactive prototype.',
+      'Need to visualize and validate your software idea quickly? Let Xortican Techlogic craft an interactive prototype.',
   },
   'technology-strategy': {
     imageKey: 'apiBackend',
@@ -455,7 +455,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Technical Guidance Built for',
     overviewAccent: 'Long-Term Maintainability',
     businessValue:
-      'Choosing the wrong framework, database, or third-party integration creates technical bottlenecks as your business grows. Xortican Technologies provides practical technology advisory—auditing existing codebases, guiding build-vs-buy decisions, and planning incremental upgrades from legacy systems to modern React, Node.js, or Python stacks without disrupting daily operations.',
+      'Choosing the wrong framework, database, or third-party integration creates technical bottlenecks as your business grows. Xortican Techlogic provides practical technology advisory—auditing existing codebases, guiding build-vs-buy decisions, and planning incremental upgrades from legacy systems to modern React, Node.js, or Python stacks without disrupting daily operations.',
     idealFor: [
       'Businesses upgrading aging legacy web systems or databases',
       'Teams deciding between custom builds and off-the-shelf tools',
@@ -505,7 +505,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Frontend Engineering Built for',
     overviewAccent: 'Speed & Polish',
     businessValue:
-      'Your frontend is everything your customers interact with. Xortican Technologies builds crisp, responsive user interfaces in React, Next.js, TypeScript, and Tailwind CSS—featuring reusable component libraries, accessible forms, smooth loading/empty states, and reliable performance across mobile phones, tablets, laptops, and large monitors.',
+      'Your frontend is everything your customers interact with. Xortican Techlogic builds crisp, responsive user interfaces in React, Next.js, TypeScript, and Tailwind CSS—featuring reusable component libraries, accessible forms, smooth loading/empty states, and reliable performance across mobile phones, tablets, laptops, and large monitors.',
     idealFor: [
       'SaaS products & portals needing clean React/Next.js UIs',
       'Teams turning Figma mockups into pixel-accurate live pages',
@@ -555,7 +555,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Full-Stack Web Platforms Built',
     overviewAccent: 'End to End',
     businessValue:
-      'From dynamic customer portals to database-driven platforms, Xortican Technologies delivers complete web development under one roof. We unite intuitive React and Next.js interfaces with reliable Node.js/Express or Python/FastAPI backends and PostgreSQL or MongoDB databases—giving you clean, maintainable software ready for real business traffic.',
+      'From dynamic customer portals to database-driven platforms, Xortican Techlogic delivers complete web development under one roof. We unite intuitive React and Next.js interfaces with reliable Node.js/Express or Python/FastAPI backends and PostgreSQL or MongoDB databases—giving you clean, maintainable software ready for real business traffic.',
     idealFor: [
       'Businesses launching full-stack web platforms or marketplaces',
       'Companies needing custom backend APIs & admin portals',
@@ -605,7 +605,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Mobile Applications Built for',
     overviewAccent: 'Everyday Engagement',
     businessValue:
-      'Whether it is a customer booking app, driver fleet companion, or staff field tool, Xortican Technologies builds responsive iOS and Android apps using React Native and Flutter. Sharing one clean codebase cuts development time while still delivering smooth navigation, push notifications, offline handling, and dependable backend API synchronization.',
+      'Whether it is a customer booking app, driver fleet companion, or staff field tool, Xortican Techlogic builds responsive iOS and Android apps using React Native and Flutter. Sharing one clean codebase cuts development time while still delivering smooth navigation, push notifications, offline handling, and dependable backend API synchronization.',
     idealFor: [
       'Service & delivery businesses needing driver or customer mobile apps',
       'Web platforms extending workflows to iOS & Android smartphones',
@@ -647,7 +647,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['uiux-design', 'web-development', 'quality-assurance', 'cloud-architecture'],
     ctaDescription:
-      'Planning a customer, staff, or companion mobile application? Talk to Xortican Technologies about iOS and Android development.',
+      'Planning a customer, staff, or companion mobile application? Talk to Xortican Techlogic about iOS and Android development.',
   },
   'cloud-architecture': {
     imageKey: 'cloudComputing',
@@ -655,7 +655,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Cloud Infrastructure Built for',
     overviewAccent: 'Dependable Uptime',
     businessValue:
-      'Slow manual deployments and unmonitored servers put live business applications at risk. Xortican Technologies configures clean cloud environments on AWS and managed cloud infrastructure—packaging applications with Docker, automating builds via GitHub Actions, setting up SSL and reverse proxies, and configuring automated backups so releases stay predictable.',
+      'Slow manual deployments and unmonitored servers put live business applications at risk. Xortican Techlogic configures clean cloud environments on AWS and managed cloud infrastructure—packaging applications with Docker, automating builds via GitHub Actions, setting up SSL and reverse proxies, and configuring automated backups so releases stay predictable.',
     idealFor: [
       'Growing web apps migrating from shared hosting to cloud servers',
       'Engineering teams needing automated GitHub Actions CI/CD',
@@ -705,7 +705,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Quality Assurance Focused on',
     overviewAccent: 'Bug-Free Releases',
     businessValue:
-      'Shipping untested updates breaks customer trust and slows engineering teams down with emergency hotfixes. Xortican Technologies embeds structured quality assurance into every release—combining thorough manual exploration across devices with automated Playwright and Jest regression checks and API validation so features ship reliably.',
+      'Shipping untested updates breaks customer trust and slows engineering teams down with emergency hotfixes. Xortican Techlogic embeds structured quality assurance into every release—combining thorough manual exploration across devices with automated Playwright and Jest regression checks and API validation so features ship reliably.',
     idealFor: [
       'Web applications & portals preparing for critical client launches',
       'Active products wanting automated regression test coverage',
@@ -755,7 +755,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Visual Identity Designed for',
     overviewAccent: 'Clear Recognition',
     businessValue:
-      'A consistent visual identity helps customers recognize and trust your business immediately across your website, social channels, and product dashboards. Xortican Technologies crafts cohesive color systems, clean typography pairings, logo treatments, and digital brand guidelines designed specifically to shine on modern screens.',
+      'A consistent visual identity helps customers recognize and trust your business immediately across your website, social channels, and product dashboards. Xortican Techlogic crafts cohesive color systems, clean typography pairings, logo treatments, and digital brand guidelines designed specifically to shine on modern screens.',
     idealFor: [
       'New companies & startups establishing a polished brand identity',
       'Growing businesses refreshing inconsistent visual materials',
@@ -805,7 +805,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'End-to-End Product Design for',
     overviewAccent: 'Scalable Platforms',
     businessValue:
-      'Designing full software products requires balancing rich business functionality with everyday ease of use. Xortican Technologies handles full-cycle product design—structuring complex multi-role dashboards, tables, settings, and workflows in Figma with modular design systems built to evolve cleanly as your platform grows.',
+      'Designing full software products requires balancing rich business functionality with everyday ease of use. Xortican Techlogic handles full-cycle product design—structuring complex multi-role dashboards, tables, settings, and workflows in Figma with modular design systems built to evolve cleanly as your platform grows.',
     idealFor: [
       'SaaS startups & enterprise software platforms scaling new modules',
       'B2B tools with multi-step workflows and analytical views',
@@ -855,7 +855,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'UX Insights Grounded in',
     overviewAccent: 'Real User Behavior',
     businessValue:
-      'Guessing why visitors drop off or why staff hesitate on an internal portal leads to wasted redesigns. Xortican Technologies runs focused UX audits, stakeholder interviews, and task walkthroughs—pinpointing exact navigation friction and delivering clear, prioritized screen improvements backed by real observation.',
+      'Guessing why visitors drop off or why staff hesitate on an internal portal leads to wasted redesigns. Xortican Techlogic runs focused UX audits, stakeholder interviews, and task walkthroughs—pinpointing exact navigation friction and delivering clear, prioritized screen improvements backed by real observation.',
     idealFor: [
       'Live websites or apps experiencing high form or checkout drop-off',
       'Teams planning a major redesign and wanting evidence first',
@@ -905,7 +905,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Applied Machine Learning for',
     overviewAccent: 'Operational Decisions',
     businessValue:
-      'Machine learning creates real business value when it integrates cleanly into everyday workflows. Xortican Technologies develops and integrates practical ML capabilities—from lead scoring, demand forecasting, and document classification to anomaly alerts—served securely through clean Python/FastAPI endpoints connected to your web platforms.',
+      'Machine learning creates real business value when it integrates cleanly into everyday workflows. Xortican Techlogic develops and integrates practical ML capabilities—from lead scoring, demand forecasting, and document classification to anomaly alerts—served securely through clean Python/FastAPI endpoints connected to your web platforms.',
     idealFor: [
       'Businesses with historical records ready for forecasting or scoring',
       'Platforms automating repetitive tagging, routing, or triage',
@@ -955,7 +955,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Analytics Dashboards Turning',
     overviewAccent: 'Records Into Clarity',
     businessValue:
-      'Spending hours merging spreadsheets each week delays business decisions. Xortican Technologies builds clean data pipelines and interactive web analytics dashboards—consolidating sales, admissions, finance, and operational records into live filters, charts, and exportable reports your leadership team can check anytime.',
+      'Spending hours merging spreadsheets each week delays business decisions. Xortican Techlogic builds clean data pipelines and interactive web analytics dashboards—consolidating sales, admissions, finance, and operational records into live filters, charts, and exportable reports your leadership team can check anytime.',
     idealFor: [
       'Institutes, clinics & companies tracking daily KPIs manually',
       'Management teams needing unified sales, staff & operations views',
@@ -997,7 +997,7 @@ export const SERVICE_PAGE_META = {
     ],
     related: ['big-data', 'machine-learning', 'custom-web-applications', 'generative-ai'],
     ctaDescription:
-      'Ready to replace manual spreadsheets with live operational dashboards? Talk to Xortican Technologies.',
+      'Ready to replace manual spreadsheets with live operational dashboards? Talk to Xortican Techlogic.',
   },
   'generative-ai': {
     imageKey: 'aiPowered',
@@ -1005,7 +1005,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Practical Generative AI for',
     overviewAccent: 'Workflow Automation',
     businessValue:
-      'Generative AI becomes truly useful when grounded in your company’s own documents and processes rather than generic chat prompts. Xortican Technologies builds Retrieval-Augmented Generation (RAG) knowledge search, document summarization, and structured extraction workflows via FastAPI—keeping outputs cited, access-controlled, and reliable inside your software.',
+      'Generative AI becomes truly useful when grounded in your company’s own documents and processes rather than generic chat prompts. Xortican Techlogic builds Retrieval-Augmented Generation (RAG) knowledge search, document summarization, and structured extraction workflows via FastAPI—keeping outputs cited, access-controlled, and reliable inside your software.',
     idealFor: [
       'Teams searching large internal SOPs, manuals, or case records',
       'Portals automating document intake, summarization, or support triage',
@@ -1055,7 +1055,7 @@ export const SERVICE_PAGE_META = {
     overviewTitle: 'Structured Data Pipelines for',
     overviewAccent: 'Growing Platforms',
     businessValue:
-      'As application logs, transactions, and institutional records multiply, unindexed databases slow down reporting and user dashboards. Xortican Technologies designs organized ETL workflows, event ingestion queues, and indexed storage architectures so analytics dashboards and downstream AI services receive clean, trustworthy data reliably.',
+      'As application logs, transactions, and institutional records multiply, unindexed databases slow down reporting and user dashboards. Xortican Techlogic designs organized ETL workflows, event ingestion queues, and indexed storage architectures so analytics dashboards and downstream AI services receive clean, trustworthy data reliably.',
     idealFor: [
       'Growing platforms consolidating multi-source operational logs',
       'Teams automating recurring data cleaning & deduplication',

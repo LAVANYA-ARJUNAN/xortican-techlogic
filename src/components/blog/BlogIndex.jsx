@@ -9,6 +9,8 @@ import NewsletterSection from './NewsletterSection';
 import BlogCTASection from './BlogCTASection';
 import { blogArticles, BLOG_CATEGORIES } from '../../data/blogData';
 import { Search, X, SearchX, Filter, RotateCcw } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
+import { EyebrowLabel, HighlightWord } from '../common/SectionHeading';
 
 const BlogIndex = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -16,6 +18,7 @@ const BlogIndex = () => {
   const selectedCategory =
     paramCategory && BLOG_CATEGORIES.includes(paramCategory) ? paramCategory : 'All Articles';
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [hasFiltered, setHasFiltered] = useState(false);
   const articlesSectionRef = useRef(null);
 
   const featuredArticle = useMemo(() => {
@@ -51,6 +54,7 @@ const BlogIndex = () => {
   };
 
   const handleSelectCategory = (cat) => {
+    setHasFiltered(true);
     const newParams = new URLSearchParams(searchParams);
     if (cat === 'All Articles') {
       newParams.delete('category');
@@ -62,6 +66,7 @@ const BlogIndex = () => {
   };
 
   const handleClearFilters = () => {
+    setHasFiltered(true);
     setSearchQuery('');
     setSearchParams({}, { replace: true });
   };
@@ -92,19 +97,17 @@ const BlogIndex = () => {
       <section ref={articlesSectionRef} className="py-16 md:py-24 bg-[#F7F9FC] relative border-b border-[#E8ECF3]">
         <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#E8ECF3]">
-            <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                Curated Insights
-              </span>
-              <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-                Latest <span className="text-[#F28533]">Insights</span>
+            <Reveal direction="left">
+              <EyebrowLabel className="mb-4">Curated Insights</EyebrowLabel>
+              <h2 className="font-heading font-bold text-[#1D2945] tracking-[-0.025em] text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] leading-[1.15]">
+                Latest <HighlightWord>Insights</HighlightWord>
               </h2>
               <p className="text-[#667085] text-sm md:text-base mt-3 max-w-xl leading-relaxed">
                 Explore our latest articles, technology updates and expert insights.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <Reveal direction="right" delay={0.08} className="flex items-center gap-3 shrink-0">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#667085] whitespace-nowrap">
                 Showing <span className="text-[#0894CC] font-bold">{displayArticles.length}</span>{' '}
                 {displayArticles.length === 1 ? 'article' : 'articles'}
@@ -119,10 +122,10 @@ const BlogIndex = () => {
                   Reset
                 </button>
               )}
-            </div>
+            </Reveal>
           </div>
 
-          <div className="mb-12 space-y-4">
+          <Reveal direction="up" delay={0.1} className="mb-12 space-y-4">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
               <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 py-1">
                 <span className="text-xs font-semibold text-[#667085] flex items-center gap-1.5 sm:mr-1 shrink-0">
@@ -155,7 +158,10 @@ const BlogIndex = () => {
                 <input
                   type="text"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    setHasFiltered(true);
+                    setSearchQuery(e.target.value);
+                  }}
                   placeholder="Filter by title, keyword, author..."
                   aria-label="Filter articles by keyword"
                   className="w-full bg-white border border-[#E8ECF3] focus:border-[#0894CC] rounded-full py-2.5 pl-10 pr-9 text-xs sm:text-sm text-[#202B45] placeholder:text-[#667085] focus:outline-none transition-colors"
@@ -197,14 +203,21 @@ const BlogIndex = () => {
                 </button>
               </div>
             )}
-          </div>
+          </Reveal>
 
           {displayArticles.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <StaggerGroup
+              key={`${selectedCategory}-${searchQuery}`}
+              trigger={hasFiltered ? 'mount' : 'view'}
+              staggerDelay={0.08}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
               {displayArticles.map((article, idx) => (
-                <BlogCard key={article.id} article={article} index={idx} />
+                <StaggerItem key={article.id} direction="up" className="h-full">
+                  <BlogCard article={article} index={idx} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           ) : (
             <div className="text-center py-20 px-6 bg-white border border-[#E8ECF3] rounded-3xl max-w-xl mx-auto my-8">
               <div className="w-16 h-16 rounded-full bg-[#E6F5FB] flex items-center justify-center mx-auto mb-6 text-[#0894CC]">

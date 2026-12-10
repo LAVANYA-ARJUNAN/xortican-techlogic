@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/navbar/Navbar';
 import Footer from './components/footer/Footer';
 import AppRoutes from './routes/AppRoutes';
@@ -22,11 +23,13 @@ const AppLayout = () => {
 
 const App = () => {
   return (
-    <Router>
-      <PageTitle />
-      <ScrollToTop />
-      <AppLayout />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <PageTitle />
+        <ScrollToTop />
+        <AppLayout />
+      </Router>
+    </MotionConfig>
   );
 };
 

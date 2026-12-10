@@ -1,5 +1,7 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
+import PageHero from '../common/PageHero';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 import { subServicesContent } from '../../data/servicesData';
 import { SERVICE_PAGE_META } from '../../data/servicePageMeta';
 import ServicesHeroImg from '../../assets/strategy/services-hero.jpg';
@@ -103,75 +105,37 @@ const ServiceDetail = () => {
   return (
     <div className="bg-white min-h-screen text-[#667085]">
       {/* 1. SERVICE HERO */}
-      <section className="relative bg-white pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 border-b border-[#E8ECF3] overflow-hidden">
-        <div className="relative z-10 container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] font-bold uppercase tracking-widest text-xs mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-              <span>{content.subtitle}</span>
-            </span>
-
-            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.14] tracking-tight mb-5">
-              {content.title.split(' ')[0]}{' '}
-              <span className="text-[#0894CC]">{content.title.split(' ').slice(1).join(' ')}</span>
-            </h1>
-
-            <p className="text-[#667085] max-w-xl leading-relaxed text-base md:text-lg mb-6">
-              {content.description}
-            </p>
-
-            {highlights.length > 0 && (
-              <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-7">
-                {highlights.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-medium text-[#202B45]"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0894CC] shrink-0" />
-                    <span>{tag}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center lg:justify-start">
-              <button
-                type="button"
-                onClick={() => navigate('/contact')}
-                className="px-7 xl:px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] cursor-pointer whitespace-nowrap"
-              >
-                Request Consultation →
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  document.getElementById('service-overview')?.scrollIntoView({ behavior: 'smooth' })
-                }
-                className="px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                See What&apos;s Included ↓
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.16)] p-3 sm:p-4 overflow-hidden">
-              <img
-                src={heroImage}
-                alt={`${content.title} at Xortican Technologies`}
-                className="w-full aspect-[16/10] rounded-2xl object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={content.subtitle}
+        titlePrefix={content.title.split(' ')[0]}
+        titleAccent={content.title.split(' ').slice(1).join(' ')}
+        description={content.description}
+        highlights={highlights}
+        primaryCta={{
+          label: 'Request Consultation',
+          to: '/contact',
+        }}
+        secondaryCta={{
+          label: "See What's Included",
+          icon: 'down',
+          onClick: () =>
+            document.getElementById('service-overview')?.scrollIntoView({ behavior: 'smooth' }),
+        }}
+        image={heroImage}
+        imageAlt={`${content.title} at Xortican Techlogic`}
+        visualBadge={{
+          label: `${content.title} Delivery`,
+          tag: 'Core Capability',
+          icon: Layers,
+        }}
+      />
 
       {/* 2. WHAT XORTICAN DELIVERS & KEY CAPABILITIES */}
-      <section id="service-overview" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section id="service-overview" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Side: Detailed Service Explanation */}
-            <div className="lg:col-span-5 space-y-5">
+            <Reveal direction="left" className="lg:col-span-5 space-y-5">
               <div>
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                   <span className="w-2 h-2 rounded-full bg-[#F28533]" />
@@ -187,32 +151,32 @@ const ServiceDetail = () => {
                 <p>{content.details}</p>
                 {meta.businessValue && <p>{meta.businessValue}</p>}
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Side: 4 Core Service Modules */}
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5 xl:gap-6 items-stretch">
+            <StaggerGroup staggerDelay={0.09} className="lg:col-span-7 grid sm:grid-cols-2 gap-5 xl:gap-6 items-stretch">
               {content.features?.map((feature, index) => (
-                <div
-                  key={feature.name}
-                  className="group h-full p-6 xl:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-5">
-                      0{index + 1}
-                    </span>
-                    <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-3 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
-                      {feature.name}
-                    </h3>
-                    <p className="text-[#667085] text-sm leading-relaxed">{feature.desc}</p>
+                <StaggerItem key={feature.name} direction="up" className="h-full">
+                  <div className="group h-full p-6 xl:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                      <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-5">
+                        0{index + 1}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-3 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                        {feature.name}
+                      </h3>
+                      <p className="text-[#667085] text-sm leading-relaxed">{feature.desc}</p>
+                    </div>
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
 
           {/* Aligned Summary Row: Primary Stack (5 cols) + Ideal For (7 cols) */}
           <div className="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <div
+            <Reveal
+              direction="left"
               className={`${
                 idealFor.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
               } p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-start`}
@@ -233,10 +197,10 @@ const ServiceDetail = () => {
                     </span>
                   ))}
               </div>
-            </div>
+            </Reveal>
 
             {idealFor.length > 0 && (
-              <div className="lg:col-span-7 p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-start">
+              <Reveal direction="right" delay={0.1} className="lg:col-span-7 p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-start">
                 <p className="text-xs text-[#F28533] font-bold uppercase tracking-widest mb-4">
                   Ideal For
                 </p>
@@ -248,7 +212,7 @@ const ServiceDetail = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             )}
           </div>
         </div>
@@ -258,7 +222,7 @@ const ServiceDetail = () => {
       <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
         <div className="container">
           <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-14 gap-6">
-            <div className="max-w-2xl">
+            <Reveal direction="left" className="max-w-2xl">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>{content.philosophy?.tag || 'Core Philosophy'}</span>
@@ -267,41 +231,44 @@ const ServiceDetail = () => {
                 {content.philosophy?.title}{' '}
                 <span className="text-[#0894CC]">{content.philosophy?.titleStroke}</span>
               </h2>
-            </div>
-            <p className="text-[#667085] max-w-md text-sm md:text-base lg:border-l-2 lg:border-[#E8ECF3] lg:pl-6 leading-relaxed">
-              {content.philosophy?.sidebar}
-            </p>
+            </Reveal>
+            <Reveal direction="right" delay={0.1}>
+              <p className="text-[#667085] max-w-md text-sm md:text-base lg:border-l-2 lg:border-[#E8ECF3] lg:pl-6 leading-relaxed">
+                {content.philosophy?.sidebar}
+              </p>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {content.pillars?.map((pillar, index) => (
-              <div
+              <StaggerItem
                 key={pillar.title}
-                className={`group p-7 lg:p-6 xl:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full ${
-                  index === 2 ? 'md:col-span-2 lg:col-span-1' : ''
-                }`}
+                direction="up"
+                className={`h-full ${index === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}
               >
-                <div className="flex items-center justify-between gap-2 mb-5 min-h-[1.75rem]">
-                  <span className="inline-block px-3 xl:px-3.5 py-1 bg-[#FFF3E8] text-[11px] xl:text-xs text-[#F28533] font-semibold uppercase rounded-full whitespace-nowrap shrink-0">
-                    {pillar.tag}
-                  </span>
-                  <span className="text-xs font-bold text-[#0894CC] shrink-0">0{index + 1}</span>
+                <div className="group p-7 lg:p-6 xl:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:-translate-y-1 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full">
+                  <div className="flex items-center justify-between gap-2 mb-5 min-h-[1.75rem]">
+                    <span className="inline-block px-3 xl:px-3.5 py-1 bg-[#FFF3E8] text-[11px] xl:text-xs text-[#F28533] font-semibold uppercase rounded-full whitespace-nowrap shrink-0">
+                      {pillar.tag}
+                    </span>
+                    <span className="text-xs font-bold text-[#0894CC] shrink-0">0{index + 1}</span>
+                  </div>
+                  <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.25rem] xl:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed">{pillar.desc}</p>
                 </div>
-                <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.25rem] xl:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
-                  {pillar.title}
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed">{pillar.desc}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* 4. DELIVERY PROCESS, DELIVERABLES & RELATED SERVICES */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
         <div className="container">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
+            <Reveal direction="left" className="max-w-2xl">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>How We Work</span>
@@ -310,32 +277,37 @@ const ServiceDetail = () => {
                 How Xortican Delivers{' '}
                 <span className="text-[#0894CC]">{content.title}</span>
               </h2>
-            </div>
-            <p className="text-[#667085] text-sm md:text-base max-w-md leading-relaxed">
-              {meta.workflowSummary ||
-                'Every project moves through clear milestones—keeping scope, timelines, and quality transparent for your team.'}
-            </p>
+            </Reveal>
+            <Reveal direction="right" delay={0.1}>
+              <p className="text-[#667085] text-sm md:text-base max-w-md leading-relaxed">
+                {meta.workflowSummary ||
+                  'Every project moves through clear milestones—keeping scope, timelines, and quality transparent for your team.'}
+              </p>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 mb-10 items-stretch">
-            {workflowSteps.map((item) => (
-              <div
+          <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 mb-10 items-stretch">
+            {workflowSteps.map((item, idx) => (
+              <StaggerItem
                 key={item.step}
-                className="group p-6 lg:p-5 xl:p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col"
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                className="h-full"
               >
-                <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 shrink-0 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                  {item.step}
-                </span>
-                <h3 className="text-lg lg:text-base xl:text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
-              </div>
+                <div className="group p-6 lg:p-5 xl:p-7 bg-white border border-[#E8ECF3] rounded-2xl hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full">
+                  <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 shrink-0 group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all">
+                    {item.step}
+                  </span>
+                  <h3 className="text-lg lg:text-base xl:text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
           {deliverables.length > 0 && (
-            <div className="p-6 sm:p-8 bg-white border border-[#E8ECF3] rounded-2xl mb-10">
+            <Reveal direction="up" className="p-6 sm:p-8 bg-white border border-[#E8ECF3] rounded-2xl mb-10">
               <p className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-4">
                 Key Project Deliverables You Receive
               </p>
@@ -347,11 +319,11 @@ const ServiceDetail = () => {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           )}
 
           {relatedServices.length > 0 && (
-            <div className="pt-8 border-t border-[#E8ECF3] flex flex-wrap items-center justify-between gap-4">
+            <Reveal direction="none" className="pt-8 border-t border-[#E8ECF3] flex flex-wrap items-center justify-between gap-4">
               <span className="text-xs font-bold uppercase tracking-wider text-[#202B45]">
                 Explore Related Xortican Services:
               </span>
@@ -367,7 +339,7 @@ const ServiceDetail = () => {
                   </Link>
                 ))}
               </div>
-            </div>
+            </Reveal>
           )}
         </div>
       </section>
@@ -375,7 +347,7 @@ const ServiceDetail = () => {
       {/* 5. CLIENT CONSULTATION CTA */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container">
-          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-7 sm:p-10 xl:p-14 flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-8 text-center lg:text-left shadow-sm">
+          <Reveal direction="scale" className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-7 sm:p-10 xl:p-14 flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-8 text-center lg:text-left shadow-sm">
             <div className="lg:flex-1 max-w-2xl min-w-0">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4 whitespace-nowrap">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
@@ -394,7 +366,7 @@ const ServiceDetail = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="cursor-pointer px-7 xl:px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] whitespace-nowrap"
+                className="cursor-pointer px-7 xl:px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] whitespace-nowrap"
               >
                 Get a Consultation →
               </button>
@@ -405,7 +377,7 @@ const ServiceDetail = () => {
                 All Services
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

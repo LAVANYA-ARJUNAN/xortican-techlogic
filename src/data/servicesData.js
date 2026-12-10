@@ -1099,7 +1099,7 @@ export const subServicesContent = {
     title: 'Website Development',
     subtitle: 'Modern. Responsive. Conversion-Ready.',
     description:
-      'Xortican Technologies designs and develops business websites, corporate portals, dynamic CMS platforms, and tailored web modules built for credibility, fast loading, and lead generation.',
+      'Xortican Techlogic designs and develops business websites, corporate portals, dynamic CMS platforms, and tailored web modules built for credibility, fast loading, and lead generation.',
     details:
       'Xortican Techlogic engineers fast, accessible, and responsive websites tailored to your brand and business goals—from high-converting corporate sites to dynamic content-managed platforms that your team can update effortlessly.',
     primaryStack: 'React • Next.js • Tailwind CSS • Node.js',

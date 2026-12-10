@@ -1,3 +1,5 @@
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
+
 const TechCapabilities = () => {
   const stack = [
     { name: 'React / Next.js', type: 'Frontend Core' },
@@ -13,7 +15,7 @@ const TechCapabilities = () => {
       <div className="container">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           {/* Left Side: Description */}
-          <div className="w-full md:w-1/3">
+          <Reveal direction="left" className="w-full md:w-1/3">
             <p className="text-xs font-bold tracking-[0.2em] text-[#0894CC] uppercase mb-3">
               Technology Foundation
             </p>
@@ -24,22 +26,21 @@ const TechCapabilities = () => {
               Strategy is only as good as the tools used to build it. We leverage modern,
               high-performance frameworks to ensure your architecture is future-proof.
             </p>
-          </div>
+          </Reveal>
 
           {/* Right Side: Tech Pills */}
-          <div className="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <StaggerGroup staggerDelay={0.08} className="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {stack.map((tech, i) => (
-              <div
-                key={i}
-                className="px-6 py-5 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300"
-              >
-                <p className="text-[#0894CC] text-xs font-semibold uppercase tracking-wider mb-1">
-                  {tech.type}
-                </p>
-                <p className="text-[#202B45] font-bold text-sm">{tech.name}</p>
-              </div>
+              <StaggerItem key={i} direction="scale">
+                <div className="px-6 py-5 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:-translate-y-1 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300">
+                  <p className="text-[#0894CC] text-xs font-semibold uppercase tracking-wider mb-1">
+                    {tech.type}
+                  </p>
+                  <p className="text-[#202B45] font-bold text-sm">{tech.name}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </div>
     </section>

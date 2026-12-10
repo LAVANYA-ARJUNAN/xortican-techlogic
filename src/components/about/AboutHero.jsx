@@ -1,3 +1,5 @@
+import { Building2 } from 'lucide-react';
+import PageHero from '../common/PageHero';
 import AboutHeroImg from '../../assets/strategy/about-hero.png';
 
 const AboutHero = () => {
@@ -9,48 +11,24 @@ const AboutHero = () => {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 border-b border-[#E8ECF3]">
-      <div className="relative z-10 container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-              <span>ABOUT XORTICAN TECHLOGIC</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl xl:text-[52px] font-extrabold text-[#202B45] leading-[1.15] tracking-tight">
-              Coimbatore&apos;s Digital{' '}
-              <span className="text-[#0894CC]">Product Engineering</span>{' '}
-              &amp; Software Studio
-            </h1>
-
-            <p className="mt-6 text-[#667085] text-base md:text-lg max-w-xl leading-relaxed">
-              Operating from Gandhipuram, Coimbatore, Xortican Techlogic (Xortican Technologies) unites software architecture, UI/UX design, cloud engineering, and applied AI to build reliable digital products for modern businesses.
-            </p>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={scrollToServices}
-                className="px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
-              >
-                Explore Our Services →
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-xl rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.16)] p-3 sm:p-4 overflow-hidden">
-              <img
-                src={AboutHeroImg}
-                alt="Xortican Techlogic Engineering Team in Coimbatore"
-                className="w-full aspect-[16/10] rounded-2xl object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="About Xortican Techlogic"
+      titlePrefix="Coimbatore's Digital"
+      titleAccent="Product Engineering"
+      titleSuffix="& Software Studio"
+      description="Operating from Gandhipuram, Coimbatore, Xortican Techlogic unites software architecture, UI/UX design, cloud engineering, and applied AI to build reliable digital products for modern businesses."
+      primaryCta={{
+        label: 'Explore Our Services',
+        onClick: scrollToServices,
+      }}
+      image={AboutHeroImg}
+      imageAlt="Xortican Techlogic Engineering Team in Coimbatore"
+      visualBadge={{
+        label: 'Gandhipuram, Coimbatore Studio',
+        tag: 'Engineering Team',
+        icon: Building2,
+      }}
+    />
   );
 };
 

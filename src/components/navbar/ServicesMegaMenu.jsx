@@ -1,4 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { MOTION_EASE } from '../common/motionConfig';
 import {
   ArrowRight,
   BarChart3,
@@ -536,7 +538,13 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
   };
 
   return (
-    <div className="absolute top-full left-0 w-full max-h-[calc(100vh-80px)] overflow-y-auto bg-white border border-[#E8ECF3] rounded-b-2xl shadow-[0_20px_50px_rgba(32,43,69,0.10)] flex min-h-96">
+    <motion.div
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.22, ease: MOTION_EASE }}
+      className="absolute top-full left-0 w-full max-h-[calc(100vh-80px)] overflow-y-auto bg-white border border-[#E8ECF3] rounded-b-2xl shadow-[0_20px_50px_rgba(32,43,69,0.10)] flex min-h-96"
+    >
       {/* 1. Left Side: Service Domains (Preserved Layout) */}
       <div className="w-1/4 xl:w-1/3 border-r border-[#E8ECF3] py-6 xl:py-8 px-4 xl:px-10 bg-[#F7F9FC]">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#667085] mb-6">
@@ -651,7 +659,7 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

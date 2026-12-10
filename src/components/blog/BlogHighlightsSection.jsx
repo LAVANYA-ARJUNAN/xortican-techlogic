@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   BookOpen,
 } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const highlights = [
   {
@@ -153,7 +154,7 @@ const BlogHighlightsSection = () => {
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
-          <div className="max-w-3xl">
+          <Reveal direction="left" className="max-w-3xl">
             <p className="text-xs font-bold tracking-[0.2em] text-[#0894CC] uppercase mb-3">
               Technical Benchmarks
             </p>
@@ -163,35 +164,35 @@ const BlogHighlightsSection = () => {
             <p className="text-[#667085] text-sm md:text-base mt-3 leading-relaxed">
               A synthesis of systemic architectural paradigms, performance metrics, and technological principles driving our digital products.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="shrink-0">
+          <Reveal direction="right" delay={0.08} className="shrink-0">
             <span className="inline-flex items-center gap-2 px-4 py-2 border border-[#F28533]/25 bg-[#FFF3E8] rounded-full text-xs font-semibold tracking-wider text-[#F28533]">
               <Activity className="w-3.5 h-3.5" />
               <span>Live Benchmarks</span>
             </span>
-          </div>
+          </Reveal>
         </div>
 
         {/* Highlights Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+        <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {highlights.map((item, index) => {
             const IconComp = item.icon;
             return (
-              <div
-                key={index}
-                onClick={() => setActiveMemo(item)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveMemo(item);
-                  }
-                }}
-                aria-label={`Read full memo: ${item.title}`}
-                className="group relative overflow-hidden bg-white border border-[#E8ECF3] hover:border-[#0894CC]/50 hover:-translate-y-1.5 hover:shadow-lg shadow-xs p-6 rounded-2xl flex flex-col transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#0894CC]"
-              >
+              <StaggerItem key={index} direction="up" className="h-full">
+                <div
+                  onClick={() => setActiveMemo(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveMemo(item);
+                    }
+                  }}
+                  aria-label={`Read full memo: ${item.title}`}
+                  className="group relative overflow-hidden bg-white border border-[#E8ECF3] hover:border-[#0894CC]/50 hover:-translate-y-1.5 hover:shadow-lg shadow-xs p-6 rounded-2xl flex flex-col transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#0894CC] h-full"
+                >
                 <div className="flex-1 flex flex-col relative z-10">
                   {/* Top Meta */}
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider mb-5">
@@ -244,9 +245,10 @@ const BlogHighlightsSection = () => {
                   0{index + 1}
                 </div>
               </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
 
         {/* Telemetry Stats Bar */}
         <div className="mt-12 p-6 sm:p-8 bg-white border border-[#E8ECF3] shadow-xs rounded-2xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">

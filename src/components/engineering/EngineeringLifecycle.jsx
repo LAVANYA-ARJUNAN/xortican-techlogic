@@ -10,6 +10,7 @@ import {
   ArrowRight,
   Activity,
 } from 'lucide-react';
+import { Reveal } from '../common/MotionPrimitives';
 
 const LEFT_LAYERS = [
   {
@@ -201,20 +202,26 @@ const EngineeringLifecycle = () => {
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
-            <span>Interactive System Blueprint</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
-            System <span className="text-[#0894CC]">Architecture.</span>
-          </h2>
-          <p className="text-[#667085] text-sm md:text-base max-w-2xl mx-auto">
-            Select any layer below to inspect how UI components, API security, data storage, and CI/CD pipelines connect into one production-ready core.
-          </p>
+          <Reveal direction="down">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
+              <span>Interactive System Blueprint</span>
+            </span>
+          </Reveal>
+          <Reveal direction="up" delay={0.08}>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
+              System <span className="text-[#0894CC]">Architecture.</span>
+            </h2>
+          </Reveal>
+          <Reveal direction="up" delay={0.14}>
+            <p className="text-[#667085] text-sm md:text-base max-w-2xl mx-auto">
+              Select any layer below to inspect how UI components, API security, data storage, and CI/CD pipelines connect into one production-ready core.
+            </p>
+          </Reveal>
         </div>
 
         {/* Desktop Interactive Hub: 3 Left + Central Dynamic Core + 3 Right */}
-        <div className="hidden lg:block relative max-w-6xl mx-auto">
+        <Reveal direction="none" className="hidden lg:block relative max-w-6xl mx-auto">
           {/* Animated SVG Connector Lines */}
           <svg
             viewBox="0 0 100 100"
@@ -253,10 +260,10 @@ const EngineeringLifecycle = () => {
           </svg>
 
           <div className="relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-8 xl:gap-12 items-center">
-            <div className="space-y-4">{LEFT_LAYERS.map(renderLayerCard)}</div>
+            <Reveal direction="left" className="space-y-4">{LEFT_LAYERS.map(renderLayerCard)}</Reveal>
 
             {/* Central Active Core Hub */}
-            <div className="flex items-center justify-center px-2">
+            <Reveal direction="scale" delay={0.1} className="flex items-center justify-center px-2">
               <div className="relative w-80 h-80 rounded-full bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.22)] flex items-center justify-center p-5">
                 <div className="absolute inset-2 rounded-full border border-dashed border-[#0894CC]/35 animate-[spin_28s_linear_infinite]" />
                 <div className="absolute inset-0 rounded-full border-t-2 border-[#0894CC]/70 animate-[spin_12s_linear_infinite]" />
@@ -282,11 +289,11 @@ const EngineeringLifecycle = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="space-y-4">{RIGHT_LAYERS.map(renderLayerCard)}</div>
+            <Reveal direction="right" className="space-y-4">{RIGHT_LAYERS.map(renderLayerCard)}</Reveal>
           </div>
-        </div>
+        </Reveal>
 
         {/* Tablet & Mobile Interactive View */}
         <div className="lg:hidden space-y-6">
@@ -317,7 +324,7 @@ const EngineeringLifecycle = () => {
         </div>
 
         {/* Action Footer */}
-        <div className="mt-12 md:mt-14 max-w-4xl mx-auto rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Reveal direction="up" delay={0.1} className="mt-12 md:mt-14 max-w-4xl mx-auto rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
             <p className="text-sm font-bold text-[#202B45]">
               Need a custom full-stack architecture for your product?
@@ -334,7 +341,7 @@ const EngineeringLifecycle = () => {
             <span>Discuss Architecture</span>
             <ArrowRight className="w-4 h-4" />
           </button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

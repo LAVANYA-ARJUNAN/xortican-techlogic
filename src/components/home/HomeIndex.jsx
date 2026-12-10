@@ -1,4 +1,5 @@
 import HomeHero from './HomeHero';
+import OverviewPillarsSection from './OverviewPillarsSection';
 import ServicesSection from './ServicesSection';
 import AboutSection from './AboutSection';
 import DevelopmentProcessSection from './DevelopmentProcessSection';
@@ -10,6 +11,7 @@ const HomeIndex = () => {
   return (
     <div>
       <HomeHero />
+      <OverviewPillarsSection />
       <ServicesSection />
       <AboutSection />
       <DevelopmentProcessSection />

@@ -57,7 +57,7 @@ export async function sendFormEmail({
     body: JSON.stringify({
       access_key: WEB3FORMS_ACCESS_KEY,
       subject: title,
-      from_name: 'Xortican Technologies Website',
+      from_name: 'Xortican Techlogic Website',
       replyto: email,
       name,
       email,

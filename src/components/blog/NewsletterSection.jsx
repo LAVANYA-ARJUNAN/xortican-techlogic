@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Reveal } from '../common/MotionPrimitives';
 
 const NewsletterSection = () => {
   const [email, setEmail] = useState('');
@@ -38,7 +39,7 @@ const NewsletterSection = () => {
   return (
     <section className="py-16 md:py-24 bg-[#F7F9FC] border-y border-[#E8ECF3] relative overflow-hidden">
       <div className="container relative z-10">
-        <div className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 overflow-hidden shadow-sm text-center">
+        <Reveal direction="scale" className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 overflow-hidden shadow-sm text-center">
           <div className="max-w-3xl mx-auto relative z-10">
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2.5 mb-6 px-4 py-1.5 border border-[#F28533]/25 bg-[#FFF3E8] rounded-full">
@@ -129,7 +130,7 @@ const NewsletterSection = () => {
               </div>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

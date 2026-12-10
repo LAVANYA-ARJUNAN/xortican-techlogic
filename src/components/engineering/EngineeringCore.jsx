@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code2, Cpu, Database, Server } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const TECHNICAL_GROUPINGS = [
   {
@@ -42,7 +43,7 @@ const EngineeringCore = () => {
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl">
+          <Reveal direction="left" className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Technical Capabilities</span>
@@ -51,50 +52,53 @@ const EngineeringCore = () => {
               Software &amp; Application{' '}
               <span className="text-[#0894CC]">Engineering</span>
             </h2>
-          </div>
+          </Reveal>
 
-          <p className="text-[#667085] text-base max-w-md leading-relaxed">
-            Structured frontend, backend, mobile, and cloud engineering tailored for maintainable production software.
-          </p>
+          <Reveal direction="right" delay={0.1}>
+            <p className="text-[#667085] text-base max-w-md leading-relaxed">
+              Structured frontend, backend, mobile, and cloud engineering tailored for maintainable production software.
+            </p>
+          </Reveal>
         </div>
 
         {/* 2x2 Technical Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TECHNICAL_GROUPINGS.map((sys) => {
             const Icon = sys.icon;
             return (
-              <Link
-                key={sys.code}
-                to={sys.to}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                      <Icon className="w-5 h-5" />
+              <StaggerItem key={sys.code} direction="up" className="h-full">
+                <Link
+                  to={sys.to}
+                  className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all h-full"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tracking-wider">
+                        {sys.code}
+                      </span>
                     </div>
-                    <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tracking-wider">
-                      {sys.code}
-                    </span>
+
+                    <h3 className="text-xl font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
+                      {sys.title}
+                    </h3>
+                    <p className="text-[#0894CC] text-xs font-semibold tracking-wider mb-4">
+                      {sys.tech}
+                    </p>
+                    <p className="text-[#667085] text-sm leading-relaxed mb-6">{sys.desc}</p>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] mb-1.5 group-hover:text-[#0894CC] transition-colors">
-                    {sys.title}
-                  </h3>
-                  <p className="text-[#0894CC] text-xs font-semibold tracking-wider mb-4">
-                    {sys.tech}
-                  </p>
-                  <p className="text-[#667085] text-sm leading-relaxed mb-6">{sys.desc}</p>
-                </div>
-
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
-                  <span>View Engineering Details</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+                    <span>View Engineering Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import {
   Navigation,
   Cpu,
 } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const DOMAIN_SYSTEMS = [
   {
@@ -68,56 +69,63 @@ const CapabilitiesSection = () => {
       <div className="container">
         {/* Header */}
         <div className="mb-14 text-center max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-            <span>Systems &amp; Industries</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
-            Software Systems Built for{' '}
-            <span className="text-[#0894CC]">Real Operations</span>
-          </h2>
-          <p className="text-[#667085] text-base md:text-lg leading-relaxed">
-            Over the years, Xortican Techlogic has engineered dedicated business platforms across diverse operational domains—solving everyday workflow challenges with structured software.
-          </p>
+          <Reveal direction="down">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span>Systems &amp; Industries</span>
+            </span>
+          </Reveal>
+          <Reveal direction="up" delay={0.08}>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
+              Software Systems Built for{' '}
+              <span className="text-[#0894CC]">Real Operations</span>
+            </h2>
+          </Reveal>
+          <Reveal direction="up" delay={0.14}>
+            <p className="text-[#667085] text-base md:text-lg leading-relaxed">
+              Over the years, Xortican Techlogic has engineered dedicated business platforms across diverse operational domains—solving everyday workflow challenges with structured software.
+            </p>
+          </Reveal>
         </div>
 
         {/* 3-Column Domain Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {DOMAIN_SYSTEMS.map((domain) => {
             const IconComponent = domain.icon;
             return (
-              <Link
-                key={domain.title}
-                to={domain.link}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full"
-              >
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-2 mb-6">
-                    <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300 shrink-0">
-                      <IconComponent className="w-5 h-5 xl:w-6 xl:h-6" />
+              <StaggerItem key={domain.title} direction="up" className="h-full">
+                <Link
+                  to={domain.link}
+                  className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between gap-2 mb-6">
+                      <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all duration-300 shrink-0">
+                        <IconComponent className="w-5 h-5 xl:w-6 xl:h-6" />
+                      </div>
+                      <span className="px-2.5 xl:px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] xl:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
+                        {domain.tag}
+                      </span>
                     </div>
-                    <span className="px-2.5 xl:px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] xl:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
-                      {domain.tag}
-                    </span>
+
+                    <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors duration-300">
+                      {domain.title}
+                    </h3>
+
+                    <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                      {domain.description}
+                    </p>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors duration-300">
-                    {domain.title}
-                  </h3>
-
-                  <p className="text-[#667085] text-sm leading-relaxed mb-6">
-                    {domain.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#E8ECF3] flex items-center gap-2 text-[#0894CC] text-sm font-semibold">
-                  <span>View Related Work</span>
-                  <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
-              </Link>
+                  <div className="pt-4 border-t border-[#E8ECF3] flex items-center gap-2 text-[#0894CC] text-sm font-semibold">
+                    <span>View Related Work</span>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

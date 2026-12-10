@@ -1,3 +1,5 @@
+import { Reveal, StaggerGroup, StaggerItem, TimelineProgressLine } from '../common/MotionPrimitives';
+
 const STRATEGY_PROCESS = [
   {
     step: '01',
@@ -26,7 +28,7 @@ const StrategicImpact = () => {
     <section className="bg-[#F7F9FC] py-16 md:py-24 border-b border-[#E8ECF3]">
       <div className="container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
+          <Reveal direction="left" className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Strategy Process</span>
@@ -34,29 +36,37 @@ const StrategicImpact = () => {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
               From Idea to <span className="text-[#0894CC]">Actionable Plan</span>
             </h2>
-          </div>
-          <p className="text-[#667085] text-sm md:text-base max-w-md leading-relaxed">
-            Four focused steps turn open-ended business challenges into clear technical blueprints.
-          </p>
+          </Reveal>
+          <Reveal direction="right" delay={0.1}>
+            <p className="text-[#667085] text-sm md:text-base max-w-md leading-relaxed">
+              Four focused steps turn open-ended business challenges into clear technical blueprints.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 items-stretch">
-          {STRATEGY_PROCESS.map((item) => (
-            <div
-              key={item.step}
-              className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-5 xl:p-7 shadow-xs hover:border-[#0894CC]/50 hover:shadow-md transition-all flex flex-col justify-between h-full"
-            >
-              <div>
-                <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                  {item.step}
-                </span>
-                <h3 className="text-lg lg:text-base xl:text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] lg:min-h-[3rem] xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
-              </div>
-            </div>
-          ))}
+        <div className="relative">
+          <TimelineProgressLine className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-[#E8ECF3] z-0" />
+          <StaggerGroup staggerDelay={0.11} className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 items-stretch">
+            {STRATEGY_PROCESS.map((item, idx) => (
+              <StaggerItem
+                key={item.step}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                className="h-full"
+              >
+                <div className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-5 xl:p-7 shadow-xs hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-md transition-all flex flex-col justify-between h-full">
+                  <div>
+                    <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all">
+                      {item.step}
+                    </span>
+                    <h3 className="text-lg lg:text-base xl:text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] lg:min-h-[3rem] xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </div>
       </div>
     </section>

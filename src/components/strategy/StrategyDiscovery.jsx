@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Layers, Lightbulb, Repeat } from 'lucide-react';
+import { Reveal } from '../common/MotionPrimitives';
 
 const StrategyDiscovery = () => {
   return (
     <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-stretch">
         {/* Left: Product Discovery & Rapid Prototyping */}
-        <div className="lg:col-span-7 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
+        <Reveal direction="left" className="lg:col-span-7 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
           <div>
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
@@ -64,10 +65,10 @@ const StrategyDiscovery = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right: Design Thinking & Lean Methods */}
-        <div className="lg:col-span-5 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
+        <Reveal direction="right" delay={0.1} className="lg:col-span-5 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
               Supporting Methods
@@ -113,7 +114,7 @@ const StrategyDiscovery = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

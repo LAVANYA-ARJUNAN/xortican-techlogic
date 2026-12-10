@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { openPositions } from '../../data/careersData';
 import { Search, MapPin, Clock, Filter } from 'lucide-react';
 import JobDetailModal from './JobDetailModal';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const departments = [
   { id: 'all', label: 'All Roles' },
@@ -15,6 +16,7 @@ const departments = [
 const CareerJobListings = ({ onSelectJobToApply }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [hasFiltered, setHasFiltered] = useState(false);
   const [activeJobModal, setActiveJobModal] = useState(null);
 
   const filteredPositions = useMemo(() => {
@@ -39,7 +41,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
       <div className="container">
         
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-          <div>
+          <Reveal direction="left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Open Positions</span>
@@ -47,18 +49,18 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
             <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
               Current <span className="text-[#0894CC]">Opportunities</span>
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="flex items-center gap-2.5 bg-white border border-[#E8ECF3] px-4 py-2 rounded-full w-fit">
+          <Reveal direction="right" delay={0.1} className="flex items-center gap-2.5 bg-white border border-[#E8ECF3] px-4 py-2 rounded-full w-fit">
             <span className="w-2 h-2 rounded-full bg-[#F28533]" />
             <span className="text-xs font-semibold text-[#202B45]">
               {openPositions.length} Open Roles Available
             </span>
-          </div>
+          </Reveal>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between mb-12 p-3 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs">
+        <Reveal direction="up" delay={0.12} className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between mb-12 p-3 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs">
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             {departments.map((dept) => {
               const isActive = selectedCategory === dept.id;
@@ -66,7 +68,10 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                 <button
                   key={dept.id}
                   type="button"
-                  onClick={() => setSelectedCategory(dept.id)}
+                  onClick={() => {
+                    setHasFiltered(true);
+                    setSelectedCategory(dept.id);
+                  }}
                   className={`px-3 sm:px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap text-center transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#0894CC] text-white'
@@ -85,7 +90,10 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
               type="text"
               placeholder="Search role or skill (e.g. React)..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setHasFiltered(true);
+                setSearchQuery(e.target.value);
+              }}
               className="w-full bg-[#F7F9FC] border border-[#E8ECF3] rounded-full py-2.5 pl-10 pr-14 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#0894CC] transition-colors"
             />
             {searchQuery && (
@@ -98,16 +106,19 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
               </button>
             )}
           </div>
-        </div>
+        </Reveal>
 
         {/* 3 Card Containers Per Row */}
         {filteredPositions.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+          <StaggerGroup
+            key={`${selectedCategory}-${searchQuery}`}
+            trigger={hasFiltered ? 'mount' : 'view'}
+            staggerDelay={0.08}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch"
+          >
             {filteredPositions.map((job) => (
-              <div
-                key={job.id}
-                className="group p-6 sm:p-8 lg:p-6 xl:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
-              >
+              <StaggerItem key={job.id} direction="up" className="h-full">
+                <div className="group p-6 sm:p-8 lg:p-6 xl:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
                 <div className="flex flex-col flex-1">
                   <div className="mb-4">
                     <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-semibold uppercase tracking-wider">
@@ -172,8 +183,9 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                   </button>
                 </div>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         ) : (
           <div className="p-16 border border-[#E8ECF3] bg-white rounded-2xl text-center">
             <Filter size={32} className="mx-auto text-[#0894CC] mb-4" />
