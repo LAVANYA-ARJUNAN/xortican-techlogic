@@ -1,6 +1,6 @@
 import { body, validationResult } from 'express-validator';
 import Enquiry from '../models/Enquiry.js';
-import { hasValidSmtpConfig, sendEnquiryNotification } from '../config/mail.js';
+import { hasServerMailConfig, sendEnquiryNotification } from '../config/mail.js';
 import { getEnvConfig } from '../utils/env.js';
 import {
   computeSubmissionHash,
@@ -114,9 +114,9 @@ export async function createEnquiry(req, res, next) {
     let emailSentAt = null;
     let deliveryMode = 'client-web3forms';
 
-    if (overrideSender || hasValidSmtpConfig(config)) {
+    if (overrideSender || hasServerMailConfig(config)) {
       const mailSender = overrideSender || sendEnquiryNotification;
-      deliveryMode = 'server-smtp';
+      deliveryMode = 'server-mail';
       try {
         await mailSender(savedEnquiry, config);
         emailStatus = 'sent';
@@ -164,7 +164,7 @@ export async function updatePendingEmailStatus(req, res, next) {
     }
 
     const updated = await Enquiry.findOneAndUpdate(
-      { enquiryId, emailStatus: 'pending' },
+      { enquiryId, emailStatus: { $in: ['pending', 'failed'] } },
       {
         emailStatus,
         emailError: emailStatus === 'sent' ? null : emailError,

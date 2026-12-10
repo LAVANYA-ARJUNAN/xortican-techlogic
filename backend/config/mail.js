@@ -102,6 +102,126 @@ export function hasValidSmtpConfig(config = getEnvConfig()) {
   );
 }
 
+export function hasServerMailConfig(config = getEnvConfig()) {
+  return Boolean(
+    config.brevoApiKey ||
+      config.resendApiKey ||
+      config.emailWebhookUrl ||
+      hasValidSmtpConfig(config)
+  );
+}
+
+function parseFromHeader(fromRaw, fallbackEmail) {
+  const trimmed = String(fromRaw || '').trim();
+  const match = trimmed.match(/^(.*?)\s*<([^>]+)>$/);
+  if (match) {
+    return {
+      name: match[1].replace(/^"|"$/g, '').trim() || 'Xortican Techlogic Enquiries',
+      email: match[2].trim(),
+    };
+  }
+  if (trimmed.includes('@')) {
+    return { name: 'Xortican Techlogic Enquiries', email: trimmed };
+  }
+  return { name: 'Xortican Techlogic Enquiries', email: fallbackEmail };
+}
+
+async function sendViaBrevo(enquiry, config) {
+  const receiver = config.receiverEmail || 'hr@xorticantechlogic.com';
+  const sender = parseFromHeader(config.mailFrom, config.smtpUser || receiver);
+
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': config.brevoApiKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      sender,
+      to: [{ email: receiver }],
+      replyTo: { email: enquiry.email, name: enquiry.name },
+      subject: ENQUIRY_EMAIL_SUBJECT,
+      htmlContent: buildEnquiryEmailHtml(enquiry),
+      textContent: buildEnquiryEmailText(enquiry),
+    }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.message || `Brevo API error (${res.status}).`);
+  }
+  return { messageId: data.messageId || 'brevo-sent', receiver };
+}
+
+async function sendViaResend(enquiry, config) {
+  const receiver = config.receiverEmail || 'hr@xorticantechlogic.com';
+  const fromAddress = config.mailFrom || 'Xortican Techlogic <onboarding@resend.dev>';
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${config.resendApiKey}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      from: fromAddress,
+      to: [receiver],
+      reply_to: enquiry.email,
+      subject: ENQUIRY_EMAIL_SUBJECT,
+      html: buildEnquiryEmailHtml(enquiry),
+      text: buildEnquiryEmailText(enquiry),
+    }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.message || `Resend API error (${res.status}).`);
+  }
+  return { messageId: data.id || 'resend-sent', receiver };
+}
+
+async function sendViaWebhook(enquiry, config) {
+  const receiver = config.receiverEmail || 'hr@xorticantechlogic.com';
+  const res = await fetch(config.emailWebhookUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      to: receiver,
+      replyTo: enquiry.email,
+      subject: ENQUIRY_EMAIL_SUBJECT,
+      enquiryId: enquiry.enquiryId,
+      name: enquiry.name,
+      email: enquiry.email,
+      phone: enquiry.phone,
+      location: enquiry.location,
+      service: enquiry.service,
+      enquirySubject: enquiry.subject,
+      message: enquiry.message,
+      submittedAt: formatSubmittedDateTime(enquiry.createdAt),
+      text: buildEnquiryEmailText(enquiry),
+      html: buildEnquiryEmailHtml(enquiry),
+    }),
+  });
+
+  const text = await res.text();
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    parsed = null;
+  }
+
+  if (!res.ok || (parsed && parsed.ok === false)) {
+    throw new Error(parsed?.error || `Email webhook error (${res.status}).`);
+  }
+  return { messageId: parsed?.messageId || 'webhook-sent', receiver };
+}
+
 export function createMailTransporter(config = getEnvConfig()) {
   if (!hasValidSmtpConfig(config)) {
     throw new Error('SMTP credentials (SMTP_USER and SMTP_PASS) are not configured.');
@@ -110,7 +230,10 @@ export function createMailTransporter(config = getEnvConfig()) {
   return nodemailer.createTransport({
     host: config.smtpHost,
     port: config.smtpPort,
-    secure: config.smtpPort === 465,
+    secure: typeof config.smtpSecure === 'boolean' ? config.smtpSecure : config.smtpPort === 465,
+    connectionTimeout: 6000,
+    greetingTimeout: 6000,
+    socketTimeout: 8000,
     auth: {
       user: config.smtpUser,
       pass: config.smtpPass,
@@ -120,10 +243,25 @@ export function createMailTransporter(config = getEnvConfig()) {
 
 export async function sendEnquiryNotification(enquiry, config = getEnvConfig(), customTransporter = null) {
   const receiver = config.receiverEmail || 'hr@xorticantechlogic.com';
+
+  if (!customTransporter) {
+    if (config.brevoApiKey) {
+      return sendViaBrevo(enquiry, config);
+    }
+    if (config.resendApiKey) {
+      return sendViaResend(enquiry, config);
+    }
+    if (config.emailWebhookUrl) {
+      return sendViaWebhook(enquiry, config);
+    }
+  }
+
   const transporter = customTransporter || createMailTransporter(config);
+  const fromAddress =
+    config.mailFrom || `"Xortican Techlogic Enquiries" <${config.smtpUser || receiver}>`;
 
   const info = await transporter.sendMail({
-    from: `"Xortican Techlogic Enquiries" <${config.smtpUser || receiver}>`,
+    from: fromAddress,
     to: receiver,
     replyTo: enquiry.email,
     subject: ENQUIRY_EMAIL_SUBJECT,

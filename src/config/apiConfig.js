@@ -175,14 +175,16 @@ export async function submitWebsiteEnquiry(rawPayload) {
     throw error;
   }
 
-  if (data?.enquiry?.emailStatus === 'pending') {
-    const mailOutcome = await deliverBrowserWeb3FormsEmail({
-      normalized,
-      enquiry: data.enquiry,
-    });
-    const finalStatus = mailOutcome.delivered ? 'sent' : 'failed';
-    await reportEmailStatus(data.enquiry.enquiryId, finalStatus, mailOutcome.error);
-    data.enquiry.emailStatus = finalStatus;
+  if (data?.deliveryMode === 'client-web3forms' && data?.enquiry?.emailStatus === 'pending') {
+    if (WEB3FORMS_ACCESS_KEY) {
+      const mailOutcome = await deliverBrowserWeb3FormsEmail({
+        normalized,
+        enquiry: data.enquiry,
+      });
+      const finalStatus = mailOutcome.delivered ? 'sent' : 'failed';
+      await reportEmailStatus(data.enquiry.enquiryId, finalStatus, mailOutcome.error);
+      data.enquiry.emailStatus = finalStatus;
+    }
   }
 
   recentSubmissionTimestamps.set(fingerprint, Date.now());
