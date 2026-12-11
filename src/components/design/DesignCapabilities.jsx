@@ -35,21 +35,21 @@ const DESIGN_SERVICES = [
 
 const DesignCapabilities = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden">
+    <section className="bg-[#120D24] py-16 md:py-24 border-b border-white/10 relative overflow-hidden">
       <div className="container relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Design Capabilities</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
               Visual Craft Across{' '}
-              <span className="text-[#0894CC]">Every Screen</span>
+              <span className="heading-highlight text-[#A855F7]">Every Screen</span>
             </h2>
           </div>
 
-          <p className="text-[#667085] text-base max-w-md leading-relaxed">
+          <p className="text-[#9CA3AF] text-base max-w-md leading-relaxed">
             From early user research and Figma wireframes to full design systems and responsive visual polish.
           </p>
         </div>
@@ -57,17 +57,17 @@ const DesignCapabilities = () => {
         {/* Left Visual Showcase + Right 2x2 Design Offerings */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-[#F7F9FC] border border-[#E8ECF3] p-3 sm:p-4 shadow-xs">
+            <div className="rounded-3xl bg-[#0B0816] border border-white/10 p-3 sm:p-4 shadow-xs">
               <img
                 src={ResponsiveImg}
                 alt="Responsive UI across desktop, tablet, and mobile devices"
                 className="w-full aspect-[4/3] rounded-2xl object-cover mb-4"
               />
               <div className="px-2 pb-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0894CC] mb-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A855F7] mb-1">
                   Responsive &amp; Accessible
                 </p>
-                <p className="text-sm text-[#667085] leading-relaxed">
+                <p className="text-sm text-[#9CA3AF] leading-relaxed">
                   Every design system accounts for 360px mobile views, readable text contrast, and keyboard-friendly controls.
                 </p>
               </div>
@@ -81,24 +81,24 @@ const DesignCapabilities = () => {
                 <Link
                   key={item.title}
                   to={item.to}
-                  className="group bg-[#F7F9FC] border border-[#E8ECF3] border-t-4 border-t-[#0894CC] rounded-2xl p-7 hover:bg-white hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all flex flex-col justify-between"
+                  className="group bg-[#0B0816] border border-white/10 border-t-4 border-t-[#A855F7] rounded-2xl p-7 hover:bg-[#120D24] hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-5">
-                      <span className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center">
+                      <span className="w-10 h-10 rounded-xl bg-[#16243B] text-[#22D3EE] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#667085] text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-3 py-1 rounded-full bg-[#120D24] border border-white/10 text-[#9CA3AF] text-[10px] font-bold uppercase tracking-wider">
                         {item.tag}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#A855F7] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#667085] leading-relaxed mb-5">{item.desc}</p>
+                    <p className="text-sm text-[#9CA3AF] leading-relaxed mb-5">{item.desc}</p>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7]">
                     <span>Explore Service</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>

@@ -21,36 +21,36 @@ const QA_PRACTICES = [
 
 const EngineeringQuality = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-5">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
             <span>Quality &amp; Testing</span>
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight mb-5">
-            Built With <span className="text-[#0894CC]">QA Discipline</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-5">
+            Built With <span className="heading-highlight text-[#A855F7]">QA Discipline</span>
           </h2>
-          <p className="text-[#667085] text-base leading-relaxed mb-6">
+          <p className="text-[#9CA3AF] text-base leading-relaxed mb-6">
             Clean code means very little if forms break on mobile or edge-case states go untested. Quality checks are integrated throughout development—not left as an afterthought.
           </p>
-          <ul className="space-y-3 mb-7 text-sm text-[#202B45]">
+          <ul className="space-y-3 mb-7 text-sm text-white">
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0" />
               <span>ESLint &amp; Vite build verification on every update</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0" />
               <span>Responsive layout &amp; interactive state testing</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0" />
               <span>Dedicated Quality Assurance service support</span>
             </li>
           </ul>
           <Link
             to="/services/quality-assurance"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-[#E8ECF3] text-[#202B45] hover:border-[#0894CC] hover:text-[#0894CC] rounded-full text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#120D24] border border-white/10 text-white hover:border-[#A855F7] hover:text-[#A855F7] rounded-full text-xs font-semibold transition-colors"
           >
             Explore Quality Assurance →
           </Link>
@@ -62,14 +62,14 @@ const EngineeringQuality = () => {
             return (
               <div
                 key={item.title}
-                className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs flex items-start gap-5"
+                className="p-6 sm:p-7 bg-[#120D24] border border-white/10 rounded-2xl shadow-xs flex items-start gap-5"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#202B45] mb-1.5">{item.title}</h3>
-                  <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
+                  <h3 className="text-lg font-bold text-white mb-1.5">{item.title}</h3>
+                  <p className="text-sm text-[#9CA3AF] leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             );

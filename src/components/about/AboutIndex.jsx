@@ -8,7 +8,7 @@ import VisionaryCTA from './VisionaryCTA';
 
 const AboutIndex = () => {
   return (
-    <main className="bg-white text-[#667085]">
+    <main className="bg-[#120D24] text-[#9CA3AF]">
       <AboutHero />
       <WhoWeAreSection />
       <MissionSection />

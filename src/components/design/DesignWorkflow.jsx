@@ -25,22 +25,22 @@ const DESIGN_STEPS = [
 
 const DesignWorkflow = () => {
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10">
       <div className="container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Design Workflow</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              From Sketch to <span className="text-[#0894CC]">Design System</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+              From Sketch to <span className="heading-highlight text-[#A855F7]">Design System</span>
             </h2>
           </div>
 
           <Link
             to="/methods/design-thinking"
-            className="text-xs font-semibold text-[#0894CC] hover:text-[#0679A8]"
+            className="text-xs font-semibold text-[#A855F7] hover:text-[#9333EA]"
           >
             Read About Design Thinking →
           </Link>
@@ -50,15 +50,15 @@ const DesignWorkflow = () => {
           {DESIGN_STEPS.map((item) => (
             <div
               key={item.step}
-              className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all"
+              className="group p-7 bg-[#0B0816] border border-white/10 rounded-2xl hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all"
             >
-              <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+              <span className="inline-flex w-10 h-10 rounded-xl bg-[#16243B] text-[#22D3EE] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#A855F7] group-hover:text-white transition-colors">
                 {item.step}
               </span>
-              <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
+              <h3 className="text-lg font-bold text-white mb-2.5 group-hover:text-[#A855F7] transition-colors">
                 {item.title}
               </h3>
-              <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-[#9CA3AF] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

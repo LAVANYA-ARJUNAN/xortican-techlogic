@@ -11,28 +11,28 @@ const PortfolioImpact = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-[#0B0816] overflow-hidden border-b border-white/10">
       <div className="container">
-        <div className="bg-white border border-[#E8ECF3] rounded-3xl p-5 sm:p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+        <div className="bg-[#120D24] border border-white/10 rounded-3xl p-5 sm:p-8 md:p-16 shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-6">
                 Impact by Numbers
               </span>
 
-              <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
+              <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
                 Results That{' '}
-                <span className="text-[#0894CC]">Speak Loudest.</span>
+                <span className="heading-highlight text-[#A855F7]">Speak Loudest.</span>
               </h2>
 
-              <p className="text-[#667085] text-base md:text-lg leading-relaxed mb-8 max-w-md">
+              <p className="text-[#9CA3AF] text-base md:text-lg leading-relaxed mb-8 max-w-md">
                 Our track record speaks for itself. Every metric reflects a commitment to engineering excellence and measurable business impact.
               </p>
 
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="cursor-pointer px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                className="cursor-pointer px-8 py-3.5 bg-[#A855F7] text-white font-semibold text-sm rounded-full hover:bg-[#9333EA] transition-colors shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)]"
               >
                 Start a Project →
               </button>
@@ -42,12 +42,12 @@ const PortfolioImpact = () => {
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-5 sm:p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors"
+                  className="p-5 sm:p-6 rounded-2xl bg-[#0B0816] border border-white/10 hover:border-[#A855F7]/40 transition-colors"
                 >
-                  <h3 className="text-[#0894CC] text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums">
+                  <h3 className="text-[#A855F7] text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums">
                     {stat.value}
                   </h3>
-                  <p className="text-[#202B45] text-xs font-semibold uppercase tracking-wider">
+                  <p className="text-white text-xs font-semibold uppercase tracking-wider">
                     {stat.label}
                   </p>
                 </div>

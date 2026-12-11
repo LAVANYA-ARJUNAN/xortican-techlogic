@@ -8,6 +8,7 @@ import {
   Palette,
   Smartphone,
 } from 'lucide-react';
+import { Reveal, StaggerGrid, StaggerItem } from '../animations/Reveal';
 
 const SERVICES = [
   {
@@ -58,58 +59,65 @@ const ServicesSection = () => {
   return (
     <section
       id="services-overview"
-      className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]"
+      className="scroll-mt-20 py-16 md:py-24 bg-[#0B0816] border-b border-white/10"
     >
       <div className="container">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 md:mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-            <span>Our Services</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-[#202B45] tracking-tight leading-[1.18] mb-4">
-            Solutions That Drive{' '}
-            <span className="text-[#0894CC]">Digital Growth</span>
-          </h2>
-          <p className="text-[#667085] text-base md:text-lg leading-relaxed">
-            From innovative ideas to powerful digital products, we deliver technology solutions that help businesses move forward.
-          </p>
+          <Reveal direction="down">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
+              <span>Our Services</span>
+            </span>
+          </Reveal>
+          <Reveal direction="up" delay={0.08}>
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-white tracking-tight leading-[1.18] mb-4">
+              Solutions That Drive{' '}
+              <span className="heading-highlight text-[#A855F7]">Digital Growth</span>
+            </h2>
+          </Reveal>
+          <Reveal direction="up" delay={0.16}>
+            <p className="text-[#9CA3AF] text-base md:text-lg leading-relaxed">
+              From innovative ideas to powerful digital products, we deliver technology solutions that help businesses move forward.
+            </p>
+          </Reveal>
         </div>
 
         {/* 3-Column Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <StaggerGrid staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {SERVICES.map((service) => {
             const Icon = service.icon;
             return (
-              <Link
-                key={service.title}
-                to={service.link}
-                className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 sm:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6 group-hover:bg-[#0894CC] group-hover:text-white transition-colors duration-300">
+              <StaggerItem key={service.title} direction="up" className="h-full">
+                <Link
+                  to={service.link}
+                  className="group glass-card h-full rounded-2xl p-7 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:-translate-y-1.5 hover:border-[#A855F7]/60 hover:shadow-[0_18px_42px_rgba(168,85,247,0.25)] transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center mb-6 group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-110 transition-all duration-300">
                     <Icon className="w-5 h-5" strokeWidth={1.85} />
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#A855F7] transition-colors duration-300">
                     {service.title}
                   </h3>
 
-                  <p className="text-[#667085] text-sm md:text-[15px] leading-relaxed mb-6">
+                  <p className="text-[#9CA3AF] text-sm md:text-[15px] leading-relaxed mb-6">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC]">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#A855F7]">
                     <span>Explore More</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>
-              </Link>
+                </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

@@ -16,23 +16,23 @@ const WORKFLOW_STEPS = [
 
 const EngineeringStack = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3]">
+    <section className="bg-[#120D24] py-16 md:py-24 border-b border-white/10">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Technologies &amp; Workflow</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight mb-4">
-              Proven Stack, <span className="text-[#0894CC]">Agile Execution</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-4">
+              Proven Stack, <span className="heading-highlight text-[#A855F7]">Agile Execution</span>
             </h2>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-6">
+            <p className="text-[#9CA3AF] text-sm md:text-base leading-relaxed mb-6">
               We build with widely supported technologies so your internal or future teams can maintain and extend the software comfortably.
             </p>
             <Link
               to="/methods/agile-delivery"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7] hover:text-[#9333EA]"
             >
               See How We Use Agile Delivery →
             </Link>
@@ -42,26 +42,26 @@ const EngineeringStack = () => {
             {STACK_GROUPS.map((item) => (
               <div
                 key={item.group}
-                className="p-6 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+                className="p-6 rounded-2xl border border-white/10 bg-[#0B0816] hover:bg-[#120D24] hover:border-[#A855F7]/50 transition-all"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0894CC] block mb-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#A855F7] block mb-2">
                   {item.group}
                 </span>
-                <p className="text-sm font-semibold text-[#202B45] leading-relaxed">{item.tools}</p>
+                <p className="text-sm font-semibold text-white leading-relaxed">{item.tools}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* 4-Step Engineering Workflow */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-10 border-t border-[#E8ECF3]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-10 border-t border-white/10">
           {WORKFLOW_STEPS.map((item) => (
-            <div key={item.step} className="p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3]">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold mb-3">
+            <div key={item.step} className="p-6 rounded-2xl bg-[#0B0816] border border-white/10">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold mb-3">
                 Step {item.step}
               </span>
-              <h3 className="text-base font-bold text-[#202B45] mb-1.5">{item.title}</h3>
-              <p className="text-xs text-[#667085] leading-relaxed">{item.desc}</p>
+              <h3 className="text-base font-bold text-white mb-1.5">{item.title}</h3>
+              <p className="text-xs text-[#9CA3AF] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

@@ -27,21 +27,21 @@ const USE_CASES = [
 
 const AIDataUseCases = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
       <div className="container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Business Applications</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
               Where AI &amp; Data Add{' '}
-              <span className="text-[#0894CC]">Practical Value</span>
+              <span className="heading-highlight text-[#A855F7]">Practical Value</span>
             </h2>
           </div>
 
-          <p className="text-[#667085] text-base max-w-md leading-relaxed">
+          <p className="text-[#9CA3AF] text-base max-w-md leading-relaxed">
             Grounded applications aligned with the web portals, CRM systems, and institutional platforms Xortican builds.
           </p>
         </div>
@@ -50,17 +50,17 @@ const AIDataUseCases = () => {
           {USE_CASES.map((item, idx) => (
             <div
               key={item.title}
-              className="p-7 sm:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs flex flex-col justify-between"
+              className="p-7 sm:p-8 bg-[#120D24] border border-white/10 rounded-2xl shadow-xs flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#2D1B4E] text-[#A855F7] text-xs font-semibold">
                     {item.sector}
                   </span>
-                  <span className="text-xs font-bold text-[#F28533]">0{idx + 1}</span>
+                  <span className="text-xs font-bold text-[#22D3EE]">0{idx + 1}</span>
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-2.5">{item.title}</h3>
-                <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+                <h3 className="text-xl font-bold text-white mb-2.5">{item.title}</h3>
+                <p className="text-sm text-[#9CA3AF] leading-relaxed">{item.detail}</p>
               </div>
             </div>
           ))}

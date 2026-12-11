@@ -9,6 +9,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
+import { StaggerGrid, StaggerItem } from '../animations/Reveal';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -133,13 +134,20 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#202B45] text-white w-full border-t border-white/10">
+    <footer className="relative bg-[#080512] text-white w-full border-t border-white/10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[220px] rounded-full bg-purple-600/15 blur-[110px]"
+      />
       {/* Main 4-Column Footer */}
       <div className="py-12 md:py-14">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.05fr_0.65fr_1.4fr_1.45fr] gap-8 lg:gap-7 xl:gap-10 items-start">
+          <StaggerGrid
+            staggerDelay={0.1}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.05fr_0.65fr_1.4fr_1.45fr] gap-8 lg:gap-7 xl:gap-10 items-start"
+          >
             {/* Column 1: Company Branding */}
-            <div className="flex flex-col items-start">
+            <StaggerItem direction="up" className="flex flex-col items-start">
               <Link
                 to="/"
                 aria-label="Xortican Technologies Home"
@@ -161,16 +169,16 @@ const Footer = () => {
                     rel={social.external ? 'noopener noreferrer' : undefined}
                     aria-label={social.name}
                     title={social.name}
-                    className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#F28533] hover:bg-[#F28533] hover:text-white transition-colors duration-200"
+                    className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#A855F7] hover:bg-[#A855F7] hover:text-white hover:scale-110 transition-all duration-200"
                   >
                     {social.icon}
                   </a>
                 ))}
               </div>
-            </div>
+            </StaggerItem>
 
             {/* Column 2: Company */}
-            <div className="flex flex-col items-start">
+            <StaggerItem direction="up" className="flex flex-col items-start">
               <h4 className="text-white text-sm font-bold tracking-wide mb-4">
                 Company
               </h4>
@@ -179,17 +187,17 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.href}
-                      className="text-slate-300 text-sm hover:text-[#7AD3F5] transition-colors duration-200 inline-block"
+                      className="text-slate-300 text-sm hover:text-[#C084FC] transition-colors duration-200 inline-block"
                     >
                       {link.name}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
 
             {/* Column 3: Our Services & Explore */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-5 items-start">
+            <StaggerItem direction="up" className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-5 items-start">
               <div>
                 <h4 className="text-white text-sm font-bold tracking-wide mb-4">
                   Our Services
@@ -199,7 +207,7 @@ const Footer = () => {
                     <li key={link.name}>
                       <Link
                         to={link.href}
-                        className="text-slate-300 text-sm hover:text-[#7AD3F5] transition-colors duration-200 inline-block"
+                        className="text-slate-300 text-sm hover:text-[#C084FC] transition-colors duration-200 inline-block"
                       >
                         {link.name}
                       </Link>
@@ -217,7 +225,7 @@ const Footer = () => {
                     <li key={link.name}>
                       <Link
                         to={link.href}
-                        className="text-slate-300 text-sm hover:text-[#7AD3F5] transition-colors duration-200 inline-block"
+                        className="text-slate-300 text-sm hover:text-[#C084FC] transition-colors duration-200 inline-block"
                       >
                         {link.name}
                       </Link>
@@ -225,38 +233,38 @@ const Footer = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+            </StaggerItem>
 
             {/* Column 4: Get In Touch & Newsletter */}
-            <div className="flex flex-col items-start w-full">
+            <StaggerItem direction="up" className="flex flex-col items-start w-full">
               <h4 className="text-white text-sm font-bold tracking-wide mb-4">
                 Get In Touch
               </h4>
 
               <ul className="space-y-3 text-sm text-slate-300 w-full">
                 <li className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-[#C084FC] shrink-0 mt-1" />
                   <a
                     href="mailto:hr@xorticantechlogic.com"
-                    className="hover:text-[#7AD3F5] transition-colors break-all"
+                    className="hover:text-[#C084FC] transition-colors break-all"
                   >
                     hr@xorticantechlogic.com
                   </a>
                 </li>
 
                 <li className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-[#C084FC] shrink-0 mt-1" />
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                     <a
                       href="tel:+918531073444"
-                      className="hover:text-[#7AD3F5] transition-colors"
+                      className="hover:text-[#C084FC] transition-colors"
                     >
                       +91 85310 73444
                     </a>
                     <span className="text-white/25" aria-hidden="true">|</span>
                     <a
                       href="tel:04224218177"
-                      className="hover:text-[#7AD3F5] transition-colors"
+                      className="hover:text-[#C084FC] transition-colors"
                     >
                       0422-4218177
                     </a>
@@ -264,19 +272,19 @@ const Footer = () => {
                 </li>
 
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
+                  <MapPin className="w-4 h-4 text-[#C084FC] shrink-0 mt-1" />
                   <a
                     href="https://www.google.com/maps/search/?api=1&query=Xortican+Technologies+Pvt+Ltd,+243,+Vivekananda+Rd,+Ram+Nagar,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641009"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#7AD3F5] transition-colors leading-relaxed"
+                    className="hover:text-[#C084FC] transition-colors leading-relaxed"
                   >
                     243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
                   </a>
                 </li>
 
                 <li className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
+                  <Clock className="w-4 h-4 text-[#C084FC] shrink-0 mt-1" />
                   <span className="leading-relaxed">
                     Consultation by Inquiry · 24–48h Response
                   </span>
@@ -285,7 +293,7 @@ const Footer = () => {
 
               {/* Newsletter Form inside Column 4 */}
               <div className="w-full mt-5 pt-4 border-t border-white/10">
-                <p className="text-[#F28533] text-xs font-bold uppercase tracking-wider mb-2.5">
+                <p className="text-[#22D3EE] text-xs font-bold uppercase tracking-wider mb-2.5">
                   NEWSLETTER
                 </p>
                 <form
@@ -305,19 +313,19 @@ const Footer = () => {
                     }}
                     placeholder="Enter email address"
                     aria-label="Email address for newsletter"
-                    className="w-full min-w-0 flex-1 bg-white/10 border border-white/15 rounded-full py-2 px-3.5 text-xs text-white placeholder:text-slate-300 focus:outline-none focus:border-[#0894CC] transition-colors"
+                    className="w-full min-w-0 flex-1 bg-white/5 border border-white/15 rounded-full py-2 px-3.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#A855F7] transition-colors"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-[#0894CC] hover:bg-[#0679A8] text-white text-xs font-semibold rounded-full transition-colors shrink-0 cursor-pointer"
+                    className="px-4 py-2 btn-gradient text-white text-xs font-semibold rounded-full transition-all shrink-0 cursor-pointer"
                   >
                     Subscribe
                   </button>
                 </form>
 
                 {subscribeStatus === 'success' && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#E6F5FB]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0894CC] shrink-0" />
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-purple-200">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
                     <span>{subscribeMessage}</span>
                   </p>
                 )}
@@ -329,8 +337,8 @@ const Footer = () => {
                   </p>
                 )}
               </div>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </div>
 
@@ -343,10 +351,10 @@ const Footer = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 text-xs text-slate-300 font-medium">
-              <Link to="/about" className="hover:text-[#7AD3F5] transition-colors">
+              <Link to="/about" className="hover:text-[#C084FC] transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/contact" className="hover:text-[#7AD3F5] transition-colors">
+              <Link to="/contact" className="hover:text-[#C084FC] transition-colors">
                 Terms &amp; Conditions
               </Link>
             </div>

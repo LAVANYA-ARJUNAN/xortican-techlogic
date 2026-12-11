@@ -31,14 +31,14 @@ const PROCESS_STEPS = [
 
 const PortfolioProcess = () => {
   return (
-    <section className="bg-white overflow-hidden py-16 md:py-24 border-b border-[#E8ECF3]">
+    <section className="bg-[#120D24] overflow-hidden py-16 md:py-24 border-b border-white/10">
       <div className="container">
         <div className="mb-14 text-center max-w-2xl mx-auto">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
             How We Work
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-            The <span className="text-[#F28533]">Blueprint</span> Behind Every Project
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            The <span className="heading-highlight text-[#22D3EE]">Blueprint</span> Behind Every Project
           </h2>
         </div>
 
@@ -46,25 +46,25 @@ const PortfolioProcess = () => {
           {PROCESS_STEPS.map((step) => (
             <div
               key={step.number}
-              className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
+              className="group p-7 bg-[#0B0816] border border-white/10 rounded-2xl hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
             >
               <div>
-                <span className="inline-flex w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] font-bold text-sm items-center justify-center mb-6 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                <span className="inline-flex w-10 h-10 rounded-xl bg-[#2D1B4E] text-[#A855F7] font-bold text-sm items-center justify-center mb-6 group-hover:bg-[#A855F7] group-hover:text-white transition-colors">
                   {step.number}
                 </span>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#A855F7] transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                <p className="text-[#9CA3AF] text-sm leading-relaxed mb-6">
                   {step.description}
                 </p>
               </div>
 
-              <ul className="flex flex-wrap gap-2 pt-4 border-t border-[#E8ECF3]">
+              <ul className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
                 {step.details.map((detail) => (
                   <li
                     key={detail}
-                    className="text-[11px] font-medium bg-white border border-[#E8ECF3] px-3 py-1 rounded-full text-[#667085]"
+                    className="text-[11px] font-medium bg-[#120D24] border border-white/10 px-3 py-1 rounded-full text-[#9CA3AF]"
                   >
                     {detail}
                   </li>

@@ -29,17 +29,17 @@ const AIDataCapabilities = () => {
   return (
     <section
       id="ai-data-offerings"
-      className="scroll-mt-20 bg-white py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden"
+      className="scroll-mt-20 bg-[#120D24] py-16 md:py-24 border-b border-white/10 relative overflow-hidden"
     >
       <div className="container">
         {/* Header Block */}
         <div className="mb-14">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
             <span>Technical Breakdown</span>
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
-            Core AI &amp; Data <span className="text-[#0894CC]">Capabilities.</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+            Core AI &amp; Data <span className="heading-highlight text-[#A855F7]">Capabilities.</span>
           </h2>
         </div>
 
@@ -48,35 +48,35 @@ const AIDataCapabilities = () => {
           {capabilities.map((item, i) => (
             <div
               key={item.title}
-              className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 md:p-10 shadow-xs hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden"
+              className="bg-[#0B0816] border border-white/10 rounded-2xl p-8 md:p-10 shadow-xs hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-md transition-all duration-300 group relative overflow-hidden"
             >
               <div className="flex justify-between items-center mb-8">
-                <span className="text-[#F28533] text-xs font-semibold tracking-wider uppercase bg-[#FFF3E8] border border-[#F28533]/20 px-3.5 py-1 rounded-full">
+                <span className="text-[#22D3EE] text-xs font-semibold tracking-wider uppercase bg-[#16243B] border border-[#22D3EE]/20 px-3.5 py-1 rounded-full">
                   {item.tag}
                 </span>
-                <span className="text-[#202B45] text-xs font-bold">{item.metric}</span>
+                <span className="text-white text-xs font-bold">{item.metric}</span>
               </div>
 
-              <h3 className="text-2xl font-bold text-[#202B45] mb-3 group-hover:text-[#0894CC] transition-colors">
+              <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#A855F7] transition-colors">
                 {item.title}
               </h3>
 
-              <p className="text-[#667085] text-sm md:text-base leading-relaxed max-w-md mb-8">
+              <p className="text-[#9CA3AF] text-sm md:text-base leading-relaxed max-w-md mb-8">
                 {item.desc}
               </p>
 
               <div className="flex items-center gap-4">
-                <div className="h-1.5 w-full bg-[#E6F5FB] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#0894CC] w-1/3 group-hover:w-full transition-all duration-500 rounded-full" />
+                <div className="h-1.5 w-full bg-[#2D1B4E] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#A855F7] w-1/3 group-hover:w-full transition-all duration-500 rounded-full" />
                 </div>
-                <span className="text-[#0894CC] text-xs font-bold">0{i + 1}</span>
+                <span className="text-[#A855F7] text-xs font-bold">0{i + 1}</span>
               </div>
             </div>
           ))}
         </div>
 
         {/* Technical Specification Bar */}
-        <div className="mt-12 flex flex-wrap justify-center md:justify-between items-center gap-6 border-t border-[#E8ECF3] pt-8 text-xs font-semibold text-[#667085]">
+        <div className="mt-12 flex flex-wrap justify-center md:justify-between items-center gap-6 border-t border-white/10 pt-8 text-xs font-semibold text-[#9CA3AF]">
           <div>Python &amp; FastAPI</div>
           <div>PyTorch &amp; Scikit-Learn</div>
           <div>LangChain &amp; RAG Pipelines</div>

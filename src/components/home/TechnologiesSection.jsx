@@ -101,7 +101,7 @@ const TechLogoItem = ({ name }) => {
   const logoSrc = TECH_LOGOS[name];
 
   return (
-    <div className="group flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white border border-[#E6EAF2] hover:border-[#4263EB]/40 hover:bg-[#F5F7FC]/60 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(66,99,235,0.14)] transition-all duration-200">
+    <div className="group flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#120D24] border border-[#E6EAF2] hover:border-[#4263EB]/40 hover:bg-[#F5F7FC]/60 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(66,99,235,0.14)] transition-all duration-200">
       <div className="w-8 h-8 rounded-lg bg-[#F5F7FC] border border-[#E6EAF2] flex items-center justify-center shrink-0 p-1.5">
         {logoSrc && !imgError ? (
           <img
@@ -133,7 +133,7 @@ const TechnologiesSection = () => {
       : TECH_GROUPS.filter((group) => group.id === activeGroup);
 
   return (
-    <section className="py-20 md:py-24 lg:py-28 bg-white border-b border-[#E6EAF2]">
+    <section className="py-20 md:py-24 lg:py-28 bg-[#120D24] border-b border-[#E6EAF2]">
       <div className="container">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-10 md:mb-12">
@@ -156,7 +156,7 @@ const TechnologiesSection = () => {
             className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
               activeGroup === 'all'
                 ? 'bg-[#4263EB] text-white border-[#4263EB]'
-                : 'bg-white text-[#687386] border-[#E6EAF2] hover:border-[#4263EB]/40 hover:text-[#172033]'
+                : 'bg-[#120D24] text-[#687386] border-[#E6EAF2] hover:border-[#4263EB]/40 hover:text-[#172033]'
             }`}
           >
             All
@@ -169,7 +169,7 @@ const TechnologiesSection = () => {
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
                 activeGroup === group.id
                   ? 'bg-[#4263EB] text-white border-[#4263EB]'
-                  : 'bg-white text-[#687386] border-[#E6EAF2] hover:border-[#4263EB]/40 hover:text-[#172033]'
+                  : 'bg-[#120D24] text-[#687386] border-[#E6EAF2] hover:border-[#4263EB]/40 hover:text-[#172033]'
               }`}
             >
               {group.title}
@@ -182,7 +182,7 @@ const TechnologiesSection = () => {
           {visibleGroups.map((group) => (
             <div
               key={group.id}
-              className="rounded-2xl border border-[#E6EAF2] bg-white p-5 sm:p-6 md:p-7"
+              className="rounded-2xl border border-[#E6EAF2] bg-[#120D24] p-5 sm:p-6 md:p-7"
             >
               <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#E6EAF2]">
                 <h3 className="text-base sm:text-lg font-bold text-[#172033]">

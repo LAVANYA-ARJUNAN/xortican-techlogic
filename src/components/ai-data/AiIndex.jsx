@@ -8,7 +8,7 @@ import AIDataFinalCTA from './AIDataFinalCTA';
 
 const AiIndex = () => {
   return (
-    <main className="bg-white text-[#667085]">
+    <main className="bg-[#120D24] text-[#9CA3AF]">
       <AIDataHero />
       <AIDataOverview />
       <AIDataCapabilities />

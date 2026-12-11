@@ -2,35 +2,35 @@ import { Link } from 'react-router-dom';
 
 const VisionaryCTA = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-hidden">
       <div className="container">
-        <div className="relative border border-[#E8ECF3] bg-[#F7F9FC] p-8 sm:p-12 md:p-16 overflow-hidden rounded-3xl text-center shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
+        <div className="relative border border-white/10 bg-[#0B0816] p-8 sm:p-12 md:p-16 overflow-hidden rounded-3xl text-center shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
           <div className="relative z-10 flex flex-col items-center">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Start a Project</span>
             </span>
 
-            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight max-w-3xl">
+            <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight max-w-3xl">
               Let&apos;s Build Something{' '}
-              <span className="text-[#0894CC]">Meaningful Together.</span>
+              <span className="heading-highlight text-[#A855F7]">Meaningful Together.</span>
             </h2>
 
-            <p className="mt-6 text-[#667085] text-base md:text-lg max-w-2xl leading-relaxed">
+            <p className="mt-6 text-[#9CA3AF] text-base md:text-lg max-w-2xl leading-relaxed">
               Have an idea or a business challenge? Let&apos;s discuss how technology can help turn your vision into a practical digital solution.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center w-full sm:w-auto justify-center">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] text-center"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#A855F7] text-white font-semibold text-sm rounded-full hover:bg-[#9333EA] transition-colors shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)] text-center"
               >
                 Get in Touch →
               </Link>
 
               <Link
                 to="/services"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors text-center"
               >
                 Explore Our Services
               </Link>

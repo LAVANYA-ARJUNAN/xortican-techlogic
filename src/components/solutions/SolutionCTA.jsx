@@ -4,19 +4,19 @@ const SolutionCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#0B0816] relative overflow-hidden">
       <div className="container relative z-10">
-        <div className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#D96E1E] text-xs font-bold uppercase tracking-widest mb-6">
+        <div className="relative bg-[#120D24] border border-white/10 rounded-3xl p-8 md:p-16 text-center shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#D96E1E] text-xs font-bold uppercase tracking-widest mb-6">
             Ready to Build?
           </span>
 
-          <h2 className="font-bold text-[#202B45] mb-6 leading-tight text-3xl md:text-5xl">
+          <h2 className="font-bold text-white mb-6 leading-tight text-3xl md:text-5xl">
             Let&apos;s Architect Your{' '}
-            <span className="text-[#0894CC]">Future Version</span>
+            <span className="heading-highlight text-[#A855F7]">Future Version</span>
           </h2>
 
-          <p className="text-[#667085] mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#9CA3AF] mb-10 max-w-2xl mx-auto leading-relaxed">
             Whether you&apos;re scaling for millions of users or automating complex internal workflows, we have the engineering expertise to make it reality.
           </p>
 
@@ -24,7 +24,7 @@ const SolutionCTA = () => {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+              className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#A855F7] text-white font-semibold text-sm rounded-full hover:bg-[#9333EA] transition-colors shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)]"
             >
               Start a Project →
             </button>
@@ -32,24 +32,24 @@ const SolutionCTA = () => {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+              className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
             >
               Speak with an Architect
             </button>
           </div>
 
-          <div className="mt-14 pt-8 border-t border-[#E8ECF3] grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-3 gap-8">
             <div>
-              <p className="text-2xl font-bold text-[#0894CC]">99.9%</p>
-              <p className="text-xs text-[#667085] uppercase tracking-wider mt-1">Uptime Design</p>
+              <p className="text-2xl font-bold text-[#A855F7]">99.9%</p>
+              <p className="text-xs text-[#9CA3AF] uppercase tracking-wider mt-1">Uptime Design</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#0894CC]">24/7</p>
-              <p className="text-xs text-[#667085] uppercase tracking-wider mt-1">Expert Support</p>
+              <p className="text-2xl font-bold text-[#A855F7]">24/7</p>
+              <p className="text-xs text-[#9CA3AF] uppercase tracking-wider mt-1">Expert Support</p>
             </div>
             <div className="col-span-2 md:col-span-1">
-              <p className="text-2xl font-bold text-[#0894CC]">100+</p>
-              <p className="text-xs text-[#667085] uppercase tracking-wider mt-1">Global Deployments</p>
+              <p className="text-2xl font-bold text-[#A855F7]">100+</p>
+              <p className="text-xs text-[#9CA3AF] uppercase tracking-wider mt-1">Global Deployments</p>
             </div>
           </div>
         </div>
