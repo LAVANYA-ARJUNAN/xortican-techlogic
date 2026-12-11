@@ -37,7 +37,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
   };
 
   return (
-    <section id="open-roles" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+    <section id="open-roles" className="scroll-mt-20 py-16 md:py-24 bg-[#0B0816] w-full overflow-hidden border-b border-white/10">
       <div className="container">
         
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
@@ -46,8 +46,8 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Open Positions</span>
             </span>
-            <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-              Current <span className="text-[#0894CC]">Opportunities</span>
+            <h2 className="font-bold text-white tracking-tight text-3xl sm:text-4xl md:text-5xl">
+              Current <span className="heading-highlight text-[#A855F7]">Opportunities</span>
             </h2>
           </Reveal>
 
@@ -85,7 +85,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
           </div>
 
           <div className="relative w-full lg:w-72">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#667085]" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
             <input
               type="text"
               placeholder="Search role or skill (e.g. React)..."
@@ -100,7 +100,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#A855F7] hover:text-[#9333EA] cursor-pointer"
               >
                 Clear
               </button>
@@ -121,7 +121,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                 <div className="group p-6 sm:p-8 lg:p-6 xl:p-8 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
                 <div className="flex flex-col flex-1">
                   <div className="mb-4">
-                    <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-semibold uppercase tracking-wider">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-[11px] font-semibold uppercase tracking-wider">
                       {job.department}
                     </span>
                   </div>
@@ -130,20 +130,20 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                     {job.title}
                   </h3>
 
-                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-2 min-h-[2.75rem] mb-4">
+                  <p className="text-[#9CA3AF] text-sm leading-relaxed line-clamp-2 min-h-[2.75rem] mb-4">
                     {job.summary}
                   </p>
 
                   {job.stack && job.stack.length > 0 && (
                     <div className="mb-5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#202B45] mb-2">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-white mb-2">
                         Required Skills
                       </p>
                       <div className="flex flex-wrap items-start content-start gap-1.5 md:min-h-[5.5rem] xl:min-h-[3.75rem]">
                         {job.stack.slice(0, 4).map((skill) => (
                           <span
                             key={skill}
-                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#667085]"
+                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#0B0816] border border-white/10 text-[#9CA3AF]"
                           >
                             {skill}
                           </span>
@@ -154,11 +154,11 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
 
                   <div className="flex flex-wrap items-start content-start gap-y-2 gap-x-4 text-xs text-[#667085] mt-auto md:min-h-[2.75rem] xl:min-h-[1.25rem]">
                     <span className="flex items-center gap-1.5">
-                      <MapPin size={14} className="text-[#0894CC] shrink-0" />
+                      <MapPin size={14} className="text-[#A855F7] shrink-0" />
                       {job.location}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Clock size={14} className="text-[#0894CC] shrink-0" />
+                      <Clock size={14} className="text-[#A855F7] shrink-0" />
                       {job.experience}
                     </span>
                   </div>
@@ -187,12 +187,12 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
             ))}
           </StaggerGroup>
         ) : (
-          <div className="p-16 border border-[#E8ECF3] bg-white rounded-2xl text-center">
-            <Filter size={32} className="mx-auto text-[#0894CC] mb-4" />
-            <h4 className="text-xl font-bold text-[#202B45] mb-2">
+          <div className="p-16 border border-white/10 bg-[#120D24] rounded-2xl text-center">
+            <Filter size={32} className="mx-auto text-[#A855F7] mb-4" />
+            <h4 className="text-xl font-bold text-white mb-2">
               No matching positions found
             </h4>
-            <p className="text-[#667085] text-sm max-w-md mx-auto mb-6">
+            <p className="text-[#9CA3AF] text-sm max-w-md mx-auto mb-6">
               We couldn&apos;t find any openings matching your filter criteria. Try adjusting your search query or department filter.
             </p>
             <button
@@ -201,7 +201,7 @@ const CareerJobListings = ({ onSelectJobToApply }) => {
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
-              className="px-7 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer"
+              className="px-7 py-2.5 bg-[#120D24] text-white font-semibold text-xs border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>

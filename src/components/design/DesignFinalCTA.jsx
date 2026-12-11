@@ -5,7 +5,7 @@ const DesignFinalCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#0B0816] overflow-hidden">
       <div className="container relative z-10">
         <Reveal direction="scale" duration={0.65}>
           <div className="border border-[#E8ECF3] bg-white rounded-3xl p-8 md:p-16 text-center shadow-sm">

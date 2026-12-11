@@ -75,16 +75,16 @@ const ServiceDetail = () => {
 
   if (!content) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center bg-white text-[#202B45] px-6">
+      <div className="min-h-[70vh] flex items-center justify-center bg-[#120D24] text-white px-6">
         <div className="text-center space-y-4">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest">
             404
           </span>
-          <h1 className="text-3xl font-bold text-[#202B45]">Service Not Found</h1>
+          <h1 className="text-3xl font-bold text-white">Service Not Found</h1>
           <button
             type="button"
             onClick={() => navigate('/services')}
-            className="px-7 py-3 bg-[#0894CC] text-white rounded-full text-sm font-semibold hover:bg-[#0679A8] transition-colors cursor-pointer"
+            className="px-7 py-3 bg-[#A855F7] text-white rounded-full text-sm font-semibold hover:bg-[#9333EA] transition-colors cursor-pointer"
           >
             Back to Services
           </button>
@@ -103,7 +103,7 @@ const ServiceDetail = () => {
     .filter((entry) => entry.item);
 
   return (
-    <div className="bg-white min-h-screen text-[#667085]">
+    <div className="bg-[#120D24] min-h-screen text-[#9CA3AF]">
       {/* 1. SERVICE HERO */}
       <PageHero
         eyebrow={content.subtitle}
@@ -137,17 +137,17 @@ const ServiceDetail = () => {
             {/* Left Side: Detailed Service Explanation */}
             <Reveal direction="left" className="lg:col-span-5 space-y-5">
               <div>
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                  <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+                  <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                   <span>What We Deliver</span>
                 </span>
-                <h2 className="text-3xl md:text-4xl font-bold text-[#202B45] leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
                   {meta.overviewTitle || 'Solutions Built for'}{' '}
-                  <span className="text-[#0894CC]">{meta.overviewAccent || content.title}</span>
+                  <span className="heading-highlight text-[#A855F7]">{meta.overviewAccent || content.title}</span>
                 </h2>
               </div>
 
-              <div className="space-y-4 text-[#667085] leading-relaxed text-sm sm:text-base text-justify">
+              <div className="space-y-4 text-[#9CA3AF] leading-relaxed text-sm sm:text-base text-justify">
                 <p>{content.details}</p>
                 {meta.businessValue && <p>{meta.businessValue}</p>}
               </div>
@@ -179,9 +179,9 @@ const ServiceDetail = () => {
               direction="left"
               className={`${
                 idealFor.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
-              } p-7 sm:p-8 border border-[#E8ECF3] bg-white rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-start`}
+              } p-7 sm:p-8 border border-white/10 bg-[#120D24] rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.04)] flex flex-col justify-start`}
             >
-              <p className="text-xs text-[#667085] font-bold uppercase tracking-widest mb-4">
+              <p className="text-xs text-[#9CA3AF] font-bold uppercase tracking-widest mb-4">
                 Primary Stack &amp; Tooling
               </p>
               <div className="flex flex-wrap gap-2.5">
@@ -191,7 +191,7 @@ const ServiceDetail = () => {
                   .map((tool) => (
                     <span
                       key={tool}
-                      className="px-3.5 py-1.5 rounded-full bg-[#E6F5FB] border border-[#0894CC]/20 text-xs sm:text-sm font-semibold text-[#0894CC]"
+                      className="px-3.5 py-1.5 rounded-full bg-[#2D1B4E] border border-[#A855F7]/20 text-xs sm:text-sm font-semibold text-[#A855F7]"
                     >
                       {tool}
                     </span>
@@ -206,8 +206,8 @@ const ServiceDetail = () => {
                 </p>
                 <ul className="space-y-3">
                   {idealFor.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm text-[#202B45] leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+                    <li key={item} className="flex items-start gap-3 text-sm text-white leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0 mt-1" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -219,7 +219,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* 3. WHY CHOOSE XORTICAN & STRATEGIC PILLARS */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10">
         <div className="container">
           <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-14 gap-6">
             <Reveal direction="left" className="max-w-2xl">
@@ -227,9 +227,9 @@ const ServiceDetail = () => {
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>{content.philosophy?.tag || 'Core Philosophy'}</span>
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
                 {content.philosophy?.title}{' '}
-                <span className="text-[#0894CC]">{content.philosophy?.titleStroke}</span>
+                <span className="heading-highlight text-[#A855F7]">{content.philosophy?.titleStroke}</span>
               </h2>
             </Reveal>
             <Reveal direction="right" delay={0.1}>
@@ -273,9 +273,9 @@ const ServiceDetail = () => {
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>How We Work</span>
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
                 How Xortican Delivers{' '}
-                <span className="text-[#0894CC]">{content.title}</span>
+                <span className="heading-highlight text-[#A855F7]">{content.title}</span>
               </h2>
             </Reveal>
             <Reveal direction="right" delay={0.1}>
@@ -313,8 +313,8 @@ const ServiceDetail = () => {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {deliverables.map((item) => (
-                  <div key={item} className="flex items-start gap-2.5 text-sm font-medium text-[#202B45]">
-                    <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <div key={item} className="flex items-start gap-2.5 text-sm font-medium text-white">
+                    <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -332,7 +332,7 @@ const ServiceDetail = () => {
                   <Link
                     key={slug}
                     to={`/services/${slug}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#120D24] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
                   >
                     <span>{item.title}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -345,7 +345,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* 5. CLIENT CONSULTATION CTA */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-[#120D24]">
         <div className="container">
           <Reveal direction="scale" className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-7 sm:p-10 xl:p-14 flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-8 text-center lg:text-left shadow-sm">
             <div className="lg:flex-1 max-w-2xl min-w-0">
@@ -355,7 +355,7 @@ const ServiceDetail = () => {
               </span>
               <h2 className="text-2xl sm:text-3xl xl:text-4xl font-bold text-[#202B45] tracking-tight leading-tight">
                 Ready to Discuss Your{' '}
-                <span className="text-[#0894CC]">{content.title}</span> Project?
+                <span className="heading-highlight text-[#A855F7]">{content.title}</span> Project?
               </h2>
               <p className="text-[#667085] text-sm md:text-base mt-3 leading-relaxed max-w-xl mx-auto lg:mx-0">
                 {meta.ctaDescription ||

@@ -28,7 +28,7 @@ const CareerIndex = () => {
   };
 
   return (
-    <main className="bg-white min-h-screen text-[#667085]">
+    <main className="bg-[#120D24] min-h-screen text-[#9CA3AF]">
       <CareerHero
         onExploreRoles={() => scrollToSection('open-roles')}
         onPitchProfile={() => scrollToSection('apply-form')}

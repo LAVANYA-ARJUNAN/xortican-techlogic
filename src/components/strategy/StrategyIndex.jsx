@@ -8,7 +8,7 @@ import StrategyContactCTA from './StrategyContactCTA';
 
 const StrategyPage = () => {
   return (
-    <main className="bg-white text-[#667085]">
+    <main className="bg-[#120D24] text-[#9CA3AF]">
       <StrategyHero />
       <StrategyOverview />
       <StrategicPillars />

@@ -31,7 +31,7 @@ const AIDataCapabilities = () => {
   return (
     <section
       id="ai-data-offerings"
-      className="scroll-mt-20 bg-white py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden"
+      className="scroll-mt-20 bg-[#120D24] py-16 md:py-24 border-b border-white/10 relative overflow-hidden"
     >
       <div className="container">
         {/* Header Block */}

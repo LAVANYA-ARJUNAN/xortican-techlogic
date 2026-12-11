@@ -30,7 +30,7 @@ const SolutionProcess = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative bg-white py-16 md:py-24 overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative bg-[#120D24] py-16 md:py-24 overflow-hidden border-b border-white/10">
       <div className="container w-full">
         {/* Desktop Interactive View */}
         <div className="hidden lg:grid grid-cols-12 gap-12 items-center">
@@ -41,16 +41,16 @@ const SolutionProcess = () => {
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => setActiveIndex(index)}
                 className={`cursor-pointer transition-all duration-300 border-l-4 pl-6 py-2 ${
-                  activeIndex === index ? 'border-[#0894CC]' : 'border-[#E8ECF3] opacity-60 hover:opacity-100'
+                  activeIndex === index ? 'border-[#A855F7]' : 'border-white/10 opacity-60 hover:opacity-100'
                 }`}
               >
                 <span className={`text-xs font-bold tracking-widest uppercase mb-1.5 block ${
-                  activeIndex === index ? 'text-[#0894CC]' : 'text-[#667085]'
+                  activeIndex === index ? 'text-[#A855F7]' : 'text-[#9CA3AF]'
                 }`}>
                   {item.tag}
                 </span>
                 <h3 className={`text-2xl font-bold transition-colors ${
-                  activeIndex === index ? 'text-[#202B45]' : 'text-[#667085]'
+                  activeIndex === index ? 'text-white' : 'text-[#9CA3AF]'
                 }`}>
                   {item.title}
                 </h3>
@@ -99,28 +99,28 @@ const SolutionProcess = () => {
         {/* Mobile View */}
         <div className="lg:hidden flex flex-col gap-6">
           <div className="mb-4">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-3">
               Capabilities
             </span>
-            <h2 className="text-3xl font-bold text-[#202B45]">
-              The <span className="text-[#F28533]">Edge</span>
+            <h2 className="text-3xl font-bold text-white">
+              The <span className="heading-highlight text-[#22D3EE]">Edge</span>
             </h2>
           </div>
 
           {solutions.map((item) => (
             <div
               key={item.id}
-              className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-8 relative"
+              className="bg-[#0B0816] border border-white/10 rounded-2xl p-8 relative"
             >
-              <span className="text-[#0894CC] text-xs font-bold uppercase tracking-wider mb-2 block">
+              <span className="text-[#A855F7] text-xs font-bold uppercase tracking-wider mb-2 block">
                 {item.id} · {item.tag}
               </span>
-              <h3 className="text-xl font-bold text-[#202B45] mb-3">{item.title}</h3>
-              <p className="text-[#667085] text-sm leading-relaxed mb-5">{item.desc}</p>
+              <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
+              <p className="text-[#9CA3AF] text-sm leading-relaxed mb-5">{item.desc}</p>
               <button
                 type="button"
                 onClick={() => navigate('/portfolio')}
-                className="text-[#0894CC] text-xs font-semibold hover:underline cursor-pointer"
+                className="text-[#A855F7] text-xs font-semibold hover:underline cursor-pointer"
               >
                 Learn More →
               </button>

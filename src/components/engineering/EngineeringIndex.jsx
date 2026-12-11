@@ -7,7 +7,7 @@ import EngineeringCTA from './EngineeringCTA';
 
 const EngineeringIndex = () => {
   return (
-    <main className="bg-white text-[#667085]">
+    <main className="bg-[#120D24] text-[#9CA3AF]">
       <EngineeringHero />
       <EngineeringCore />
       <EngineeringLifecycle />

@@ -4,7 +4,7 @@ import SectionHeading from '../common/SectionHeading';
 
 const CareerValues = () => {
   return (
-    <section id="culture" className="py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+    <section id="culture" className="py-16 md:py-24 bg-[#0B0816] w-full overflow-hidden border-b border-white/10">
       <div className="container">
         
         <SectionHeading

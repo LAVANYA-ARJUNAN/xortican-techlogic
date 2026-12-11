@@ -15,7 +15,7 @@ const BrandLogo = ({ size = 'sm' }) => {
         <span
           className={`${
             isSmall ? 'text-xl xl:text-[23px]' : 'text-2xl md:text-[26px]'
-          } font-semibold tracking-tight leading-none text-[#0894CC]`}
+          } font-bold tracking-tight leading-none bg-gradient-to-r from-[#C084FC] via-[#A855F7] to-[#8B5CF6] bg-clip-text text-transparent`}
         >
           Xortican
         </span>

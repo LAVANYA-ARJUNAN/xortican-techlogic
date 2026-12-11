@@ -7,7 +7,7 @@ import DesignFinalCTA from './DesignFinalCTA';
 
 const DesignIndex = () => {
   return (
-    <main className="bg-white text-[#667085]">
+    <main className="bg-[#120D24] text-[#9CA3AF]">
       <DesignHero />
       <DesignPhilosophy />
       <DesignCapabilities />

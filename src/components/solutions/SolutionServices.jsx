@@ -26,16 +26,16 @@ const services = [
 
 const SolutionServices = () => {
   return (
-    <section id="solution-services" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section id="solution-services" className="scroll-mt-20 py-16 md:py-24 bg-[#0B0816] overflow-hidden border-b border-white/10">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-10 items-end mb-16">
           <Reveal direction="left">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               Core Capabilities
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] leading-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight">
               Solving Complex{' '}
-              <span className="text-[#0894CC]">Engineering Challenges</span>
+              <span className="heading-highlight text-[#A855F7]">Engineering Challenges</span>
             </h2>
           </Reveal>
           <Reveal direction="right" delay={0.1}>

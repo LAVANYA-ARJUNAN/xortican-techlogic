@@ -4,7 +4,7 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const BlogCTASection = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-hidden">
       <div className="container relative z-10 text-center">
         {/* Status Badge */}
         <Reveal direction="down">
@@ -45,7 +45,7 @@ const BlogCTASection = () => {
 
           <Link
             to="/engineering"
-            className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#E6F5FB] text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full transition-all text-center"
+            className="w-full sm:w-auto px-8 py-3.5 bg-[#120D24] hover:bg-[#2D1B4E] text-white font-semibold text-sm border border-white/10 rounded-full transition-all text-center"
           >
             Explore Engineering Stack
           </Link>
@@ -54,13 +54,13 @@ const BlogCTASection = () => {
         {/* Verification Bullets */}
         <Reveal direction="up" delay={0.24} className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#667085]">
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0894CC]" /> High-Performance MERN Engineering
+            <CheckCircle2 className="w-4 h-4 text-[#A855F7]" /> High-Performance MERN Engineering
           </span>
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0894CC]" /> Enterprise Zero-Trust Cloud
+            <CheckCircle2 className="w-4 h-4 text-[#A855F7]" /> Enterprise Zero-Trust Cloud
           </span>
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0894CC]" /> End-to-End Agile Delivery
+            <CheckCircle2 className="w-4 h-4 text-[#A855F7]" /> End-to-End Agile Delivery
           </span>
         </Reveal>
       </div>

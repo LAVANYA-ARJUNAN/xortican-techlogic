@@ -60,7 +60,7 @@ const Navbar = () => {
 
   const getNavUnderline = (path) => {
     const active = isLinkActive(path);
-    return `absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#0894CC] transition-all duration-300 ${
+    return `absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] transition-all duration-300 ${
       active ? 'w-full' : 'w-0 group-hover:w-full'
     }`;
   };
@@ -334,15 +334,15 @@ const Navbar = () => {
 
       {/* 4. Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-white z-40 transform transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-0 bg-[#0B0816]/98 backdrop-blur-xl z-40 transform transition-transform duration-300 lg:hidden ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-          <div className="container flex flex-col h-full pt-24 overflow-y-auto pb-10">
-            <ul className="space-y-4 mb-8">
-              <li className="text-[#667085] text-xs font-bold uppercase tracking-widest pb-2 border-b border-[#E8ECF3]">
-                Main Menu
-              </li>
+        <div className="container flex flex-col h-full pt-24 overflow-y-auto pb-10">
+          <ul className="space-y-4 mb-8">
+            <li className="text-[#9CA3AF] text-xs font-bold uppercase tracking-widest pb-2 border-b border-white/10">
+              Main Menu
+            </li>
 
               {[
                 { label: 'Home', path: '/' },
@@ -484,14 +484,18 @@ const Navbar = () => {
                 return (
                   <li key={item.path}>
                     <Link
-                      to={item.path}
+                      to={domainRouteMap[category]}
                       onClick={closeMobileMenu}
-                      className={`text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
-                        active ? 'bg-[#E6F5FB] text-[#0894CC]' : 'text-[#202B45] hover:bg-[#F7F9FC]'
+                      className={`text-lg font-semibold transition-colors inline-flex items-center gap-2 ${
+                        domainActive || expandedCategory === category
+                          ? 'text-[#C084FC]'
+                          : 'text-white'
                       }`}
                     >
-                      <span>{item.label}</span>
-                      {active && <span className="w-2 h-2 rounded-full bg-[#F28533]"></span>}
+                      <span>{category}</span>
+                      {domainActive && (
+                        <span className="w-2 h-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
+                      )}
                     </Link>
                   </li>
                 );
@@ -511,7 +515,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          <EnquiryModal isOpen={isEnquiryOpen} onClose={() => setIsEnquiryOpen(false)} />
+      <EnquiryModal isOpen={isEnquiryOpen} onClose={() => setIsEnquiryOpen(false)} />
     </>
   );
 };

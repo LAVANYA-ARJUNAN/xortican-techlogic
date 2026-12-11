@@ -1,6 +1,7 @@
 import { BookOpen } from 'lucide-react';
 import PageHero from '../common/PageHero';
 import BlogHeroImg from '../../assets/strategy/blog-hero.jpg';
+import { HeroReveal } from '../animations/Reveal';
 
 const BlogHero = ({ onExploreArticles, featuredSlug }) => {
   return (

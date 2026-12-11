@@ -266,12 +266,12 @@ const ContactPage = () => {
   };
 
   const inputBaseClass =
-    'w-full bg-white border-b border-[#E8ECF3] py-3 text-sm text-[#202B45] placeholder:text-[#667085]/60 focus:outline-none focus:border-[#0894CC] transition-colors';
+    'w-full bg-[#120D24] border-b border-white/10 py-3 text-sm text-white placeholder:text-[#9CA3AF]/60 focus:outline-none focus:border-[#A855F7] transition-colors';
 
-  const labelBaseClass = 'text-xs font-semibold text-[#202B45] tracking-wide';
+  const labelBaseClass = 'text-xs font-semibold text-white tracking-wide';
 
   return (
-    <div className="bg-white text-[#667085] w-full overflow-x-clip">
+    <div className="bg-[#120D24] text-[#9CA3AF] w-full overflow-x-clip">
       {/* 1. CONTACT HERO */}
       <PageHero
         eyebrow="Contact Xortican"
@@ -357,7 +357,7 @@ const ContactPage = () => {
       />
 
       {/* 2. DIRECT CONTACT CHANNELS */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
         <div className="container">
           <SectionHeading
             eyebrow="Direct Channels"
@@ -495,25 +495,25 @@ const ContactPage = () => {
               <HighlightWord>Requirements</HighlightWord>
             </h2>
 
-            <p className="text-[#667085] text-base leading-relaxed">
+            <p className="text-[#9CA3AF] text-base leading-relaxed">
               Select the service area closest to your goals and share a brief summary. Our technical team will review your requirements and get back to you promptly.
             </p>
 
-            <div className="p-6 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl space-y-3.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0894CC]">
+            <div className="p-6 bg-[#0B0816] border border-white/10 rounded-2xl space-y-3.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#A855F7]">
                 Helpful Details to Share
               </h3>
-              <ul className="space-y-3 text-sm text-[#667085]">
+              <ul className="space-y-3 text-sm text-[#9CA3AF]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0 mt-0.5" />
                   <span>Main business goal or operational workflow you want to solve.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0 mt-0.5" />
                   <span>Whether you need a fresh build, redesign, or existing platform upgrade.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0 mt-0.5" />
                   <span>Any preferred launch timeline or integration requirements.</span>
                 </li>
               </ul>
@@ -603,17 +603,17 @@ const ContactPage = () => {
                       aria-haspopup="listbox"
                       aria-expanded={isServiceOpen}
                       onClick={() => setIsServiceOpen((prev) => !prev)}
-                      className={`w-full bg-white border-b py-3 pr-8 text-sm text-left flex items-center justify-between transition-colors cursor-pointer ${
+                      className={`w-full bg-[#120D24] border-b py-3 pr-8 text-sm text-left flex items-center justify-between transition-colors cursor-pointer ${
                         isServiceOpen
-                          ? 'border-[#0894CC]'
+                          ? 'border-[#A855F7]'
                           : serviceError
                           ? 'border-red-500'
-                          : 'border-[#E8ECF3] hover:border-[#0894CC]/60'
+                          : 'border-white/10 hover:border-[#A855F7]/60'
                       }`}
                     >
                       <span
                         className={`truncate ${
-                          formData.serviceType ? 'text-[#202B45] font-medium' : 'text-[#667085]/70'
+                          formData.serviceType ? 'text-white font-medium' : 'text-[#9CA3AF]/70'
                         }`}
                       >
                         {formData.serviceType === 'OTHER'
@@ -623,7 +623,7 @@ const ContactPage = () => {
                       <ChevronDown
                         size={16}
                         className={`absolute right-0 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
-                          isServiceOpen ? 'rotate-180 text-[#0894CC]' : 'text-[#667085]'
+                          isServiceOpen ? 'rotate-180 text-[#A855F7]' : 'text-[#9CA3AF]'
                         }`}
                       />
                     </button>
@@ -631,14 +631,14 @@ const ContactPage = () => {
                     {isServiceOpen && (
                       <div
                         role="listbox"
-                        className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_24px_60px_rgba(32,43,69,0.12)] overflow-hidden"
+                        className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#120D24] border border-white/10 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.12)] overflow-hidden"
                       >
                         {/* Quick Filter Input */}
-                        <div className="p-2.5 border-b border-[#E8ECF3] bg-[#F7F9FC]">
+                        <div className="p-2.5 border-b border-white/10 bg-[#0B0816]">
                           <div className="relative">
                             <Search
                               size={14}
-                              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]"
+                              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
                             />
                             <input
                               type="text"
@@ -646,7 +646,7 @@ const ContactPage = () => {
                               onChange={(e) => setServiceSearch(e.target.value)}
                               placeholder="Search service module..."
                               autoFocus
-                              className="w-full bg-white border border-[#E8ECF3] rounded-xl py-2 pl-8 pr-3 text-xs text-[#202B45] placeholder:text-[#667085] focus:outline-none focus:border-[#0894CC]"
+                              className="w-full bg-[#120D24] border border-white/10 rounded-xl py-2 pl-8 pr-3 text-xs text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#A855F7]"
                             />
                           </div>
                         </div>
@@ -655,7 +655,7 @@ const ContactPage = () => {
                         <div className="max-h-64 overflow-y-auto py-1">
                           {filteredServiceGroups.map((group) => (
                             <div key={group.group} className="py-1">
-                              <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0894CC]">
+                              <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A855F7]">
                                 {group.group}
                               </div>
                               {group.options.map((service) => {
@@ -669,12 +669,12 @@ const ContactPage = () => {
                                     onClick={() => handleSelectService(service)}
                                     className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                                       isSelected
-                                        ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
-                                        : 'text-[#202B45] hover:bg-[#F7F9FC] hover:text-[#0894CC]'
+                                        ? 'bg-[#2D1B4E] text-[#A855F7] font-semibold'
+                                        : 'text-white hover:bg-[#0B0816] hover:text-[#A855F7]'
                                     }`}
                                   >
                                     <span>{service}</span>
-                                    {isSelected && <Check size={14} className="text-[#0894CC] shrink-0" />}
+                                    {isSelected && <Check size={14} className="text-[#A855F7] shrink-0" />}
                                   </button>
                                 );
                               })}
@@ -682,12 +682,12 @@ const ContactPage = () => {
                           ))}
 
                           {filteredServiceGroups.length === 0 && (
-                            <div className="px-4 py-4 text-xs text-[#667085] text-center">
+                            <div className="px-4 py-4 text-xs text-[#9CA3AF] text-center">
                               No matching module. Choose &ldquo;Other&rdquo; below.
                             </div>
                           )}
 
-                          <div className="border-t border-[#E8ECF3] mt-1 pt-1">
+                          <div className="border-t border-white/10 mt-1 pt-1">
                             <button
                               type="button"
                               role="option"
@@ -695,13 +695,13 @@ const ContactPage = () => {
                               onClick={() => handleSelectService('OTHER')}
                               className={`w-full px-4 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                                 formData.serviceType === 'OTHER'
-                                  ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
-                                  : 'text-[#0894CC] hover:bg-[#F7F9FC]'
+                                  ? 'bg-[#2D1B4E] text-[#A855F7] font-semibold'
+                                  : 'text-[#A855F7] hover:bg-[#0B0816]'
                               }`}
                             >
                               <span>Other (Specify Custom Requirement)</span>
                               {formData.serviceType === 'OTHER' && (
-                                <Check size={14} className="text-[#0894CC] shrink-0" />
+                                <Check size={14} className="text-[#A855F7] shrink-0" />
                               )}
                             </button>
                           </div>
@@ -717,7 +717,7 @@ const ContactPage = () => {
                 {/* Conditional Manual Entry Field */}
                 {isManualEntry && (
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-semibold text-[#0894CC] tracking-wide">
+                    <label className="text-xs font-semibold text-[#A855F7] tracking-wide">
                       Specify Service *
                     </label>
                     <input
@@ -748,8 +748,8 @@ const ContactPage = () => {
 
                 {/* Inline Status Feedback */}
                 {submitStatus === 'success' && (
-                  <div className="flex items-start gap-2.5 px-4 py-3 bg-[#FFF3E8] border border-[#F28533]/30 rounded-xl text-[#202B45] text-xs font-medium">
-                    <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 px-4 py-3 bg-[#16243B] border border-[#22D3EE]/30 rounded-xl text-white text-xs font-medium">
+                    <CheckCircle2 size={16} className="text-[#A855F7] shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <p>
                         {submissionInfo?.emailStatus === 'sent'
@@ -757,7 +757,7 @@ const ContactPage = () => {
                           : 'Your enquiry has been saved in our system and queued for email delivery. Our team will reach out within 24–48 hours.'}
                       </p>
                       {submissionInfo?.enquiryId && (
-                        <p className="text-[11px] font-semibold text-[#0894CC]">
+                        <p className="text-[11px] font-semibold text-[#A855F7]">
                           Enquiry ID: {submissionInfo.enquiryId}
                         </p>
                       )}
@@ -781,7 +781,7 @@ const ContactPage = () => {
                           `Project Inquiry - ${isManualEntry ? formData.customService : formData.serviceType}`,
                         message: `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nLocation: ${formData.location}\n\n${formData.message}`,
                       })}
-                      className="px-3 py-1.5 rounded-full bg-white border border-red-200 text-[#0894CC] font-semibold whitespace-nowrap hover:bg-[#E6F5FB] transition-colors shrink-0 text-center"
+                      className="px-3 py-1.5 rounded-full bg-[#120D24] border border-red-200 text-[#A855F7] font-semibold whitespace-nowrap hover:bg-[#2D1B4E] transition-colors shrink-0 text-center"
                     >
                       Open in Email App →
                     </a>
@@ -793,7 +793,7 @@ const ContactPage = () => {
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="w-full sm:w-auto px-9 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full sm:w-auto px-9 py-3.5 cursor-pointer bg-[#A855F7] text-white font-semibold text-sm rounded-full hover:bg-[#9333EA] transition-colors shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSending ? 'Sending Message...' : 'Send Message →'}
                   </button>
@@ -805,7 +805,7 @@ const ContactPage = () => {
       </section>
 
       {/* 4. INQUIRY CATEGORIES / HOW WE CAN HELP */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
             <Reveal direction="down">
@@ -914,8 +914,8 @@ const ContactPage = () => {
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>What To Expect</span>
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Our Inquiry <span className="text-[#0894CC]">Response Process</span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+                Our Inquiry <span className="heading-highlight text-[#A855F7]">Response Process</span>
               </h2>
             </Reveal>
 
@@ -976,7 +976,7 @@ const ContactPage = () => {
                 Xortican Techlogic{' '}
                 <span className="text-[#0894CC]">Pvt Ltd</span>
               </h2>
-              <p className="text-[#667085] text-sm mt-2">
+              <p className="text-[#9CA3AF] text-sm mt-2">
                 243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
               </p>
             </Reveal>
@@ -1018,26 +1018,26 @@ const ContactPage = () => {
                 <span>Common Questions</span>
               </span>
 
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
                 Quick Answers Before You{' '}
-                <span className="text-[#0894CC]">Reach Out</span>
+                <span className="heading-highlight text-[#A855F7]">Reach Out</span>
               </h2>
 
-              <p className="text-[#667085] text-base leading-relaxed">
+              <p className="text-[#9CA3AF] text-base leading-relaxed">
                 Explore our services or recent case studies anytime, or jump back up to send us your project brief directly.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <Link
                   to="/services"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#A855F7] text-white font-semibold text-sm rounded-full hover:bg-[#9333EA] transition-colors"
                 >
                   <span>Explore Services</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/portfolio"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
                 >
                   <span>View Portfolio</span>
                 </Link>

@@ -5,7 +5,7 @@ const AIDataFinalCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-hidden">
       <div className="container relative z-10 text-center">
         <Reveal direction="scale" duration={0.65}>
           <div className="border border-[#E8ECF3] bg-[#F7F9FC] rounded-3xl p-8 md:p-16 shadow-sm relative">

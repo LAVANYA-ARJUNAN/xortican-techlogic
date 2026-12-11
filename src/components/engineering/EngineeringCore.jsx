@@ -39,7 +39,7 @@ const TECHNICAL_GROUPINGS = [
 
 const EngineeringCore = () => {
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden">
+    <section className="bg-[#0B0816] py-16 md:py-24 border-b border-white/10 relative overflow-hidden">
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
@@ -48,9 +48,9 @@ const EngineeringCore = () => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Technical Capabilities</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
               Software &amp; Application{' '}
-              <span className="text-[#0894CC]">Engineering</span>
+              <span className="heading-highlight text-[#A855F7]">Engineering</span>
             </h2>
           </Reveal>
 

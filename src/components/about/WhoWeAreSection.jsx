@@ -5,7 +5,7 @@ import SectionHeading from '../common/SectionHeading';
 
 const WhoWeAreSection = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-[#0B0816] overflow-hidden border-b border-white/10">
       <div className="relative z-10 container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Visual Column */}

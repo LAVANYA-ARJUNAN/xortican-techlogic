@@ -29,7 +29,7 @@ const AI_WORKFLOW_STEPS = [
 
 const AIDataWorkflow = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
       <div className="container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">

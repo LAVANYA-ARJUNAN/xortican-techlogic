@@ -30,7 +30,7 @@ const AIEthicsSecurity = () => {
   ];
 
   return (
-    <section className="bg-white py-16 md:py-24 relative overflow-hidden border-b border-[#E8ECF3]">
+    <section className="bg-[#120D24] py-16 md:py-24 relative overflow-hidden border-b border-white/10">
       <div className="container relative z-10">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">

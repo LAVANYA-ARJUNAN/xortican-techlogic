@@ -28,7 +28,7 @@ const DesignTicker = () => {
   ];
 
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 border-b border-[#E8ECF3] overflow-hidden">
+    <section className="bg-[#0B0816] py-16 md:py-24 border-b border-white/10 overflow-hidden">
       <div className="container mb-10">
         <Reveal direction="down" distance={16} duration={0.5}>
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">

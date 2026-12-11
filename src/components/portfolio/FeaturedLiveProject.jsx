@@ -11,7 +11,7 @@ const FeaturedLiveProject = () => {
   return (
     <section
       id="featured-live-project"
-      className="py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]"
+      className="py-16 md:py-24 bg-[#120D24] overflow-hidden border-b border-white/10"
     >
       <div className="container">
         <div className="mb-12 text-center max-w-3xl mx-auto">
@@ -41,9 +41,9 @@ const FeaturedLiveProject = () => {
               <div className="space-y-5">
                 <Link
                   to={project.demoPath}
-                  className="group block bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(82,121,217,0.1)] hover:border-[#5279D9]/50 transition-all duration-300"
+                  className="group block bg-[#120D24] border border-white/10 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(82,121,217,0.1)] hover:border-[#5279D9]/50 transition-all duration-300"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden bg-white">
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#120D24]">
                     <img
                       src={project.image}
                       alt={project.title}
@@ -57,12 +57,12 @@ const FeaturedLiveProject = () => {
                   {project.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="p-4 bg-white border border-[#E8ECF3] rounded-2xl text-center flex flex-col justify-center"
+                      className="p-4 bg-[#120D24] border border-white/10 rounded-2xl text-center flex flex-col justify-center"
                     >
                       <p className="font-heading text-lg sm:text-2xl font-bold text-[#5279D9] leading-tight">
                         {metric.value}
                       </p>
-                      <p className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#202B45]">
+                      <p className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white">
                         {metric.label}
                       </p>
                     </div>
@@ -92,22 +92,22 @@ const FeaturedLiveProject = () => {
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-semibold">
                     {project.category}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#120D24] border border-white/10 text-white text-xs font-semibold">
                     {project.year}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#667085] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#120D24] border border-white/10 text-[#9CA3AF] text-xs font-semibold">
                     {project.client}
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#202B45] mb-3">
+                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                   {project.title}
                 </h3>
 
-                <p className="text-[#667085] text-sm sm:text-base leading-relaxed mb-6">
+                <p className="text-[#9CA3AF] text-sm sm:text-base leading-relaxed mb-6">
                   {project.description}
                 </p>
 
@@ -132,13 +132,13 @@ const FeaturedLiveProject = () => {
 
                 {/* Tech Stack */}
                 <div className="flex flex-wrap items-center gap-2 mb-6">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#202B45] mr-1">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-white mr-1">
                     Tech Stack:
                   </span>
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="text-xs font-medium bg-white border border-[#E8ECF3] px-3 py-1 rounded-full text-[#667085]"
+                      className="text-xs font-medium bg-[#120D24] border border-white/10 px-3 py-1 rounded-full text-[#9CA3AF]"
                     >
                       {t}
                     </span>
@@ -147,10 +147,10 @@ const FeaturedLiveProject = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3.5 pt-5 border-t border-[#E8ECF3]">
+              <div className="flex flex-col sm:flex-row gap-3.5 pt-5 border-t border-white/10">
                 <Link
                   to={project.demoPath}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0894CC] hover:bg-[#0679A8] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold text-sm rounded-full transition-colors shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)]"
                 >
                   <span>Live Demo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -158,7 +158,7 @@ const FeaturedLiveProject = () => {
 
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-4 h-4" />

@@ -12,21 +12,21 @@ const PortfolioImpact = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-[#0B0816] overflow-hidden border-b border-white/10">
       <div className="container">
-        <div className="bg-white border border-[#E8ECF3] rounded-3xl p-5 sm:p-8 md:p-16 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+        <div className="bg-[#120D24] border border-white/10 rounded-3xl p-5 sm:p-8 md:p-16 shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <Reveal direction="left">
               <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
                 Impact by Numbers
               </span>
 
-              <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
+              <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
                 Results That{' '}
-                <span className="text-[#0894CC]">Speak Loudest.</span>
+                <span className="heading-highlight text-[#A855F7]">Speak Loudest.</span>
               </h2>
 
-              <p className="text-[#667085] text-base md:text-lg leading-relaxed mb-8 max-w-md">
+              <p className="text-[#9CA3AF] text-base md:text-lg leading-relaxed mb-8 max-w-md">
                 Our track record speaks for itself. Every metric reflects a commitment to engineering excellence and measurable business impact.
               </p>
 

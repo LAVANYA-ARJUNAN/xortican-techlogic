@@ -55,18 +55,18 @@ const WhyChooseSection = () => {
               <HighlightWord>Xortican?</HighlightWord>
             </h2>
 
-            <p className="text-[#667085] text-base md:text-lg leading-relaxed mb-8">
+            <p className="text-[#9CA3AF] text-base md:text-lg leading-relaxed mb-8">
               We combine thoughtful engineering, transparent collaboration, and modern technology practices to deliver digital products built for lasting value.
             </p>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#E8ECF3] shadow-[0_6px_24px_rgba(32,43,69,0.04)]">
+            <div className="p-6 rounded-2xl bg-[#120D24] border border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.04)]">
               <div className="flex items-center gap-3 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F28533]" />
-                <p className="text-sm font-bold text-[#202B45]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#22D3EE]" />
+                <p className="text-sm font-bold text-white">
                   Built Around Your Goals
                 </p>
               </div>
-              <p className="text-sm text-[#667085] leading-relaxed">
+              <p className="text-sm text-[#9CA3AF] leading-relaxed">
                 Every architecture decision, interface, and release milestone is aligned with real business outcomes and long-term maintainability.
               </p>
             </div>

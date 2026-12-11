@@ -37,19 +37,19 @@ const BlogDetail = () => {
   // If article not found
   if (!article) {
     return (
-      <div className="bg-[#F7F9FC] min-h-[70vh] flex flex-col items-center justify-center px-6 py-24 text-center">
+      <div className="bg-[#0B0816] min-h-[70vh] flex flex-col items-center justify-center px-6 py-24 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 border border-red-200 bg-red-50 text-red-600 text-xs font-semibold uppercase tracking-wider rounded-full mb-6">
           <span>Error 404 — Article Missing</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
+        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">
           Article Not Found
         </h1>
-        <p className="text-[#667085] max-w-md mb-8 text-sm sm:text-base">
+        <p className="text-[#9CA3AF] max-w-md mb-8 text-sm sm:text-base">
           The requested engineering article could not be located. It may have been archived or moved.
         </p>
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0894CC] hover:bg-[#0679A8] text-white text-sm font-semibold rounded-full transition-all shadow-sm"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-semibold rounded-full transition-all shadow-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Blog Hub</span>
@@ -197,7 +197,7 @@ const BlogDetail = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-12 border-b border-[#E8ECF3]">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0894CC] hover:text-[#202B45] transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#A855F7] hover:text-white transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to All Articles</span>
@@ -205,8 +205,8 @@ const BlogDetail = () => {
 
           {/* Social Share Buttons */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[#667085] mr-2 flex items-center gap-1">
-              <Share2 className="w-3.5 h-3.5 text-[#0894CC]" /> Share:
+            <span className="text-xs font-medium text-[#9CA3AF] mr-2 flex items-center gap-1">
+              <Share2 className="w-3.5 h-3.5 text-[#A855F7]" /> Share:
             </span>
 
             <button
@@ -214,11 +214,11 @@ const BlogDetail = () => {
               onClick={handleCopyLink}
               title="Copy Link"
               aria-label="Copy link to clipboard"
-              className="p-2.5 bg-[#F7F9FC] hover:bg-[#E6F5FB] border border-[#E8ECF3] rounded-full text-[#202B45] hover:text-[#0894CC] transition-colors relative cursor-pointer"
+              className="p-2.5 bg-[#0B0816] hover:bg-[#2D1B4E] border border-white/10 rounded-full text-white hover:text-[#A855F7] transition-colors relative cursor-pointer"
             >
-              {copied ? <Check className="w-4 h-4 text-[#0894CC]" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-[#A855F7]" /> : <Copy className="w-4 h-4" />}
               {copied && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#0894CC] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-md">
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#A855F7] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-md">
                   Copied!
                 </span>
               )}
@@ -229,7 +229,7 @@ const BlogDetail = () => {
               onClick={shareOnTwitter}
               title="Share on X / Twitter"
               aria-label="Share on X / Twitter"
-              className="p-2.5 bg-[#F7F9FC] hover:bg-[#E6F5FB] border border-[#E8ECF3] rounded-full text-[#202B45] hover:text-[#0894CC] transition-colors cursor-pointer"
+              className="p-2.5 bg-[#0B0816] hover:bg-[#2D1B4E] border border-white/10 rounded-full text-white hover:text-[#A855F7] transition-colors cursor-pointer"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -241,7 +241,7 @@ const BlogDetail = () => {
               onClick={shareOnLinkedIn}
               title="Share on LinkedIn"
               aria-label="Share on LinkedIn"
-              className="p-2.5 bg-[#F7F9FC] hover:bg-[#E6F5FB] border border-[#E8ECF3] rounded-full text-[#202B45] hover:text-[#0894CC] transition-colors cursor-pointer"
+              className="p-2.5 bg-[#0B0816] hover:bg-[#2D1B4E] border border-white/10 rounded-full text-white hover:text-[#A855F7] transition-colors cursor-pointer"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z" />
@@ -397,9 +397,9 @@ const BlogDetail = () => {
       </div>
 
       {/* 3. Related Articles Section */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-t border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-t border-white/10">
         <div className="container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-[#E8ECF3]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-white/10">
             <div>
               <Reveal direction="down" distance={16} duration={0.5}>
                 <p className="text-[#0894CC] text-xs font-bold uppercase tracking-[0.2em] mb-2">

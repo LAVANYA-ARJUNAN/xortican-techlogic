@@ -2,9 +2,9 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const CareerCTA = ({ onGeneralApply }) => {
   return (
-    <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#120D24] relative overflow-hidden">
       <div className="container relative z-10">
-        <div className="relative bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
+        <div className="relative bg-[#0B0816] border border-white/10 rounded-3xl p-8 md:p-16 text-center overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
           <div className="relative z-10">
             <Reveal direction="down">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
@@ -37,7 +37,7 @@ const CareerCTA = ({ onGeneralApply }) => {
 
               <a
                 href="mailto:hr@xorticantechlogic.com?subject=Career%20Inquiry%20-%20Xortican%20Techlogic"
-                className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
+                className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors text-center"
               >
                 Email Our Team
               </a>

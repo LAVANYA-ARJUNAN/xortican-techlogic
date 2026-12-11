@@ -29,7 +29,7 @@ const TESTIMONIALS = [
 
 const PortfolioTestimonials = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-hidden border-b border-white/10">
       <div className="container">
         <div className="mb-14 text-center">
           <Reveal direction="down">

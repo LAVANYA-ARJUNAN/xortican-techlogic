@@ -263,7 +263,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
   const visibleDomains = showAll ? TECH_DOMAINS : TECH_DOMAINS.slice(0, 6);
 
   return (
-    <div className="bg-white text-[#667085] w-full overflow-x-hidden">
+    <div className="bg-[#120D24] text-[#9CA3AF] w-full overflow-x-hidden">
       {/* 1. HERO SECTION */}
       <PageHero
         eyebrow="Modern Tech Stack"
@@ -290,7 +290,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       />
 
       {/* 2. TECH STACK GRID */}
-      <section id="tech-stack" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] w-full overflow-hidden border-b border-[#E8ECF3]">
+      <section id="tech-stack" className="scroll-mt-20 py-16 md:py-24 bg-[#0B0816] w-full overflow-hidden border-b border-white/10">
         <div className="container">
           <SectionHeading
             eyebrow="What We Use"
@@ -369,7 +369,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
+              className="px-8 py-3.5 bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
             >
               <span>{showAll ? 'Show Core 6 Categories' : 'View All Technology Categories'}</span>
               <span>{showAll ? '↑' : '↓'}</span>
@@ -386,8 +386,8 @@ const TechnologyListing = ({ onSelectTechnology }) => {
               <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 Domain Expertise
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Technologies by <span className="text-[#F28533]">Industry</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+                Technologies by <span className="heading-highlight text-[#22D3EE]">Industry</span>
               </h2>
             </Reveal>
             <Reveal direction="right" delay={0.1}>
@@ -434,7 +434,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 4. TECHNOLOGY CAPABILITIES */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
         <div className="container">
           <div className="mb-14">
             <Reveal direction="down">
@@ -478,7 +478,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 5. OUR TECHNOLOGY APPROACH */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10">
         <div className="container">
           <div className="mb-14 md:mb-16 text-center">
             <Reveal direction="down">
@@ -542,8 +542,8 @@ const TechnologyListing = ({ onSelectTechnology }) => {
               <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 Delivery Lifecycle
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                From Idea to <span className="text-[#F28533]">Digital Product</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+                From Idea to <span className="heading-highlight text-[#22D3EE]">Digital Product</span>
               </h2>
             </Reveal>
             <Reveal direction="right" delay={0.1}>
@@ -595,7 +595,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 7. FINAL CALL-TO-ACTION SECTION */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-[#120D24]">
         <div className="container">
           <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-sm">
             <Reveal direction="down">
@@ -627,7 +627,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
 
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] text-sm font-semibold border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#120D24] text-white text-sm font-semibold border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
               >
                 Hire Developers
               </Link>

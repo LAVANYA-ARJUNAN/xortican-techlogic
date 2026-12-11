@@ -38,7 +38,7 @@ const STUDIO_STANDARDS = [
 
 const ProcessSection = () => {
   return (
-    <section className="relative py-16 md:py-24 overflow-hidden bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 overflow-hidden bg-[#0B0816] border-b border-white/10">
       <div className="relative z-10 container">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
@@ -47,9 +47,9 @@ const ProcessSection = () => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Studio Culture &amp; Standards</span>
             </span>
-            <h2 className="text-[#202B45] text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
+            <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
               How We Think &amp; Build Inside{' '}
-              <span className="text-[#0894CC]">Our Studio</span>
+              <span className="heading-highlight text-[#A855F7]">Our Studio</span>
             </h2>
           </Reveal>
 

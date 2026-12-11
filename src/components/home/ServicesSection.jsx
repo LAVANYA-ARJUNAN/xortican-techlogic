@@ -60,7 +60,7 @@ const ServicesSection = () => {
   return (
     <section
       id="services-overview"
-      className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]"
+      className="scroll-mt-20 py-16 md:py-24 bg-[#0B0816] border-b border-white/10"
     >
       <div className="container">
         {/* Section Header */}

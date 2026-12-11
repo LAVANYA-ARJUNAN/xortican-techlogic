@@ -5,7 +5,7 @@ const SolutionCTA = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#0B0816] relative overflow-hidden">
       <div className="container relative z-10">
         <div className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
           <Reveal direction="down">
@@ -39,7 +39,7 @@ const SolutionCTA = () => {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+              className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
             >
               Speak with an Architect
             </button>
@@ -47,16 +47,16 @@ const SolutionCTA = () => {
 
           <Reveal direction="up" delay={0.22} className="mt-14 pt-8 border-t border-[#E8ECF3] grid grid-cols-2 md:grid-cols-3 gap-8">
             <div>
-              <p className="text-2xl font-bold text-[#0894CC]">99.9%</p>
-              <p className="text-xs text-[#667085] uppercase tracking-wider mt-1">Uptime Design</p>
+              <p className="text-2xl font-bold text-[#A855F7]">99.9%</p>
+              <p className="text-xs text-[#9CA3AF] uppercase tracking-wider mt-1">Uptime Design</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#0894CC]">24/7</p>
-              <p className="text-xs text-[#667085] uppercase tracking-wider mt-1">Expert Support</p>
+              <p className="text-2xl font-bold text-[#A855F7]">24/7</p>
+              <p className="text-xs text-[#9CA3AF] uppercase tracking-wider mt-1">Expert Support</p>
             </div>
             <div className="col-span-2 md:col-span-1">
-              <p className="text-2xl font-bold text-[#0894CC]">100+</p>
-              <p className="text-xs text-[#667085] uppercase tracking-wider mt-1">Global Deployments</p>
+              <p className="text-2xl font-bold text-[#A855F7]">100+</p>
+              <p className="text-xs text-[#9CA3AF] uppercase tracking-wider mt-1">Global Deployments</p>
             </div>
           </Reveal>
         </div>

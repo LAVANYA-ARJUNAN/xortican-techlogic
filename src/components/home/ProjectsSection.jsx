@@ -8,7 +8,7 @@ const FEATURED_PROJECTS = PROJECTS.slice(0, 3);
 
 const ProjectsSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10">
       <div className="container">
         {/* Section Header */}
         <SectionHeading

@@ -4,7 +4,7 @@ import { Reveal, StaggerGroup, StaggerItem, TimelineProgressLine } from '../comm
 
 const CareerProcess = () => {
   return (
-    <section className="py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#120D24] overflow-hidden border-b border-white/10">
       <div className="container">
         
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 md:mb-16">
@@ -13,8 +13,8 @@ const CareerProcess = () => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Hiring Workflow</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              Our <span className="text-[#0894CC]">Hiring Process</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+              Our <span className="heading-highlight text-[#A855F7]">Hiring Process</span>
             </h2>
           </Reveal>
 

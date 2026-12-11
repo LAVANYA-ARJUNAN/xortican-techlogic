@@ -17,7 +17,7 @@ const WORKFLOW_STEPS = [
 
 const EngineeringStack = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3]">
+    <section className="bg-[#120D24] py-16 md:py-24 border-b border-white/10">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
           <Reveal direction="left" className="lg:col-span-5">
@@ -25,15 +25,15 @@ const EngineeringStack = () => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Technologies &amp; Workflow</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight mb-4">
-              Proven Stack, <span className="text-[#0894CC]">Agile Execution</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-4">
+              Proven Stack, <span className="heading-highlight text-[#A855F7]">Agile Execution</span>
             </h2>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed mb-6">
+            <p className="text-[#9CA3AF] text-sm md:text-base leading-relaxed mb-6">
               We build with widely supported technologies so your internal or future teams can maintain and extend the software comfortably.
             </p>
             <Link
               to="/methods/agile-delivery"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7] hover:text-[#9333EA]"
             >
               See How We Use Agile Delivery →
             </Link>

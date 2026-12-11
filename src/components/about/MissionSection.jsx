@@ -3,7 +3,7 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const MissionSection = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-hidden border-b border-white/10">
       <div className="relative z-10 container">
         {/* Section Header */}
         <div className="mb-12 md:mb-14 text-center max-w-2xl mx-auto">

@@ -33,7 +33,7 @@ const PROCESS_STEPS = [
 
 const PortfolioProcess = () => {
   return (
-    <section className="bg-white overflow-hidden py-16 md:py-24 border-b border-[#E8ECF3]">
+    <section className="bg-[#120D24] overflow-hidden py-16 md:py-24 border-b border-white/10">
       <div className="container">
         <div className="mb-14 text-center max-w-2xl mx-auto">
           <Reveal direction="down">

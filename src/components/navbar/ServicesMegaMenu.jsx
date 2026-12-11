@@ -76,7 +76,7 @@ const STRATEGY_ITEMS = [
 const ENGINEERING_GROUPS = [
   {
     groupTitle: 'Application & UI Engineering',
-    accent: 'border-[#0894CC]',
+    accent: 'border-[#A855F7]',
     items: [
       {
         label: 'Frontend Development',
@@ -100,7 +100,7 @@ const ENGINEERING_GROUPS = [
   },
   {
     groupTitle: 'Infrastructure & Quality',
-    accent: 'border-[#F28533]',
+    accent: 'border-[#22D3EE]',
     items: [
       {
         label: 'Cloud Architecture',
@@ -152,7 +152,7 @@ const DESIGN_ITEMS = [
 const AI_DATA_GROUPS = [
   {
     groupTitle: 'Applied AI & LLMs',
-    badgeClass: 'bg-[#E6F5FB] text-[#0894CC]',
+    badgeClass: 'bg-[#2D1B4E] text-[#A855F7]',
     items: [
       {
         label: 'Machine Learning',
@@ -170,7 +170,7 @@ const AI_DATA_GROUPS = [
   },
   {
     groupTitle: 'Data & Analytics',
-    badgeClass: 'bg-[#FFF3E8] text-[#F28533]',
+    badgeClass: 'bg-[#16243B] text-[#22D3EE]',
     items: [
       {
         label: 'Data Analytics',
@@ -213,7 +213,7 @@ const CategoryHeader = ({ kicker, domain, pathname, onClose }) => {
   const isOverviewActive = pathname === DOMAIN_ROUTES[domain];
   return (
     <div className="flex items-center justify-between gap-4 mb-5">
-      <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em]">
+      <h4 className="text-[#9CA3AF] text-xs font-bold uppercase tracking-[0.2em]">
         {kicker}
       </h4>
       <Link
@@ -221,8 +221,8 @@ const CategoryHeader = ({ kicker, domain, pathname, onClose }) => {
         onClick={onClose}
         className={`text-xs font-semibold inline-flex items-center gap-1 transition-colors ${
           isOverviewActive
-            ? 'px-2.5 py-1 rounded-full bg-[#E6F5FB] text-[#0894CC] border border-[#0894CC]/30'
-            : 'text-[#0894CC] hover:text-[#0679A8]'
+            ? 'px-2.5 py-1 rounded-full bg-[#2D1B4E] text-[#A855F7] border border-[#A855F7]/30'
+            : 'text-[#A855F7] hover:text-[#9333EA]'
         }`}
       >
         <span>Explore Overview</span>
@@ -269,23 +269,23 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                       onClick={onClose}
                       className={`group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-colors ${
                         isActive
-                          ? 'bg-[#E6F5FB] border-[#0894CC]/35'
-                          : 'border-transparent hover:bg-[#F7F9FC]'
+                          ? 'bg-[#2D1B4E] border-[#A855F7]/35'
+                          : 'border-transparent hover:bg-[#0B0816]'
                       }`}
                     >
                       <span className="flex items-center gap-3 min-w-0">
                         <span
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                             isActive
-                              ? 'bg-[#0894CC] text-white'
-                              : 'bg-[#E6F5FB] text-[#0894CC] group-hover:bg-[#0894CC] group-hover:text-white'
+                              ? 'bg-[#A855F7] text-white'
+                              : 'bg-[#2D1B4E] text-[#A855F7] group-hover:bg-[#A855F7] group-hover:text-white'
                           }`}
                         >
                           <Icon className="w-4 h-4" />
                         </span>
                         <span
                           className={`text-sm font-semibold transition-colors truncate ${
-                            isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                            isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
                           }`}
                         >
                           {item.label}
@@ -294,8 +294,8 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                       <ArrowRight
                         className={`w-3.5 h-3.5 transition-all shrink-0 ${
                           isActive
-                            ? 'text-[#0894CC] translate-x-0.5'
-                            : 'text-[#667085]/50 group-hover:text-[#0894CC] group-hover:translate-x-0.5'
+                            ? 'text-[#A855F7] translate-x-0.5'
+                            : 'text-[#9CA3AF]/50 group-hover:text-[#A855F7] group-hover:translate-x-0.5'
                         }`}
                       />
                     </Link>
@@ -326,28 +326,28 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                     onClick={onClose}
                     className={`group p-4 rounded-xl border transition-all flex flex-col justify-between ${
                       isActive
-                        ? 'bg-[#E6F5FB]/70 border-[#0894CC] shadow-xs'
-                        : 'bg-[#F7F9FC] border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50'
+                        ? 'bg-[#2D1B4E]/70 border-[#A855F7] shadow-xs'
+                        : 'bg-[#0B0816] border-white/10 hover:bg-[#120D24] hover:border-[#A855F7]/50'
                     }`}
                   >
                     <div>
                       <div
                         className={`w-8 h-8 rounded-lg flex items-center justify-center mb-3 transition-colors ${
                           isActive
-                            ? 'bg-[#0894CC] text-white'
-                            : 'bg-[#FFF3E8] text-[#F28533] group-hover:bg-[#0894CC] group-hover:text-white'
+                            ? 'bg-[#A855F7] text-white'
+                            : 'bg-[#16243B] text-[#22D3EE] group-hover:bg-[#A855F7] group-hover:text-white'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
                       </div>
                       <h5
                         className={`text-sm font-bold transition-colors mb-1 ${
-                          isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                          isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
                         }`}
                       >
                         {item.label}
                       </h5>
-                      <p className="text-xs text-[#667085] leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-[#9CA3AF] leading-relaxed">{item.desc}</p>
                     </div>
                   </Link>
                 );
@@ -368,7 +368,7 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
             <div className="space-y-4">
               {ENGINEERING_GROUPS.map((group) => (
                 <div key={group.groupTitle} className={`border-l-2 ${group.accent} pl-3.5`}>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#667085] mb-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-2">
                     {group.groupTitle}
                   </p>
                   <div className="space-y-2">
@@ -382,21 +382,21 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                           onClick={onClose}
                           className={`group flex items-center justify-between gap-3 px-3 py-2 rounded-xl border transition-all ${
                             isActive
-                              ? 'border-[#0894CC] bg-[#E6F5FB]/60 shadow-xs'
-                              : 'border-[#E8ECF3] bg-white hover:border-[#0894CC]/50 hover:bg-[#F7F9FC]'
+                              ? 'border-[#A855F7] bg-[#2D1B4E]/60 shadow-xs'
+                              : 'border-white/10 bg-[#120D24] hover:border-[#A855F7]/50 hover:bg-[#0B0816]'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <div
                               className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                                isActive ? 'bg-[#0894CC] text-white' : 'bg-[#E6F5FB] text-[#0894CC]'
+                                isActive ? 'bg-[#A855F7] text-white' : 'bg-[#2D1B4E] text-[#A855F7]'
                               }`}
                             >
                               <Icon className="w-3.5 h-3.5" />
                             </div>
                             <span
                               className={`text-xs font-bold transition-colors truncate ${
-                                isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                                isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
                               }`}
                             >
                               {item.label}
@@ -405,8 +405,8 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                           <span
                             className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border shrink-0 transition-colors ${
                               isActive
-                                ? 'bg-white border-[#0894CC]/30 text-[#0894CC]'
-                                : 'bg-[#F7F9FC] border-[#E8ECF3] text-[#667085]'
+                                ? 'bg-[#120D24] border-[#A855F7]/30 text-[#A855F7]'
+                                : 'bg-[#0B0816] border-white/10 text-[#9CA3AF]'
                             }`}
                           >
                             {item.stack}
@@ -439,23 +439,23 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                     key={item.to}
                     to={item.to}
                     onClick={onClose}
-                    className={`group p-4 rounded-xl border border-t-2 border-t-[#0894CC] transition-all ${
+                    className={`group p-4 rounded-xl border border-t-2 border-t-[#A855F7] transition-all ${
                       isActive
-                        ? 'bg-[#E6F5FB]/60 border-[#0894CC] shadow-xs'
-                        : 'bg-white border-[#E8ECF3] hover:border-[#0894CC] hover:shadow-xs'
+                        ? 'bg-[#2D1B4E]/60 border-[#A855F7] shadow-xs'
+                        : 'bg-[#120D24] border-white/10 hover:border-[#A855F7] hover:shadow-xs'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span
                         className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                          isActive ? 'bg-[#0894CC] text-white' : 'bg-[#FFF3E8] text-[#F28533]'
+                          isActive ? 'bg-[#A855F7] text-white' : 'bg-[#16243B] text-[#22D3EE]'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
                       </span>
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          isActive ? 'bg-white text-[#0894CC]' : 'bg-[#F7F9FC] text-[#667085]'
+                          isActive ? 'bg-[#120D24] text-[#A855F7]' : 'bg-[#0B0816] text-[#9CA3AF]'
                         }`}
                       >
                         {item.tag}
@@ -463,12 +463,12 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                     </div>
                     <h5
                       className={`text-sm font-bold transition-colors mb-1 ${
-                        isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                        isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
                       }`}
                     >
                       {item.label}
                     </h5>
-                    <p className="text-xs text-[#667085] leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-[#9CA3AF] leading-relaxed">{item.desc}</p>
                   </Link>
                 );
               })}
@@ -489,7 +489,7 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
               {AI_DATA_GROUPS.map((group) => (
                 <div
                   key={group.groupTitle}
-                  className="p-4 rounded-xl bg-[#F7F9FC] border border-[#E8ECF3] space-y-3"
+                  className="p-4 rounded-xl bg-[#0B0816] border border-white/10 space-y-3"
                 >
                   <span
                     className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${group.badgeClass}`}
@@ -507,21 +507,21 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                           onClick={onClose}
                           className={`group block p-3 rounded-lg border transition-colors ${
                             isActive
-                              ? 'bg-[#E6F5FB]/70 border-[#0894CC]'
-                              : 'bg-white border-[#E8ECF3] hover:border-[#0894CC]/50'
+                              ? 'bg-[#2D1B4E]/70 border-[#A855F7]'
+                              : 'bg-[#120D24] border-white/10 hover:border-[#A855F7]/50'
                           }`}
                         >
                           <div className="flex items-center gap-2 mb-1">
-                            <Icon className="w-4 h-4 text-[#0894CC] shrink-0" />
+                            <Icon className="w-4 h-4 text-[#A855F7] shrink-0" />
                             <span
                               className={`text-xs font-bold transition-colors ${
-                                isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                                isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
                               }`}
                             >
                               {item.label}
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#667085] leading-relaxed">{item.desc}</p>
+                          <p className="text-[11px] text-[#9CA3AF] leading-relaxed">{item.desc}</p>
                         </Link>
                       );
                     })}
@@ -560,10 +560,10 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                 onClick={() => setActiveTab(category)}
                 className={`text-base font-semibold flex justify-between items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
                   activeTab === category
-                    ? 'bg-[#E6F5FB] text-[#0894CC]'
+                    ? 'bg-[#2D1B4E] text-[#A855F7]'
                     : domainHasCurrentRoute
-                      ? 'bg-white text-[#0894CC] border border-[#0894CC]/25'
-                      : 'text-[#202B45] hover:bg-white hover:text-[#0894CC]'
+                      ? 'bg-[#120D24] text-[#A855F7] border border-[#A855F7]/25'
+                      : 'text-white hover:bg-[#120D24] hover:text-[#A855F7]'
                 }`}
               >
                 <Link
@@ -573,10 +573,10 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                 >
                   <span>{category}</span>
                   {domainHasCurrentRoute && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F28533] shrink-0" aria-hidden="true" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] shrink-0" aria-hidden="true" />
                   )}
                 </Link>
-                {activeTab === category && <ArrowRight className="w-4 h-4 text-[#0894CC] shrink-0" />}
+                {activeTab === category && <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0" />}
               </li>
             );
           })}
@@ -587,9 +587,9 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
       <div className="w-3/4 xl:w-2/3 py-6 xl:py-8 px-5 xl:px-10 grid grid-cols-12 gap-5 xl:gap-8 bg-white items-start">
         <div className="col-span-7">{renderCenterPanel()}</div>
 
-        <div className="col-span-5 border-l border-[#E8ECF3] pl-5 xl:pl-7 h-full flex flex-col justify-between">
+        <div className="col-span-5 border-l border-white/10 pl-5 xl:pl-7 h-full flex flex-col justify-between">
           <div>
-            <h4 className="text-[#667085] text-xs font-bold uppercase tracking-[0.2em] mb-5">
+            <h4 className="text-[#9CA3AF] text-xs font-bold uppercase tracking-[0.2em] mb-5">
               Explore &amp; Methods
             </h4>
 
@@ -599,17 +599,17 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
               onClick={onClose}
               className={`group block p-3.5 rounded-xl border transition-all mb-5 ${
                 pathname === '/services'
-                  ? 'bg-[#E6F5FB] border-[#0894CC] shadow-xs'
-                  : 'bg-[#E6F5FB]/60 border-[#0894CC]/25 hover:bg-[#E6F5FB] hover:border-[#0894CC]/50'
+                  ? 'bg-[#2D1B4E] border-[#A855F7] shadow-xs'
+                  : 'bg-[#2D1B4E]/60 border-[#A855F7]/25 hover:bg-[#2D1B4E] hover:border-[#A855F7]/50'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="text-xs font-bold text-[#0894CC] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#A855F7] uppercase tracking-wider">
                   Explore All Services
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#0894CC] group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A855F7] group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xs text-[#202B45] font-medium leading-relaxed">
+              <p className="text-xs text-white font-medium leading-relaxed">
                 Browse all 6 core web, app, UI/UX, and support offerings.
               </p>
             </Link>
@@ -626,15 +626,15 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                       onClick={onClose}
                       className={`group flex items-start gap-3 p-2.5 rounded-xl border transition-colors ${
                         isMethodActive
-                          ? 'bg-[#FFF3E8]/80 border-[#F28533]/40'
-                          : 'border-transparent hover:bg-[#F7F9FC]'
+                          ? 'bg-[#16243B]/80 border-[#22D3EE]/40'
+                          : 'border-transparent hover:bg-[#0B0816]'
                       }`}
                     >
                       <span
                         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                           isMethodActive
-                            ? 'bg-[#F28533] text-white'
-                            : 'bg-[#FFF3E8] text-[#F28533]'
+                            ? 'bg-[#22D3EE] text-white'
+                            : 'bg-[#16243B] text-[#22D3EE]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -643,13 +643,13 @@ const ServicesMegaMenu = ({ activeTab, setActiveTab, onClose }) => {
                         <p
                           className={`text-sm font-semibold transition-colors ${
                             isMethodActive
-                              ? 'text-[#F28533]'
-                              : 'text-[#202B45] group-hover:text-[#F28533]'
+                              ? 'text-[#22D3EE]'
+                              : 'text-white group-hover:text-[#22D3EE]'
                           }`}
                         >
                           {method.label}
                         </p>
-                        <p className="text-xs text-[#667085] leading-snug mt-0.5">{method.desc}</p>
+                        <p className="text-xs text-[#9CA3AF] leading-snug mt-0.5">{method.desc}</p>
                       </div>
                     </Link>
                   </li>

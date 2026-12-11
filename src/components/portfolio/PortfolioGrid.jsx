@@ -22,7 +22,7 @@ const PortfolioGrid = () => {
       : gridProjects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="portfolio-work" className="scroll-mt-20 py-16 md:py-24 bg-[#F7F9FC] overflow-hidden border-b border-[#E8ECF3]">
+    <section id="portfolio-work" className="scroll-mt-20 py-16 md:py-24 bg-[#0B0816] overflow-hidden border-b border-white/10">
       <div className="container">
         <SectionHeading
           eyebrow="Selected Works"
@@ -67,23 +67,23 @@ const PortfolioGrid = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-4 left-4">
-                  <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#F28533] text-[10px] font-bold uppercase tracking-wider">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#120D24]/95 border border-white/10 text-[#22D3EE] text-[10px] font-bold uppercase tracking-wider">
                     {project.category}
                   </span>
                 </div>
                 <div className="absolute top-4 right-4">
-                  <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#667085] text-[10px] font-bold">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#120D24]/95 border border-white/10 text-[#9CA3AF] text-[10px] font-bold">
                     {project.year}
                   </span>
                 </div>
               </div>
 
-              <div className="flex-1 p-7 flex flex-col justify-between bg-white">
+              <div className="flex-1 p-7 flex flex-col justify-between bg-[#120D24]">
                 <div>
-                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-2.5 group-hover:text-[#0894CC] transition-colors md:min-h-[3.5rem] line-clamp-2">
+                  <h3 className="text-xl font-bold text-white leading-snug mb-2.5 group-hover:text-[#A855F7] transition-colors md:min-h-[3.5rem] line-clamp-2">
                     {project.title}
                   </h3>
-                  <p className="text-[#667085] text-sm leading-relaxed line-clamp-3 md:min-h-[4.25rem] mb-5">
+                  <p className="text-[#9CA3AF] text-sm leading-relaxed line-clamp-3 md:min-h-[4.25rem] mb-5">
                     {project.description}
                   </p>
                 </div>
@@ -93,18 +93,18 @@ const PortfolioGrid = () => {
                     {project.tech.slice(0, 4).map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] font-medium bg-[#F7F9FC] border border-[#E8ECF3] px-2.5 py-0.5 rounded-full text-[#667085]"
+                        className="text-[11px] font-medium bg-[#0B0816] border border-white/10 px-2.5 py-0.5 rounded-full text-[#9CA3AF]"
                       >
                         {t}
                       </span>
                     ))}
                   </div>
-                  <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between gap-3 min-h-[2.75rem]">
-                    <span className="text-xs font-semibold text-[#F28533]">{project.result}</span>
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3 min-h-[2.75rem]">
+                    <span className="text-xs font-semibold text-[#22D3EE]">{project.result}</span>
                     {project.demoPath ? (
                       <Link
                         to={project.demoPath}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold hover:bg-[#0894CC] hover:text-white transition-colors shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2D1B4E] text-[#A855F7] text-xs font-semibold hover:bg-[#A855F7] hover:text-white transition-colors shrink-0"
                       >
                         <span>Live Demo</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ const PortfolioGrid = () => {
                     ) : (
                       <Link
                         to={`/portfolio/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 text-[#202B45] text-xs font-semibold hover:text-[#0894CC] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-white text-xs font-semibold hover:text-[#A855F7] transition-colors"
                       >
                         <span>Case Study</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ const PortfolioGrid = () => {
         </StaggerGroup>
 
         {visible.length === 0 && (
-          <div className="text-center py-16 text-[#667085] text-sm">
+          <div className="text-center py-16 text-[#9CA3AF] text-sm">
             No projects in this category yet.
           </div>
         )}

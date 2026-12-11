@@ -128,13 +128,13 @@ const EngineeringLifecycle = () => {
         onMouseEnter={() => setActiveId(item.id)}
         className={`w-full text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer relative overflow-hidden group ${
           isActive
-            ? 'bg-white border-[#0894CC] shadow-[0_14px_34px_-8px_rgba(8,148,204,0.22)] -translate-y-0.5'
-            : 'bg-white/95 border-[#E8ECF3] shadow-xs hover:border-[#0894CC]/50 hover:shadow-md'
+            ? 'bg-[#120D24] border-[#A855F7] shadow-[0_14px_34px_-8px_rgba(168,85,247,0.22)] -translate-y-0.5'
+            : 'bg-[#120D24]/95 border-white/10 shadow-xs hover:border-[#A855F7]/50 hover:shadow-md'
         }`}
       >
         <div
           className={`absolute inset-y-0 left-0 w-1 transition-all duration-300 ${
-            isActive ? 'bg-[#0894CC]' : 'bg-transparent group-hover:bg-[#0894CC]/40'
+            isActive ? 'bg-[#A855F7]' : 'bg-transparent group-hover:bg-[#A855F7]/40'
           }`}
         />
 
@@ -142,8 +142,8 @@ const EngineeringLifecycle = () => {
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
               isActive
-                ? 'bg-[#0894CC] text-white shadow-sm'
-                : 'bg-[#E6F5FB] text-[#0894CC] group-hover:bg-[#0894CC] group-hover:text-white'
+                ? 'bg-[#A855F7] text-white shadow-sm'
+                : 'bg-[#2D1B4E] text-[#A855F7] group-hover:bg-[#A855F7] group-hover:text-white'
             }`}
           >
             <Icon className="w-5 h-5" />
@@ -153,14 +153,14 @@ const EngineeringLifecycle = () => {
             <div className="flex items-center justify-between gap-2 mb-1">
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider ${
-                  isActive ? 'text-[#F28533]' : 'text-[#667085]'
+                  isActive ? 'text-[#22D3EE]' : 'text-[#9CA3AF]'
                 }`}
               >
                 {item.step} · {item.tag}
               </span>
               <span
                 className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                  isActive ? 'bg-[#E6F5FB] text-[#0894CC]' : 'bg-[#F7F9FC] text-[#667085]'
+                  isActive ? 'bg-[#2D1B4E] text-[#A855F7]' : 'bg-[#0B0816] text-[#9CA3AF]'
                 }`}
               >
                 {item.metric}
@@ -169,13 +169,13 @@ const EngineeringLifecycle = () => {
 
             <h3
               className={`font-bold text-sm sm:text-[15px] mb-1 transition-colors ${
-                isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
               }`}
             >
               {item.title}
             </h3>
 
-            <p className="text-[#667085] text-xs leading-relaxed mb-3">{item.desc}</p>
+            <p className="text-[#9CA3AF] text-xs leading-relaxed mb-3">{item.desc}</p>
 
             <div className="flex flex-wrap gap-1.5">
               {item.stack.map((tech) => (
@@ -183,8 +183,8 @@ const EngineeringLifecycle = () => {
                   key={tech}
                   className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                     isActive
-                      ? 'bg-[#F7F9FC] border-[#0894CC]/30 text-[#202B45]'
-                      : 'bg-[#F7F9FC] border-[#E8ECF3] text-[#667085]'
+                      ? 'bg-[#0B0816] border-[#A855F7]/30 text-white'
+                      : 'bg-[#0B0816] border-white/10 text-[#9CA3AF]'
                   }`}
                 >
                   {tech}
@@ -198,7 +198,7 @@ const EngineeringLifecycle = () => {
   };
 
   return (
-    <section className="bg-gradient-to-b from-white via-[#F9FBFD] to-white py-16 md:py-24 relative overflow-hidden border-b border-[#E8ECF3]">
+    <section className="bg-gradient-to-b from-white via-[#F9FBFD] to-white py-16 md:py-24 relative overflow-hidden border-b border-white/10">
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
@@ -236,7 +236,7 @@ const EngineeringLifecycle = () => {
                   key={layer.id}
                   d={LEFT_PATHS[idx]}
                   fill="none"
-                  stroke={active ? '#0894CC' : '#CBD5E1'}
+                  stroke={active ? '#A855F7' : '#CBD5E1'}
                   strokeWidth={active ? '0.55' : '0.3'}
                   strokeDasharray={active ? 'none' : '1.2 1.2'}
                   className="transition-all duration-300"
@@ -250,7 +250,7 @@ const EngineeringLifecycle = () => {
                   key={layer.id}
                   d={RIGHT_PATHS[idx]}
                   fill="none"
-                  stroke={active ? '#0894CC' : '#CBD5E1'}
+                  stroke={active ? '#A855F7' : '#CBD5E1'}
                   strokeWidth={active ? '0.55' : '0.3'}
                   strokeDasharray={active ? 'none' : '1.2 1.2'}
                   className="transition-all duration-300"
@@ -269,16 +269,16 @@ const EngineeringLifecycle = () => {
                 <div className="absolute inset-0 rounded-full border-t-2 border-[#0894CC]/70 animate-[spin_12s_linear_infinite]" />
 
                 <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#202B45] via-[#1B2A4A] to-[#111C33] text-white flex flex-col items-center justify-center text-center px-7 py-6 shadow-inner">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0894CC]/20 border border-[#0894CC]/40 text-[#38BDF8] text-[10px] font-bold uppercase tracking-wider mb-2.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#A855F7]/20 border border-[#A855F7]/40 text-[#38BDF8] text-[10px] font-bold uppercase tracking-wider mb-2.5">
                     <Activity className="w-3 h-3" />
                     <span>Layer {activeLayer.step} Active</span>
                   </div>
 
-                  <div className="w-11 h-11 rounded-xl bg-[#0894CC]/20 border border-[#0894CC]/40 text-[#38BDF8] flex items-center justify-center mb-2.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#A855F7]/20 border border-[#A855F7]/40 text-[#38BDF8] flex items-center justify-center mb-2.5">
                     <ActiveIcon className="w-5 h-5" />
                   </div>
 
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28533]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#22D3EE]">
                     Xortican Core
                   </span>
                   <h3 className="text-base font-bold text-white leading-snug mt-0.5 mb-2">
@@ -299,14 +299,14 @@ const EngineeringLifecycle = () => {
         <div className="lg:hidden space-y-6">
           <div className="rounded-2xl bg-gradient-to-br from-[#202B45] to-[#111C33] text-white p-6 shadow-lg border border-[#202B45]">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0894CC]/20 border border-[#0894CC]/40 text-[#38BDF8] text-[10px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A855F7]/20 border border-[#A855F7]/40 text-[#38BDF8] text-[10px] font-bold uppercase tracking-wider">
                 <Activity className="w-3 h-3" />
                 <span>Xortican Full-Stack Core · Layer {activeLayer.step}</span>
               </span>
-              <span className="text-[11px] font-bold text-[#F28533]">{activeLayer.metric}</span>
+              <span className="text-[11px] font-bold text-[#22D3EE]">{activeLayer.metric}</span>
             </div>
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#0894CC] text-white flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#A855F7] text-white flex items-center justify-center shrink-0">
                 <ActiveIcon className="w-5 h-5" />
               </div>
               <div>
@@ -326,17 +326,17 @@ const EngineeringLifecycle = () => {
         {/* Action Footer */}
         <Reveal direction="up" delay={0.1} className="mt-12 md:mt-14 max-w-4xl mx-auto rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
-            <p className="text-sm font-bold text-[#202B45]">
+            <p className="text-sm font-bold text-white">
               Need a custom full-stack architecture for your product?
             </p>
-            <p className="text-xs text-[#667085] mt-0.5">
+            <p className="text-xs text-[#9CA3AF] mt-0.5">
               We design scalable APIs, clean React systems, and automated CI/CD pipelines tailored to your roadmap.
             </p>
           </div>
           <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0894CC] hover:bg-[#0679A8] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.35)] cursor-pointer shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-[0_10px_25px_-5px_rgba(168,85,247,0.35)] cursor-pointer shrink-0"
           >
             <span>Discuss Architecture</span>
             <ArrowRight className="w-4 h-4" />

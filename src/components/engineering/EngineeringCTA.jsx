@@ -3,7 +3,7 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const EngineeringCTA = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-[#F7F9FC] overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#0B0816] overflow-hidden">
       <div className="container relative z-10 text-center">
         <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 sm:p-12 md:p-16 shadow-xs">
           <Reveal direction="down">
@@ -37,7 +37,7 @@ const EngineeringCTA = () => {
             </Link>
             <Link
               to="/portfolio"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-white hover:bg-[#E6F5FB] text-[#202B45] hover:text-[#0894CC] font-semibold text-sm border border-[#E8ECF3] rounded-full transition-all"
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-[#120D24] hover:bg-[#2D1B4E] text-white hover:text-[#A855F7] font-semibold text-sm border border-white/10 rounded-full transition-all"
             >
               View Live Projects
             </Link>

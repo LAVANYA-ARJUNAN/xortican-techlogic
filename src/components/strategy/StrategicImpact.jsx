@@ -25,7 +25,7 @@ const STRATEGY_PROCESS = [
 
 const StrategicImpact = () => {
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 border-b border-[#E8ECF3]">
+    <section className="bg-[#0B0816] py-16 md:py-24 border-b border-white/10">
       <div className="container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <Reveal direction="left" className="max-w-2xl">
@@ -33,8 +33,8 @@ const StrategicImpact = () => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Strategy Process</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              From Idea to <span className="text-[#0894CC]">Actionable Plan</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+              From Idea to <span className="heading-highlight text-[#A855F7]">Actionable Plan</span>
             </h2>
           </Reveal>
           <Reveal direction="right" delay={0.1}>

@@ -6,7 +6,7 @@ import SectionHeading from '../common/SectionHeading';
 
 const AboutSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3] overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10 overflow-hidden">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Technology Image with Subtle Decorative Elements */}
@@ -15,7 +15,7 @@ const AboutSection = () => {
               {/* Subtle Offset Light-Blue Frame */}
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute -top-4 -left-4 w-full h-full rounded-3xl bg-[#E6F5FB]/60 border border-[#E8ECF3]"
+                className="hidden sm:block absolute -top-4 -left-4 w-full h-full rounded-3xl bg-[#2D1B4E]/60 border border-white/10"
               />
 
               {/* Subtle Dot Accent */}
@@ -24,7 +24,7 @@ const AboutSection = () => {
                 className="hidden sm:block absolute -bottom-5 -right-5 w-24 h-24 rounded-2xl pointer-events-none animate-float-slow"
                 style={{
                   backgroundImage:
-                    'radial-gradient(rgba(8, 148, 204, 0.24) 1.5px, transparent 1.5px)',
+                    'radial-gradient(rgba(168,85,247, 0.24) 1.5px, transparent 1.5px)',
                   backgroundSize: '12px 12px',
                 }}
               />

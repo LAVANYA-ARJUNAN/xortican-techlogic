@@ -36,17 +36,17 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3] relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10 relative overflow-hidden">
       <div className="container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <Reveal direction="left">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               Disciplines
             </span>
-            <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-              Technical <span className="text-[#F28533]">Domains</span>
+            <h2 className="font-bold text-white tracking-tight text-3xl sm:text-4xl md:text-5xl">
+              Technical <span className="heading-highlight text-[#22D3EE]">Domains</span>
             </h2>
-            <p className="text-[#667085] text-sm md:text-base mt-3 max-w-xl leading-relaxed">
+            <p className="text-[#9CA3AF] text-sm md:text-base mt-3 max-w-xl leading-relaxed">
               Filter our research library and architectural deep-dives by technical specialization.
             </p>
           </Reveal>
@@ -78,8 +78,8 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 ${
                       isActive
-                        ? 'bg-[#0894CC] text-white'
-                        : 'bg-[#E6F5FB] text-[#0894CC] group-hover:bg-[#0894CC] group-hover:text-white'
+                        ? 'bg-[#A855F7] text-white'
+                        : 'bg-[#2D1B4E] text-[#A855F7] group-hover:bg-[#A855F7] group-hover:text-white'
                     }`}
                   >
                     <IconComponent className="w-6 h-6" />
@@ -89,8 +89,8 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                     <span
                       className={`text-[11px] font-semibold px-3 py-1 rounded-full ${
                         isActive
-                          ? 'bg-[#0894CC] text-white'
-                          : 'bg-white border border-[#E8ECF3] text-[#0894CC]'
+                          ? 'bg-[#A855F7] text-white'
+                          : 'bg-[#120D24] border border-white/10 text-[#A855F7]'
                       }`}
                     >
                       {isActive ? 'Active' : `${count} ${count === 1 ? 'Article' : 'Articles'}`}
@@ -98,7 +98,7 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
 
                     <ArrowUpRight
                       className={`w-4 h-4 transition-transform duration-300 ${
-                        isActive ? 'text-[#0894CC]' : 'text-[#667085] group-hover:text-[#0894CC]'
+                        isActive ? 'text-[#A855F7]' : 'text-[#9CA3AF] group-hover:text-[#A855F7]'
                       }`}
                     />
                   </div>
@@ -106,12 +106,12 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
 
                 <h3
                   className={`text-xl font-bold mb-2.5 transition-colors ${
-                    isActive ? 'text-[#0894CC]' : 'text-[#202B45] group-hover:text-[#0894CC]'
+                    isActive ? 'text-[#A855F7]' : 'text-white group-hover:text-[#A855F7]'
                   }`}
                 >
                   {category}
                 </h3>
-                <p className="text-[#667085] text-sm leading-relaxed">
+                <p className="text-[#9CA3AF] text-sm leading-relaxed">
                   {meta.description}
                 </p>
               </button>

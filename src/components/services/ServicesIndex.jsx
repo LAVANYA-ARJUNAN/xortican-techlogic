@@ -138,7 +138,7 @@ const ServicesIndex = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white min-h-screen text-[#667085] overflow-x-hidden">
+    <div className="bg-[#120D24] min-h-screen text-[#9CA3AF] overflow-x-hidden">
       {/* 1. HERO SECTION */}
       <PageHero
         eyebrow="Web & Digital Solutions"
@@ -179,25 +179,25 @@ const ServicesIndex = () => {
             <div className="flex flex-wrap gap-2.5">
               <Link
                 to="/strategy"
-                className="px-4 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:text-[#0894CC] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#120D24] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] transition-colors"
               >
                 Strategy →
               </Link>
               <Link
                 to="/engineering"
-                className="px-4 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:text-[#0894CC] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#120D24] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] transition-colors"
               >
                 Engineering →
               </Link>
               <Link
                 to="/design"
-                className="px-4 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:text-[#0894CC] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#120D24] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] transition-colors"
               >
                 Design →
               </Link>
               <Link
                 to="/ai-and-data"
-                className="px-4 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:text-[#0894CC] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#120D24] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] transition-colors"
               >
                 AI &amp; Data →
               </Link>
@@ -226,7 +226,7 @@ const ServicesIndex = () => {
       </section>
 
       {/* 3. SIX CORE SERVICES GRID */}
-      <section id="all-services" className="scroll-mt-20 py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+      <section id="all-services" className="scroll-mt-20 py-16 md:py-24 bg-[#120D24] border-b border-white/10">
         <div className="container">
           <SectionHeading
             eyebrow="What We Deliver"
@@ -312,9 +312,9 @@ const ServicesIndex = () => {
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>Business Applications</span>
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
                 Platforms Built for{' '}
-                <span className="text-[#0894CC]">Real Operations</span>
+                <span className="heading-highlight text-[#A855F7]">Real Operations</span>
               </h2>
             </Reveal>
 
@@ -371,21 +371,21 @@ const ServicesIndex = () => {
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>Benefits &amp; Delivery</span>
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                How We <span className="text-[#0894CC]">Deliver</span> Every Project
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+                How We <span className="heading-highlight text-[#A855F7]">Deliver</span> Every Project
               </h2>
             </Reveal>
 
             <Reveal direction="right" delay={0.1} className="flex flex-wrap gap-2.5">
               <Link
                 to="/methods/design-thinking"
-                className="px-4 py-2 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:text-[#0894CC] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#0B0816] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] transition-colors"
               >
                 Design Thinking →
               </Link>
               <Link
                 to="/methods/agile-delivery"
-                className="px-4 py-2 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC]/50 hover:text-[#0894CC] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#0B0816] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] transition-colors"
               >
                 Agile Delivery →
               </Link>
@@ -433,7 +433,7 @@ const ServicesIndex = () => {
       </section>
 
       {/* 6. CTA SECTION */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC]">
+      <section className="py-16 md:py-24 bg-[#0B0816]">
         <div className="container">
           <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
             <Reveal direction="down">
@@ -462,7 +462,7 @@ const ServicesIndex = () => {
               </Link>
               <Link
                 to="/portfolio"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors"
               >
                 View Our Portfolio
               </Link>

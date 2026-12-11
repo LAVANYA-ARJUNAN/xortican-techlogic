@@ -4,7 +4,7 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const AIDataOverview = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
       <div className="container">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <Reveal direction="down" distance={16} duration={0.5}>
@@ -33,47 +33,47 @@ const AIDataOverview = () => {
               <span className="px-3.5 py-1 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-bold uppercase tracking-wider">
                 Applied AI Services
               </span>
-              <span className="text-xs font-semibold text-[#667085]">Python · FastAPI · LLMs</span>
+              <span className="text-xs font-semibold text-[#9CA3AF]">Python · FastAPI · LLMs</span>
             </div>
 
             <Link
               to="/services/machine-learning"
-              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#0B0816] border border-white/10 hover:bg-[#120D24] hover:border-[#A855F7]/50 transition-all"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center shrink-0">
                   <BrainCircuit className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#202B45] group-hover:text-[#0894CC] mb-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-[#A855F7] mb-1">
                     Machine Learning
                   </h3>
-                  <p className="text-xs text-[#667085] leading-relaxed">
+                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
                     Predictive scoring, classification models, and Python/FastAPI endpoints integrated into portals.
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+              <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 mt-1" />
             </Link>
 
             <Link
               to="/services/generative-ai"
-              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#0B0816] border border-white/10 hover:bg-[#120D24] hover:border-[#A855F7]/50 transition-all"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center shrink-0">
                   <Bot className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#202B45] group-hover:text-[#0894CC] mb-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-[#A855F7] mb-1">
                     Generative AI &amp; RAG
                   </h3>
-                  <p className="text-xs text-[#667085] leading-relaxed">
+                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
                     Document search, citation-backed assistants, and structured data extraction workflows.
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+              <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 mt-1" />
             </Link>
           </Reveal>
 
@@ -83,47 +83,47 @@ const AIDataOverview = () => {
               <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-wider">
                 Data &amp; Analytics Services
               </span>
-              <span className="text-xs font-semibold text-[#667085]">SQL · ETL · Dashboards</span>
+              <span className="text-xs font-semibold text-[#9CA3AF]">SQL · ETL · Dashboards</span>
             </div>
 
             <Link
               to="/services/data-analytics"
-              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#0B0816] border border-white/10 hover:bg-[#120D24] hover:border-[#A855F7]/50 transition-all"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#16243B] text-[#22D3EE] flex items-center justify-center shrink-0">
                   <BarChart3 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#202B45] group-hover:text-[#0894CC] mb-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-[#A855F7] mb-1">
                     Data Analytics
                   </h3>
-                  <p className="text-xs text-[#667085] leading-relaxed">
+                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
                     Unified KPI dashboards, filterable reporting tables, and automated business summaries.
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+              <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 mt-1" />
             </Link>
 
             <Link
               to="/services/big-data"
-              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 transition-all"
+              className="group flex items-start justify-between gap-4 p-4 rounded-2xl bg-[#0B0816] border border-white/10 hover:bg-[#120D24] hover:border-[#A855F7]/50 transition-all"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#16243B] text-[#22D3EE] flex items-center justify-center shrink-0">
                   <Database className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#202B45] group-hover:text-[#0894CC] mb-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-[#A855F7] mb-1">
                     Big Data &amp; ETL Pipelines
                   </h3>
-                  <p className="text-xs text-[#667085] leading-relaxed">
+                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
                     Automated data ingestion, cleaning, deduplication, and indexed reporting storage.
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+              <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 mt-1" />
             </Link>
           </Reveal>
         </div>

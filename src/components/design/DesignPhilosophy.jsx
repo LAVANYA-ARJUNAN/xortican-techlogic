@@ -2,7 +2,7 @@ import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const DesignPhilosophy = () => {
   return (
-    <section className="bg-[#F7F9FC] py-16 md:py-24 relative overflow-hidden border-b border-[#E8ECF3]">
+    <section className="bg-[#0B0816] py-16 md:py-24 relative overflow-hidden border-b border-white/10">
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <Reveal direction="down" distance={16} duration={0.5}>

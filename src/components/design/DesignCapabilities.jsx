@@ -36,7 +36,7 @@ const DESIGN_SERVICES = [
 
 const DesignCapabilities = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3] relative overflow-hidden">
+    <section className="bg-[#120D24] py-16 md:py-24 border-b border-white/10 relative overflow-hidden">
       <div className="container relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
@@ -73,10 +73,10 @@ const DesignCapabilities = () => {
                 />
               </div>
               <div className="px-2 pb-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0894CC] mb-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A855F7] mb-1">
                   Responsive &amp; Accessible
                 </p>
-                <p className="text-sm text-[#667085] leading-relaxed">
+                <p className="text-sm text-[#9CA3AF] leading-relaxed">
                   Every design system accounts for 360px mobile views, readable text contrast, and keyboard-friendly controls.
                 </p>
               </div>

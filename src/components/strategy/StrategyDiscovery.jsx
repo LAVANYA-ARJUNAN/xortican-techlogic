@@ -9,15 +9,15 @@ const StrategyDiscovery = () => {
         {/* Left: Product Discovery & Rapid Prototyping */}
         <Reveal direction="left" className="lg:col-span-7 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Discovery &amp; Planning</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
               Validating Requirements{' '}
-              <span className="text-[#0894CC]">Before Engineering</span>
+              <span className="heading-highlight text-[#A855F7]">Before Engineering</span>
             </h2>
-            <p className="text-[#667085] text-base leading-relaxed mb-8">
+            <p className="text-[#9CA3AF] text-base leading-relaxed mb-8">
               Through structured Product Discovery and Rapid Prototyping, we verify screen flows, role permissions, and integration assumptions before committing engineering sprints.
             </p>
 
@@ -70,45 +70,45 @@ const StrategyDiscovery = () => {
         {/* Right: Design Thinking & Lean Methods */}
         <Reveal direction="right" delay={0.1} className="lg:col-span-5 bg-white border border-[#E8ECF3] rounded-3xl p-7 lg:p-8 xl:p-10 shadow-xs flex flex-col justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#A855F7] mb-3">
               Supporting Methods
             </p>
-            <h3 className="text-2xl font-bold text-[#202B45] mb-4">
+            <h3 className="text-2xl font-bold text-white mb-4">
               How Our Methodology Guides Strategy
             </h3>
-            <p className="text-sm text-[#667085] leading-relaxed mb-6">
+            <p className="text-sm text-[#9CA3AF] leading-relaxed mb-6">
               We apply human-centered discovery and lean MVP prioritization so every product plan balances user usability with practical delivery speed.
             </p>
 
             <div className="space-y-4">
               <Link
                 to="/methods/design-thinking"
-                className="group block p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/50 transition-colors"
+                className="group block p-4 rounded-2xl bg-[#0B0816] border border-white/10 hover:border-[#A855F7]/50 transition-colors"
               >
                 <div className="flex items-center justify-between gap-3 mb-1.5">
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-[#202B45] group-hover:text-[#0894CC]">
-                    <Lightbulb className="w-4 h-4 text-[#F28533]" />
+                  <span className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#A855F7]">
+                    <Lightbulb className="w-4 h-4 text-[#22D3EE]" />
                     <span>Design Thinking</span>
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#0894CC]" />
+                  <ArrowRight className="w-4 h-4 text-[#A855F7]" />
                 </div>
-                <p className="text-xs text-[#667085] leading-relaxed">
+                <p className="text-xs text-[#9CA3AF] leading-relaxed">
                   Empathize with end users, define core pain points, and prototype screens before coding.
                 </p>
               </Link>
 
               <Link
                 to="/methods/lean-product-development"
-                className="group block p-4 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/50 transition-colors"
+                className="group block p-4 rounded-2xl bg-[#0B0816] border border-white/10 hover:border-[#A855F7]/50 transition-colors"
               >
                 <div className="flex items-center justify-between gap-3 mb-1.5">
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-[#202B45] group-hover:text-[#0894CC]">
-                    <Repeat className="w-4 h-4 text-[#0894CC]" />
+                  <span className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#A855F7]">
+                    <Repeat className="w-4 h-4 text-[#A855F7]" />
                     <span>Lean Product Development</span>
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#0894CC]" />
+                  <ArrowRight className="w-4 h-4 text-[#A855F7]" />
                 </div>
-                <p className="text-xs text-[#667085] leading-relaxed">
+                <p className="text-xs text-[#9CA3AF] leading-relaxed">
                   Launch focused MVPs quickly, observe real usage, and expand features cleanly in phases.
                 </p>
               </Link>

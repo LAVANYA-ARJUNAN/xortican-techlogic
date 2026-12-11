@@ -23,21 +23,21 @@ const STRATEGY_FOCUS = [
 
 const StrategyOverview = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <Reveal direction="left" className="lg:col-span-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
             <span className="w-2 h-2 rounded-full bg-[#F28533]" />
             <span>Why Strategy First</span>
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight mb-5">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-5">
             Reducing Software Risk Through{' '}
-            <span className="text-[#0894CC]">Structured Planning</span>
+            <span className="heading-highlight text-[#A855F7]">Structured Planning</span>
           </h2>
-          <p className="text-[#667085] text-base leading-relaxed mb-4">
+          <p className="text-[#9CA3AF] text-base leading-relaxed mb-4">
             Most software delays happen not because code is difficult to write, but because requirements, user roles, and edge cases were never clarified upfront.
           </p>
-          <p className="text-[#667085] text-base leading-relaxed">
+          <p className="text-[#9CA3AF] text-base leading-relaxed">
             From our Coimbatore studio, Xortican works directly with founders, clinics, institutes, and business teams to turn broad ideas into actionable technical roadmaps before development starts.
           </p>
         </Reveal>

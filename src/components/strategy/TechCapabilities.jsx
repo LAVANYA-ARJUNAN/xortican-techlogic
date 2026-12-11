@@ -11,7 +11,7 @@ const TechCapabilities = () => {
   ];
 
   return (
-    <section className="bg-white py-14 md:py-24 border-y border-[#E8ECF3]">
+    <section className="bg-[#120D24] py-14 md:py-24 border-y border-white/10">
       <div className="container">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           {/* Left Side: Description */}
@@ -19,10 +19,10 @@ const TechCapabilities = () => {
             <p className="text-xs font-bold tracking-[0.2em] text-[#0894CC] uppercase mb-3">
               Technology Foundation
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight mb-4">
-              The Xortican <span className="text-[#0894CC]">Stack.</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+              The Xortican <span className="heading-highlight text-[#A855F7]">Stack.</span>
             </h2>
-            <p className="text-[#667085] text-sm md:text-base leading-relaxed">
+            <p className="text-[#9CA3AF] text-sm md:text-base leading-relaxed">
               Strategy is only as good as the tools used to build it. We leverage modern,
               high-performance frameworks to ensure your architecture is future-proof.
             </p>

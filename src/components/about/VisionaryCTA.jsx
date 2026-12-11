@@ -3,9 +3,9 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const VisionaryCTA = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-hidden">
       <div className="container">
-        <div className="relative border border-[#E8ECF3] bg-[#F7F9FC] p-8 sm:p-12 md:p-16 overflow-hidden rounded-3xl text-center shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
+        <div className="relative border border-white/10 bg-[#0B0816] p-8 sm:p-12 md:p-16 overflow-hidden rounded-3xl text-center shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
           <div className="relative z-10 flex flex-col items-center">
             <Reveal direction="down">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
@@ -37,7 +37,7 @@ const VisionaryCTA = () => {
 
               <Link
                 to="/services"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors text-center"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#120D24] text-white font-semibold text-sm border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors text-center"
               >
                 Explore Our Services
               </Link>

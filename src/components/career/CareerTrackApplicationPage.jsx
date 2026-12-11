@@ -77,12 +77,12 @@ const validateUrlOptional = (val, label) => {
 };
 
 const FieldLabel = ({ htmlFor, label, required = false }) => (
-  <label htmlFor={htmlFor} className="text-xs font-semibold text-[#202B45] flex items-center gap-1.5">
+  <label htmlFor={htmlFor} className="text-xs font-semibold text-white flex items-center gap-1.5">
     <span>{label}</span>
     {required ? (
-      <span className="text-[#F28533]" aria-label="required">*</span>
+      <span className="text-[#22D3EE]" aria-label="required">*</span>
     ) : (
-      <span className="text-[11px] font-normal text-[#667085]">(Optional)</span>
+      <span className="text-[11px] font-normal text-[#9CA3AF]">(Optional)</span>
     )}
   </label>
 );
@@ -344,10 +344,10 @@ const CareerTrackApplicationPage = () => {
   };
 
   const getInputClass = (fieldName) =>
-    `w-full bg-[#F7F9FC] border rounded-xl py-3 px-4 text-[#202B45] text-sm focus:outline-none focus:bg-white transition-colors placeholder:text-[#667085]/60 ${
+    `w-full bg-[#0B0816] border rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:bg-[#120D24] transition-colors placeholder:text-[#9CA3AF]/60 ${
       fieldErrors[fieldName]
         ? 'border-red-400 focus:border-red-500'
-        : 'border-[#E8ECF3] focus:border-[#0894CC]'
+        : 'border-white/10 focus:border-[#A855F7]'
     }`;
 
   return (
@@ -437,35 +437,35 @@ const CareerTrackApplicationPage = () => {
                 <div className="p-5 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
                 {submitResult ? (
                   <div className="py-10 text-center space-y-6">
-                    <div className="w-16 h-16 bg-[#E6F5FB] rounded-full flex items-center justify-center text-[#0894CC] mx-auto">
+                    <div className="w-16 h-16 bg-[#2D1B4E] rounded-full flex items-center justify-center text-[#A855F7] mx-auto">
                       <CheckCircle2 size={36} />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-bold text-[#202B45]">
+                      <h3 className="text-2xl font-bold text-white">
                         Application Submitted Successfully
                       </h3>
-                      <p className="text-[#667085] text-sm max-w-md mx-auto leading-relaxed">
+                      <p className="text-[#9CA3AF] text-sm max-w-md mx-auto leading-relaxed">
                         Thank you for applying,{' '}
-                        <span className="text-[#202B45] font-semibold">{submitResult.candidateName}</span>.
-                        Your <span className="text-[#0894CC] font-semibold">{submitResult.candidateType}</span> application for{' '}
-                        <span className="text-[#202B45] font-semibold">{submitResult.jobRole}</span> has been emailed to our recruitment team.
+                        <span className="text-white font-semibold">{submitResult.candidateName}</span>.
+                        Your <span className="text-[#A855F7] font-semibold">{submitResult.candidateType}</span> application for{' '}
+                        <span className="text-white font-semibold">{submitResult.jobRole}</span> has been emailed to our recruitment team.
                       </p>
                     </div>
 
-                    <div className="max-w-md mx-auto bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-4 text-left text-xs space-y-2">
+                    <div className="max-w-md mx-auto bg-[#0B0816] border border-white/10 rounded-2xl p-4 text-left text-xs space-y-2">
                       <div className="flex justify-between gap-3">
-                        <span className="text-[#667085]">Candidate Track</span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#E6F5FB] text-[#0894CC] font-bold">
+                        <span className="text-[#9CA3AF]">Candidate Track</span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#2D1B4E] text-[#A855F7] font-bold">
                           {submitResult.candidateType}
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <span className="text-[#667085]">Job Role</span>
-                        <span className="font-semibold text-[#202B45]">{submitResult.jobRole}</span>
+                        <span className="text-[#9CA3AF]">Job Role</span>
+                        <span className="font-semibold text-white">{submitResult.jobRole}</span>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <span className="text-[#667085]">Resume</span>
-                        <span className="font-semibold text-[#202B45] truncate">{submitResult.resumeFileName}</span>
+                        <span className="text-[#9CA3AF]">Resume</span>
+                        <span className="font-semibold text-white truncate">{submitResult.resumeFileName}</span>
                       </div>
                     </div>
 
@@ -473,7 +473,7 @@ const CareerTrackApplicationPage = () => {
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="px-7 py-2.5 bg-white text-[#202B45] font-semibold text-xs border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors cursor-pointer"
+                        className="px-7 py-2.5 bg-[#120D24] text-white font-semibold text-xs border border-white/10 rounded-full hover:bg-[#2D1B4E] hover:text-[#A855F7] transition-colors cursor-pointer"
                       >
                         Submit Another Application
                       </button>
@@ -496,7 +496,7 @@ const CareerTrackApplicationPage = () => {
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between">
                         <FieldLabel label="Candidate Type" required />
-                        <span className="text-[11px] text-[#667085]">Fields with * are required</span>
+                        <span className="text-[11px] text-[#9CA3AF]">Fields with * are required</span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         {[
@@ -523,15 +523,15 @@ const CareerTrackApplicationPage = () => {
                               aria-pressed={active}
                               className={`text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 cursor-pointer ${
                                 active
-                                  ? 'bg-[#E6F5FB]/60 border-[#0894CC] shadow-xs'
-                                  : 'bg-[#F7F9FC] border-[#E8ECF3] hover:border-[#0894CC]/50 hover:bg-white'
+                                  ? 'bg-[#2D1B4E]/60 border-[#A855F7] shadow-xs'
+                                  : 'bg-[#0B0816] border-white/10 hover:border-[#A855F7]/50 hover:bg-[#120D24]'
                               }`}
                             >
                               <span
                                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                   active
-                                    ? 'bg-[#0894CC] text-white'
-                                    : 'bg-white border border-[#E8ECF3] text-[#F28533]'
+                                    ? 'bg-[#A855F7] text-white'
+                                    : 'bg-[#120D24] border border-white/10 text-[#22D3EE]'
                                 }`}
                               >
                                 <Icon size={18} />
@@ -539,12 +539,12 @@ const CareerTrackApplicationPage = () => {
                               <span className="min-w-0">
                                 <span
                                   className={`block text-sm font-bold ${
-                                    active ? 'text-[#0894CC]' : 'text-[#202B45]'
+                                    active ? 'text-[#A855F7]' : 'text-white'
                                   }`}
                                 >
                                   {option.title}
                                 </span>
-                                <span className="block text-xs text-[#667085] mt-0.5 leading-snug">
+                                <span className="block text-xs text-[#9CA3AF] mt-0.5 leading-snug">
                                   {option.desc}
                                 </span>
                               </span>
@@ -555,8 +555,8 @@ const CareerTrackApplicationPage = () => {
                     </div>
 
                     {/* Common Candidate Details */}
-                    <div className="pt-2 border-t border-[#E8ECF3] space-y-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#0894CC]">
+                    <div className="pt-2 border-t border-white/10 space-y-5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#A855F7]">
                         Candidate Details
                       </p>
 
@@ -631,7 +631,7 @@ const CareerTrackApplicationPage = () => {
                             </select>
                             <ChevronDown
                               size={16}
-                              className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#667085]"
+                              className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#9CA3AF]"
                             />
                           </div>
                           {fieldErrors.jobRole && (
@@ -650,13 +650,13 @@ const CareerTrackApplicationPage = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.2 }}
-                          className="pt-4 border-t border-[#E8ECF3] space-y-5"
+                          className="pt-4 border-t border-white/10 space-y-5"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#F28533]">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#22D3EE]">
                               Education &amp; Fresher Details
                             </p>
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-semibold">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#16243B] text-[#22D3EE] text-[11px] font-semibold">
                               Fresher
                             </span>
                           </div>
@@ -682,7 +682,7 @@ const CareerTrackApplicationPage = () => {
                                 </select>
                                 <ChevronDown
                                   size={16}
-                                  className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#667085]"
+                                  className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#9CA3AF]"
                                 />
                               </div>
                               {fieldErrors.qualification && (
@@ -795,13 +795,13 @@ const CareerTrackApplicationPage = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.2 }}
-                          className="pt-4 border-t border-[#E8ECF3] space-y-5"
+                          className="pt-4 border-t border-white/10 space-y-5"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#F28533]">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#22D3EE]">
                               Experience &amp; Compensation Details
                             </p>
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-[11px] font-semibold">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#16243B] text-[#22D3EE] text-[11px] font-semibold">
                               Experienced
                             </span>
                           </div>
@@ -944,7 +944,7 @@ const CareerTrackApplicationPage = () => {
                                 </select>
                                 <ChevronDown
                                   size={16}
-                                  className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#667085]"
+                                  className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#9CA3AF]"
                                 />
                               </div>
                               {fieldErrors.noticePeriod && (
@@ -969,8 +969,8 @@ const CareerTrackApplicationPage = () => {
                     </AnimatePresence>
 
                     {/* Resume & Links */}
-                    <div className="pt-4 border-t border-[#E8ECF3] space-y-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#0894CC]">
+                    <div className="pt-4 border-t border-white/10 space-y-5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#A855F7]">
                         Resume &amp; Profiles
                       </p>
 
@@ -986,16 +986,16 @@ const CareerTrackApplicationPage = () => {
                         />
 
                         {resumeFile ? (
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#E6F5FB]/60 border border-[#0894CC]/40">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#2D1B4E]/60 border border-[#A855F7]/40">
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="w-10 h-10 rounded-lg bg-[#0894CC] text-white flex items-center justify-center shrink-0">
+                              <span className="w-10 h-10 rounded-lg bg-[#A855F7] text-white flex items-center justify-center shrink-0">
                                 <FileText size={18} />
                               </span>
                               <div className="min-w-0">
-                                <p className="text-sm font-semibold text-[#202B45] truncate">
+                                <p className="text-sm font-semibold text-white truncate">
                                   {resumeFile.name}
                                 </p>
-                                <p className="text-xs text-[#667085]">
+                                <p className="text-xs text-[#9CA3AF]">
                                   {formatFileSize(resumeFile.size)} · Ready to send
                                 </p>
                               </div>
@@ -1005,7 +1005,7 @@ const CareerTrackApplicationPage = () => {
                               <button
                                 type="button"
                                 onClick={handleReplaceClick}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#E8ECF3] text-xs font-semibold text-[#202B45] hover:border-[#0894CC] hover:text-[#0894CC] transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#120D24] border border-white/10 text-xs font-semibold text-white hover:border-[#A855F7] hover:text-[#A855F7] transition-colors cursor-pointer"
                               >
                                 <RefreshCw size={13} />
                                 <span>Replace</span>
@@ -1014,7 +1014,7 @@ const CareerTrackApplicationPage = () => {
                                 type="button"
                                 onClick={handleRemoveFile}
                                 aria-label="Remove uploaded resume"
-                                className="p-2 rounded-full bg-white border border-[#E8ECF3] text-[#667085] hover:text-red-500 hover:border-red-300 transition-colors cursor-pointer"
+                                className="p-2 rounded-full bg-[#120D24] border border-white/10 text-[#9CA3AF] hover:text-red-500 hover:border-red-300 transition-colors cursor-pointer"
                               >
                                 <Trash2 size={14} />
                               </button>
@@ -1038,15 +1038,15 @@ const CareerTrackApplicationPage = () => {
                                 handleReplaceClick();
                               }
                             }}
-                            className={`border border-dashed rounded-xl p-5 bg-[#F7F9FC] text-center transition-colors cursor-pointer ${
+                            className={`border border-dashed rounded-xl p-5 bg-[#0B0816] text-center transition-colors cursor-pointer ${
                               fieldErrors.resumeFile
                                 ? 'border-red-400 hover:border-red-500'
-                                : 'border-[#E8ECF3] hover:border-[#0894CC]'
+                                : 'border-white/10 hover:border-[#A855F7]'
                             }`}
                           >
-                            <div className="flex flex-col items-center justify-center gap-1.5 text-xs text-[#667085]">
-                              <UploadCloud size={22} className="text-[#0894CC]" />
-                              <span className="font-semibold text-[#202B45]">
+                            <div className="flex flex-col items-center justify-center gap-1.5 text-xs text-[#9CA3AF]">
+                              <UploadCloud size={22} className="text-[#A855F7]" />
+                              <span className="font-semibold text-white">
                                 Click to upload or drag &amp; drop your resume
                               </span>
                               <span>Accepted formats: PDF, DOC, DOCX · Max file size: 5 MB</span>

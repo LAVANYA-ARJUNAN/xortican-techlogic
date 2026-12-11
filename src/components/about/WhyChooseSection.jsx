@@ -42,7 +42,7 @@ const PRINCIPLES = [
 
 const WhyChooseSection = () => {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-x-clip border-b border-[#E8ECF3]">
+    <section className="relative py-16 md:py-24 bg-[#120D24] overflow-x-clip border-b border-white/10">
       <div className="container">
         {/* Balanced Split Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14">
@@ -52,9 +52,9 @@ const WhyChooseSection = () => {
               <span>Why Choose Xortican</span>
             </span>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#202B45] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
               Why Teams Partner With{' '}
-              <span className="text-[#0894CC]">Xortican Techlogic</span>
+              <span className="heading-highlight text-[#A855F7]">Xortican Techlogic</span>
             </h2>
           </Reveal>
 

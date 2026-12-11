@@ -5,16 +5,16 @@ import SectionHeading from '../common/SectionHeading';
 
 const FinalCtaSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section className="py-16 md:py-24 bg-[#120D24]">
       <div className="container">
-        <div className="relative rounded-3xl bg-[#F7F9FC] border border-[#E8ECF3] px-6 py-14 sm:px-12 sm:py-16 md:py-20 overflow-hidden text-center shadow-[0_12px_40px_rgba(32,43,69,0.04)]">
+        <div className="relative rounded-3xl stat-card-glow px-6 py-14 sm:px-12 sm:py-16 md:py-20 overflow-hidden text-center">
           {/* Minimal Decorative Technology Grid & Subtle Accents */}
           <div
             aria-hidden="true"
             className="absolute inset-0 opacity-45 pointer-events-none animate-float-slow"
             style={{
               backgroundImage:
-                'radial-gradient(rgba(8, 148, 204, 0.14) 1px, transparent 1px)',
+                'radial-gradient(rgba(168,85,247, 0.14) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
             }}
           />

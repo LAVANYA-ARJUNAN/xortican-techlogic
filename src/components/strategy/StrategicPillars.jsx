@@ -4,7 +4,7 @@ import { Reveal } from '../common/MotionPrimitives';
 
 const StrategicPillars = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-[#E8ECF3]">
+    <section className="bg-[#120D24] py-16 md:py-24 border-b border-white/10">
       <div className="container">
         {/* Editorial Section Header */}
         <div className="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12 border-b border-[#E8ECF3] pb-6">
@@ -13,8 +13,8 @@ const StrategicPillars = () => {
               <span className="w-2 h-2 rounded-full bg-[#F28533]" />
               <span>Transformation &amp; Advisory</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight leading-tight">
-              Digital &amp; Business <span className="text-[#0894CC]">Transformation</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+              Digital &amp; Business <span className="heading-highlight text-[#A855F7]">Transformation</span>
             </h2>
           </Reveal>
           <Reveal direction="right" delay={0.08}>

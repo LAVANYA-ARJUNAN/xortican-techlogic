@@ -39,7 +39,7 @@ const PROCESS_STEPS = [
 
 const DevelopmentProcessSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10 overflow-hidden">
       <div className="container">
         {/* Section Header */}
         <SectionHeading
