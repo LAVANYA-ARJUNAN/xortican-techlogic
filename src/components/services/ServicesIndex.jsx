@@ -165,15 +165,15 @@ const ServicesIndex = () => {
       />
 
       {/* 2. CAPABILITIES OVERVIEW */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10 overflow-hidden">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <Reveal direction="left" className="lg:col-span-5">
             <EyebrowLabel className="mb-4">Service Overview</EyebrowLabel>
-            <h2 className="font-heading text-[clamp(1.875rem,1.4rem+1.45vw,2.625rem)] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.15] mb-5">
+            <h2 className="font-heading text-[clamp(1.875rem,1.4rem+1.45vw,2.625rem)] font-bold text-white tracking-[-0.025em] leading-[1.15] mb-5">
               Practical Digital Services Under{' '}
               <HighlightWord>One Roof</HighlightWord>
             </h2>
-            <p className="text-[#667085] text-base leading-relaxed mb-6">
+            <p className="text-[#9CA3AF] text-base leading-relaxed mb-6">
               Based in Gandhipuram, Coimbatore, Xortican Techlogic unites UI/UX design, web and software engineering, search optimization, and ongoing technical care so organizations never have to coordinate fragmented vendors.
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -209,14 +209,14 @@ const ServicesIndex = () => {
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.title} direction="up" className="h-full">
-                  <div className="bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_4px_18px_rgba(32,43,69,0.03)] hover:-translate-y-1 hover:border-[#0894CC]/40 transition-all duration-300 h-full flex flex-col">
-                    <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-4">
+                  <div className="bg-[#120D24] border border-white/10 rounded-2xl p-6 shadow-[0_4px_18px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:border-[#A855F7]/40 transition-all duration-300 h-full flex flex-col">
+                    <div className="w-10 h-10 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-[#202B45] leading-snug mb-2 sm:min-h-[2.75rem] lg:min-h-[3rem] xl:min-h-0">
+                    <h3 className="text-base font-bold text-white leading-snug mb-2 sm:min-h-[2.75rem] lg:min-h-[3rem] xl:min-h-0">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
+                    <p className="text-sm text-[#9CA3AF] leading-relaxed">{item.desc}</p>
                   </div>
                 </StaggerItem>
               );
@@ -244,23 +244,23 @@ const ServicesIndex = () => {
                 <StaggerItem key={service.id} direction="up" className="h-full">
                   <div
                     onClick={() => navigate(`/services/${service.slug}`)}
-                    className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 hover:-translate-y-1.5 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer h-full"
+                    className="group bg-[#0B0816] border border-white/10 rounded-2xl p-7 lg:p-6 xl:p-8 hover:-translate-y-1.5 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer h-full"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 xl:gap-3 mb-6">
-                        <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all duration-300 shrink-0">
+                        <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all duration-300 shrink-0">
                           <IconComponent className="w-5 h-5 xl:w-6 xl:h-6" />
                         </div>
-                        <span className="px-2.5 xl:px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
+                        <span className="px-2.5 xl:px-3 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
                           {service.category}
                         </span>
                       </div>
 
-                      <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.25rem] xl:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
+                      <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.25rem] xl:min-h-[3.5rem] group-hover:text-[#A855F7] transition-colors">
                         {service.title}
                       </h3>
 
-                      <p className="text-[#667085] text-sm leading-relaxed mb-6 md:min-h-[4.25rem] lg:min-h-[5.5rem] xl:min-h-[4.25rem]">
+                      <p className="text-[#9CA3AF] text-sm leading-relaxed mb-6 md:min-h-[4.25rem] lg:min-h-[5.5rem] xl:min-h-[4.25rem]">
                         {service.description}
                       </p>
 
@@ -268,20 +268,20 @@ const ServicesIndex = () => {
                         {service.deliverables.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 text-xs font-medium text-[#202B45]"
+                            className="flex items-start gap-2.5 text-xs font-medium text-white"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-[#0894CC] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#A855F7] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                       <Link
                         to={`/services/${service.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 text-[#0894CC] text-xs font-semibold hover:text-[#0679A8] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[#A855F7] text-xs font-semibold hover:text-[#9333EA] transition-colors"
                       >
                         <span>Service Details</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -290,7 +290,7 @@ const ServicesIndex = () => {
                       <Link
                         to="/contact"
                         onClick={(e) => e.stopPropagation()}
-                        className="text-xs font-semibold text-[#202B45] hover:text-[#0894CC] transition-colors"
+                        className="text-xs font-semibold text-white hover:text-[#A855F7] transition-colors"
                       >
                         Get Quote
                       </Link>
@@ -304,12 +304,12 @@ const ServicesIndex = () => {
       </section>
 
       {/* 4. BUSINESS APPLICATIONS & INDUSTRIES */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10 overflow-hidden">
         <div className="container">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <Reveal direction="left" className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                 <span>Business Applications</span>
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
@@ -319,7 +319,7 @@ const ServicesIndex = () => {
             </Reveal>
 
             <Reveal direction="right" delay={0.1}>
-              <p className="text-[#667085] text-base max-w-md leading-relaxed">
+              <p className="text-[#9CA3AF] text-base max-w-md leading-relaxed">
                 Every service translates into structured, dependable software tailored to how teams work daily.
               </p>
             </Reveal>
@@ -332,25 +332,25 @@ const ServicesIndex = () => {
                 <StaggerItem key={item.title} direction="up" className="h-full">
                   <Link
                     to={item.link}
-                    className="group p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
+                    className="group p-7 bg-[#120D24] border border-white/10 rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col justify-between h-full"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-5">
-                        <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all shrink-0">
+                        <div className="w-11 h-11 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all shrink-0">
                           <IconComp className="w-5 h-5" />
                         </div>
-                        <span className="px-2.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
+                        <span className="px-2.5 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
                           {item.tag}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                      <h3 className="text-lg font-bold text-white leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#A855F7] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-[#667085] text-sm leading-relaxed mb-5">
+                      <p className="text-[#9CA3AF] text-sm leading-relaxed mb-5">
                         {item.description}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7]">
                       <span>View Work</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </span>
@@ -363,12 +363,12 @@ const ServicesIndex = () => {
       </section>
 
       {/* 5. BENEFITS & HOW WE DELIVER */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3] overflow-hidden">
+      <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10 overflow-hidden">
         <div className="container">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <Reveal direction="left" className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                 <span>Benefits &amp; Delivery</span>
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
@@ -401,15 +401,15 @@ const ServicesIndex = () => {
                   direction={index % 2 === 0 ? 'left' : 'right'}
                   className="h-full"
                 >
-                  <div className="group p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:-translate-y-1.5 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
+                  <div className="group p-7 bg-[#0B0816] border border-white/10 rounded-2xl hover:-translate-y-1.5 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
                     <div>
-                      <span className="inline-flex w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all">
+                      <span className="inline-flex w-10 h-10 rounded-xl bg-[#16243B] text-[#22D3EE] font-bold text-sm items-center justify-center mb-5 group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all">
                         {step.number}
                       </span>
-                      <h3 className="text-lg xl:text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                      <h3 className="text-lg xl:text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.25rem] group-hover:text-[#A855F7] transition-colors">
                         {step.title}
                       </h3>
-                      <p className="text-[#667085] text-sm leading-relaxed">{step.description}</p>
+                      <p className="text-[#9CA3AF] text-sm leading-relaxed">{step.description}</p>
                     </div>
                   </div>
                 </StaggerItem>
@@ -420,11 +420,11 @@ const ServicesIndex = () => {
           <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {BUSINESS_BENEFITS.map((benefit) => (
               <StaggerItem key={benefit.title} direction="up" className="h-full">
-                <div className="p-6 rounded-2xl border border-[#E8ECF3] bg-white shadow-xs hover:border-[#0894CC]/40 transition-colors h-full flex flex-col">
-                  <h3 className="text-base font-bold text-[#202B45] leading-snug mb-2 md:min-h-[2.75rem] xl:min-h-0">
+                <div className="p-6 rounded-2xl border border-white/10 bg-[#120D24] shadow-xs hover:border-[#A855F7]/40 transition-colors h-full flex flex-col">
+                  <h3 className="text-base font-bold text-white leading-snug mb-2 md:min-h-[2.75rem] xl:min-h-0">
                     {benefit.title}
                   </h3>
-                  <p className="text-sm text-[#667085] leading-relaxed">{benefit.detail}</p>
+                  <p className="text-sm text-[#9CA3AF] leading-relaxed">{benefit.detail}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -435,28 +435,28 @@ const ServicesIndex = () => {
       {/* 6. CTA SECTION */}
       <section className="py-16 md:py-24 bg-[#0B0816]">
         <div className="container">
-          <div className="bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+          <div className="bg-[#120D24] border border-white/10 rounded-3xl p-8 md:p-16 text-center shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
             <Reveal direction="down">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-6">
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                 <span>Start Your Project</span>
               </span>
             </Reveal>
             <Reveal direction="up" delay={0.08}>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight max-w-3xl mx-auto">
                 Need a Reliable Partner for Your{' '}
-                <span className="text-[#0894CC]">Next Web Solution?</span>
+                <span className="text-[#A855F7]">Next Web Solution?</span>
               </h2>
             </Reveal>
             <Reveal direction="up" delay={0.14}>
-              <p className="mt-5 text-[#667085] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+              <p className="mt-5 text-[#9CA3AF] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
                 Share your requirements with Xortican Techlogic and receive a practical roadmap, timeline, and technical plan.
               </p>
             </Reveal>
             <Reveal direction="scale" delay={0.2} className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#A855F7] text-white font-semibold text-sm rounded-full hover:bg-[#9333EA] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)]"
               >
                 Contact Us Today →
               </Link>

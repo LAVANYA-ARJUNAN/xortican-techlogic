@@ -54,7 +54,7 @@ const Navbar = () => {
   const getNavLinkStyle = (path) => {
     const active = isLinkActive(path);
     return `group relative ${
-      active ? 'text-[#0894CC] font-semibold' : 'text-[#202B45] font-medium hover:text-[#0894CC]'
+      active ? 'text-[#A855F7] font-semibold' : 'text-white font-medium hover:text-[#A855F7]'
     } text-xs xl:text-[13.5px] transition-colors inline-block whitespace-nowrap py-1`;
   };
 
@@ -160,10 +160,10 @@ const Navbar = () => {
         transition={{ duration: 0.36, ease: MOTION_EASE }}
         className={`fixed top-0 left-0 right-0 z-50 w-full h-[72px] xl:h-[76px] border-b transition-[background-color,box-shadow,border-color] duration-300 ${
           isMobileMenuOpen
-            ? 'bg-white border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]'
+            ? 'bg-[#120D24] border-white/10 shadow-[0_2px_16px_rgba(0,0,0,0.04)]'
             : isScrolled
-              ? 'bg-white/98 backdrop-blur-md border-[#DCE4F0] shadow-[0_10px_28px_rgba(32,43,69,0.08)]'
-              : 'bg-white/95 backdrop-blur-md border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]'
+              ? 'bg-[#0B0816]/95 backdrop-blur-xl border-white/15 shadow-[0_10px_28px_rgba(0,0,0,0.55)]'
+              : 'bg-[#120D24]/95 backdrop-blur-md border-white/10 shadow-[0_2px_16px_rgba(0,0,0,0.04)]'
         }`}
       >
         <div className="container h-full flex items-center justify-between relative">
@@ -215,18 +215,18 @@ const Navbar = () => {
               }}
               className={`group relative transition-colors text-xs xl:text-[13.5px] inline-flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
                 isServicesActive
-                  ? 'text-[#0894CC] font-semibold'
-                  : 'text-[#202B45] font-medium hover:text-[#0894CC]'
+                  ? 'text-[#A855F7] font-semibold'
+                  : 'text-white font-medium hover:text-[#A855F7]'
               }`}
             >
               <span>Services</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                  isMegaMenuOpen ? 'rotate-180 text-[#0894CC]' : ''
+                  isMegaMenuOpen ? 'rotate-180 text-[#A855F7]' : ''
                 }`}
               />
               <span
-                className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#0894CC] transition-all duration-300 ${
+                className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#A855F7] transition-all duration-300 ${
                   isServicesActive ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               ></span>
@@ -296,30 +296,30 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setIsEnquiryOpen(true)}
-            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-[13.5px] font-medium hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] hover:shadow-[0_12px_24px_-6px_rgba(8,148,204,0.5)] whitespace-nowrap cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-1.5 bg-[#A855F7] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-[13.5px] font-medium hover:bg-[#9333EA] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_8px_20px_-4px_rgba(168,85,247,0.4)] hover:shadow-[0_12px_24px_-6px_rgba(168,85,247,0.5)] whitespace-nowrap cursor-pointer"
           >
-            Get in Touch
+            Let&apos;s Talk →
           </button>
 
           <button
             type="button"
             aria-label="Toggle navigation menu"
-            className="lg:hidden text-[#202B45] z-60 p-2 cursor-pointer"
+            className="lg:hidden text-white z-60 p-2 cursor-pointer"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <div className="w-6 h-5 relative flex flex-col justify-between">
               <span
-                className={`w-full h-0.5 bg-[#202B45] transition-all duration-300 ${
+                className={`w-full h-0.5 bg-white transition-all duration-300 ${
                   isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''
                 }`}
               ></span>
               <span
-                className={`w-full h-0.5 bg-[#202B45] transition-all duration-300 ${
+                className={`w-full h-0.5 bg-white transition-all duration-300 ${
                   isMobileMenuOpen ? 'opacity-0' : ''
                 }`}
               ></span>
               <span
-                className={`w-full h-0.5 bg-[#202B45] transition-all duration-300 ${
+                className={`w-full h-0.5 bg-white transition-all duration-300 ${
                   isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
                 }`}
               ></span>
@@ -364,38 +364,38 @@ const Navbar = () => {
                         aria-expanded={isMobileServicesOpen}
                         className={`w-full text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors cursor-pointer ${
                           isServicesRouteActive || isMobileServicesOpen
-                            ? 'bg-[#E6F5FB] text-[#0894CC]'
-                            : 'text-[#202B45] hover:bg-[#F7F9FC]'
+                            ? 'bg-[#2D1B4E] text-[#A855F7]'
+                            : 'text-white hover:bg-[#0B0816]'
                         }`}
                       >
                         <span className="flex items-center gap-2">
                           <span>{item.label}</span>
                           {isServicesRouteActive && (
-                            <span className="w-2 h-2 rounded-full bg-[#F28533]" aria-hidden="true" />
+                            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
                           )}
                         </span>
                         <ChevronDown
                           className={`w-5 h-5 transition-transform duration-300 ${
-                            isMobileServicesOpen ? 'rotate-180 text-[#0894CC]' : 'text-[#667085]'
+                            isMobileServicesOpen ? 'rotate-180 text-[#A855F7]' : 'text-[#9CA3AF]'
                           }`}
                         />
                       </button>
 
                       {isMobileServicesOpen && (
-                        <ul className="mt-2 ml-3 pl-3.5 border-l-2 border-[#E6F5FB] space-y-2.5">
+                        <ul className="mt-2 ml-3 pl-3.5 border-l-2 border-[#2D1B4E] space-y-2.5">
                           <li>
                             <Link
                               to="/services"
                               onClick={closeMobileMenu}
                               className={`text-sm font-semibold py-1.5 px-2.5 rounded-lg flex items-center justify-between transition-colors ${
                                 location.pathname === '/services'
-                                  ? 'bg-[#E6F5FB] text-[#0894CC]'
-                                  : 'text-[#0894CC] hover:bg-[#F7F9FC]'
+                                  ? 'bg-[#2D1B4E] text-[#A855F7]'
+                                  : 'text-[#A855F7] hover:bg-[#0B0816]'
                               }`}
                             >
                               <span>All Services Overview →</span>
                               {location.pathname === '/services' && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#F28533]" aria-hidden="true" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" aria-hidden="true" />
                               )}
                             </Link>
                           </li>
@@ -403,21 +403,21 @@ const Navbar = () => {
                           {Object.keys(servicesDatas).map((category) => {
                             const domainActive = isDomainRouteActive(category);
                             return (
-                              <li key={category} className="border-b border-[#E8ECF3] last:border-b-0 pb-2">
+                              <li key={category} className="border-b border-white/10 last:border-b-0 pb-2">
                                 <div className="w-full flex justify-between items-center py-1">
                                   <Link
                                     to={domainRouteMap[category]}
                                     onClick={closeMobileMenu}
                                     className={`text-base font-semibold transition-colors inline-flex items-center gap-2 ${
                                       domainActive || expandedCategory === category
-                                        ? 'text-[#0894CC]'
-                                        : 'text-[#202B45]'
+                                        ? 'text-[#A855F7]'
+                                        : 'text-white'
                                     }`}
                                   >
                                     <span>{category}</span>
                                     {domainActive && (
                                       <span
-                                        className="w-2 h-2 rounded-full bg-[#F28533]"
+                                        className="w-2 h-2 rounded-full bg-[#22D3EE]"
                                         aria-hidden="true"
                                       />
                                     )}
@@ -425,7 +425,7 @@ const Navbar = () => {
                                   <button
                                     type="button"
                                     onClick={() => toggleCategory(category)}
-                                    className="p-1.5 text-[#0894CC] cursor-pointer"
+                                    className="p-1.5 text-[#A855F7] cursor-pointer"
                                     aria-label={`Toggle ${category}`}
                                   >
                                     <ChevronDown
@@ -443,7 +443,7 @@ const Navbar = () => {
                                       : 'max-h-0 opacity-0'
                                   }`}
                                 >
-                                  <ul className="pl-3 space-y-2 border-l-2 border-[#E6F5FB]">
+                                  <ul className="pl-3 space-y-2 border-l-2 border-[#2D1B4E]">
                                     {servicesDatas[category].map((subItem) => {
                                       const subPath = `/services/${slugify(subItem)}`;
                                       const isSubActive = location.pathname === subPath;
@@ -454,14 +454,14 @@ const Navbar = () => {
                                             onClick={closeMobileMenu}
                                             className={`text-sm transition-colors flex items-center justify-between py-1 px-2.5 rounded-lg ${
                                               isSubActive
-                                                ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
-                                                : 'text-[#667085] hover:text-[#0894CC]'
+                                                ? 'bg-[#2D1B4E] text-[#A855F7] font-semibold'
+                                                : 'text-[#9CA3AF] hover:text-[#A855F7]'
                                             }`}
                                           >
                                             <span>{subItem}</span>
                                             {isSubActive && (
                                               <span
-                                                className="w-1.5 h-1.5 rounded-full bg-[#F28533]"
+                                                className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]"
                                                 aria-hidden="true"
                                               />
                                             )}
@@ -488,14 +488,12 @@ const Navbar = () => {
                       onClick={closeMobileMenu}
                       className={`text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
                         active
-                          ? 'bg-[#E6F5FB] text-[#0894CC]'
-                          : 'text-[#202B45] hover:bg-[#F7F9FC]'
+                          ? 'bg-[#2D1B4E] text-[#A855F7]'
+                          : 'text-white hover:bg-[#0B0816]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      {active && (
-                        <span className="w-2 h-2 rounded-full bg-[#F28533]" aria-hidden="true" />
-                      )}
+                      {active && <span className="w-2 h-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />}
                     </Link>
                   </li>
                 );
@@ -508,9 +506,9 @@ const Navbar = () => {
                   closeMobileMenu();
                   setIsEnquiryOpen(true);
                 }}
-                className="w-full bg-[#0894CC] text-white py-3.5 rounded-full font-medium text-base text-center shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] hover:bg-[#0679A8] transition-colors block cursor-pointer"
+                className="w-full bg-[#A855F7] text-white py-3.5 rounded-full font-medium text-base text-center shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)] hover:bg-[#9333EA] transition-colors block cursor-pointer"
               >
-                Get in Touch
+                Let&apos;s Talk →
               </button>
             </div>
           </div>

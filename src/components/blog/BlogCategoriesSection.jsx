@@ -40,7 +40,7 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
       <div className="container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <Reveal direction="left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
               Disciplines
             </span>
             <h2 className="font-bold text-white tracking-tight text-3xl sm:text-4xl md:text-5xl">
@@ -51,8 +51,8 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
             </p>
           </Reveal>
 
-          <Reveal direction="right" delay={0.08} className="text-xs font-semibold uppercase tracking-wider text-[#667085] hidden md:block shrink-0">
-            Active Filter: <span className="text-[#0894CC] font-bold">{selectedCategory}</span>
+          <Reveal direction="right" delay={0.08} className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] hidden md:block shrink-0">
+            Active Filter: <span className="text-[#A855F7] font-bold">{selectedCategory}</span>
           </Reveal>
         </div>
 
@@ -70,8 +70,8 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                   onClick={() => onSelectCategory(category)}
                   className={`group w-full h-full text-left p-7 rounded-2xl border transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1 ${
                     isActive
-                      ? 'bg-white border-[#0894CC] shadow-[0_14px_34px_rgba(8,148,204,0.12)]'
-                      : 'bg-[#F7F9FC] border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.08)]'
+                      ? 'bg-[#120D24] border-[#A855F7] shadow-[0_14px_34px_rgba(168,85,247,0.12)]'
+                      : 'bg-[#0B0816] border-white/10 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.08)]'
                   }`}
                 >
                 <div className="flex items-center justify-between w-full mb-6">

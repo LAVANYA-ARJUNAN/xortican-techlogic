@@ -39,7 +39,7 @@ const NewsletterSection = () => {
   return (
     <section className="py-16 md:py-24 bg-[#0B0816] border-y border-white/10 relative overflow-hidden">
       <div className="container relative z-10">
-        <Reveal direction="scale" className="relative bg-white border border-[#E8ECF3] rounded-3xl p-8 md:p-16 overflow-hidden shadow-sm text-center">
+        <Reveal direction="scale" className="relative bg-[#120D24] border border-white/10 rounded-3xl p-8 md:p-16 overflow-hidden shadow-sm text-center">
           <div className="max-w-3xl mx-auto relative z-10">
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2.5 mb-6 px-4 py-1.5 border border-[#22D3EE]/25 bg-[#16243B] rounded-full">

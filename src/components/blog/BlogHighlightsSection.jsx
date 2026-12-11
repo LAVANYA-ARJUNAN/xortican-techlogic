@@ -155,7 +155,7 @@ const BlogHighlightsSection = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
           <Reveal direction="left" className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#0894CC] uppercase mb-3">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#A855F7] uppercase mb-3">
               Technical Benchmarks
             </p>
             <h2 className="font-bold text-white tracking-tight text-3xl sm:text-4xl md:text-5xl">
@@ -167,7 +167,7 @@ const BlogHighlightsSection = () => {
           </Reveal>
 
           <Reveal direction="right" delay={0.08} className="shrink-0">
-            <span className="inline-flex items-center gap-2 px-4 py-2 border border-[#F28533]/25 bg-[#FFF3E8] rounded-full text-xs font-semibold tracking-wider text-[#F28533]">
+            <span className="inline-flex items-center gap-2 px-4 py-2 border border-[#22D3EE]/25 bg-[#16243B] rounded-full text-xs font-semibold tracking-wider text-[#22D3EE]">
               <Activity className="w-3.5 h-3.5" />
               <span>Live Benchmarks</span>
             </span>
@@ -191,7 +191,7 @@ const BlogHighlightsSection = () => {
                     }
                   }}
                   aria-label={`Read full memo: ${item.title}`}
-                  className="group relative overflow-hidden bg-white border border-[#E8ECF3] hover:border-[#0894CC]/50 hover:-translate-y-1.5 hover:shadow-lg shadow-xs p-6 rounded-2xl flex flex-col transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#0894CC] h-full"
+                  className="group relative overflow-hidden bg-[#120D24] border border-white/10 hover:border-[#A855F7]/50 hover:-translate-y-1.5 hover:shadow-lg shadow-xs p-6 rounded-2xl flex flex-col transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#A855F7] h-full"
                 >
                 <div className="flex-1 flex flex-col relative z-10">
                   {/* Top Meta */}
@@ -206,7 +206,7 @@ const BlogHighlightsSection = () => {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.25rem] xl:min-h-[4.5rem] 2xl:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors duration-300">
+                  <h3 className="text-lg font-bold text-white leading-snug mb-3 md:min-h-[3.25rem] xl:min-h-[4.5rem] 2xl:min-h-[3.25rem] group-hover:text-[#A855F7] transition-colors duration-300">
                     {item.title}
                   </h3>
 
@@ -217,9 +217,9 @@ const BlogHighlightsSection = () => {
                 </div>
 
                 {/* Bottom Row */}
-                <div className="mt-auto pt-5 border-t border-[#E8ECF3] relative z-10">
+                <div className="mt-auto pt-5 border-t border-white/10 relative z-10">
                   <div className="flex flex-row xl:flex-col 2xl:flex-row items-center xl:items-start 2xl:items-center justify-between gap-2 xl:gap-1 2xl:gap-2 mb-4">
-                    <span className="text-[11px] font-semibold text-[#667085] uppercase tracking-wider shrink-0">
+                    <span className="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-wider shrink-0">
                       Target Metric
                     </span>
                     <span className="text-xs font-bold text-[#A855F7] whitespace-nowrap">
@@ -271,7 +271,7 @@ const BlogHighlightsSection = () => {
       {/* Full Technical Memo Reader Modal */}
       {activeMemo && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#202B45]/60 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#080512]/60 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={() => setActiveMemo(null)}
           role="dialog"
           aria-modal="true"

@@ -16,25 +16,25 @@ const FeaturedLiveProject = () => {
       <div className="container">
         <div className="mb-12 text-center max-w-3xl mx-auto">
           <Reveal direction="down">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
               Featured Live Project
             </span>
           </Reveal>
           <Reveal direction="up" delay={0.08}>
-            <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
+            <h2 className="font-bold text-white tracking-tight text-3xl sm:text-4xl md:text-5xl">
               Institute CRM &amp; ERP{' '}
-              <span className="text-[#0894CC]">Admin Panel</span>
+              <span className="text-[#A855F7]">Admin Panel</span>
             </h2>
           </Reveal>
           <Reveal direction="up" delay={0.14}>
-            <p className="mt-4 text-[#667085] text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-[#9CA3AF] text-sm sm:text-base leading-relaxed">
               Explore our latest production web platform in action — built for centralized academic, student, staff, and institutional management.
             </p>
           </Reveal>
         </div>
 
-        <Reveal direction="scale" className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+        <Reveal direction="scale" className="bg-[#0B0816] border border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left Column: Preview, Metrics & Modules */}
             <div className="lg:col-span-6 flex flex-col gap-5">
@@ -72,13 +72,13 @@ const FeaturedLiveProject = () => {
 
               {/* Included Modules Summary */}
               {project.modules && project.modules.length > 0 && (
-                <div className="p-5 sm:p-6 bg-white border border-[#E8ECF3] rounded-2xl flex-1 flex flex-col justify-center">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#202B45] mb-3.5">
+                <div className="p-5 sm:p-6 bg-[#120D24] border border-white/10 rounded-2xl flex-1 flex flex-col justify-center">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-white mb-3.5">
                     Core Platform Modules
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2.5">
                     {project.modules.map((mod) => (
-                      <div key={mod} className="flex items-start gap-2 text-xs font-medium text-[#667085] leading-snug">
+                      <div key={mod} className="flex items-start gap-2 text-xs font-medium text-[#9CA3AF] leading-snug">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0 mt-0.5" />
                         <span>{mod}</span>
                       </div>
@@ -115,13 +115,13 @@ const FeaturedLiveProject = () => {
                 <StaggerGroup staggerDelay={0.08} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 items-stretch">
                   {project.highlights.slice(0, 4).map((item) => (
                     <StaggerItem key={item.title} direction="up" className="h-full">
-                      <div className="p-4 sm:p-5 bg-white border border-[#E8ECF3] rounded-xl flex items-start gap-3 h-full hover:border-[#5279D9]/40 transition-colors">
+                      <div className="p-4 sm:p-5 bg-[#120D24] border border-white/10 rounded-xl flex items-start gap-3 h-full hover:border-[#5279D9]/40 transition-colors">
                         <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0 mt-0.5" />
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-sm font-bold text-[#202B45] leading-snug mb-1.5 sm:min-h-[2.5rem] lg:min-h-[3.75rem] xl:min-h-[2.5rem]">
+                          <h4 className="text-sm font-bold text-white leading-snug mb-1.5 sm:min-h-[2.5rem] lg:min-h-[3.75rem] xl:min-h-[2.5rem]">
                             {item.title}
                           </h4>
-                          <p className="text-xs text-[#667085] leading-relaxed">
+                          <p className="text-xs text-[#9CA3AF] leading-relaxed">
                             {item.detail}
                           </p>
                         </div>

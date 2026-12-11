@@ -36,10 +36,10 @@ const DesignHero = () => {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute -inset-2.5 rounded-[28px] bg-gradient-to-br from-[#F6FAFD] via-white to-[#F7F9FC] border border-[#E6ECF4]"
+            className="hidden sm:block absolute -inset-2.5 rounded-[28px] bg-gradient-to-br from-[#F6FAFD] via-white to-[#F7F9FC] border border-white/10"
           />
-          <div className="group relative z-10 rounded-[24px] bg-white/95 backdrop-blur-sm border border-[#DCE5F0] p-2.5 sm:p-3 shadow-[0_24px_60px_-20px_rgba(29,41,69,0.14),0_8px_20px_-10px_rgba(7,155,208,0.12)]">
-            <div className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F7F9FC]">
+          <div className="group relative z-10 rounded-[24px] bg-[#120D24]/95 backdrop-blur-sm border border-white/15 p-2.5 sm:p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.14),0_8px_20px_-10px_rgba(168,85,247,0.12)]">
+            <div className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#0B0816]">
               <img
                 src={DesignHeroImg}
                 alt="Xortican UI/UX Design Studio Collaboration"
@@ -52,22 +52,22 @@ const DesignHero = () => {
             </div>
 
             <div className="mt-2.5 grid grid-cols-12 gap-2.5 items-center">
-              <div className="col-span-5 h-16 rounded-[12px] overflow-hidden border border-[#E6ECF4] bg-[#F7F9FC]">
+              <div className="col-span-5 h-16 rounded-[12px] overflow-hidden border border-white/10 bg-[#0B0816]">
                 <img
                   src={UiuxImg}
                   alt="UI Interface Prototyping and Systems"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="col-span-7 px-3 py-2.5 rounded-[12px] bg-[#F7FAFC] border border-[#E6ECF4] flex items-center gap-2.5 h-16">
-                <div className="w-7 h-7 rounded-lg bg-[#FFF4EC] text-[#FF8738] flex items-center justify-center shrink-0">
+              <div className="col-span-7 px-3 py-2.5 rounded-[12px] bg-[#0B0816] border border-white/10 flex items-center gap-2.5 h-16">
+                <div className="w-7 h-7 rounded-lg bg-[#FFF4EC] text-[#22D3EE] flex items-center justify-center shrink-0">
                   <PenTool className="w-3.5 h-3.5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF8738] leading-tight">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#22D3EE] leading-tight">
                     Design Craft
                   </p>
-                  <p className="text-xs font-semibold text-[#1D2945] truncate mt-0.5">
+                  <p className="text-xs font-semibold text-white truncate mt-0.5">
                     Wireframes &amp; Component Systems
                   </p>
                 </div>

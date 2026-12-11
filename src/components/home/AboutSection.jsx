@@ -29,7 +29,7 @@ const AboutSection = () => {
                 }}
               />
 
-              <div className="relative z-10 rounded-3xl bg-white border border-[#E8ECF3] p-3 shadow-[0_20px_50px_-15px_rgba(32,43,69,0.1)] overflow-hidden group">
+              <div className="relative z-10 rounded-3xl bg-[#120D24] border border-white/10 p-3 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.1)] overflow-hidden group">
                 <img
                   src={AboutImg}
                   alt="Xortican Tech Logic team collaborating in a modern studio"
@@ -53,28 +53,28 @@ const AboutSection = () => {
             {/* Mission & Vision Highlights */}
             <StaggerGroup staggerDelay={0.12} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-9">
               <StaggerItem direction="up">
-                <div className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors h-full">
+                <div className="p-5 rounded-2xl bg-[#0B0816] border border-white/10 hover:border-[#A855F7]/40 transition-colors h-full">
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center">
                       <Target className="w-4 h-4" />
                     </div>
-                    <h3 className="font-heading text-base font-semibold text-[#1D2945]">Our Mission</h3>
+                    <h3 className="font-heading text-base font-semibold text-white">Our Mission</h3>
                   </div>
-                  <p className="text-[#667085] text-sm leading-relaxed">
+                  <p className="text-[#9CA3AF] text-sm leading-relaxed">
                     Empowering businesses with digital solutions that are not only functional, but transformative.
                   </p>
                 </div>
               </StaggerItem>
 
               <StaggerItem direction="up">
-                <div className="p-5 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#F28533]/40 transition-colors h-full">
+                <div className="p-5 rounded-2xl bg-[#0B0816] border border-white/10 hover:border-[#22D3EE]/40 transition-colors h-full">
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#FFF3E8] text-[#F28533] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-[#16243B] text-[#22D3EE] flex items-center justify-center">
                       <Compass className="w-4 h-4" />
                     </div>
-                    <h3 className="font-heading text-base font-semibold text-[#1D2945]">Our Vision</h3>
+                    <h3 className="font-heading text-base font-semibold text-white">Our Vision</h3>
                   </div>
-                  <p className="text-[#667085] text-sm leading-relaxed">
+                  <p className="text-[#9CA3AF] text-sm leading-relaxed">
                     Architecting purposeful digital experiences that bridge vision and reality with technical excellence.
                   </p>
                 </div>
@@ -84,7 +84,7 @@ const AboutSection = () => {
             <Reveal direction="scale" delay={0.15}>
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0894CC] text-white font-semibold text-sm hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_10px_25px_-6px_rgba(8,148,204,0.4)]"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#A855F7] text-white font-semibold text-sm hover:bg-[#9333EA] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_10px_25px_-6px_rgba(168,85,247,0.4)]"
               >
                 <span>Learn More</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />

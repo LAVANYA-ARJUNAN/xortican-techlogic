@@ -65,24 +65,24 @@ const DevelopmentProcessSection = () => {
                   direction={index % 2 === 0 ? 'left' : 'right'}
                   className="h-full"
                 >
-                  <div className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full">
+                  <div className="group bg-[#120D24] border border-white/10 rounded-2xl p-7 shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.12)] transition-all duration-300 flex flex-col h-full">
                     {/* Step Icon & Number */}
                     <div className="flex items-center justify-between gap-4 mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                      <div className="w-12 h-12 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all duration-300">
                         <Icon className="w-5 h-5" strokeWidth={1.85} />
                       </div>
-                      <span className="text-xs font-bold text-[#F28533] bg-[#FFF3E8] px-3 py-1 rounded-full tabular-nums group-hover:scale-105 transition-transform duration-300">
+                      <span className="text-xs font-bold text-[#22D3EE] bg-[#16243B] px-3 py-1 rounded-full tabular-nums group-hover:scale-105 transition-transform duration-300">
                         {step.number}
                       </span>
                     </div>
 
                     {/* Step Title */}
-                    <h3 className="font-heading text-xl font-semibold text-[#1D2945] mb-2.5 group-hover:text-[#0894CC] transition-colors duration-300">
+                    <h3 className="font-heading text-xl font-semibold text-white mb-2.5 group-hover:text-[#A855F7] transition-colors duration-300">
                       {step.title}
                     </h3>
 
                     {/* Step Description */}
-                    <p className="text-[#667085] text-sm md:text-[15px] leading-relaxed">
+                    <p className="text-[#9CA3AF] text-sm md:text-[15px] leading-relaxed">
                       {step.description}
                     </p>
                   </div>

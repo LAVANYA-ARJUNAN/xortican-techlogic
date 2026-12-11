@@ -41,8 +41,8 @@ const PortfolioGrid = () => {
               onClick={() => handleFilterClick(filter)}
               className={`px-5 py-2 text-xs font-semibold rounded-full border transition-all duration-200 cursor-pointer ${
                 activeFilter === filter
-                  ? 'bg-[#0894CC] text-white border-[#0894CC] shadow-sm'
-                  : 'bg-white text-[#667085] border-[#E8ECF3] hover:border-[#0894CC]/40 hover:text-[#0894CC]'
+                  ? 'bg-[#A855F7] text-white border-[#A855F7] shadow-sm'
+                  : 'bg-[#120D24] text-[#9CA3AF] border-white/10 hover:border-[#A855F7]/40 hover:text-[#A855F7]'
               }`}
             >
               {filter}
@@ -59,8 +59,8 @@ const PortfolioGrid = () => {
         >
           {visible.map((project) => (
             <StaggerItem key={project.id} direction="up" className="h-full">
-              <div className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col h-full">
-              <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#F7F9FC]">
+              <div className="group bg-[#120D24] border border-white/10 rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.12)] transition-all duration-300 flex flex-col h-full">
+              <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#0B0816]">
                 <img
                   src={project.image}
                   alt={project.title}

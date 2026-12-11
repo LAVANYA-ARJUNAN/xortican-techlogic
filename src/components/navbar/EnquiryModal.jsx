@@ -157,7 +157,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-70 flex items-center justify-center p-4 sm:p-6 bg-[#202B45]/55 backdrop-blur-sm"
+      className="fixed inset-0 z-70 flex items-center justify-center p-4 sm:p-6 bg-[#080512]/55 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

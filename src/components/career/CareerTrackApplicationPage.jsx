@@ -351,26 +351,26 @@ const CareerTrackApplicationPage = () => {
     }`;
 
   return (
-    <div className="bg-[#F7F9FC] min-h-screen text-[#667085]">
+    <div className="bg-[#0B0816] min-h-screen text-[#9CA3AF]">
       <EditorialHeroShell compact>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <div className="mb-4">
               <HeroEyebrow>Let&apos;s Talk · Careers</HeroEyebrow>
             </div>
-            <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.1]">
-              Career <span className="text-[#079BD0]">Application</span> Portal
+            <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-white tracking-[-0.025em] leading-[1.1]">
+              Career <span className="text-[#A855F7]">Application</span> Portal
             </h1>
-            <p className="mt-4 text-[#5B667E] text-base md:text-[17px] leading-[1.68]">
-              Apply directly as a <strong className="text-[#1D2945]">Fresher</strong> or{' '}
-              <strong className="text-[#1D2945]">Experienced</strong> professional. Your full application is emailed directly to our recruitment desk.
+            <p className="mt-4 text-[#9CA3AF] text-base md:text-[17px] leading-[1.68]">
+              Apply directly as a <strong className="text-white">Fresher</strong> or{' '}
+              <strong className="text-white">Experienced</strong> professional. Your full application is emailed directly to our recruitment desk.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#DCE4F0] text-xs font-semibold text-[#1D2945] hover:border-[#079BD0]/50 hover:text-[#079BD0] hover:bg-[#F3FAFD] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#120D24] border border-white/15 text-xs font-semibold text-white hover:border-[#A855F7]/50 hover:text-[#A855F7] hover:bg-[#2D1B4E] transition-all"
             >
               <span>Looking for Project Enquiry?</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -385,25 +385,25 @@ const CareerTrackApplicationPage = () => {
             {/* Left Info Sidebar */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
               <Reveal direction="left">
-                <div className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl space-y-4 xrt-card-hover">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#0894CC]">
+                <div className="p-6 sm:p-7 bg-[#120D24] border border-white/10 rounded-2xl space-y-4 xrt-card-hover">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#A855F7]">
                     Two Tailored Application Tracks
                   </h2>
-                  <ul className="space-y-3.5 text-sm text-[#667085]">
+                  <ul className="space-y-3.5 text-sm text-[#9CA3AF]">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={16} className="text-[#A855F7] shrink-0 mt-0.5" />
                       <span>
-                        <strong className="text-[#202B45]">Fresher Track:</strong> Share qualification, degree, college, graduation year, skills, academic projects, and internships.
+                        <strong className="text-white">Fresher Track:</strong> Share qualification, degree, college, graduation year, skills, academic projects, and internships.
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={16} className="text-[#A855F7] shrink-0 mt-0.5" />
                       <span>
-                        <strong className="text-[#202B45]">Experienced Track:</strong> Share total experience, current role, previous companies, CTC expectations, and notice period.
+                        <strong className="text-white">Experienced Track:</strong> Share total experience, current role, previous companies, CTC expectations, and notice period.
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 size={16} className="text-[#0894CC] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={16} className="text-[#A855F7] shrink-0 mt-0.5" />
                       <span>
                         Upload your latest resume in PDF, DOC, or DOCX format (up to 5 MB).
                       </span>
@@ -413,16 +413,16 @@ const CareerTrackApplicationPage = () => {
               </Reveal>
 
               <Reveal direction="left" delay={0.1}>
-                <div className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl space-y-3 xrt-card-hover">
-                  <p className="text-xs font-semibold text-[#667085] uppercase tracking-wider">
+                <div className="p-6 sm:p-7 bg-[#120D24] border border-white/10 rounded-2xl space-y-3 xrt-card-hover">
+                  <p className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider">
                     Need Open Role Details First?
                   </p>
-                  <p className="text-sm text-[#667085] leading-relaxed">
+                  <p className="text-sm text-[#9CA3AF] leading-relaxed">
                     Browse current engineering, UI/UX, and AI openings at our Coimbatore studio before applying.
                   </p>
                   <Link
                     to="/careers"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7] hover:text-[#9333EA] transition-colors"
                   >
                     <span>Explore Careers Page</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -434,7 +434,7 @@ const CareerTrackApplicationPage = () => {
             {/* Right Application Card */}
             <div className="lg:col-span-7">
               <Reveal direction="right" delay={0.08}>
-                <div className="p-5 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)]">
+                <div className="p-5 sm:p-8 md:p-10 bg-[#120D24] border border-white/10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
                 {submitResult ? (
                   <div className="py-10 text-center space-y-6">
                     <div className="w-16 h-16 bg-[#2D1B4E] rounded-full flex items-center justify-center text-[#A855F7] mx-auto">
@@ -1133,7 +1133,7 @@ const CareerTrackApplicationPage = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#0679A8] hover:-translate-y-0.5 active:scale-[0.98] transition-all shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-8 py-3.5 cursor-pointer bg-[#A855F7] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#9333EA] hover:-translate-y-0.5 active:scale-[0.98] transition-all shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isSubmitting ? (
                         <span>Sending Application...</span>

@@ -43,14 +43,14 @@ const STRENGTHS = [
 
 const WhyChooseSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-x-clip">
+    <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10 overflow-x-clip">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Heading & Context */}
           <Reveal direction="left" className="lg:col-span-5 lg:sticky lg:top-28">
             <EyebrowLabel className="mb-3.5">OUR ADVANTAGE</EyebrowLabel>
 
-            <h2 className="font-heading text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.15] mb-5">
+            <h2 className="font-heading text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] font-bold text-white tracking-[-0.025em] leading-[1.15] mb-5">
               Why Choose{' '}
               <HighlightWord>Xortican?</HighlightWord>
             </h2>
@@ -78,21 +78,21 @@ const WhyChooseSection = () => {
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.title} direction="right">
-                  <div className="group bg-white border border-[#E8ECF3] rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_rgba(32,43,69,0.03)] hover:-translate-y-0.5 hover:border-[#0894CC]/50 hover:shadow-[0_12px_28px_rgba(8,148,204,0.12)] transition-all duration-300 flex items-start gap-4 sm:gap-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0 group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                  <div className="group bg-[#120D24] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 hover:border-[#A855F7]/50 hover:shadow-[0_12px_28px_rgba(168,85,247,0.12)] transition-all duration-300 flex items-start gap-4 sm:gap-5">
+                    <div className="w-12 h-12 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center shrink-0 group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all duration-300">
                       <Icon className="w-5 h-5" strokeWidth={1.85} />
                     </div>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-3 mb-1.5">
-                        <h3 className="font-heading text-lg sm:text-xl font-semibold text-[#1D2945] group-hover:text-[#0894CC] transition-colors">
+                        <h3 className="font-heading text-lg sm:text-xl font-semibold text-white group-hover:text-[#A855F7] transition-colors">
                           {item.title}
                         </h3>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tabular-nums">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold tabular-nums">
                           {item.number}
                         </span>
                       </div>
-                      <p className="text-[#667085] text-sm sm:text-[15px] leading-relaxed">
+                      <p className="text-[#9CA3AF] text-sm sm:text-[15px] leading-relaxed">
                         {item.description}
                       </p>
                     </div>

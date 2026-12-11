@@ -16,7 +16,7 @@ const TechCapabilities = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           {/* Left Side: Description */}
           <Reveal direction="left" className="w-full md:w-1/3">
-            <p className="text-xs font-bold tracking-[0.2em] text-[#0894CC] uppercase mb-3">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#A855F7] uppercase mb-3">
               Technology Foundation
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
@@ -32,11 +32,11 @@ const TechCapabilities = () => {
           <StaggerGroup staggerDelay={0.08} className="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {stack.map((tech, i) => (
               <StaggerItem key={i} direction="scale">
-                <div className="px-6 py-5 rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:-translate-y-1 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-md transition-all duration-300">
-                  <p className="text-[#0894CC] text-xs font-semibold uppercase tracking-wider mb-1">
+                <div className="px-6 py-5 rounded-2xl border border-white/10 bg-[#0B0816] hover:-translate-y-1 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-md transition-all duration-300">
+                  <p className="text-[#A855F7] text-xs font-semibold uppercase tracking-wider mb-1">
                     {tech.type}
                   </p>
-                  <p className="text-[#202B45] font-bold text-sm">{tech.name}</p>
+                  <p className="text-white font-bold text-sm">{tech.name}</p>
                 </div>
               </StaggerItem>
             ))}

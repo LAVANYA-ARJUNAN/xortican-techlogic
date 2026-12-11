@@ -81,24 +81,24 @@ const ServicesSection = () => {
               <StaggerItem key={service.title} direction="up" className="h-full">
                 <Link
                   to={service.link}
-                  className="group bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_16px_38px_rgba(8,148,204,0.14)] transition-all duration-300 flex flex-col justify-between h-full"
+                  className="group bg-[#120D24] border border-white/10 rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_16px_38px_rgba(168,85,247,0.14)] transition-all duration-300 flex flex-col justify-between h-full"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6 group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center mb-6 group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all duration-300">
                       <Icon className="w-5 h-5" strokeWidth={1.85} />
                     </div>
 
-                    <h3 className="font-heading text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] font-semibold text-[#1D2945] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors duration-300">
+                    <h3 className="font-heading text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] font-semibold text-white leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#A855F7] transition-colors duration-300">
                       {service.title}
                     </h3>
 
-                    <p className="text-[#667085] text-sm md:text-[15px] leading-relaxed mb-6 lg:min-h-[6.5rem] xl:min-h-[5rem]">
+                    <p className="text-[#9CA3AF] text-sm md:text-[15px] leading-relaxed mb-6 lg:min-h-[6.5rem] xl:min-h-[5rem]">
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E8ECF3] flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC]">
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#A855F7]">
                       <span>Explore More</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>

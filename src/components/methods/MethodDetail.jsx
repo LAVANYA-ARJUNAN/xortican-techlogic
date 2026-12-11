@@ -66,11 +66,11 @@ const MethodDetail = () => {
       />
 
       {/* 2. OVERVIEW & WHEN WE USE IT */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10 overflow-hidden">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <Reveal direction="left" className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Methodology Overview</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-5">
@@ -82,8 +82,8 @@ const MethodDetail = () => {
           </Reveal>
 
           <Reveal direction="right" delay={0.1} className="lg:col-span-5">
-            <div className="p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] space-y-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0894CC]">
+            <div className="p-7 bg-[#120D24] border border-white/10 rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.04)] space-y-4">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#A855F7]">
                 Best Suited For
               </p>
               <ul className="space-y-3">
@@ -104,14 +104,14 @@ const MethodDetail = () => {
         <div className="container">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <Reveal direction="down">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                 <span>Process Stages</span>
               </span>
             </Reveal>
             <Reveal direction="up" delay={0.08}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Key Phases of <span className="text-[#0894CC]">{content.title}</span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+                Key Phases of <span className="text-[#A855F7]">{content.title}</span>
               </h2>
             </Reveal>
           </div>
@@ -128,18 +128,18 @@ const MethodDetail = () => {
                 direction={idx % 2 === 0 ? 'left' : 'right'}
                 className="h-full"
               >
-                <div className="group p-7 lg:p-5 xl:p-7 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:-translate-y-1.5 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
+                <div className="group p-7 lg:p-5 xl:p-7 bg-[#0B0816] border border-white/10 rounded-2xl hover:-translate-y-1.5 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold">
+                      <span className="px-3 py-1 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold">
                         {step.num}
                       </span>
-                      <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                      <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                     </div>
-                    <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#A855F7] transition-colors">
                       {step.label}
                     </h3>
-                    <p className="text-[#667085] text-sm leading-relaxed">{step.text}</p>
+                    <p className="text-[#9CA3AF] text-sm leading-relaxed">{step.text}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -153,14 +153,14 @@ const MethodDetail = () => {
         <div className="container">
           <div className="mb-12 text-center max-w-2xl mx-auto">
             <Reveal direction="down">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                 <span>Team Value</span>
               </span>
             </Reveal>
             <Reveal direction="up" delay={0.08}>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#202B45] tracking-tight">
-                What This Approach <span className="text-[#0894CC]">Delivers</span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                What This Approach <span className="text-[#A855F7]">Delivers</span>
               </h2>
             </Reveal>
           </div>
@@ -172,19 +172,19 @@ const MethodDetail = () => {
                 direction="up"
                 className={`h-full ${idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}
               >
-                <div className="h-full p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/40 transition-colors">
-                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 md:min-h-[3.25rem]">
+                <div className="h-full p-7 bg-[#120D24] border border-white/10 rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:border-[#A855F7]/40 transition-colors">
+                  <h3 className="text-lg font-bold text-white leading-snug mb-2.5 md:min-h-[3.25rem]">
                     {item.title}
                   </h3>
-                  <p className="text-[#667085] text-sm leading-relaxed">{item.detail}</p>
+                  <p className="text-[#9CA3AF] text-sm leading-relaxed">{item.detail}</p>
                 </div>
               </StaggerItem>
             ))}
           </StaggerGroup>
 
-          <Reveal direction="up" delay={0.1} className="pt-8 border-t border-[#E8ECF3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            <div className="md:col-span-2 lg:col-span-1 p-6 bg-white/70 border border-[#E8ECF3] rounded-2xl flex flex-col justify-center">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F28533] mb-1.5">
+          <Reveal direction="up" delay={0.1} className="pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div className="md:col-span-2 lg:col-span-1 p-6 bg-white/70 border border-white/10 rounded-2xl flex flex-col justify-center">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#22D3EE] mb-1.5">
                 Explore Other Methods
               </span>
               <p className="text-sm font-semibold text-white">
@@ -218,7 +218,7 @@ const MethodDetail = () => {
       {/* 5. CTA SECTION */}
       <section className="py-16 md:py-24 bg-[#120D24]">
         <div className="container">
-          <Reveal direction="scale" className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row justify-between items-center gap-8 text-center lg:text-left shadow-sm">
+          <Reveal direction="scale" className="bg-[#0B0816] border border-white/10 rounded-3xl p-8 md:p-12 lg:p-14 flex flex-col lg:flex-row justify-between items-center gap-8 text-center lg:text-left shadow-sm">
             <div className="max-w-xl">
               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
                 Apply <span className="heading-highlight text-[#A855F7]">{content.title}</span> to Your Build
@@ -230,7 +230,7 @@ const MethodDetail = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-3 shrink-0">
               <Link
                 to="/contact"
-                className="px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                className="px-8 py-3.5 bg-[#A855F7] text-white text-sm font-semibold rounded-full hover:bg-[#9333EA] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)]"
               >
                 Discuss Your Project →
               </Link>
