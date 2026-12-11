@@ -1,7 +1,6 @@
 import { Layers } from 'lucide-react';
 import PageHero from '../common/PageHero';
 import PortfolioHeroImg from '../../assets/strategy/portfolio-hero.jpg';
-import { CountUp, HeroReveal } from '../animations/Reveal';
 
 const PORTFOLIO_STATS = [
   { val: '150+', label: 'Projects Delivered' },

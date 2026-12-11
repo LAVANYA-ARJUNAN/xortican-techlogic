@@ -484,17 +484,17 @@ const Navbar = () => {
                 return (
                   <li key={item.path}>
                     <Link
-                      to={domainRouteMap[category]}
+                      to={item.path}
                       onClick={closeMobileMenu}
-                      className={`text-lg font-semibold transition-colors inline-flex items-center gap-2 ${
-                        domainActive || expandedCategory === category
-                          ? 'text-[#C084FC]'
-                          : 'text-white'
+                      className={`text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
+                        active
+                          ? 'bg-[#E6F5FB] text-[#0894CC]'
+                          : 'text-[#202B45] hover:bg-[#F7F9FC]'
                       }`}
                     >
-                      <span>{category}</span>
-                      {domainActive && (
-                        <span className="w-2 h-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
+                      <span>{item.label}</span>
+                      {active && (
+                        <span className="w-2 h-2 rounded-full bg-[#F28533]" aria-hidden="true" />
                       )}
                     </Link>
                   </li>
