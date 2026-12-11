@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const FeaturedLiveProject = () => {
   const project = PROJECTS.find((p) => p.slug === 'institute-crm-erp-admin-panel');
@@ -14,23 +15,29 @@ const FeaturedLiveProject = () => {
     >
       <div className="container">
         <div className="mb-12 text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
-            Featured Live Project
-          </span>
-          <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
-            Institute CRM &amp; ERP{' '}
-            <span className="text-[#0894CC]">Admin Panel</span>
-          </h2>
-          <p className="mt-4 text-[#667085] text-sm sm:text-base leading-relaxed">
-            Explore our latest production web platform in action — built for centralized academic, student, staff, and institutional management.
-          </p>
+          <Reveal direction="down">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
+              Featured Live Project
+            </span>
+          </Reveal>
+          <Reveal direction="up" delay={0.08}>
+            <h2 className="font-bold text-[#202B45] tracking-tight text-3xl sm:text-4xl md:text-5xl">
+              Institute CRM &amp; ERP{' '}
+              <span className="text-[#0894CC]">Admin Panel</span>
+            </h2>
+          </Reveal>
+          <Reveal direction="up" delay={0.14}>
+            <p className="mt-4 text-[#667085] text-sm sm:text-base leading-relaxed">
+              Explore our latest production web platform in action — built for centralized academic, student, staff, and institutional management.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
+        <Reveal direction="scale" className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(32,43,69,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left Column: Preview, Metrics & Modules */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-6 flex flex-col gap-5">
               <div className="space-y-5">
                 <Link
                   to={project.demoPath}
@@ -52,7 +59,7 @@ const FeaturedLiveProject = () => {
                       key={metric.label}
                       className="p-4 bg-white border border-[#E8ECF3] rounded-2xl text-center flex flex-col justify-center"
                     >
-                      <p className="text-lg sm:text-2xl font-extrabold text-[#5279D9] leading-tight">
+                      <p className="font-heading text-lg sm:text-2xl font-bold text-[#5279D9] leading-tight">
                         {metric.value}
                       </p>
                       <p className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#202B45]">
@@ -65,15 +72,15 @@ const FeaturedLiveProject = () => {
 
               {/* Included Modules Summary */}
               {project.modules && project.modules.length > 0 && (
-                <div className="p-5 bg-white border border-[#E8ECF3] rounded-2xl">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#202B45] mb-3">
+                <div className="p-5 sm:p-6 bg-white border border-[#E8ECF3] rounded-2xl flex-1 flex flex-col justify-center">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#202B45] mb-3.5">
                     Core Platform Modules
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2.5">
                     {project.modules.map((mod) => (
-                      <div key={mod} className="flex items-center gap-2 text-xs font-medium text-[#667085]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0" />
-                        <span className="truncate">{mod}</span>
+                      <div key={mod} className="flex items-start gap-2 text-xs font-medium text-[#667085] leading-snug">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#5279D9] shrink-0 mt-0.5" />
+                        <span>{mod}</span>
                       </div>
                     ))}
                   </div>
@@ -104,25 +111,24 @@ const FeaturedLiveProject = () => {
                   {project.description}
                 </p>
 
-                {/* Project Feature Highlights (Aligned 2x2 Grid) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 items-stretch">
+              {/* Project Feature Highlights (Aligned 2x2 Grid) */}
+                <StaggerGroup staggerDelay={0.08} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 items-stretch">
                   {project.highlights.slice(0, 4).map((item) => (
-                    <div
-                      key={item.title}
-                      className="p-4 sm:p-5 bg-white border border-[#E8ECF3] rounded-xl flex items-start gap-3 h-full"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0 mt-0.5" />
-                      <div className="min-w-0 flex-1">
-                        <h4 className="text-sm font-bold text-[#202B45] leading-snug mb-1.5 sm:min-h-[2.5rem]">
-                          {item.title}
-                        </h4>
-                        <p className="text-xs text-[#667085] leading-relaxed">
-                          {item.detail}
-                        </p>
+                    <StaggerItem key={item.title} direction="up" className="h-full">
+                      <div className="p-4 sm:p-5 bg-white border border-[#E8ECF3] rounded-xl flex items-start gap-3 h-full hover:border-[#5279D9]/40 transition-colors">
+                        <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0 mt-0.5" />
+                        <div className="min-w-0 flex-1">
+                          <h4 className="text-sm font-bold text-[#202B45] leading-snug mb-1.5 sm:min-h-[2.5rem] lg:min-h-[3.75rem] xl:min-h-[2.5rem]">
+                            {item.title}
+                          </h4>
+                          <p className="text-xs text-[#667085] leading-relaxed">
+                            {item.detail}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </StaggerGroup>
 
                 {/* Tech Stack */}
                 <div className="flex flex-wrap items-center gap-2 mb-6">
@@ -160,7 +166,7 @@ const FeaturedLiveProject = () => {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { Layers, Cpu, Globe, Bot, Palette, Code2, ArrowUpRight } from 'lucide-react';
 import { BLOG_CATEGORIES, blogArticles } from '../../data/blogData';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const categoryMeta = {
   'All Articles': {
@@ -38,7 +39,7 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
     <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3] relative overflow-hidden">
       <div className="container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div>
+          <Reveal direction="left">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
               Disciplines
             </span>
@@ -48,14 +49,14 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
             <p className="text-[#667085] text-sm md:text-base mt-3 max-w-xl leading-relaxed">
               Filter our research library and architectural deep-dives by technical specialization.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#667085] hidden md:block shrink-0">
+          <Reveal direction="right" delay={0.08} className="text-xs font-semibold uppercase tracking-wider text-[#667085] hidden md:block shrink-0">
             Active Filter: <span className="text-[#0894CC] font-bold">{selectedCategory}</span>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGroup staggerDelay={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {BLOG_CATEGORIES.map((category) => {
             const meta = categoryMeta[category] || { icon: Layers, description: '' };
             const IconComponent = meta.icon;
@@ -63,16 +64,16 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
             const isActive = selectedCategory === category;
 
             return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => onSelectCategory(category)}
-                className={`group text-left p-7 rounded-2xl border transition-all duration-300 flex flex-col cursor-pointer ${
-                  isActive
-                    ? 'bg-white border-[#0894CC] shadow-[0_14px_34px_rgba(8,148,204,0.12)]'
-                    : 'bg-[#F7F9FC] border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.08)]'
-                }`}
-              >
+              <StaggerItem key={category} direction="scale" className="h-full">
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory(category)}
+                  className={`group w-full h-full text-left p-7 rounded-2xl border transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1 ${
+                    isActive
+                      ? 'bg-white border-[#0894CC] shadow-[0_14px_34px_rgba(8,148,204,0.12)]'
+                      : 'bg-[#F7F9FC] border-[#E8ECF3] hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.08)]'
+                  }`}
+                >
                 <div className="flex items-center justify-between w-full mb-6">
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 ${
@@ -114,9 +115,10 @@ const BlogCategoriesSection = ({ selectedCategory, onSelectCategory }) => {
                   {meta.description}
                 </p>
               </button>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
+
 const STRATEGY_FOCUS = [
   {
     code: '01',
@@ -23,7 +25,7 @@ const StrategyOverview = () => {
   return (
     <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div className="lg:col-span-5">
+        <Reveal direction="left" className="lg:col-span-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
             <span className="w-2 h-2 rounded-full bg-[#F28533]" />
             <span>Why Strategy First</span>
@@ -38,24 +40,23 @@ const StrategyOverview = () => {
           <p className="text-[#667085] text-base leading-relaxed">
             From our Coimbatore studio, Xortican works directly with founders, clinics, institutes, and business teams to turn broad ideas into actionable technical roadmaps before development starts.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-7 space-y-4">
+        <StaggerGroup staggerDelay={0.1} className="lg:col-span-7 space-y-4">
           {STRATEGY_FOCUS.map((item) => (
-            <div
-              key={item.code}
-              className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs flex items-start gap-5"
-            >
-              <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold shrink-0 mt-0.5">
-                {item.code}
-              </span>
-              <div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2">{item.title}</h3>
-                <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+            <StaggerItem key={item.code} direction="right">
+              <div className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs hover:border-[#0894CC]/40 hover:shadow-md transition-all flex items-start gap-5">
+                <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold shrink-0 mt-0.5">
+                  {item.code}
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-[#202B45] mb-2">{item.title}</h3>
+                  <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+                </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

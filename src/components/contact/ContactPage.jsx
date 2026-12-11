@@ -24,6 +24,9 @@ import {
   FORM_RECIPIENT_EMAIL,
 } from '../../config/mailConfig';
 import { submitWebsiteEnquiry } from '../../config/apiConfig';
+import PageHero from '../common/PageHero';
+import { Reveal, StaggerGroup, StaggerItem, TimelineProgressLine } from '../common/MotionPrimitives';
+import SectionHeading, { EyebrowLabel, HighlightWord } from '../common/SectionHeading';
 
 const SERVICE_MODULE_GROUPS = [
   {
@@ -270,233 +273,226 @@ const ContactPage = () => {
   return (
     <div className="bg-white text-[#667085] w-full overflow-x-clip">
       {/* 1. CONTACT HERO */}
-      <section className="relative w-full bg-white pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16 overflow-hidden border-b border-[#E8ECF3]">
-        <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-              <span>Contact Xortican</span>
-            </span>
-
-            <h1 className="text-3xl sm:text-5xl xl:text-[54px] font-extrabold text-[#202B45] leading-[1.14] tracking-tight">
-              Let&apos;s Discuss Your{' '}
-              <span className="text-[#0894CC]">Next Digital Project</span>
-            </h1>
-
-            <p className="mt-5 text-[#667085] max-w-xl leading-relaxed text-base md:text-lg">
-              Whether you need a custom business website, enterprise web application, UI/UX redesign, or technical consultation, connect directly with our engineering studio in Coimbatore.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact-form')}
-                className="px-8 py-3.5 cursor-pointer bg-[#0894CC] text-white font-semibold text-sm rounded-full hover:bg-[#0679A8] transition-colors shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
-              >
-                Send an Inquiry →
-              </button>
-
-              <a
-                href="tel:+918531073444"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] hover:border-[#0894CC]/40 transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#0894CC]" />
-                <span>+91 85310 73444</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Summary Card */}
-          <div className="lg:col-span-5">
-            <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-5 sm:p-8 shadow-[0_14px_40px_rgba(32,43,69,0.05)] space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E8ECF3]">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F28533]">
-                    Xortican Technologies Pvt Ltd
-                  </p>
-                  <p className="text-sm font-bold text-[#202B45] mt-1">
-                    Gandhipuram, Coimbatore
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold shrink-0">
-                  <span className="w-2 h-2 rounded-full bg-[#0894CC]" />
-                  Active Desk
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
+      <PageHero
+        eyebrow="Contact Xortican"
+        titlePrefix="Let's Discuss Your"
+        titleAccent="Next Digital Project"
+        description="Whether you need a custom business website, enterprise web application, UI/UX redesign, or technical consultation, connect directly with our engineering studio in Coimbatore."
+        primaryCta={{
+          label: 'Send an Inquiry',
+          onClick: () => scrollToSection('contact-form'),
+        }}
+        secondaryCta={{
+          label: '+91 85310 73444',
+          href: 'tel:+918531073444',
+          icon: Phone,
+        }}
+        visualSlot={
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute -inset-2.5 rounded-[28px] bg-gradient-to-br from-[#F6FAFD] via-white to-[#F7F9FC] border border-[#E6ECF4]"
+            />
+            <div className="relative z-10 rounded-[24px] bg-white/95 backdrop-blur-sm border border-[#DCE5F0] p-2.5 sm:p-3 shadow-[0_24px_60px_-20px_rgba(29,41,69,0.14),0_8px_20px_-10px_rgba(7,155,208,0.12)]">
+              <div className="bg-[#F7FAFC] border border-[#E6ECF4] rounded-[18px] p-5 sm:p-7 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6ECF4]">
                   <div>
-                    <p className="text-xs font-semibold text-[#202B45] mb-0.5">Official Email</p>
-                    <a
-                      href="mailto:hr@xorticantechlogic.com"
-                      className="text-sm text-[#667085] hover:text-[#0894CC] transition-colors break-all"
-                    >
-                      hr@xorticantechlogic.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#F28533] shrink-0 mt-1" />
-                  <div>
-                    <p className="text-xs font-semibold text-[#202B45] mb-0.5">Response Window</p>
-                    <p className="text-sm text-[#667085]">
-                      Consultation by Inquiry · 24–48h Response
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF8738]">
+                      Xortican Techlogic Pvt Ltd
+                    </p>
+                    <p className="text-sm font-bold text-[#1D2945] mt-1">
+                      Gandhipuram, Coimbatore
                     </p>
                   </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F5FB] text-[#079BD0] text-xs font-semibold shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-[#079BD0]" />
+                    Active Desk
+                  </span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#0894CC] shrink-0 mt-1" />
-                  <div>
-                    <p className="text-xs font-semibold text-[#202B45] mb-0.5">Studio Address</p>
-                    <p className="text-sm text-[#667085] leading-relaxed">
-                      243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
-                    </p>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-white border border-[#E6ECF4] flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4 text-[#079BD0]" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-[#1D2945] mb-0.5">Official Email</p>
+                      <a
+                        href="mailto:hr@xorticantechlogic.com"
+                        className="text-sm text-[#5B667E] hover:text-[#079BD0] transition-colors break-all"
+                      >
+                        hr@xorticantechlogic.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-white border border-[#E6ECF4] flex items-center justify-center shrink-0">
+                      <Clock className="w-4 h-4 text-[#FF8738]" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-[#1D2945] mb-0.5">Response Window</p>
+                      <p className="text-sm text-[#5B667E]">
+                        Consultation by Inquiry · 24–48h Response
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-white border border-[#E6ECF4] flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-[#079BD0]" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-[#1D2945] mb-0.5">Studio Address</p>
+                      <p className="text-sm text-[#5B667E] leading-relaxed">
+                        243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 2. DIRECT CONTACT CHANNELS */}
       <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-              <span>Direct Channels</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              Multiple Ways to <span className="text-[#0894CC]">Reach Us</span>
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow="Direct Channels"
+            titlePrefix="Multiple Ways to"
+            titleHighlight="Reach Us"
+            align="center"
+            className="mb-12 md:mb-14"
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {/* Card 1: Email */}
-            <a
-              href="mailto:hr@xorticantechlogic.com"
-              className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                  <Mail className="w-5 h-5" />
+            <StaggerItem direction="up" className="h-full">
+              <a
+                href="mailto:hr@xorticantechlogic.com"
+                className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
+                    Email Inquiry
+                  </h3>
+                  <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
+                    Share project briefs, RFPs, or general business questions with our team anytime.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
-                  Email Inquiry
-                </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
-                  Share project briefs, RFPs, or general business questions with our team anytime.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
-                <p className="text-xs sm:text-[13px] font-semibold text-[#0894CC] break-all leading-snug">
-                  hr@xorticantechlogic.com
-                </p>
-              </div>
-            </a>
+                <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
+                  <p className="text-xs sm:text-[13px] font-semibold text-[#0894CC] break-all leading-snug">
+                    hr@xorticantechlogic.com
+                  </p>
+                </div>
+              </a>
+            </StaggerItem>
 
             {/* Card 2: Phone */}
-            <div className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
-                  <Phone className="w-5 h-5" />
+            <StaggerItem direction="up" className="h-full">
+              <div className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
+                    Phone &amp; Landline
+                  </h3>
+                  <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
+                    Speak directly with our Coimbatore office desk for quick project consultations.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
-                  Phone &amp; Landline
-                </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
-                  Speak directly with our Coimbatore office desk for quick project consultations.
-                </p>
+                <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex flex-col justify-center space-y-0.5">
+                  <a
+                    href="tel:+918531073444"
+                    className="block text-xs sm:text-[13px] font-semibold text-[#202B45] hover:text-[#0894CC] transition-colors"
+                  >
+                    +91 85310 73444
+                  </a>
+                  <a
+                    href="tel:04224218177"
+                    className="block text-xs font-medium text-[#667085] hover:text-[#0894CC] transition-colors"
+                  >
+                    0422-4218177
+                  </a>
+                </div>
               </div>
-              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex flex-col justify-center space-y-0.5">
-                <a
-                  href="tel:+918531073444"
-                  className="block text-xs sm:text-[13px] font-semibold text-[#202B45] hover:text-[#0894CC] transition-colors"
-                >
-                  +91 85310 73444
-                </a>
-                <a
-                  href="tel:04224218177"
-                  className="block text-xs font-medium text-[#667085] hover:text-[#0894CC] transition-colors"
-                >
-                  0422-4218177
-                </a>
-              </div>
-            </div>
+            </StaggerItem>
 
             {/* Card 3: Office */}
-            <a
-              href={MAP_DIRECTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                  <MapPin className="w-5 h-5" />
+            <StaggerItem direction="up" className="h-full">
+              <a
+                href={MAP_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-5 group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
+                    Office Location
+                  </h3>
+                  <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
+                    243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
-                  Office Location
-                </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
-                  243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
-                </p>
-              </div>
-              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
-                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0894CC]">
-                  <span>Open in Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </a>
+                <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
+                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0894CC]">
+                    <span>Open in Maps</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+            </StaggerItem>
 
             {/* Card 4: Hours & Social */}
-            <a
-              href="https://in.linkedin.com/company/xorticantechnologies"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
-                  <Clock className="w-5 h-5" />
+            <StaggerItem direction="up" className="h-full">
+              <a
+                href="https://in.linkedin.com/company/xorticantechnologies"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-w-0 h-full bg-white border border-[#E8ECF3] rounded-2xl p-6 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-5 group-hover:bg-[#F28533] group-hover:text-white transition-colors">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2 xl:min-h-[3.25rem] 2xl:min-h-0 group-hover:text-[#0894CC] transition-colors">
+                    Consultation &amp; Social
+                  </h3>
+                  <p className="text-xs text-[#667085] leading-relaxed sm:min-h-[3.5rem] mb-5">
+                    Consultation by inquiry with a 24–48h response window and LinkedIn updates.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
-                  Consultation &amp; Social
-                </h3>
-                <p className="text-xs text-[#667085] leading-relaxed lg:min-h-[3.5rem] mb-5">
-                  Consultation by inquiry with a 24–48h response window and LinkedIn updates.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
-                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0894CC]">
-                  <span>Connect on LinkedIn</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </a>
-          </div>
+                <div className="pt-4 border-t border-[#E8ECF3] min-h-[3.5rem] flex items-center">
+                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#0894CC]">
+                    <span>Connect on LinkedIn</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* 3. PROJECT INQUIRY FORM */}
-      <section id="contact-form" className="scroll-mt-20 py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+      <section id="contact-form" className="scroll-mt-20 py-16 md:py-24 bg-white border-b border-[#E8ECF3] overflow-x-clip">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column */}
-          <div className="lg:col-span-5 space-y-6">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-              <span>Project Inquiry Form</span>
-            </span>
+          <Reveal direction="left" className="lg:col-span-5 space-y-6">
+            <EyebrowLabel>Project Inquiry Form</EyebrowLabel>
 
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-[#202B45] leading-tight tracking-tight">
+            <h2 className="font-heading text-[clamp(1.875rem,1.4rem+1.55vw,2.75rem)] font-bold text-[#1D2945] leading-[1.15] tracking-[-0.025em]">
               Tell Us About Your{' '}
-              <span className="text-[#0894CC]">Requirements</span>
+              <HighlightWord>Requirements</HighlightWord>
             </h2>
 
             <p className="text-[#667085] text-base leading-relaxed">
@@ -522,10 +518,10 @@ const ContactPage = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7">
+          <Reveal direction="right" delay={0.1} className="lg:col-span-7">
             <div className="relative p-5 sm:p-8 md:p-10 bg-white border border-[#E8ECF3] rounded-3xl shadow-[0_20px_50px_rgba(32,43,69,0.06)] overflow-visible">
               <form className="relative z-10 space-y-6" onSubmit={handleSubmit}>
                 {/* Row 1: Client Name & Email Address */}
@@ -804,7 +800,7 @@ const ContactPage = () => {
                 </div>
               </form>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -812,92 +808,108 @@ const ContactPage = () => {
       <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
-              <span>Inquiry Departments</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-              How Can We <span className="text-[#0894CC]">Assist You?</span>
-            </h2>
+            <Reveal direction="down">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+                <span>Inquiry Departments</span>
+              </span>
+            </Reveal>
+            <Reveal direction="up" delay={0.08}>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
+                How Can We <span className="text-[#0894CC]">Assist You?</span>
+              </h2>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-6 xl:gap-8 items-stretch">
             {/* Department 1 */}
-            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
-                  <MessageSquare className="w-6 h-6" />
+            <StaggerItem direction="up" className="h-full">
+              <div className="bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 transition-all duration-300 flex flex-col h-full">
+                <div className="flex-1">
+                  <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
+                    <MessageSquare className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem]">
+                    New Software &amp; Web Projects
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                    Planning a business website, e-commerce store, custom CRM/ERP portal, or AI-enabled SaaS platform? Start with a scoping conversation.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
-                  New Software &amp; Web Projects
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed mb-6">
-                  Planning a business website, e-commerce store, custom CRM/ERP portal, or AI-enabled SaaS platform? Start with a scoping conversation.
-                </p>
+                <div className="pt-5 border-t border-[#E8ECF3]">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('contact-form', 'Custom Web Applications')}
+                    className="inline-flex items-center gap-2 text-sm lg:text-[13px] xl:text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer text-left whitespace-nowrap"
+                  >
+                    <span>Request Project Consultation</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact-form', 'Custom Web Applications')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer w-fit"
-              >
-                <span>Request Project Consultation</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+            </StaggerItem>
 
             {/* Department 2 */}
-            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-6">
-                  <Wrench className="w-6 h-6" />
+            <StaggerItem direction="up" className="h-full">
+              <div className="bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 transition-all duration-300 flex flex-col h-full">
+                <div className="flex-1">
+                  <div className="w-12 h-12 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center mb-6">
+                    <Wrench className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem]">
+                    Support &amp; Website Maintenance
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                    Need ongoing maintenance, UI refinements, technical SEO improvements, or cloud reliability support for an existing platform?
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
-                  Support &amp; Website Maintenance
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed mb-6">
-                  Need ongoing maintenance, UI refinements, technical SEO improvements, or cloud reliability support for an existing platform?
-                </p>
+                <div className="pt-5 border-t border-[#E8ECF3]">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('contact-form', 'Website Maintenance')}
+                    className="inline-flex items-center gap-2 text-sm lg:text-[13px] xl:text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer text-left whitespace-nowrap"
+                  >
+                    <span>Reach Support Team</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact-form', 'Website Maintenance')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] cursor-pointer w-fit"
-              >
-                <span>Reach Support Team</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+            </StaggerItem>
 
             {/* Department 3 */}
-            <div className="bg-white border border-[#E8ECF3] rounded-2xl p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
-                  <Briefcase className="w-6 h-6" />
+            <StaggerItem direction="up" className="md:col-span-2 lg:col-span-1 h-full">
+              <div className="bg-white border border-[#E8ECF3] rounded-2xl p-7 lg:p-6 xl:p-8 shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 transition-all duration-300 flex flex-col h-full">
+                <div className="flex-1">
+                  <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center mb-6">
+                    <Briefcase className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] lg:min-h-[3.5rem]">
+                    Careers &amp; Talent Desk
+                  </h3>
+                  <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                    Interested in joining our Coimbatore engineering or UI/UX design team? Explore open roles or submit your portfolio directly.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-[#202B45] mb-3">
-                  Careers &amp; Talent Desk
-                </h3>
-                <p className="text-[#667085] text-sm leading-relaxed mb-6">
-                  Interested in joining our Coimbatore engineering or UI/UX design team? Explore open roles or submit your portfolio directly.
-                </p>
+                <div className="pt-5 border-t border-[#E8ECF3]">
+                  <Link
+                    to="/careers"
+                    className="inline-flex items-center gap-2 text-sm lg:text-[13px] xl:text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] text-left whitespace-nowrap"
+                  >
+                    <span>Explore Open Positions</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                </div>
               </div>
-              <Link
-                to="/careers"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0894CC] hover:text-[#0679A8] w-fit"
-              >
-                <span>Explore Open Positions</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* 5. WHAT HAPPENS NEXT (RESPONSE PROCESS) */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3] overflow-hidden">
         <div className="container">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14">
-            <div className="max-w-2xl">
+            <Reveal direction="left" className="max-w-2xl">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>What To Expect</span>
@@ -905,92 +917,102 @@ const ContactPage = () => {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight">
                 Our Inquiry <span className="text-[#0894CC]">Response Process</span>
               </h2>
-            </div>
+            </Reveal>
 
-            <p className="text-[#667085] text-base max-w-md leading-relaxed">
-              Clear communication from your first message through discovery, technical scoping, and project kickoff.
-            </p>
+            <Reveal direction="right" delay={0.1}>
+              <p className="text-[#667085] text-base max-w-md leading-relaxed">
+                Clear communication from your first message through discovery, technical scoping, and project kickoff.
+              </p>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {RESPONSE_STEPS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-4 mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white transition-colors">
-                        <Icon className="w-5 h-5" />
+          <div className="relative">
+            <TimelineProgressLine className="hidden xl:block absolute top-12 left-[12%] right-[12%] h-px bg-[#E8ECF3] z-0" />
+            <StaggerGroup staggerDelay={0.1} className="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+              {RESPONSE_STEPS.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <StaggerItem
+                    key={item.step}
+                    direction={idx % 2 === 0 ? 'left' : 'right'}
+                    className="h-full"
+                  >
+                    <div className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-7 hover:-translate-y-1.5 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col justify-between h-full">
+                      <div>
+                        <div className="flex items-center justify-between gap-4 mb-6">
+                          <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all">
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tabular-nums">
+                            {item.step}
+                          </span>
+                        </div>
+                        <h3 className="text-lg font-bold text-[#202B45] leading-snug mb-2.5 sm:min-h-[3.25rem] group-hover:text-[#0894CC] transition-colors">
+                          {item.title}
+                        </h3>
+                        <p className="text-[#667085] text-sm leading-relaxed">
+                          {item.description}
+                        </p>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tabular-nums">
-                        {item.step}
-                      </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-2.5 group-hover:text-[#0894CC] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-[#667085] text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGroup>
           </div>
         </div>
       </section>
 
       {/* 6. OFFICE LOCATION & INTERACTIVE GOOGLE MAP */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
+      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
         <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
+            <Reveal direction="left">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>Our Location</span>
               </span>
               <h2 className="text-2xl md:text-4xl font-bold text-[#202B45] tracking-tight">
-                Xortican Technologies{' '}
+                Xortican Techlogic{' '}
                 <span className="text-[#0894CC]">Pvt Ltd</span>
               </h2>
               <p className="text-[#667085] text-sm mt-2">
                 243, Vivekananda Rd, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu 641009
               </p>
-            </div>
+            </Reveal>
 
-            <a
-              href={MAP_DIRECTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#0894CC] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors w-fit shrink-0 shadow-sm"
-            >
-              <span>Get Directions</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
+            <Reveal direction="right" delay={0.1}>
+              <a
+                href={MAP_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0894CC] text-white font-semibold text-xs uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors w-fit shrink-0 shadow-sm"
+              >
+                <span>Get Directions</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </Reveal>
           </div>
 
-          <div className="relative border border-[#E8ECF3] bg-white rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.06)]">
+          <Reveal direction="scale" className="relative border border-[#E8ECF3] bg-white rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(32,43,69,0.06)]">
             <iframe
-              title="Xortican Technologies Pvt Ltd — Gandhipuram, Coimbatore"
+              title="Xortican Techlogic Pvt Ltd — Gandhipuram, Coimbatore"
               src={MAP_EMBED_URL}
               className="w-full h-[360px] md:h-[440px] border-0"
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 7. FREQUENTLY ASKED QUESTIONS & NEXT STEPS */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white overflow-x-clip">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Info + Quick Links */}
-            <div className="lg:col-span-5 space-y-6">
+            <Reveal direction="left" className="lg:col-span-5 space-y-6">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest">
                 <span className="w-2 h-2 rounded-full bg-[#F28533]" />
                 <span>Common Questions</span>
@@ -1020,53 +1042,54 @@ const ContactPage = () => {
                   <span>View Portfolio</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Accordion FAQs */}
-            <div className="lg:col-span-7 space-y-3">
+            <StaggerGroup staggerDelay={0.08} className="lg:col-span-7 space-y-3">
               {CONTACT_FAQS.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
-                  <div
-                    key={faq.question}
-                    className={`border rounded-2xl transition-colors ${
-                      isOpen
-                        ? 'bg-[#F7F9FC] border-[#0894CC]/40'
-                        : 'bg-white border-[#E8ECF3] hover:border-[#0894CC]/30'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                      aria-expanded={isOpen}
-                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  <StaggerItem key={faq.question} direction="up">
+                    <div
+                      className={`border rounded-2xl transition-colors ${
+                        isOpen
+                          ? 'bg-[#F7F9FC] border-[#0894CC]/40'
+                          : 'bg-white border-[#E8ECF3] hover:border-[#0894CC]/30'
+                      }`}
                     >
-                      <span className="text-sm sm:text-base font-bold text-[#202B45]">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                          isOpen
-                            ? 'bg-[#0894CC] text-white'
-                            : 'bg-[#FFF3E8] text-[#F28533]'
-                        }`}
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                       >
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-200 ${
-                            isOpen ? 'rotate-180' : ''
+                        <span className="text-sm sm:text-base font-bold text-[#202B45]">
+                          {faq.question}
+                        </span>
+                        <span
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isOpen
+                              ? 'bg-[#0894CC] text-white'
+                              : 'bg-[#FFF3E8] text-[#F28533]'
                           }`}
-                        />
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-6 pb-5 text-sm text-[#667085] leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="px-6 pb-5 text-sm text-[#667085] leading-relaxed">
+                          {faq.answer}
+                        </div>
+                      )}
+                    </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </div>
       </section>

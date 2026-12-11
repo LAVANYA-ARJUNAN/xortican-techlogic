@@ -1,42 +1,44 @@
 import { Link } from 'react-router-dom';
 import { slugByTechName } from '../../data/technologiesData';
+import { HeroEyebrow } from '../common/PageHero';
+import { Reveal } from '../common/MotionPrimitives';
 
 const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
   if (!technology) return null;
 
   return (
-    <div className="w-full">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-[#E8ECF3]">
+    <div className="w-full pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#E6ECF4]">
         <button
           type="button"
           onClick={onBackToAll}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#202B45] hover:text-[#0894CC] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1D2945] hover:text-[#079BD0] transition-colors cursor-pointer"
         >
           <span aria-hidden="true">←</span>
           <span>Back to All Technologies</span>
         </button>
 
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF4EC] border border-[#FF8738]/20 text-[#DF6719] text-xs font-semibold">
           {technology.category}
         </span>
       </div>
 
-      <div className="mb-10">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-          {technology.category}
-        </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#202B45] tracking-tight mb-5">
+      <div className="mb-10 max-w-3xl">
+        <div className="mb-5">
+          <HeroEyebrow>{technology.category}</HeroEyebrow>
+        </div>
+        <h1 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.1] mb-5">
           {technology.name}
-          <span className="text-[#0894CC]">.</span>
-        </h2>
+          <span className="text-[#079BD0]">.</span>
+        </h1>
 
-        <p className="text-[#667085] text-base lg:text-lg leading-relaxed max-w-3xl">
+        <p className="text-[#5B667E] text-base md:text-[17px] leading-[1.68]">
           {technology.overview}
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-        <div className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
+        <Reveal direction="left" trigger="mount" className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
           <h3 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-5">
             Key Features
           </h3>
@@ -48,9 +50,9 @@ const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="space-y-6">
+        <Reveal direction="right" trigger="mount" delay={0.08} className="space-y-6">
           <div className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
               Applications
@@ -68,17 +70,17 @@ const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
               {technology.whatWeBuild}
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
 
-      <div className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl mb-12">
+      <Reveal direction="up" className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl mb-12">
         <h3 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
           Business &amp; Engineering Benefits
         </h3>
         <p className="text-sm md:text-base text-[#202B45] leading-relaxed">
           {technology.benefits}
         </p>
-      </div>
+      </Reveal>
 
       <div className="pt-8 border-t border-[#E8ECF3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div>

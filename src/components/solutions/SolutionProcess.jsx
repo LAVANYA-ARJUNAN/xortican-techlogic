@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Reveal } from '../common/MotionPrimitives';
+import { MOTION_EASE } from '../common/motionConfig';
 
 const solutions = [
   {
@@ -31,7 +34,7 @@ const SolutionProcess = () => {
       <div className="container w-full">
         {/* Desktop Interactive View */}
         <div className="hidden lg:grid grid-cols-12 gap-12 items-center">
-          <div className="col-span-6 flex flex-col gap-8">
+          <Reveal direction="left" className="col-span-6 flex flex-col gap-8">
             {solutions.map((item, index) => (
               <div
                 key={item.id}
@@ -53,33 +56,44 @@ const SolutionProcess = () => {
                 </h3>
               </div>
             ))}
-          </div>
+          </Reveal>
 
-          <div className="col-span-6 flex justify-center">
+          <Reveal direction="right" delay={0.1} className="col-span-6 flex justify-center">
             <div className="relative w-full max-w-md min-h-[360px] bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-10 flex flex-col justify-between shadow-[0_12px_40px_rgba(32,43,69,0.05)] overflow-hidden">
-              <div className="text-7xl font-extrabold text-[#E6F5FB] select-none leading-none">
-                {solutions[activeIndex].id}
-              </div>
-
-              <div>
-                <div className="h-1 w-16 mb-6 bg-[#0894CC] rounded-full"></div>
-                <p className="text-[#202B45] leading-relaxed text-xl font-medium mb-8">
-                  &ldquo;{solutions[activeIndex].desc}&rdquo;
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => navigate('/portfolio')}
-                  className="inline-flex items-center gap-3 text-[#0894CC] font-semibold text-sm hover:text-[#0679A8] transition-colors cursor-pointer"
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={solutions[activeIndex].id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: MOTION_EASE }}
+                  className="flex flex-col justify-between flex-1"
                 >
-                  <span className="w-10 h-10 rounded-full bg-[#E6F5FB] flex items-center justify-center">
-                    →
-                  </span>
-                  <span>View Case Studies</span>
-                </button>
-              </div>
+                  <div className="font-heading text-7xl font-bold text-[#E6F5FB] select-none leading-none">
+                    {solutions[activeIndex].id}
+                  </div>
+
+                  <div>
+                    <div className="h-1 w-16 mb-6 bg-[#0894CC] rounded-full"></div>
+                    <p className="text-[#202B45] leading-relaxed text-xl font-medium mb-8">
+                      &ldquo;{solutions[activeIndex].desc}&rdquo;
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => navigate('/portfolio')}
+                      className="inline-flex items-center gap-3 text-[#0894CC] font-semibold text-sm hover:text-[#0679A8] transition-colors cursor-pointer"
+                    >
+                      <span className="w-10 h-10 rounded-full bg-[#E6F5FB] flex items-center justify-center">
+                        →
+                      </span>
+                      <span>View Case Studies</span>
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Mobile View */}

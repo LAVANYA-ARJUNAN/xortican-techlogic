@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import { MOTION_EASE } from '../common/motionConfig';
 import BrandLogo from '../BrandLogo';
 import ServicesMegaMenu from './ServicesMegaMenu';
 import EnquiryModal from './EnquiryModal';
@@ -11,12 +13,30 @@ const Navbar = () => {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Core Services');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const megaMenuRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrolled = window.scrollY > 12;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const isLinkActive = (path) => {
     if (path === '/') return location.pathname === '/';
-    if (path === '/careers') {
-      return location.pathname === '/careers' || location.pathname === '/career';
+    if (path === '/careers' || path === '/career') {
+      return (
+        location.pathname === '/careers' ||
+        location.pathname === '/career' ||
+        location.pathname === '/apply'
+      );
     }
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
@@ -25,7 +45,7 @@ const Navbar = () => {
     location.pathname === '/services' ||
     location.pathname.startsWith('/services/') ||
     location.pathname.startsWith('/methods') ||
-    ['/strategy', '/engineering', '/design', '/ai-and-data', '/solutions'].includes(
+    ['/strategy', '/engineering', '/design', '/ai-and-data'].includes(
       location.pathname
     );
 
@@ -35,7 +55,7 @@ const Navbar = () => {
     const active = isLinkActive(path);
     return `group relative ${
       active ? 'text-[#0894CC] font-semibold' : 'text-[#202B45] font-medium hover:text-[#0894CC]'
-    } text-xs xl:text-sm transition-colors inline-block whitespace-nowrap py-1`;
+    } text-xs xl:text-[13.5px] transition-colors inline-block whitespace-nowrap py-1`;
   };
 
   const getNavUnderline = (path) => {
@@ -94,6 +114,7 @@ const Navbar = () => {
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
+    setIsMobileServicesOpen(false);
     setExpandedCategory(null);
   };
 
@@ -104,20 +125,54 @@ const Navbar = () => {
     };
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    if (!isMegaMenuOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (megaMenuRef.current && !megaMenuRef.current.contains(event.target)) {
+        setIsMegaMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMegaMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMegaMenuOpen]);
+
   const toggleCategory = (category) => {
     setExpandedCategory(expandedCategory === category ? null : category);
   };
 
   return (
     <>
-      <nav className="sticky top-0 left-0 right-0 z-50 w-full h-[72px] xl:h-[76px] bg-white/95 backdrop-blur-md border-b border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]">
+      <motion.nav
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.36, ease: MOTION_EASE }}
+        className={`fixed top-0 left-0 right-0 z-50 w-full h-[72px] xl:h-[76px] border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+          isMobileMenuOpen
+            ? 'bg-white border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]'
+            : isScrolled
+              ? 'bg-white/98 backdrop-blur-md border-[#DCE4F0] shadow-[0_10px_28px_rgba(32,43,69,0.08)]'
+              : 'bg-white/95 backdrop-blur-md border-[#E8ECF3] shadow-[0_2px_16px_rgba(32,43,69,0.04)]'
+        }`}
+      >
         <div className="container h-full flex items-center justify-between relative">
         {/* 1. Logo (Left) */}
         <div className="flex items-center z-60 shrink-0">
           <Link
             to="/"
             onClick={closeMobileMenu}
-            aria-label="Xortican Technologies Home"
+            aria-label="Xortican Techlogic Home"
             className="flex items-center"
           >
             <BrandLogo size="sm" />
@@ -125,7 +180,7 @@ const Navbar = () => {
         </div>
 
         {/* 2. Desktop Navigation (Center) */}
-        <ul className="hidden lg:flex items-center h-full gap-3 xl:gap-5 2xl:gap-6">
+        <ul className="hidden lg:flex items-center h-full gap-2.5 xl:gap-4 2xl:gap-5">
           <li className="flex items-center">
             <Link to="/" className={getNavLinkStyle('/')}>
               Home
@@ -133,26 +188,32 @@ const Navbar = () => {
             </Link>
           </li>
 
-          <li className="flex items-center">
-            <Link to="/about" className={getNavLinkStyle('/about')}>
-              About Us
-              <span className={getNavUnderline('/about')}></span>
-            </Link>
-          </li>
-
           {/* Mega Menu Trigger */}
           <li
+            ref={megaMenuRef}
             className="static h-full flex items-center"
-            onMouseEnter={() => {
-              setActiveTab(getActiveServiceDomain());
-              setIsMegaMenuOpen(true);
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') {
+                setActiveTab(getActiveServiceDomain());
+                setIsMegaMenuOpen(true);
+              }
             }}
-            onMouseLeave={() => setIsMegaMenuOpen(false)}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') {
+                setIsMegaMenuOpen(false);
+              }
+            }}
           >
-            <Link
-              to="/services"
-              onClick={() => setIsMegaMenuOpen(false)}
-              className={`group relative transition-colors text-xs xl:text-sm inline-flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
+            <button
+              type="button"
+              aria-expanded={isMegaMenuOpen}
+              onClick={() => {
+                if (!isMegaMenuOpen) {
+                  setActiveTab(getActiveServiceDomain());
+                }
+                setIsMegaMenuOpen((prev) => !prev);
+              }}
+              className={`group relative transition-colors text-xs xl:text-[13.5px] inline-flex items-center gap-1 whitespace-nowrap py-1 cursor-pointer ${
                 isServicesActive
                   ? 'text-[#0894CC] font-semibold'
                   : 'text-[#202B45] font-medium hover:text-[#0894CC]'
@@ -169,16 +230,33 @@ const Navbar = () => {
                   isServicesActive ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               ></span>
-            </Link>
+            </button>
 
             {/* Mega Menu Content */}
-            {isMegaMenuOpen && (
-              <ServicesMegaMenu
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
-                onClose={() => setIsMegaMenuOpen(false)}
-              />
-            )}
+            <AnimatePresence>
+              {isMegaMenuOpen && (
+                <ServicesMegaMenu
+                  key="desktop-services-mega-menu"
+                  activeTab={activeTab}
+                  setActiveTab={setActiveTab}
+                  onClose={() => setIsMegaMenuOpen(false)}
+                />
+              )}
+            </AnimatePresence>
+          </li>
+
+          <li className="flex items-center">
+            <Link to="/about" className={getNavLinkStyle('/about')}>
+              About Us
+              <span className={getNavUnderline('/about')}></span>
+            </Link>
+          </li>
+
+          <li className="flex items-center">
+            <Link to="/solutions" className={getNavLinkStyle('/solutions')}>
+              Solutions
+              <span className={getNavUnderline('/solutions')}></span>
+            </Link>
           </li>
 
           <li>
@@ -194,15 +272,15 @@ const Navbar = () => {
             </Link>
           </li>
           <li>
-            <Link to="/careers" className={getNavLinkStyle('/careers')}>
-              Careers
-              <span className={getNavUnderline('/careers')}></span>
-            </Link>
-          </li>
-          <li>
             <Link to="/blog" className={getNavLinkStyle('/blog')}>
               Blog
               <span className={getNavUnderline('/blog')}></span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/careers" className={getNavLinkStyle('/careers')}>
+              Career
+              <span className={getNavUnderline('/careers')}></span>
             </Link>
           </li>
           <li>
@@ -218,9 +296,9 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setIsEnquiryOpen(true)}
-            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold hover:bg-[#0679A8] transition-colors shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] whitespace-nowrap cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-1.5 bg-[#0894CC] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-[13.5px] font-medium hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_8px_20px_-4px_rgba(8,148,204,0.4)] hover:shadow-[0_12px_24px_-6px_rgba(8,148,204,0.5)] whitespace-nowrap cursor-pointer"
           >
-            Let&apos;s Talk →
+            Get in Touch
           </button>
 
           <button
@@ -249,7 +327,10 @@ const Navbar = () => {
           </button>
         </div>
         </div>
-      </nav>
+      </motion.nav>
+
+      {/* Fixed Navbar Spacer */}
+      <div aria-hidden="true" className="h-[72px] xl:h-[76px] w-full shrink-0" />
 
       {/* 4. Mobile Menu Overlay */}
       <div
@@ -265,16 +346,141 @@ const Navbar = () => {
 
               {[
                 { label: 'Home', path: '/' },
-                { label: 'About Us', path: '/about' },
                 { label: 'Services', path: '/services' },
+                { label: 'About Us', path: '/about' },
+                { label: 'Solutions', path: '/solutions' },
                 { label: 'Portfolio', path: '/portfolio' },
                 { label: 'Technologies', path: '/technologies' },
-                { label: 'Careers', path: '/careers' },
                 { label: 'Blog', path: '/blog' },
+                { label: 'Career', path: '/careers' },
                 { label: 'Contact Us', path: '/contact' },
               ].map((item) => {
-                const active =
-                  item.path === '/services' ? isServicesRouteActive : isLinkActive(item.path);
+                if (item.path === '/services') {
+                  return (
+                    <li key={item.path}>
+                      <button
+                        type="button"
+                        onClick={() => setIsMobileServicesOpen((prev) => !prev)}
+                        aria-expanded={isMobileServicesOpen}
+                        className={`w-full text-xl font-semibold py-2 px-3 rounded-xl flex items-center justify-between transition-colors cursor-pointer ${
+                          isServicesRouteActive || isMobileServicesOpen
+                            ? 'bg-[#E6F5FB] text-[#0894CC]'
+                            : 'text-[#202B45] hover:bg-[#F7F9FC]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span>{item.label}</span>
+                          {isServicesRouteActive && (
+                            <span className="w-2 h-2 rounded-full bg-[#F28533]" aria-hidden="true" />
+                          )}
+                        </span>
+                        <ChevronDown
+                          className={`w-5 h-5 transition-transform duration-300 ${
+                            isMobileServicesOpen ? 'rotate-180 text-[#0894CC]' : 'text-[#667085]'
+                          }`}
+                        />
+                      </button>
+
+                      {isMobileServicesOpen && (
+                        <ul className="mt-2 ml-3 pl-3.5 border-l-2 border-[#E6F5FB] space-y-2.5">
+                          <li>
+                            <Link
+                              to="/services"
+                              onClick={closeMobileMenu}
+                              className={`text-sm font-semibold py-1.5 px-2.5 rounded-lg flex items-center justify-between transition-colors ${
+                                location.pathname === '/services'
+                                  ? 'bg-[#E6F5FB] text-[#0894CC]'
+                                  : 'text-[#0894CC] hover:bg-[#F7F9FC]'
+                              }`}
+                            >
+                              <span>All Services Overview →</span>
+                              {location.pathname === '/services' && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#F28533]" aria-hidden="true" />
+                              )}
+                            </Link>
+                          </li>
+
+                          {Object.keys(servicesDatas).map((category) => {
+                            const domainActive = isDomainRouteActive(category);
+                            return (
+                              <li key={category} className="border-b border-[#E8ECF3] last:border-b-0 pb-2">
+                                <div className="w-full flex justify-between items-center py-1">
+                                  <Link
+                                    to={domainRouteMap[category]}
+                                    onClick={closeMobileMenu}
+                                    className={`text-base font-semibold transition-colors inline-flex items-center gap-2 ${
+                                      domainActive || expandedCategory === category
+                                        ? 'text-[#0894CC]'
+                                        : 'text-[#202B45]'
+                                    }`}
+                                  >
+                                    <span>{category}</span>
+                                    {domainActive && (
+                                      <span
+                                        className="w-2 h-2 rounded-full bg-[#F28533]"
+                                        aria-hidden="true"
+                                      />
+                                    )}
+                                  </Link>
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleCategory(category)}
+                                    className="p-1.5 text-[#0894CC] cursor-pointer"
+                                    aria-label={`Toggle ${category}`}
+                                  >
+                                    <ChevronDown
+                                      className={`w-4 h-4 transition-transform duration-300 ${
+                                        expandedCategory === category ? 'rotate-180' : ''
+                                      }`}
+                                    />
+                                  </button>
+                                </div>
+
+                                <div
+                                  className={`overflow-hidden transition-all duration-300 ${
+                                    expandedCategory === category
+                                      ? 'max-h-96 mt-1.5 opacity-100'
+                                      : 'max-h-0 opacity-0'
+                                  }`}
+                                >
+                                  <ul className="pl-3 space-y-2 border-l-2 border-[#E6F5FB]">
+                                    {servicesDatas[category].map((subItem) => {
+                                      const subPath = `/services/${slugify(subItem)}`;
+                                      const isSubActive = location.pathname === subPath;
+                                      return (
+                                        <li key={subItem}>
+                                          <Link
+                                            to={subPath}
+                                            onClick={closeMobileMenu}
+                                            className={`text-sm transition-colors flex items-center justify-between py-1 px-2.5 rounded-lg ${
+                                              isSubActive
+                                                ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
+                                                : 'text-[#667085] hover:text-[#0894CC]'
+                                            }`}
+                                          >
+                                            <span>{subItem}</span>
+                                            {isSubActive && (
+                                              <span
+                                                className="w-1.5 h-1.5 rounded-full bg-[#F28533]"
+                                                aria-hidden="true"
+                                              />
+                                            )}
+                                          </Link>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                }
+
+                const active = isLinkActive(item.path);
                 return (
                   <li key={item.path}>
                     <Link
@@ -290,80 +496,6 @@ const Navbar = () => {
                   </li>
                 );
               })}
-
-              <li className="pt-6 text-[#667085] text-xs font-bold uppercase tracking-widest border-t border-[#E8ECF3]">
-                Our Services
-              </li>
-
-              {Object.keys(servicesDatas).map((category) => {
-                const domainActive = isDomainRouteActive(category);
-                return (
-                  <li key={category} className="border-b border-[#E8ECF3] pb-3">
-                    <div className="w-full flex justify-between items-center py-1.5">
-                      <Link
-                        to={domainRouteMap[category]}
-                        onClick={closeMobileMenu}
-                        className={`text-lg font-semibold transition-colors inline-flex items-center gap-2 ${
-                          domainActive || expandedCategory === category
-                            ? 'text-[#0894CC]'
-                            : 'text-[#202B45]'
-                        }`}
-                      >
-                        <span>{category}</span>
-                        {domainActive && (
-                          <span className="w-2 h-2 rounded-full bg-[#F28533]" aria-hidden="true" />
-                        )}
-                      </Link>
-                    <button
-                      type="button"
-                      onClick={() => toggleCategory(category)}
-                      className="p-2 text-[#0894CC] cursor-pointer"
-                      aria-label={`Toggle ${category}`}
-                    >
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-300 ${
-                          expandedCategory === category ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                  </div>
-
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      expandedCategory === category ? 'max-h-96 mt-2 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                  >
-                    <ul className="pl-4 space-y-2.5 border-l-2 border-[#E6F5FB]">
-                      {servicesDatas[category].map((item) => {
-                        const subPath = `/services/${slugify(item)}`;
-                        const isSubActive = location.pathname === subPath;
-                        return (
-                          <li key={item}>
-                            <Link
-                              to={subPath}
-                              onClick={closeMobileMenu}
-                              className={`text-sm transition-colors flex items-center justify-between py-1.5 px-2.5 rounded-lg ${
-                                isSubActive
-                                  ? 'bg-[#E6F5FB] text-[#0894CC] font-semibold'
-                                  : 'text-[#667085] hover:text-[#0894CC]'
-                              }`}
-                            >
-                              <span>{item}</span>
-                              {isSubActive && (
-                                <span
-                                  className="w-1.5 h-1.5 rounded-full bg-[#F28533]"
-                                  aria-hidden="true"
-                                />
-                              )}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                </li>
-                );
-              })}
             </ul>
 
               <button
@@ -372,9 +504,9 @@ const Navbar = () => {
                   closeMobileMenu();
                   setIsEnquiryOpen(true);
                 }}
-                className="w-full bg-[#0894CC] text-white py-3.5 rounded-full font-semibold text-base text-center shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] hover:bg-[#0679A8] transition-colors block cursor-pointer"
+                className="w-full bg-[#0894CC] text-white py-3.5 rounded-full font-medium text-base text-center shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)] hover:bg-[#0679A8] transition-colors block cursor-pointer"
               >
-                Let&apos;s Talk →
+                Get in Touch
               </button>
             </div>
           </div>

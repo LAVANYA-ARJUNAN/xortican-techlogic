@@ -3,7 +3,6 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
-  ChevronRight,
   CheckCircle2,
   Layers,
   Clock,
@@ -12,6 +11,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
+import { EditorialHeroShell, HeroBreadcrumbs } from '../common/PageHero';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const PortfolioDetail = () => {
   const { slug } = useParams();
@@ -55,104 +56,100 @@ const PortfolioDetail = () => {
 
   return (
     <article className="bg-white text-[#667085] min-h-screen">
-      <section className="relative pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-14 bg-[#F7F9FC] border-b border-[#E8ECF3]">
-        <div className="container">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085]">
-              <Link to="/portfolio" className="hover:text-[#0894CC] transition-colors">
-                Portfolio
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#667085]/50" />
-              <span className="text-[#0894CC]">{project.category}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#667085]/50" />
-              <span className="text-[#202B45] truncate max-w-[200px] sm:max-w-none">{project.title}</span>
-            </nav>
-
+      <EditorialHeroShell compact>
+        <HeroBreadcrumbs
+          items={[
+            { label: 'Portfolio', to: '/portfolio' },
+            { label: project.category, accent: true },
+            { label: project.title },
+          ]}
+          rightSlot={
             <Link
               to="/portfolio#portfolio-work"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0894CC] hover:text-[#0679A8] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#079BD0] hover:text-[#0582B0] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>All Projects</span>
             </Link>
+          }
+        />
+
+        <div className="max-w-4xl">
+          <div className="flex flex-wrap items-center gap-3 mb-5">
+            <span className="px-3.5 py-1 rounded-full bg-[#FFF4EC] border border-[#FF8738]/20 text-[#DF6719] text-xs font-semibold">
+              {project.category}
+            </span>
+            <span className="px-3.5 py-1 rounded-full bg-white border border-[#E6ECF4] text-[#5B667E] text-xs font-semibold">
+              {project.year}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4EC] border border-[#FF8738]/25 text-[#DF6719] text-xs font-semibold">
+              <TrendingUp className="w-3.5 h-3.5" />
+              {project.result}
+            </span>
           </div>
 
-          <div className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="px-3.5 py-1 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-semibold">
-                {project.category}
-              </span>
-              <span className="px-3.5 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#667085] text-xs font-semibold">
-                {project.year}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF3E8] border border-[#F28533]/25 text-[#F28533] text-xs font-semibold">
-                <TrendingUp className="w-3.5 h-3.5" />
-                {project.result}
-              </span>
+          <h1 className="text-[32px] sm:text-[44px] lg:text-[52px] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.1] mb-5">
+            {project.title}
+          </h1>
+
+          <p className="text-[#5B667E] text-base sm:text-[18px] leading-[1.68] max-w-3xl">
+            {project.overview}
+          </p>
+
+          {project.demoPath && (
+            <div className="mt-7">
+              <Link
+                to={project.demoPath}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#079BD0] hover:bg-[#0582B0] text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-[0_12px_24px_-8px_rgba(7,155,208,0.45)]"
+              >
+                <span>Live Demo</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
+          )}
+        </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#202B45] tracking-tight leading-[1.1] mb-6">
-              {project.title}
-            </h1>
-
-            <p className="text-[#667085] text-base sm:text-xl leading-relaxed max-w-3xl">
-              {project.overview}
-            </p>
-
-            {project.demoPath && (
-              <div className="mt-6">
-                <Link
-                  to={project.demoPath}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#5279D9] hover:bg-[#3F66C5] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-7 bg-[#FAFBFD] border border-[#E6ECF4] rounded-2xl items-start">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B667E] mb-1.5">
+              <Building2 className="w-3.5 h-3.5 text-[#079BD0]" />
+              <span>Client</span>
+            </div>
+            <p className="text-sm font-bold text-[#1D2945] leading-snug">{project.client}</p>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B667E] mb-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#079BD0]" />
+              <span>Timeline</span>
+            </div>
+            <p className="text-sm font-bold text-[#1D2945] leading-snug">{project.duration}</p>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B667E] mb-1.5">
+              <Layers className="w-3.5 h-3.5 text-[#079BD0]" />
+              <span>Scope</span>
+            </div>
+            <p className="text-sm font-bold text-[#1D2945] leading-snug">{project.role}</p>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B667E] mb-1.5">
+              <Cpu className="w-3.5 h-3.5 text-[#079BD0]" />
+              <span>Tech Stack</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {project.tech.map((t) => (
+                <span
+                  key={t}
+                  className="text-[11px] font-medium bg-white border border-[#E6ECF4] px-2.5 py-0.5 rounded-full text-[#1D2945]"
                 >
-                  <span>Live Demo</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs items-start">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
-                <Building2 className="w-3.5 h-3.5 text-[#0894CC]" />
-                <span>Client</span>
-              </div>
-              <p className="text-sm font-bold text-[#202B45] leading-snug">{project.client}</p>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#0894CC]" />
-                <span>Timeline</span>
-              </div>
-              <p className="text-sm font-bold text-[#202B45] leading-snug">{project.duration}</p>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#0894CC]" />
-                <span>Scope</span>
-              </div>
-              <p className="text-sm font-bold text-[#202B45] leading-snug">{project.role}</p>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085] mb-1.5">
-                <Cpu className="w-3.5 h-3.5 text-[#0894CC]" />
-                <span>Tech Stack</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="text-[11px] font-medium bg-[#F7F9FC] border border-[#E8ECF3] px-2.5 py-0.5 rounded-full text-[#202B45]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+                  {t}
+                </span>
+              ))}
             </div>
           </div>
+        </div>
 
-          <div className="mt-10 rounded-3xl overflow-hidden border border-[#E8ECF3] bg-white p-3 sm:p-4 shadow-sm">
+        <div className="mt-10 rounded-[24px] overflow-hidden border border-[#DCE5F0] bg-white p-2.5 sm:p-3.5 shadow-[0_24px_60px_-20px_rgba(29,41,69,0.12)]">
             {project.demoPath ? (
               <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#F7F9FC]">
                 <img
@@ -171,100 +168,104 @@ const PortfolioDetail = () => {
               </div>
             )}
           </div>
-        </div>
-      </section>
+      </EditorialHeroShell>
 
       <section className="py-12 border-b border-[#E8ECF3] bg-white">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="p-6 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl text-center"
-              >
-                <p className="text-3xl md:text-4xl font-extrabold text-[#0894CC] mb-2">
-                  {metric.value}
-                </p>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#202B45]">
-                  {metric.label}
-                </p>
-              </div>
+              <StaggerItem key={metric.label} direction="scale">
+                <div className="p-6 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl text-center">
+                  <p className="font-heading text-3xl md:text-4xl font-bold text-[#0894CC] mb-2">
+                    {metric.value}
+                  </p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#202B45]">
+                    {metric.label}
+                  </p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 border-b border-[#E8ECF3] bg-white">
+      <section className="py-16 md:py-24 border-b border-[#E8ECF3] bg-white overflow-hidden">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="p-8 md:p-10 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
+            <Reveal direction="left" className="p-8 md:p-10 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
               <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-4">
                 01 · The Challenge
               </span>
               <h2 className="text-2xl font-bold text-[#202B45] mb-4">What Needed Solving</h2>
               <p className="text-[#667085] leading-relaxed text-base">{project.challenge}</p>
-            </div>
+            </Reveal>
 
-            <div className="p-8 md:p-10 bg-[#F7F9FC] border border-[#0894CC]/30 rounded-2xl">
+            <Reveal direction="right" delay={0.1} className="p-8 md:p-10 bg-[#F7F9FC] border border-[#0894CC]/30 rounded-2xl">
               <span className="inline-block px-3 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-4">
                 02 · Our Solution
               </span>
               <h2 className="text-2xl font-bold text-[#202B45] mb-4">How We Engineered It</h2>
               <p className="text-[#202B45] leading-relaxed text-base">{project.solution}</p>
-            </div>
+            </Reveal>
           </div>
 
           <div className="mt-16">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-3">
-              03 · Key Deliverables
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
-              Architecture &amp; Feature Highlights
-            </h2>
+            <Reveal direction="down">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-3">
+                03 · Key Deliverables
+              </span>
+            </Reveal>
+            <Reveal direction="up" delay={0.08}>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
+                Architecture &amp; Feature Highlights
+              </h2>
+            </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
               {project.highlights.map((item) => (
-                <div
-                  key={item.title}
-                  className="p-6 bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors rounded-2xl flex gap-4"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-[#0894CC] shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-base font-bold text-[#202B45] mb-1.5">{item.title}</h3>
-                    <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+                <StaggerItem key={item.title} direction="up" className="h-full">
+                  <div className="p-6 bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#0894CC]/40 transition-colors rounded-2xl flex gap-4 h-full">
+                    <CheckCircle2 className="w-5 h-5 text-[#0894CC] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-base font-bold text-[#202B45] mb-1.5">{item.title}</h3>
+                      <p className="text-sm text-[#667085] leading-relaxed">{item.detail}</p>
+                    </div>
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
 
           {project.modules && project.modules.length > 0 && (
             <div className="mt-16">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-xs font-bold uppercase tracking-wider text-[#5279D9] mb-3">
-                04 · Core System Modules
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
-                Included Platform Modules
-              </h2>
+              <Reveal direction="down">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-[#EAF0FF] text-xs font-bold uppercase tracking-wider text-[#5279D9] mb-3">
+                  04 · Core System Modules
+                </span>
+              </Reveal>
+              <Reveal direction="up" delay={0.08}>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
+                  Included Platform Modules
+                </h2>
+              </Reveal>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+              <StaggerGroup staggerDelay={0.06} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
                 {project.modules.map((mod) => (
-                  <div
-                    key={mod}
-                    className="p-4 sm:p-5 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl flex items-center gap-3 h-full"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0" />
-                    <span className="text-sm font-semibold text-[#202B45] leading-snug">
-                      {mod}
-                    </span>
-                  </div>
+                  <StaggerItem key={mod} direction="scale" className="h-full">
+                    <div className="p-4 sm:p-5 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl flex items-center gap-3 h-full">
+                      <CheckCircle2 className="w-4 h-4 text-[#5279D9] shrink-0" />
+                      <span className="text-sm font-semibold text-[#202B45] leading-snug">
+                        {mod}
+                      </span>
+                    </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGroup>
             </div>
           )}
 
           {project.demoPath && (
-            <div className="mt-14 pt-8 border-t border-[#E8ECF3] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <Reveal direction="up" className="mt-14 pt-8 border-t border-[#E8ECF3] flex flex-col sm:flex-row items-center justify-between gap-4">
               <Link
                 to="/portfolio#portfolio-work"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[#202B45] text-xs font-semibold uppercase tracking-wider border border-[#E8ECF3] rounded-full hover:bg-[#E6F5FB] hover:text-[#0894CC] transition-colors"
@@ -280,37 +281,40 @@ const PortfolioDetail = () => {
                 <span>Open Live Demo</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </Reveal>
           )}
 
           {!project.demoPath && project.gallery && project.gallery.length > 0 && (
             <div className="mt-16">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-3">
-                04 · Visual Showcase
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
-                Inside The Build
-              </h2>
+              <Reveal direction="down">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold uppercase tracking-wider text-[#F28533] mb-3">
+                  04 · Visual Showcase
+                </span>
+              </Reveal>
+              <Reveal direction="up" delay={0.08}>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#202B45] mb-8">
+                  Inside The Build
+                </h2>
+              </Reveal>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {project.gallery.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl overflow-hidden"
-                  >
-                    <div className="aspect-[16/10] overflow-hidden bg-white">
-                      <img
-                        src={item.url}
-                        alt={item.caption}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+                  <StaggerItem key={idx} direction="scale">
+                    <div className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl overflow-hidden">
+                      <div className="aspect-[16/10] overflow-hidden bg-white">
+                        <img
+                          src={item.url}
+                          alt={item.caption}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <p className="p-4 text-xs font-medium text-[#667085] border-t border-[#E8ECF3]">
+                        {item.caption}
+                      </p>
                     </div>
-                    <p className="p-4 text-xs font-medium text-[#667085] border-t border-[#E8ECF3]">
-                      {item.caption}
-                    </p>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGroup>
             </div>
           )}
         </div>

@@ -9,6 +9,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -137,12 +138,15 @@ const Footer = () => {
       {/* Main 4-Column Footer */}
       <div className="py-12 md:py-14">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.05fr_0.65fr_1.4fr_1.45fr] gap-8 lg:gap-7 xl:gap-10 items-start">
+          <StaggerGroup
+            staggerDelay={0.1}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.05fr_0.65fr_1.4fr_1.45fr] gap-8 lg:gap-7 xl:gap-10 items-start"
+          >
             {/* Column 1: Company Branding */}
-            <div className="flex flex-col items-start">
+            <StaggerItem direction="up" className="flex flex-col items-start">
               <Link
                 to="/"
-                aria-label="Xortican Technologies Home"
+                aria-label="Xortican Techlogic Home"
                 className="inline-block mb-4"
               >
                 <BrandLogo size="md" />
@@ -152,25 +156,26 @@ const Footer = () => {
                 Xortican Techlogic delivers modern web development, custom web applications, UI/UX design, and scalable digital solutions for growing businesses.
               </p>
 
-              <div className="flex items-center gap-2.5">
+              <StaggerGroup staggerDelay={0.07} className="flex items-center gap-2.5">
                 {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target={social.external ? '_blank' : undefined}
-                    rel={social.external ? 'noopener noreferrer' : undefined}
-                    aria-label={social.name}
-                    title={social.name}
-                    className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#F28533] hover:bg-[#F28533] hover:text-white transition-colors duration-200"
-                  >
-                    {social.icon}
-                  </a>
+                  <StaggerItem key={social.name} direction="scale">
+                    <a
+                      href={social.href}
+                      target={social.external ? '_blank' : undefined}
+                      rel={social.external ? 'noopener noreferrer' : undefined}
+                      aria-label={social.name}
+                      title={social.name}
+                      className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#F28533] hover:bg-[#F28533] hover:text-white hover:-translate-y-0.5 hover:scale-105 transition-all duration-200"
+                    >
+                      {social.icon}
+                    </a>
+                  </StaggerItem>
                 ))}
-              </div>
-            </div>
+              </StaggerGroup>
+            </StaggerItem>
 
             {/* Column 2: Company */}
-            <div className="flex flex-col items-start">
+            <StaggerItem direction="up" className="flex flex-col items-start">
               <h4 className="text-white text-sm font-bold tracking-wide mb-4">
                 Company
               </h4>
@@ -186,10 +191,10 @@ const Footer = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
 
             {/* Column 3: Our Services & Explore */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-5 items-start">
+            <StaggerItem direction="up" className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-5 items-start">
               <div>
                 <h4 className="text-white text-sm font-bold tracking-wide mb-4">
                   Our Services
@@ -225,10 +230,10 @@ const Footer = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+            </StaggerItem>
 
             {/* Column 4: Get In Touch & Newsletter */}
-            <div className="flex flex-col items-start w-full">
+            <StaggerItem direction="up" className="flex flex-col items-start w-full">
               <h4 className="text-white text-sm font-bold tracking-wide mb-4">
                 Get In Touch
               </h4>
@@ -329,17 +334,17 @@ const Footer = () => {
                   </p>
                 )}
               </div>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </div>
 
       {/* Bottom Legal & Copyright Bar */}
       <div className="border-t border-white/10 py-5">
         <div className="container">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+          <Reveal direction="none" delay={0.12} className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <p className="text-xs text-slate-300 font-medium">
-              © {currentYear} Xortican Techlogic (Xortican Technologies). All Rights Reserved.
+              © {currentYear} Xortican Techlogic. All Rights Reserved.
             </p>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 text-xs text-slate-300 font-medium">
@@ -350,7 +355,7 @@ const Footer = () => {
                 Terms &amp; Conditions
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </footer>

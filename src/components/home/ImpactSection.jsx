@@ -47,7 +47,7 @@ const ImpactSection = () => {
                   key={stat.label}
                   className="p-5 sm:p-6 rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] hover:border-[#F28533]/40 transition-colors"
                 >
-                  <h3 className={`${idx % 2 === 1 ? 'text-[#F28533]' : 'text-[#0894CC]'} text-3xl sm:text-4xl font-extrabold mb-2 tabular-nums tracking-tight`}>
+                  <h3 className={`${idx % 2 === 1 ? 'text-[#F28533]' : 'text-[#0894CC]'} text-3xl sm:text-4xl font-bold mb-2 tabular-nums tracking-tight`}>
                     {stat.value}
                   </h3>
                   <p className="text-[#202B45] text-xs font-semibold uppercase tracking-wider">

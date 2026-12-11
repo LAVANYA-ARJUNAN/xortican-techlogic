@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck, MonitorCheck, Bug } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 const QA_PRACTICES = [
   {
@@ -23,7 +24,7 @@ const EngineeringQuality = () => {
   return (
     <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3]">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div className="lg:col-span-5">
+        <Reveal direction="left" className="lg:col-span-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
             <span className="w-2 h-2 rounded-full bg-[#F28533]" />
             <span>Quality &amp; Testing</span>
@@ -54,27 +55,26 @@ const EngineeringQuality = () => {
           >
             Explore Quality Assurance →
           </Link>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-7 space-y-4">
+        <StaggerGroup staggerDelay={0.1} className="lg:col-span-7 space-y-4">
           {QA_PRACTICES.map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs flex items-start gap-5"
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
+              <StaggerItem key={item.title} direction="right">
+                <div className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs hover:border-[#0894CC]/40 hover:shadow-md transition-all flex items-start gap-5">
+                  <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-[#202B45] mb-1.5">{item.title}</h3>
+                    <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#202B45] mb-1.5">{item.title}</h3>
-                  <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

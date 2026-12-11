@@ -21,7 +21,7 @@ const BlogCard = ({ article }) => {
   return (
     <article
       onClick={() => navigate(articlePath)}
-      className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
+      className="group h-full bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
     >
       <Link
         to={articlePath}
