@@ -8,17 +8,17 @@ const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
 
   return (
     <div className="w-full pt-4">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#E6ECF4]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
         <button
           type="button"
           onClick={onBackToAll}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1D2945] hover:text-[#079BD0] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white hover:text-[#A855F7] transition-colors cursor-pointer"
         >
           <span aria-hidden="true">←</span>
           <span>Back to All Technologies</span>
         </button>
 
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF4EC] border border-[#FF8738]/20 text-[#DF6719] text-xs font-semibold">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF4EC] border border-[#22D3EE]/20 text-[#DF6719] text-xs font-semibold">
           {technology.category}
         </span>
       </div>
@@ -27,19 +27,19 @@ const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
         <div className="mb-5">
           <HeroEyebrow>{technology.category}</HeroEyebrow>
         </div>
-        <h1 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.1] mb-5">
+        <h1 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-white tracking-[-0.025em] leading-[1.1] mb-5">
           {technology.name}
-          <span className="text-[#079BD0]">.</span>
+          <span className="text-[#A855F7]">.</span>
         </h1>
 
-        <p className="text-[#5B667E] text-base md:text-[17px] leading-[1.68]">
+        <p className="text-[#9CA3AF] text-base md:text-[17px] leading-[1.68]">
           {technology.overview}
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-        <Reveal direction="left" trigger="mount" className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-5">
+        <Reveal direction="left" trigger="mount" className="p-6 md:p-8 bg-[#0B0816] border border-white/10 rounded-2xl">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-[#A855F7] mb-5">
             Key Features
           </h3>
           <ul className="space-y-3.5">
@@ -53,8 +53,8 @@ const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
         </Reveal>
 
         <Reveal direction="right" trigger="mount" delay={0.08} className="space-y-6">
-          <div className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
+          <div className="p-6 md:p-8 bg-[#0B0816] border border-white/10 rounded-2xl">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[#A855F7] mb-3">
               Applications
             </h3>
             <p className="text-sm text-[#9CA3AF] leading-relaxed">
@@ -73,8 +73,8 @@ const TechnologyDetail = ({ technology, onSelectTechnology, onBackToAll }) => {
         </Reveal>
       </div>
 
-      <Reveal direction="up" className="p-6 md:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl mb-12">
-        <h3 className="text-xs font-bold uppercase tracking-widest text-[#0894CC] mb-3">
+      <Reveal direction="up" className="p-6 md:p-8 bg-[#0B0816] border border-white/10 rounded-2xl mb-12">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-[#A855F7] mb-3">
           Business &amp; Engineering Benefits
         </h3>
         <p className="text-sm md:text-base text-white leading-relaxed">

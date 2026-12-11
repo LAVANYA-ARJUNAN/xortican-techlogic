@@ -20,12 +20,12 @@ const BrandLogo = ({ size = 'sm' }) => {
           Xortican
         </span>
 
-        <span className="my-0.5 h-[2px] w-full bg-gray-400/80 rounded-full block" />
+        <span className="my-0.5 h-[2px] w-full bg-white/20 rounded-full block" />
 
         <span
           className={`${
             isSmall ? 'text-xl xl:text-[23px]' : 'text-2xl md:text-[26px]'
-          } font-semibold tracking-tight leading-none text-[#F28533] text-center`}
+          } font-semibold tracking-tight leading-none text-[#22D3EE] text-center`}
         >
           Techlogic
         </span>

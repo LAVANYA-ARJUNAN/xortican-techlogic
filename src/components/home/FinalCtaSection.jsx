@@ -32,7 +32,7 @@ const FinalCtaSection = () => {
             <Reveal direction="scale" delay={0.2} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0894CC] text-white font-semibold text-sm hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_10px_25px_-6px_rgba(8,148,204,0.4)]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#A855F7] text-white font-semibold text-sm hover:bg-[#9333EA] hover:-translate-y-0.5 transition-all duration-200 shadow-[0_10px_25px_-6px_rgba(168,85,247,0.4)]"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -40,7 +40,7 @@ const FinalCtaSection = () => {
 
               <Link
                 to="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-[#202B45] font-semibold text-sm border border-[#E8ECF3] hover:bg-[#E6F5FB] hover:text-[#0894CC] hover:border-[#0894CC]/40 transition-all duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#120D24] text-white font-semibold text-sm border border-white/10 hover:bg-[#2D1B4E] hover:text-[#A855F7] hover:border-[#A855F7]/40 transition-all duration-200"
               >
                 Explore Our Services
               </Link>

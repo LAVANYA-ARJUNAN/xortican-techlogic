@@ -14,7 +14,7 @@ const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
       <div
-        className="fixed inset-0 bg-[#202B45]/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[#080512]/50 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 

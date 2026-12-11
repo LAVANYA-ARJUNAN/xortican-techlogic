@@ -309,7 +309,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                 delay={(idx % 3) * 0.08}
                 className="h-full"
               >
-                <div className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full">
+                <div className="group bg-[#120D24] border border-white/10 rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col h-full">
                   <div className="relative w-full h-48 overflow-hidden shrink-0">
                     <img
                       src={domain.image}
@@ -317,18 +317,18 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-4 left-4">
-                      <span className="inline-block px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-[#F28533] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                      <span className="inline-block px-3 py-1 rounded-full bg-[#120D24]/95 border border-white/10 text-[#22D3EE] text-[10px] font-bold uppercase tracking-wider shadow-xs">
                         {domain.label}
                       </span>
                     </div>
                   </div>
 
-                  <div className="relative flex-1 p-6 xl:p-7 flex flex-col justify-between bg-white">
+                  <div className="relative flex-1 p-6 xl:p-7 flex flex-col justify-between bg-[#120D24]">
                     <div>
-                      <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-2.5 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
+                      <h3 className="text-xl font-bold text-white leading-snug mb-2.5 md:min-h-[3.5rem] group-hover:text-[#A855F7] transition-colors">
                         {domain.title}
                       </h3>
-                      <p className="text-[#667085] text-sm leading-relaxed mb-5 md:min-h-[5.75rem] lg:min-h-[7rem] xl:min-h-[4.25rem]">
+                      <p className="text-[#9CA3AF] text-sm leading-relaxed mb-5 md:min-h-[5.75rem] lg:min-h-[7rem] xl:min-h-[4.25rem]">
                         {domain.description}
                       </p>
 
@@ -340,7 +340,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                               key={techName}
                               type="button"
                               onClick={() => slug && onSelectTechnology(slug)}
-                              className="inline-flex items-center gap-1.5 text-xs font-medium pl-1.5 pr-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#202B45] hover:bg-[#E6F5FB] hover:border-[#0894CC]/40 hover:text-[#0894CC] hover:-translate-y-0.5 transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-xs font-medium pl-1.5 pr-3 py-1 rounded-full bg-[#0B0816] border border-white/10 text-white hover:bg-[#2D1B4E] hover:border-[#A855F7]/40 hover:text-[#A855F7] hover:-translate-y-0.5 transition-all cursor-pointer"
                             >
                               <TechLogo name={techName} />
                               <span>{techName}</span>
@@ -350,10 +350,10 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-[#E8ECF3]">
+                    <div className="pt-4 border-t border-white/10">
                       <Link
                         to={`/technologies?category=${domain.id}`}
-                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8] transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#A855F7] hover:text-[#9333EA] transition-colors"
                       >
                         <span>View Category Details</span>
                         <span aria-hidden="true">→</span>
@@ -379,11 +379,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 3. TECHNOLOGIES BY INDUSTRY */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#E8ECF3] overflow-hidden">
+      <section className="py-16 md:py-24 bg-[#120D24] border-b border-white/10 overflow-hidden">
         <div className="container">
           <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <Reveal direction="left">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
                 Domain Expertise
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
@@ -391,7 +391,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
               </h2>
             </Reveal>
             <Reveal direction="right" delay={0.1}>
-              <p className="text-[#667085] text-sm max-w-md leading-relaxed">
+              <p className="text-[#9CA3AF] text-sm max-w-md leading-relaxed">
                 Tailored software stacks designed around the regulatory, performance, and operational demands of your sector.
               </p>
             </Reveal>
@@ -400,14 +400,14 @@ const TechnologyListing = ({ onSelectTechnology }) => {
           <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {INDUSTRY_SOLUTIONS.map((item) => (
               <StaggerItem key={item.industry} direction="up" className="h-full">
-                <div className="p-7 lg:p-6 xl:p-8 bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl hover:-translate-y-1 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full">
+                <div className="p-7 lg:p-6 xl:p-8 bg-[#0B0816] border border-white/10 rounded-2xl hover:-translate-y-1 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col h-full">
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem]">{item.industry}</h3>
-                    <p className="text-[#667085] text-sm leading-relaxed mb-6">{item.description}</p>
+                    <h3 className="text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.5rem]">{item.industry}</h3>
+                    <p className="text-[#9CA3AF] text-sm leading-relaxed mb-6">{item.description}</p>
                   </div>
 
-                  <div className="pt-5 border-t border-[#E8ECF3]">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#667085] mb-3">
+                  <div className="pt-5 border-t border-white/10">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-3">
                       Applied Stack
                     </p>
                     <div className="flex flex-wrap gap-2 items-start content-start min-h-[64px] lg:min-h-[96px] xl:min-h-[64px]">
@@ -418,7 +418,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
                             key={techName}
                             type="button"
                             onClick={() => slug && onSelectTechnology(slug)}
-                            className="text-xs font-medium px-3 py-1 rounded-full bg-white border border-[#E8ECF3] text-[#202B45] hover:bg-[#E6F5FB] hover:border-[#0894CC]/40 hover:text-[#0894CC] transition-colors cursor-pointer"
+                            className="text-xs font-medium px-3 py-1 rounded-full bg-[#120D24] border border-white/10 text-white hover:bg-[#2D1B4E] hover:border-[#A855F7]/40 hover:text-[#A855F7] transition-colors cursor-pointer"
                           >
                             {techName}
                           </button>
@@ -438,13 +438,13 @@ const TechnologyListing = ({ onSelectTechnology }) => {
         <div className="container">
           <div className="mb-14">
             <Reveal direction="down">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
                 What We Build
               </span>
             </Reveal>
             <Reveal direction="up" delay={0.08}>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Technology <span className="text-[#F28533]">Capabilities</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+                Technology <span className="text-[#22D3EE]">Capabilities</span>
               </h2>
             </Reveal>
           </div>
@@ -452,23 +452,23 @@ const TechnologyListing = ({ onSelectTechnology }) => {
           <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {TECHNOLOGY_CAPABILITIES.map((cap) => (
               <StaggerItem key={cap.code} direction="up" className="h-full">
-                <div className="group bg-white border border-[#E8ECF3] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(32,43,69,0.04)] hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full">
+                <div className="group bg-[#120D24] border border-white/10 rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col h-full">
                   <div className="relative w-full h-44 overflow-hidden">
                     <img
                       src={cap.image}
                       alt={cap.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E8ECF3] text-xs font-bold text-[#F28533] shadow-xs">
+                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#120D24]/95 border border-white/10 text-xs font-bold text-[#22D3EE] shadow-xs">
                       {cap.code}
                     </span>
                   </div>
 
                   <div className="p-7 lg:p-6 xl:p-8 flex-1">
-                    <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#A855F7] transition-colors">
                       {cap.title}
                     </h3>
-                    <p className="text-[#667085] text-sm leading-relaxed">{cap.description}</p>
+                    <p className="text-[#9CA3AF] text-sm leading-relaxed">{cap.description}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -482,13 +482,13 @@ const TechnologyListing = ({ onSelectTechnology }) => {
         <div className="container">
           <div className="mb-14 md:mb-16 text-center">
             <Reveal direction="down">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
                 Engineering Principles
               </span>
             </Reveal>
             <Reveal direction="up" delay={0.08}>
-              <h2 className="text-3xl md:text-5xl font-bold text-[#202B45] tracking-tight">
-                Our Technology <span className="text-[#F28533]">Approach</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+                Our Technology <span className="text-[#22D3EE]">Approach</span>
               </h2>
             </Reveal>
           </div>
@@ -498,30 +498,30 @@ const TechnologyListing = ({ onSelectTechnology }) => {
               const Icon = principle.icon;
               return (
                 <StaggerItem key={principle.number} direction="scale" className={`${principle.spanClass}`}>
-                  <div className="group relative rounded-2xl border border-[#E8ECF3] bg-[#F7F9FC] hover:-translate-y-1 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 p-8 flex flex-col justify-between h-full">
+                  <div className="group relative rounded-2xl border border-white/10 bg-[#0B0816] hover:-translate-y-1 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 p-8 flex flex-col justify-between h-full">
                     <div className="flex items-start justify-between gap-4 mb-6">
                       <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all">
+                        <div className="w-11 h-11 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all">
                           <Icon className="w-5 h-5" strokeWidth={2} />
                         </div>
                         {principle.tag && (
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F28533] px-3 py-1 rounded-full bg-[#FFF3E8]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#22D3EE] px-3 py-1 rounded-full bg-[#16243B]">
                             {principle.tag}
                           </span>
                         )}
                       </div>
 
-                      <span className="text-3xl font-bold text-[#202B45]/10 group-hover:text-[#0894CC]/30 transition-colors select-none">
+                      <span className="text-3xl font-bold text-white/10 group-hover:text-[#A855F7]/30 transition-colors select-none">
                         {principle.number}
                       </span>
                     </div>
 
                     <div className={principle.wide ? 'lg:flex lg:items-end lg:justify-between lg:gap-10' : ''}>
                       <div>
-                        <h3 className="text-xl font-bold text-[#202B45] mb-2 group-hover:text-[#0894CC] transition-colors">
+                        <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#A855F7] transition-colors">
                           {principle.title}
                         </h3>
-                        <p className={`text-sm text-[#667085] leading-relaxed ${principle.wide ? 'max-w-2xl' : ''}`}>
+                        <p className={`text-sm text-[#9CA3AF] leading-relaxed ${principle.wide ? 'max-w-2xl' : ''}`}>
                           {principle.description}
                         </p>
                       </div>
@@ -535,11 +535,11 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       </section>
 
       {/* 6. FROM IDEA TO DIGITAL PRODUCT */}
-      <section className="py-16 md:py-24 bg-[#F7F9FC] border-b border-[#E8ECF3] overflow-hidden">
+      <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10 overflow-hidden">
         <div className="container">
           <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <Reveal direction="left">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
                 Delivery Lifecycle
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
@@ -549,7 +549,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             <Reveal direction="right" delay={0.1}>
               <Link
                 to="/contact"
-                className="px-7 py-3.5 bg-[#0894CC] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0679A8] transition-colors w-fit shadow-sm inline-block"
+                className="px-7 py-3.5 bg-[#A855F7] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#9333EA] transition-colors w-fit shadow-sm inline-block"
               >
                 Start Your Journey →
               </Link>
@@ -559,28 +559,28 @@ const TechnologyListing = ({ onSelectTechnology }) => {
           <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PRODUCT_JOURNEY_STAGES.map((item) => (
               <StaggerItem key={item.stage} direction="up" className="h-full">
-                <div className="group p-7 lg:p-6 xl:p-8 bg-white border border-[#E8ECF3] rounded-2xl hover:-translate-y-1.5 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex flex-col h-full">
+                <div className="group p-7 lg:p-6 xl:p-8 bg-[#120D24] border border-white/10 rounded-2xl hover:-translate-y-1.5 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex flex-col h-full">
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-5">
-                      <span className="px-3 py-1 rounded-full bg-[#FFF3E8] text-xs font-bold text-[#D96E1E] tracking-wider">
+                      <span className="px-3 py-1 rounded-full bg-[#16243B] text-xs font-bold text-[#D96E1E] tracking-wider">
                         STAGE {item.stage}
                       </span>
-                      <span className="h-px w-8 bg-[#F28533]/40" />
+                      <span className="h-px w-8 bg-[#22D3EE]/40" />
                     </div>
-                    <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#0894CC] transition-colors">
+                    <h3 className="text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.5rem] group-hover:text-[#A855F7] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-[#667085] text-sm leading-relaxed mb-6">
+                    <p className="text-[#9CA3AF] text-sm leading-relaxed mb-6">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E8ECF3]">
+                  <div className="pt-4 border-t border-white/10">
                     <div className="flex flex-wrap gap-2 items-start content-start min-h-[64px] lg:min-h-[96px] xl:min-h-[64px]">
                       {item.deliverables.map((deliverable) => (
                         <span
                           key={deliverable}
-                          className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#F7F9FC] border border-[#E8ECF3] text-[#667085]"
+                          className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#0B0816] border border-white/10 text-[#9CA3AF]"
                         >
                           {deliverable}
                         </span>
@@ -597,22 +597,22 @@ const TechnologyListing = ({ onSelectTechnology }) => {
       {/* 7. FINAL CALL-TO-ACTION SECTION */}
       <section className="py-16 md:py-24 bg-[#120D24]">
         <div className="container">
-          <div className="bg-[#F7F9FC] border border-[#E8ECF3] rounded-3xl p-8 md:p-16 text-center shadow-sm">
+          <div className="bg-[#0B0816] border border-white/10 rounded-3xl p-8 md:p-16 text-center shadow-sm">
             <Reveal direction="down">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-6">
                 Let&apos;s Build The Future
               </span>
             </Reveal>
 
             <Reveal direction="up" delay={0.08}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight leading-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-6">
                 Turn Your Ideas Into{' '}
-                <span className="text-[#0894CC]">Powerful Digital</span> Solutions.
+                <span className="text-[#A855F7]">Powerful Digital</span> Solutions.
               </h2>
             </Reveal>
 
             <Reveal direction="up" delay={0.14}>
-              <p className="max-w-2xl mx-auto text-[#667085] text-sm md:text-base leading-relaxed mb-10">
+              <p className="max-w-2xl mx-auto text-[#9CA3AF] text-sm md:text-base leading-relaxed mb-10">
                 Have an innovative idea or a business challenge to solve? Let&apos;s bring it to life with the right technologies, modern engineering, and scalable digital solutions.
               </p>
             </Reveal>
@@ -620,7 +620,7 @@ const TechnologyListing = ({ onSelectTechnology }) => {
             <Reveal direction="scale" delay={0.2} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#0894CC] text-white text-sm font-semibold rounded-full hover:bg-[#0679A8] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(8,148,204,0.4)]"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#A855F7] text-white text-sm font-semibold rounded-full hover:bg-[#9333EA] hover:-translate-y-0.5 transition-all shadow-[0_10px_25px_-5px_rgba(168,85,247,0.4)]"
               >
                 Start a Project →
               </Link>

@@ -23,22 +23,22 @@ const CareerValues = () => {
               direction={idx % 2 === 0 ? 'left' : 'right'}
               className="h-full"
             >
-              <div className="group bg-white border border-[#E8ECF3] rounded-2xl hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 p-7 lg:p-9 flex flex-col justify-between h-full">
+              <div className="group bg-[#120D24] border border-white/10 rounded-2xl hover:-translate-y-1 hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 p-7 lg:p-9 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <span className="inline-block px-3.5 py-1 rounded-full bg-[#E6F5FB] text-[#0894CC] text-xs font-semibold">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-[#2D1B4E] text-[#A855F7] text-xs font-semibold">
                       {pillar.subtitle}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold tabular-nums">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold tabular-nums">
                       {pillar.number}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#202B45] leading-snug mb-3 md:min-h-[3.75rem] lg:min-h-0 group-hover:text-[#0894CC] transition-colors">
+                  <h3 className="text-xl font-bold text-white leading-snug mb-3 md:min-h-[3.75rem] lg:min-h-0 group-hover:text-[#A855F7] transition-colors">
                     {pillar.title}
                   </h3>
 
-                  <p className="text-[#667085] text-sm leading-relaxed">
+                  <p className="text-[#9CA3AF] text-sm leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

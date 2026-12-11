@@ -96,10 +96,10 @@ const BlogIndex = () => {
 
       <section ref={articlesSectionRef} className="py-16 md:py-24 bg-[#0B0816] relative border-b border-white/10">
         <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#E8ECF3]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/10">
             <Reveal direction="left">
               <EyebrowLabel className="mb-4">Curated Insights</EyebrowLabel>
-              <h2 className="font-heading font-bold text-[#1D2945] tracking-[-0.025em] text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] leading-[1.15]">
+              <h2 className="font-heading font-bold text-white tracking-[-0.025em] text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] leading-[1.15]">
                 Latest <HighlightWord>Insights</HighlightWord>
               </h2>
               <p className="text-[#9CA3AF] text-sm md:text-base mt-3 max-w-xl leading-relaxed">
@@ -108,8 +108,8 @@ const BlogIndex = () => {
             </Reveal>
 
             <Reveal direction="right" delay={0.08} className="flex items-center gap-3 shrink-0">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#667085] whitespace-nowrap">
-                Showing <span className="text-[#0894CC] font-bold">{displayArticles.length}</span>{' '}
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] whitespace-nowrap">
+                Showing <span className="text-[#A855F7] font-bold">{displayArticles.length}</span>{' '}
                 {displayArticles.length === 1 ? 'article' : 'articles'}
               </span>
               {(selectedCategory !== 'All Articles' || searchQuery.trim()) && (
@@ -128,8 +128,8 @@ const BlogIndex = () => {
           <Reveal direction="up" delay={0.1} className="mb-12 space-y-4">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
               <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 py-1">
-                <span className="text-xs font-semibold text-[#667085] flex items-center gap-1.5 sm:mr-1 shrink-0">
-                  <Filter className="w-3.5 h-3.5 text-[#0894CC]" /> Filter:
+                <span className="text-xs font-semibold text-[#9CA3AF] flex items-center gap-1.5 sm:mr-1 shrink-0">
+                  <Filter className="w-3.5 h-3.5 text-[#A855F7]" /> Filter:
                 </span>
 
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -142,8 +142,8 @@ const BlogIndex = () => {
                         onClick={() => handleSelectCategory(category)}
                         className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition-colors shrink-0 cursor-pointer text-center ${
                           isActive
-                            ? 'bg-[#0894CC] text-white border border-[#0894CC]'
-                            : 'bg-white text-[#667085] border border-[#E8ECF3] hover:border-[#0894CC]/40 hover:text-[#0894CC]'
+                            ? 'bg-[#A855F7] text-white border border-[#A855F7]'
+                            : 'bg-[#120D24] text-[#9CA3AF] border border-white/10 hover:border-[#A855F7]/40 hover:text-[#A855F7]'
                         }`}
                       >
                         <span>{category}</span>

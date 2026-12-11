@@ -41,7 +41,7 @@ const OverviewPillarsSection = () => {
   return (
     <section
       aria-label="Xortican overview pillars"
-      className="bg-white border-b border-[#E8ECF3] py-10 md:py-12"
+      className="bg-[#120D24] border-b border-white/10 py-10 md:py-12"
     >
       <div className="container">
         <StaggerGroup
@@ -62,20 +62,20 @@ const OverviewPillarsSection = () => {
             >
               <div className="flex flex-col justify-between h-full">
                 <div>
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0894CC] mb-2">
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A855F7] mb-2">
                     {item.code}
                   </span>
-                  <h3 className="font-heading text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] font-semibold text-[#1D2945] tracking-[-0.015em] leading-snug mb-2">
+                  <h3 className="font-heading text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] font-semibold text-white tracking-[-0.015em] leading-snug mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#667085] leading-relaxed font-normal mb-4">
+                  <p className="text-sm text-[#9CA3AF] leading-relaxed font-normal mb-4">
                     {item.description}
                   </p>
                 </div>
 
                 <Link
                   to={item.to}
-                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0894CC] hover:text-[#0679A8] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#A855F7] hover:text-[#9333EA] transition-colors"
                 >
                   <span>{item.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

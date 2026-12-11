@@ -16,7 +16,7 @@ const FeaturedArticle = ({ article }) => {
       <div className="container">
         <div className="mb-12 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
           <Reveal direction="left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
               Spotlight Feature
             </span>
             <h2 className="font-bold text-white tracking-tight text-3xl sm:text-4xl md:text-5xl">
@@ -24,7 +24,7 @@ const FeaturedArticle = ({ article }) => {
             </h2>
           </Reveal>
           <Reveal direction="right" delay={0.08}>
-            <span className="text-[#667085] text-xs font-bold uppercase tracking-widest hidden sm:inline-block shrink-0">
+            <span className="text-[#9CA3AF] text-xs font-bold uppercase tracking-widest hidden sm:inline-block shrink-0">
               Edition // 2026
             </span>
           </Reveal>
@@ -33,7 +33,7 @@ const FeaturedArticle = ({ article }) => {
         <Reveal direction="scale">
           <div
             onClick={() => navigate(articlePath)}
-            className="group bg-white border border-[#E8ECF3] rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(32,43,69,0.05)] hover:-translate-y-1 hover:border-[#0894CC]/50 hover:shadow-[0_18px_40px_rgba(8,148,204,0.12)] transition-all duration-300 cursor-pointer"
+            className="group bg-[#120D24] border border-white/10 rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:-translate-y-1 hover:border-[#A855F7]/50 hover:shadow-[0_18px_40px_rgba(168,85,247,0.12)] transition-all duration-300 cursor-pointer"
           >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
             <div className="lg:col-span-7 relative overflow-hidden min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] bg-[#0B0816]">

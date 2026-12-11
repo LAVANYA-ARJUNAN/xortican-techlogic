@@ -1,7 +1,6 @@
 import { Users } from 'lucide-react';
 import PageHero from '../common/PageHero';
 import CareerHeroImg from '../../assets/strategy/career-hero.jpg';
-import { HeroReveal } from '../animations/Reveal';
 
 const CareerHero = ({ onExploreRoles, onPitchProfile }) => {
   return (

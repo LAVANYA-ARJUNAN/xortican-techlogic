@@ -169,7 +169,7 @@ const Footer = () => {
                       rel={social.external ? 'noopener noreferrer' : undefined}
                       aria-label={social.name}
                       title={social.name}
-                      className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#F28533] hover:bg-[#F28533] hover:text-white hover:-translate-y-0.5 hover:scale-105 transition-all duration-200"
+                      className="w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#22D3EE] hover:bg-[#22D3EE] hover:text-white hover:-translate-y-0.5 hover:scale-105 transition-all duration-200"
                     >
                       {social.icon}
                     </a>

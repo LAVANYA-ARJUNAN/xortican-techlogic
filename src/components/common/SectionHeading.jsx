@@ -9,7 +9,7 @@ export const EyebrowLabel = ({ children, align = 'left', className = '' }) => (
       align === 'center' ? 'justify-center' : 'justify-start'
     } ${className}`.trim()}
   >
-    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#0894CC]">
+    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#22D3EE]">
       {children}
     </span>
   </div>
@@ -21,7 +21,7 @@ export const EyebrowLabel = ({ children, align = 'left', className = '' }) => (
  */
 export const HighlightWord = ({ children, className = '' }) => (
   <span
-    className={`font-heading italic font-semibold tracking-[-0.02em] text-[#0894CC] ${className}`.trim()}
+    className={`font-heading italic font-semibold tracking-[-0.02em] heading-highlight ${className}`.trim()}
   >
     {children}
   </span>
@@ -58,7 +58,7 @@ const SectionHeading = ({
 
       <Reveal direction="up" delay={0.07}>
         <h2
-          className={`font-heading text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] font-bold text-[#1D2945] tracking-[-0.025em] leading-[1.15] ${
+          className={`font-heading text-[clamp(1.875rem,1.4rem+1.55vw,2.875rem)] font-bold text-white tracking-[-0.025em] leading-[1.15] ${
             description ? 'mb-4' : ''
           } ${titleClassName}`.trim()}
         >
@@ -76,7 +76,7 @@ const SectionHeading = ({
       {description && (
         <Reveal direction="up" delay={0.14}>
           <p
-            className={`text-[#667085] text-[15px] sm:text-base md:text-[17px] leading-[1.7] font-normal ${
+            className={`text-[#9CA3AF] text-[15px] sm:text-base md:text-[17px] leading-[1.7] font-normal ${
               isCentered ? 'mx-auto max-w-xl' : 'max-w-xl'
             } ${descriptionClassName}`.trim()}
           >

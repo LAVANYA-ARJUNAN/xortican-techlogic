@@ -203,18 +203,18 @@ const EngineeringLifecycle = () => {
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
           <Reveal direction="down">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533] animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
               <span>Interactive System Blueprint</span>
             </span>
           </Reveal>
           <Reveal direction="up" delay={0.08}>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202B45] tracking-tight mb-4">
-              System <span className="text-[#0894CC]">Architecture.</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
+              System <span className="text-[#A855F7]">Architecture.</span>
             </h2>
           </Reveal>
           <Reveal direction="up" delay={0.14}>
-            <p className="text-[#667085] text-sm md:text-base max-w-2xl mx-auto">
+            <p className="text-[#9CA3AF] text-sm md:text-base max-w-2xl mx-auto">
               Select any layer below to inspect how UI components, API security, data storage, and CI/CD pipelines connect into one production-ready core.
             </p>
           </Reveal>
@@ -264,9 +264,9 @@ const EngineeringLifecycle = () => {
 
             {/* Central Active Core Hub */}
             <Reveal direction="scale" delay={0.1} className="flex items-center justify-center px-2">
-              <div className="relative w-80 h-80 rounded-full bg-white border border-[#E8ECF3] shadow-[0_24px_60px_-15px_rgba(8,148,204,0.22)] flex items-center justify-center p-5">
-                <div className="absolute inset-2 rounded-full border border-dashed border-[#0894CC]/35 animate-[spin_28s_linear_infinite]" />
-                <div className="absolute inset-0 rounded-full border-t-2 border-[#0894CC]/70 animate-[spin_12s_linear_infinite]" />
+              <div className="relative w-80 h-80 rounded-full bg-[#120D24] border border-white/10 shadow-[0_24px_60px_-15px_rgba(168,85,247,0.22)] flex items-center justify-center p-5">
+                <div className="absolute inset-2 rounded-full border border-dashed border-[#A855F7]/35 animate-[spin_28s_linear_infinite]" />
+                <div className="absolute inset-0 rounded-full border-t-2 border-[#A855F7]/70 animate-[spin_12s_linear_infinite]" />
 
                 <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#202B45] via-[#1B2A4A] to-[#111C33] text-white flex flex-col items-center justify-center text-center px-7 py-6 shadow-inner">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#A855F7]/20 border border-[#A855F7]/40 text-[#38BDF8] text-[10px] font-bold uppercase tracking-wider mb-2.5">
@@ -324,7 +324,7 @@ const EngineeringLifecycle = () => {
         </div>
 
         {/* Action Footer */}
-        <Reveal direction="up" delay={0.1} className="mt-12 md:mt-14 max-w-4xl mx-auto rounded-2xl bg-[#F7F9FC] border border-[#E8ECF3] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Reveal direction="up" delay={0.1} className="mt-12 md:mt-14 max-w-4xl mx-auto rounded-2xl bg-[#0B0816] border border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
             <p className="text-sm font-bold text-white">
               Need a custom full-stack architecture for your product?

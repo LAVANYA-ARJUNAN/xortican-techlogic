@@ -10,7 +10,7 @@ const WhoWeAreSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Visual Column */}
           <Reveal direction="left" className="lg:col-span-6 order-2 lg:order-1">
-            <div className="group rounded-3xl bg-white border border-[#E8ECF3] shadow-[0_16px_45px_rgba(32,43,69,0.06)] p-3 sm:p-4 overflow-hidden">
+            <div className="group rounded-3xl bg-[#120D24] border border-white/10 shadow-[0_16px_45px_rgba(0,0,0,0.06)] p-3 sm:p-4 overflow-hidden">
               <img
                 src={EngineeringTeamImg}
                 alt="Xortican Techlogic Software Engineering Workspace"
@@ -20,25 +20,25 @@ const WhoWeAreSection = () => {
 
             <StaggerGroup staggerDelay={0.1} className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <StaggerItem direction="up">
-                <div className="bg-white border border-[#E8ECF3] rounded-2xl p-4 flex items-center gap-3.5 hover:border-[#0894CC]/40 transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                <div className="bg-[#120D24] border border-white/10 rounded-2xl p-4 flex items-center gap-3.5 hover:border-[#A855F7]/40 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#202B45]">Gandhipuram, Coimbatore</p>
-                    <p className="text-xs text-[#667085]">Tamil Nadu, India · Engineering Hub</p>
+                    <p className="text-xs font-bold text-white">Gandhipuram, Coimbatore</p>
+                    <p className="text-xs text-[#9CA3AF]">Tamil Nadu, India · Engineering Hub</p>
                   </div>
                 </div>
               </StaggerItem>
 
               <StaggerItem direction="up">
-                <div className="bg-white border border-[#E8ECF3] rounded-2xl p-4 flex items-center gap-3.5 hover:border-[#F28533]/40 transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF3E8] text-[#F28533] flex items-center justify-center shrink-0">
+                <div className="bg-[#120D24] border border-white/10 rounded-2xl p-4 flex items-center gap-3.5 hover:border-[#22D3EE]/40 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#16243B] text-[#22D3EE] flex items-center justify-center shrink-0">
                     <Layers className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#202B45]">Four Core Disciplines</p>
-                    <p className="text-xs text-[#667085]">Strategy, Engineering, Design &amp; AI</p>
+                    <p className="text-xs font-bold text-white">Four Core Disciplines</p>
+                    <p className="text-xs text-[#9CA3AF]">Strategy, Engineering, Design &amp; AI</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -55,7 +55,7 @@ const WhoWeAreSection = () => {
               className="mb-6"
             />
 
-            <Reveal direction="up" delay={0.14} className="space-y-4 text-[#667085] text-base leading-relaxed">
+            <Reveal direction="up" delay={0.14} className="space-y-4 text-[#9CA3AF] text-base leading-relaxed">
               <p>
                 With engineering roots in Coimbatore stretching back to 2015, Xortican Techlogic is a software development and technology solutions company specializing in custom digital platforms, web and mobile engineering, and enterprise automation.
               </p>

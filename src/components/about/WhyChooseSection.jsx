@@ -47,8 +47,8 @@ const WhyChooseSection = () => {
         {/* Balanced Split Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14">
           <Reveal direction="left" className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <span>Why Choose Xortican</span>
             </span>
 
@@ -59,7 +59,7 @@ const WhyChooseSection = () => {
           </Reveal>
 
           <Reveal direction="right" delay={0.1}>
-            <p className="text-[#667085] text-base max-w-md leading-relaxed">
+            <p className="text-[#9CA3AF] text-base max-w-md leading-relaxed">
               From startups shaping a first MVP to businesses modernizing legacy operations, partners choose us for grounded engineering and responsive collaboration.
             </p>
           </Reveal>
@@ -71,21 +71,21 @@ const WhyChooseSection = () => {
             const IconComponent = item.icon;
             return (
               <StaggerItem key={item.title} direction={idx % 2 === 0 ? 'left' : 'right'} className="h-full">
-                <div className="group bg-[#F7F9FC] border border-[#E8ECF3] rounded-2xl p-6 sm:p-7 hover:-translate-y-1 hover:bg-white hover:border-[#0894CC]/50 hover:shadow-[0_14px_34px_rgba(8,148,204,0.1)] transition-all duration-300 flex items-start gap-5 h-full">
-                  <div className="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center group-hover:bg-[#0894CC] group-hover:text-white group-hover:scale-105 transition-all shrink-0">
+                <div className="group bg-[#0B0816] border border-white/10 rounded-2xl p-6 sm:p-7 hover:-translate-y-1 hover:bg-[#120D24] hover:border-[#A855F7]/50 hover:shadow-[0_14px_34px_rgba(168,85,247,0.1)] transition-all duration-300 flex items-start gap-5 h-full">
+                  <div className="w-12 h-12 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center group-hover:bg-[#A855F7] group-hover:text-white group-hover:scale-105 transition-all shrink-0">
                     <IconComponent className="w-5 h-5" />
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-3 mb-2">
-                      <h3 className="text-lg font-bold text-[#202B45] group-hover:text-[#0894CC] transition-colors">
+                      <h3 className="text-lg font-bold text-white group-hover:text-[#A855F7] transition-colors">
                         {item.title}
                       </h3>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold shrink-0">
                         0{idx + 1}
                       </span>
                     </div>
-                    <p className="text-[#667085] text-sm leading-relaxed">
+                    <p className="text-[#9CA3AF] text-sm leading-relaxed">
                       {item.description}
                     </p>
                   </div>

@@ -1,7 +1,6 @@
 import { Building2 } from 'lucide-react';
 import PageHero from '../common/PageHero';
 import AboutHeroImg from '../../assets/strategy/about-hero.png';
-import { HeroReveal } from '../animations/Reveal';
 
 const AboutHero = () => {
   const scrollToServices = () => {

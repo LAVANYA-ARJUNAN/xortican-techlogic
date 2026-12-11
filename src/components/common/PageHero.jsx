@@ -31,8 +31,8 @@ const HeroActionButton = ({ action, variant = 'primary' }) => {
 
   const baseClass =
     variant === 'primary'
-      ? 'group inline-flex items-center justify-center gap-2 px-6 xl:px-7 py-3.5 rounded-full bg-[#079BD0] hover:bg-[#0582B0] text-white text-sm font-semibold whitespace-nowrap shadow-[0_12px_24px_-8px_rgba(7,155,208,0.45)] hover:shadow-[0_16px_28px_-8px_rgba(7,155,208,0.55)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
-      : 'group inline-flex items-center justify-center gap-2 px-6 xl:px-7 py-3.5 rounded-full bg-white hover:bg-[#F3FAFD] text-[#1D2945] hover:text-[#079BD0] border border-[#DCE4F0] hover:border-[#079BD0]/40 text-sm font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer';
+      ? 'group inline-flex items-center justify-center gap-2 px-6 xl:px-7 py-3.5 rounded-full btn-gradient text-white text-sm font-semibold whitespace-nowrap hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
+      : 'group inline-flex items-center justify-center gap-2 px-6 xl:px-7 py-3.5 rounded-full bg-[#16102C] hover:bg-[#2D1B4E] text-white hover:text-[#C084FC] border border-white/15 hover:border-[#A855F7]/50 text-sm font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer';
 
   const classes = `${baseClass} ${className}`.trim();
 
@@ -73,37 +73,28 @@ const HeroActionButton = ({ action, variant = 'primary' }) => {
 
 export const HeroBackdrop = () => (
   <>
-    {/* Restrained Ambient Radial Lighting */}
+    {/* Cosmic Ambient Radial Lighting */}
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -top-32 right-0 w-[640px] h-[520px] rounded-full opacity-80"
+      className="pointer-events-none absolute -top-32 right-0 w-[680px] h-[540px] rounded-full opacity-90"
       style={{
         background:
-          'radial-gradient(circle at 65% 35%, rgba(7, 155, 208, 0.085), rgba(7, 155, 208, 0.02) 52%, transparent 72%)',
+          'radial-gradient(circle at 65% 35%, rgba(168, 85, 247, 0.22), rgba(139, 92, 246, 0.08) 52%, transparent 72%)',
       }}
     />
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -bottom-32 -left-24 w-[480px] h-[420px] rounded-full opacity-75"
+      className="pointer-events-none absolute -bottom-32 -left-24 w-[520px] h-[440px] rounded-full opacity-85"
       style={{
         background:
-          'radial-gradient(circle at 35% 65%, rgba(255, 135, 56, 0.055), transparent 68%)',
+          'radial-gradient(circle at 35% 65%, rgba(34, 211, 238, 0.14), transparent 68%)',
       }}
     />
 
-    {/* Subtle Architectural Grid Pattern (Fades radially from top-right) */}
+    {/* Subtle Cosmic Grid Pattern */}
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-60"
-      style={{
-        backgroundImage:
-          'radial-gradient(rgba(29, 41, 69, 0.11) 1px, transparent 1px)',
-        backgroundSize: '24px 24px',
-        maskImage:
-          'radial-gradient(ellipse 68% 72% at 78% 36%, #000 15%, transparent 78%)',
-        WebkitMaskImage:
-          'radial-gradient(ellipse 68% 72% at 78% 36%, #000 15%, transparent 78%)',
-      }}
+      className="pointer-events-none absolute inset-0 cosmic-grid opacity-55"
     />
   </>
 );
@@ -119,19 +110,19 @@ export const HeroBreadcrumbs = ({ items = [], rightSlot = null }) => {
     <div className="flex flex-wrap items-center justify-between gap-4 mb-7 sm:mb-8">
       {items.length > 0 && (
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#667085]">
+          <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
             {items.map((item, idx) => {
               const isLast = idx === items.length - 1;
               return (
                 <li key={`${item.label}-${idx}`} className="inline-flex items-center gap-2">
                   {idx > 0 && (
-                    <ChevronRight className="w-3.5 h-3.5 text-[#667085]/50 shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#9CA3AF]/50 shrink-0" />
                   )}
                   {item.to && !isLast ? (
                     <Link
                       to={item.to}
                       onClick={item.onClick}
-                      className="hover:text-[#079BD0] transition-colors"
+                      className="hover:text-[#C084FC] transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -139,9 +130,9 @@ export const HeroBreadcrumbs = ({ items = [], rightSlot = null }) => {
                     <span
                       className={
                         item.accent
-                          ? 'text-[#079BD0] font-semibold'
+                          ? 'text-[#C084FC] font-semibold'
                           : isLast
-                            ? 'text-[#1D2945] font-semibold truncate max-w-[200px] sm:max-w-md'
+                            ? 'text-white font-semibold truncate max-w-[200px] sm:max-w-md'
                             : ''
                       }
                       aria-current={isLast ? 'page' : undefined}
@@ -170,7 +161,7 @@ export const EditorialHeroShell = ({
   compact = false,
 }) => (
   <section
-    className={`relative w-full overflow-hidden bg-white border-b border-[#E8ECF3] ${
+    className={`relative w-full overflow-hidden bg-[#0B0816] border-b border-white/10 ${
       compact
         ? 'pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14'
         : 'pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16'
@@ -200,6 +191,7 @@ const PageHero = ({
   imageObjectPosition = 'object-center',
   visualBadge = null,
   visualSlot = null,
+  floatingBadges = [],
   breadcrumbs = [],
   afterSlot = null,
 }) => {
@@ -226,7 +218,7 @@ const PageHero = ({
     stats.length > 0 || metaItems.length > 0 || Boolean(footerSlot);
 
   return (
-    <section className="relative w-full overflow-hidden bg-white border-b border-[#E8ECF3] pt-9 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
+    <section className="relative w-full overflow-hidden bg-[#0B0816] border-b border-white/10 pt-9 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
       <HeroBackdrop />
 
       <div className="relative z-10 container">
@@ -243,7 +235,7 @@ const PageHero = ({
 
             <motion.h1
               {...enter(0.05, 14)}
-              className="font-heading text-[clamp(2.25rem,1.45rem+2.2vw,3.75rem)] font-extrabold text-[#1D2945] leading-[1.09] tracking-[-0.03em] max-w-[640px]"
+              className="font-heading text-[clamp(2.25rem,1.45rem+2.2vw,3.75rem)] font-extrabold text-white leading-[1.09] tracking-[-0.03em] max-w-[640px]"
             >
               {title ? (
                 title
@@ -263,7 +255,7 @@ const PageHero = ({
             {description && (
               <motion.p
                 {...enter(0.1, 14)}
-                className="mt-5 text-[#5B667E] text-base md:text-[17px] leading-[1.68] max-w-[540px]"
+                className="mt-5 text-[#9CA3AF] text-base md:text-[17px] leading-[1.68] max-w-[540px]"
               >
                 {description}
               </motion.p>
@@ -277,9 +269,9 @@ const PageHero = ({
                 {highlights.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E4EAF2] text-xs font-medium text-[#1D2945]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#16102C] border border-white/10 text-xs font-medium text-white"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#079BD0] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
                     <span>{tag}</span>
                   </span>
                 ))}
@@ -299,16 +291,16 @@ const PageHero = ({
             {hasFooterContent && (
               <motion.div
                 {...enter(0.22, 12)}
-                className="mt-9 pt-6 border-t border-[#E6ECF4] w-full max-w-[560px]"
+                className="mt-9 pt-6 border-t border-white/10 w-full max-w-[560px]"
               >
                 {stats.length > 0 && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 text-center lg:text-left">
                     {stats.map((stat) => (
                       <div key={stat.label}>
-                        <span className="font-heading text-2xl font-bold text-[#1D2945] tracking-tight block">
+                        <span className="font-heading text-2xl font-bold text-white tracking-tight block">
                           <AnimatedCounter value={stat.val} />
                         </span>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#079BD0] mt-0.5 block">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#22D3EE] mt-0.5 block">
                           {stat.label}
                         </span>
                       </div>
@@ -324,9 +316,9 @@ const PageHero = ({
                         return (
                           <div
                             key={item.label}
-                            className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#5B667E]"
+                            className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#9CA3AF]"
                           >
-                            <Icon className="w-4 h-4 text-[#079BD0] shrink-0" />
+                            <Icon className="w-4 h-4 text-[#C084FC] shrink-0" />
                             <span>{item.label}</span>
                           </div>
                         );
@@ -336,14 +328,14 @@ const PageHero = ({
                           key={item.label}
                           className={`border-l-2 pl-3 text-left ${
                             item.tone === 'orange'
-                              ? 'border-[#FF8738]'
-                              : 'border-[#079BD0]'
+                              ? 'border-[#22D3EE]'
+                              : 'border-[#A855F7]'
                           }`}
                         >
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B667E]">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
                             {item.label}
                           </p>
-                          <p className="text-xs sm:text-sm font-bold text-[#1D2945] mt-0.5">
+                          <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
                             {item.value}
                           </p>
                         </div>
@@ -369,13 +361,13 @@ const PageHero = ({
                 {/* Architectural Hairline Offset Frame */}
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -inset-2.5 rounded-[28px] bg-gradient-to-br from-[#F6FAFD] via-white to-[#F7F9FC] border border-[#E6ECF4]"
+                  className="hidden sm:block absolute -inset-2.5 rounded-[28px] bg-gradient-to-br from-[#2D1B4E]/60 via-[#16102C]/70 to-[#16243B]/60 border border-white/10"
                 />
 
                 {/* Precision Glass-Bezel Frame */}
-                <div className="group relative z-10 rounded-[24px] bg-white/95 backdrop-blur-sm border border-[#DCE5F0] p-2.5 sm:p-3 shadow-[0_24px_60px_-20px_rgba(29,41,69,0.14),0_8px_20px_-10px_rgba(7,155,208,0.12)]">
+                <div className="group relative z-10 rounded-[24px] glass-card p-2.5 sm:p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65),0_8px_24px_-10px_rgba(168,85,247,0.3)]">
                   <div
-                    className={`relative w-full ${imageAspect} rounded-[16px] overflow-hidden bg-[#F7F9FC]`}
+                    className={`relative w-full ${imageAspect} rounded-[16px] overflow-hidden bg-[#0B0816]`}
                   >
                     <img
                       src={image}
@@ -384,25 +376,72 @@ const PageHero = ({
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-[16px] ring-1 ring-inset ring-[#1D2945]/8"
+                      className="pointer-events-none absolute inset-0 rounded-[16px] ring-1 ring-inset ring-white/10"
                     />
                   </div>
 
+                  {floatingBadges.length > 0 &&
+                    floatingBadges.map((badge, idx) => {
+                      const BadgeIcon = badge.icon;
+                      return (
+                        <motion.div
+                          key={badge.title}
+                          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.45,
+                            delay: prefersReducedMotion ? 0 : 0.22 + idx * 0.1,
+                            ease: HERO_EASE,
+                          }}
+                          className={`absolute z-20 pointer-events-none ${badge.positionClass}`}
+                        >
+                          <div
+                            style={{ animationDelay: badge.floatDelay || '0s' }}
+                            className="animate-float-badge flex items-center gap-2 sm:gap-2.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[rgba(20,15,35,0.72)] backdrop-blur-md border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.5),0_0_22px_rgba(139,92,246,0.22)]"
+                          >
+                            {BadgeIcon && (
+                              <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-[#C084FC] flex items-center justify-center shrink-0">
+                                <BadgeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                              </span>
+                            )}
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[11px] sm:text-xs font-bold text-white leading-tight whitespace-nowrap">
+                                  {badge.title}
+                                </span>
+                                {badge.pulseDot && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse shrink-0"
+                                  />
+                                )}
+                              </div>
+                              {badge.subtitle && (
+                                <span className="block text-[9.5px] sm:text-[11px] font-medium text-[#9CA3AF] leading-tight whitespace-nowrap mt-0.5">
+                                  {badge.subtitle}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+
                   {visualBadge && (
-                    <div className="mt-2.5 px-3 py-2 rounded-[14px] bg-[#F7FAFC] border border-[#E6ECF4] flex items-center justify-between gap-3">
+                    <div className="mt-2.5 px-3 py-2 rounded-[14px] bg-[#120D24]/90 border border-white/10 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {visualBadge.icon && (
-                          <div className="w-7 h-7 rounded-lg bg-[#E6F5FB] text-[#079BD0] flex items-center justify-center shrink-0">
+                          <div className="w-7 h-7 rounded-lg bg-[#2D1B4E] text-[#C084FC] flex items-center justify-center shrink-0">
                             <visualBadge.icon className="w-3.5 h-3.5" />
                           </div>
                         )}
-                        <span className="text-xs font-semibold text-[#1D2945] truncate">
+                        <span className="text-xs font-semibold text-white truncate">
                           {visualBadge.label}
                         </span>
                       </div>
                       {visualBadge.tag && (
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#079BD0] shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FF8738]" />
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C084FC] shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
                           <span>{visualBadge.tag}</span>
                         </span>
                       )}

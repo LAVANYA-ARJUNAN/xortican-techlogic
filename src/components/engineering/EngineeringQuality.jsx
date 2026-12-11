@@ -25,8 +25,8 @@ const EngineeringQuality = () => {
     <section className="py-16 md:py-24 bg-[#0B0816] border-b border-white/10">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <Reveal direction="left" className="lg:col-span-5">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3E8] text-[#F28533] text-xs font-bold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F28533]" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16243B] text-[#22D3EE] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
             <span>Quality &amp; Testing</span>
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-5">
@@ -62,13 +62,13 @@ const EngineeringQuality = () => {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.title} direction="right">
-                <div className="p-6 sm:p-7 bg-white border border-[#E8ECF3] rounded-2xl shadow-xs hover:border-[#0894CC]/40 hover:shadow-md transition-all flex items-start gap-5">
-                  <div className="w-11 h-11 rounded-xl bg-[#E6F5FB] text-[#0894CC] flex items-center justify-center shrink-0">
+                <div className="p-6 sm:p-7 bg-[#120D24] border border-white/10 rounded-2xl shadow-xs hover:border-[#A855F7]/40 hover:shadow-md transition-all flex items-start gap-5">
+                  <div className="w-11 h-11 rounded-xl bg-[#2D1B4E] text-[#A855F7] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#202B45] mb-1.5">{item.title}</h3>
-                    <p className="text-sm text-[#667085] leading-relaxed">{item.desc}</p>
+                    <h3 className="text-lg font-bold text-white mb-1.5">{item.title}</h3>
+                    <p className="text-sm text-[#9CA3AF] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </StaggerItem>
